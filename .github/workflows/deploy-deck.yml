@@ -1,0 +1,32 @@
+name: deploy-deck
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/panorama/**
+      - netlify.toml
+      - .github/workflows/deploy-deck.yml
+  pull_request:
+    paths:
+      - docs/panorama/**
+      - netlify.toml
+concurrency:
+  group: deck-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  netlify:
+    if: ${{ secrets.NETLIFY_AUTH_TOKEN != '' && secrets.NETLIFY_SITE_ID != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy (preview em PR, produção em main)
+        uses: nwtgck/actions-netlify@v3
+        with:
+          publish-dir: docs/panorama
+          production-branch: main
+          deploy-message: "deck @ ${{ github.sha }}"
+          enable-pull-request-comment: true
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        timeout-minutes: 5
