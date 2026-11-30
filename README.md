@@ -38,6 +38,7 @@ infra/        -> Dockerfile, compose, manifests k8s (cloud native)
 - [x] Edital recebido → pipeline de `docs/edital/PROCEDIMENTO.md` rodado em 30/11/2026
       (regras, avaliação, backlog e checklist de submissão)
 - [x] Critérios de avaliação mapeados em alavancagem (`docs/edital/avaliacao.md`)
-- [ ] Desafios da TW assimilados e escuderia definida (apresentação do desafio: 30/11, 14h)
+- [x] Desafios da TW assimilados e escuderia definida (apresentação do desafio: 30/11, 14h)
+      — mapeamento e direção de solução em `docs/privado/` (fora do git, sigilo 5.1.f)
 - [ ] Resumo + protótipo de baixa fidelidade + pitch prontos (demoday: 03/12, 14h)
 - [ ] Arquitetura da solução decidida **após** os desafios e a pré-banca — o edital não exige cloud

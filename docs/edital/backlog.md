@@ -13,6 +13,13 @@
 | B7 | Checklist de conformidade da véspera (`docs/edital/submissao.md`) | — | 02/12 | `task/b7-checklist-vespera` | Baixo | Líder |
 | B8 | README público do projeto + demo curta (prova de execução; ampara I e V, não pontua) | I, V | 03/12 | `task/b8-readme-demo` | Baixo | Equipe |
 
+> **Estado em 30/11/2026:** **B1 concluído**. O mapeamento do desafio e a direção de
+> solução vivem em `docs/privado/` (gitignored — sigilo das demandas, item 5.1.f do
+> edital). O repositório público guarda apenas a **pesquisa normativa setorial**, em
+> `docs/pesquisa/normas-sst-ergonomia-qualidade.md`, que é setorial e não descreve a
+> demanda de nenhuma empresa. A **escuderia continua ABERTA** (panorama `HAC-03`): a
+> composição das áreas é a confirmar com o dono.
+
 ## Dependências
 
 - B2 e B3 dependem de **B1** — o desafio define o conteúdo de tudo.
