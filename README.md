@@ -22,7 +22,8 @@ infra/        -> Dockerfile, compose, manifests k8s (cloud native)
 
 - Cada tarefa de agente = 1 git worktree + 1 workspace herdr (`repo--task`); ninguém
   trabalha direto no checkout principal em `main`.
-- Branch → PR → revisão → merge humano. CI no GitHub Actions; herdr só hospeda agentes.
+- Branch → PR (rastreabilidade + gate) → merge em `main` com o CI verde. CI no GitHub Actions;
+  herdr só hospeda agentes.
 - Repo **público**: nada de segredo, credencial ou PDF restrito aqui. O edital original
   fica em `docs/edital/originals/` (gitignored) até sabermos se é redistribuível.
 - Licença: o edital **não exige** licença específica — o regime é a cessão de PI das soluções
