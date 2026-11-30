@@ -7,19 +7,22 @@ type RoutingMaterial = Readonly<{
   code: string
   name: string
   quantity: number
-  unit: 'un.' | 'm'
+  unit: 'un.' | 'm' | 'L'
 }>
 
 type RoutingStep = Readonly<{
   code: string
   name: string
+  responsibleArea: string
   referenceHours: number
+  materials: readonly RoutingMaterial[]
   checklist: readonly string[]
+  handoff: string
 }>
 
 export type RoutingRevision = Readonly<{
   id: string
-  materials: readonly RoutingMaterial[]
+  referenceDocument?: string
   steps: readonly RoutingStep[]
 }>
 

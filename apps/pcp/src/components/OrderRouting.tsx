@@ -28,34 +28,50 @@ export function OrderRouting({ reference, revision }: {
             Tempo de referência{' '}
             <strong className="font-semibold text-foreground">{formatNumber.format(totalHours)} h-homem</strong>
           </p>
+          <div className="space-y-1 text-xs leading-relaxed text-muted-foreground">
+            {revision.referenceDocument && <p>Referência: {revision.referenceDocument}.</p>}
+            <p>Quantidades, tempos e revisões simulados. Áreas propostas para o piloto.</p>
+          </div>
 
           <div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <div>
-              <h4 className="mb-2 text-sm font-semibold">Insumos do roteiro</h4>
-              <ul className="divide-y rounded-md border bg-muted/40 px-2.5 text-sm">
-                {revision.materials.map((material) => (
-                  <li key={material.code} className="flex justify-between gap-2 py-2">
-                    <span>{material.name}</span>
-                    <span className="shrink-0 font-medium tabular-nums">
-                      {formatNumber.format(material.quantity)} {material.unit}
-                    </span>
-                  </li>
+              <h4 className="text-sm font-semibold">Insumos por etapa</h4>
+              <p className="mt-0.5 mb-2 text-xs text-muted-foreground">Disponíveis antes da etapa indicada.</p>
+              <div className="divide-y rounded-md border bg-muted/40 px-2.5">
+                {revision.steps.filter((step) => step.materials.length > 0).map((step) => (
+                  <div key={step.code} className="space-y-1 py-2">
+                    <h5 className="text-xs font-medium text-muted-foreground">{step.name}</h5>
+                    <ul className="space-y-1 text-sm">
+                      {step.materials.map((material) => (
+                        <li key={material.code} className="flex justify-between gap-2">
+                          <span>{material.name}</span>
+                          <span className="shrink-0 font-medium tabular-nums">
+                            {formatNumber.format(material.quantity)} {material.unit}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
 
             <div>
-              <h4 className="mb-2 text-sm font-semibold">Etapas e checklist</h4>
-              <ol className="list-decimal space-y-3 pl-5 text-sm marker:font-medium marker:text-muted-foreground">
+              <h4 className="mb-2 text-sm font-semibold">Sequência e passagem entre áreas</h4>
+              <ol aria-label="Etapas do roteiro" className="list-decimal space-y-3 pl-5 text-sm marker:font-medium marker:text-muted-foreground">
                 {revision.steps.map((step) => (
                   <li key={step.code}>
                     <div className="flex flex-wrap justify-between gap-x-2 font-medium">
                       <span>{step.name}</span>
                       <span className="whitespace-nowrap tabular-nums">{formatNumber.format(step.referenceHours)} h</span>
                     </div>
+                    <p className="mt-0.5 text-xs font-medium text-muted-foreground">{step.responsibleArea}</p>
                     <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs leading-relaxed text-muted-foreground">
                       {step.checklist.map((item) => <li key={item}>{item}</li>)}
                     </ul>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                      <span className="font-medium text-foreground">Entrega</span> {step.handoff}
+                    </p>
                   </li>
                 ))}
               </ol>
