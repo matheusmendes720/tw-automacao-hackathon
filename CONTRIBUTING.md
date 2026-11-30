@@ -19,7 +19,6 @@ sem ponto final. Tipos aceites (o CI reprova os outros):
 | `docs:` | prosa de docs que não é pesquisa/edital | `docs: corrigir cronograma` |
 | `feat:` / `fix:` / `perf:` / `test:` / `refactor:` | código (quando existir) | `fix: escala do viewer` |
 | `chore:` | manutenção sem comportamento | `chore: remover worktree morto` |
-| `panorama:` / `wireframe:` | artefatos visuais do deck | `panorama: painel dark` |
 
 Regra do **push atómico**: um commit = uma mudança lógica + `git push` logo a seguir.
 Nada de trabalho só-local; se um PR tem vários passos, um commit por passo.
@@ -96,10 +95,6 @@ ligado com `herdr workspace create` + tab apontando para o diretório.
 
 1. `validate-repo.yml` — docs essenciais presentes + grep de segredos (não contornar).
 2. `validate-commits.yml` — lint do padrão §1 em push na `main` e em todo PR.
-3. `deploy-deck.yml` — publica `docs/panorama/` no Netlify ao mergear em `main`
-   (e preview em PR) quando os secrets `NETLIFY_AUTH_TOKEN`/`NETLIFY_SITE_ID`
-   existem; sem secrets, o job é ignorado (não falha).
-
 ## 7. Nunca
 
 - Escrever ou comitar diretamente em `main` no checkout principal.

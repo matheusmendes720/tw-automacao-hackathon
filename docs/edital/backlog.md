@@ -17,8 +17,8 @@
 > solução vivem em `docs/privado/` (gitignored — sigilo das demandas, item 5.1.f do
 > edital). O repositório público guarda apenas a **pesquisa normativa setorial**, em
 > `docs/pesquisa/normas-sst-ergonomia-qualidade.md`, que é setorial e não descreve a
-> demanda de nenhuma empresa. A **escuderia continua ABERTA** (panorama `HAC-03`): a
-> composição das áreas é a confirmar com o dono.
+> demanda de nenhuma empresa. A **escuderia continua ABERTA**: a composição das
+> áreas é a confirmar com o dono.
 
 ## Dependências
 
