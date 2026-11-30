@@ -14,7 +14,10 @@
 | B7 | Checklist de conformidade da véspera (`docs/edital/submissao.md`) | — | 02/12 | `task/b7-checklist-vespera` | Baixo | Líder |
 | B8 | README público do projeto + demo curta (prova de execução; ampara I e V, não pontua) | I, V | 03/12 | `task/b8-readme-demo` | Baixo | Equipe |
 
-> **Estado em 30/11/2026:** **B1, B2 e B2b concluídos**. O mapeamento do desafio, a base
+> **Estado em 30/11/2026:** **B1, B2 e B2b concluídos**. **B5 concluído em 30/11 à noite** —
+> business case com âncoras externas (SINAPI-BA, MDPI 2026, ASQ/Feigenbaum, ABB 2023),
+> sensibilidade 3×4 e payback 0,8–1,3 mês: `docs/solucao/business-case.md`. O mapeamento do
+> desafio, a base
 > estratégica e o material de venda vivem em `docs/privado/` (gitignored — sigilo das
 > demandas, item 5.1.f do edital).
 >
