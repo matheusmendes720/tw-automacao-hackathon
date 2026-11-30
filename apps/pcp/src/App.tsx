@@ -1,7 +1,17 @@
+import { ArrowRight, CalendarDays, Check, Clock3, FlaskConical, Layers3 } from 'lucide-react'
 import { useState } from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 import { demoOrder, mockCapacity, readyOrder } from './mockProduction'
 import { forecastOrders } from './production'
-import './App.css'
 
 const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
   day: '2-digit',
@@ -23,72 +33,147 @@ export function App() {
   const forecasts = forecastOrders(orders, mockCapacity)
 
   return (
-    <main className="workspace">
-      <header className="page-header">
-        <p className="app-name">PAUTA · PCP</p>
-        <h1>Ordens de produção</h1>
-        <p className="muted">Dados simulados</p>
+    <>
+      <header className="border-b bg-card">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
+          <div className="flex items-center gap-3">
+            <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
+              <Layers3 className="size-4" aria-hidden="true" />
+            </span>
+            <span className="text-sm font-semibold tracking-tight">PAUTA</span>
+            <span className="border-l pl-3 text-xs font-medium text-muted-foreground">PCP</span>
+          </div>
+          <Badge variant="outline" className="px-3 py-1 text-muted-foreground">
+            <FlaskConical aria-hidden="true" />
+            Dados simulados
+          </Badge>
+        </div>
       </header>
 
-      <div className="planning-layout">
-        <section className="panel" aria-labelledby="forecast-heading">
-          <h2 id="forecast-heading">Fila e previsão</h2>
-          <p className="muted">
-            {capacityHours} horas-homem disponíveis em {mockCapacity.length} dias simulados.
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-11">
+        <div className="mb-7 sm:mb-8">
+          <h1 className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
+            Ordens de produção
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+            Planejamento e Controle da Produção
           </p>
-          <div className="orders">
-            {forecasts.map(({ order, status, date }) => {
-              const { id, equipment, remainingHours } = order
-              return (
-                <article className="order" key={id} aria-labelledby={`${id}-heading`}>
-                  <div>
-                    <h3 id={`${id}-heading`}>{id}</h3>
-                    <p>{equipment}</p>
-                    <span className="status" data-status={status}>
-                      {statusLabels[status]}
-                    </span>
-                  </div>
-                  <dl>
-                    <div>
-                      <dt>Horas-homem restantes</dt>
-                      <dd>{remainingHours} h</dd>
-                    </div>
-                    <div>
-                      <dt>Data estimada</dt>
-                      <dd>{date ? dateFormatter.format(new Date(date)) : 'Sem data'}</dd>
-                    </div>
-                  </dl>
-                </article>
-              )
-            })}
-          </div>
-        </section>
+        </div>
 
-        <section className="panel" aria-labelledby="materials-heading">
-          <h2 id="materials-heading">Conferência de insumos</h2>
-          <p className="muted">{demoOrder.id}</p>
-          <dl className="material-details">
-            <div>
-              <dt>Insumo</dt>
-              <dd>{demoOrder.pendingMaterial}</dd>
+        <Card className="mb-5 gap-0 py-0 shadow-none sm:mb-6">
+          <CardContent className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3.5 sm:px-5">
+            <span className="grid size-9 place-items-center rounded-md border bg-muted/60 text-muted-foreground">
+              <CalendarDays className="size-4" aria-hidden="true" />
+            </span>
+            <div className="flex-1">
+              <p className="text-sm font-medium">Capacidade da janela</p>
+              <p className="text-xs text-muted-foreground">{mockCapacity.length} dias simulados</p>
             </div>
-            <div>
-              <dt>Responsável</dt>
-              <dd>{demoOrder.responsible}</dd>
-            </div>
-          </dl>
-          <button
-            type="button"
-            disabled={kitConfirmed}
-            onClick={() => setKitConfirmed(true)}
-          >
-            Confirmar kit
-          </button>
-          <p className="confirmation" role="status">
-            {kitConfirmed && 'Kit confirmado. A fila e as previsões foram atualizadas.'}
-          </p>
-        </section>
-      </div>
-    </main>
+            <p className="flex items-baseline gap-1.5">
+              <span className="text-xl font-semibold tracking-tight tabular-nums">{capacityHours}</span>
+              <span className="text-xs text-muted-foreground">horas-homem</span>
+            </p>
+          </CardContent>
+        </Card>
+
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6">
+          <section aria-labelledby="forecast-heading">
+            <Card className="gap-0 py-0 shadow-none">
+              <CardHeader className="flex items-center justify-between gap-3 px-4 py-4 sm:px-5">
+                <CardTitle id="forecast-heading">Fila e previsão</CardTitle>
+                <Badge variant="secondary">{forecasts.length} ordens</Badge>
+              </CardHeader>
+
+              <CardContent className="p-0">
+                <div
+                  className="hidden grid-cols-[minmax(0,1fr)_8.5rem_7rem] gap-3 border-y bg-muted/50 px-5 py-2.5 text-xs font-medium text-muted-foreground sm:grid"
+                  aria-hidden="true"
+                >
+                  <span>Ordem / situação</span>
+                  <span>Horas restantes</span>
+                  <span>Data estimada</span>
+                </div>
+
+                {forecasts.map(({ order, status, date }) => (
+                  <article
+                    key={order.id}
+                    className="grid gap-3 border-t px-4 py-4 sm:grid-cols-[minmax(0,1fr)_8.5rem_7rem] sm:items-center sm:px-5 sm:first-of-type:border-t-0"
+                    aria-labelledby={`${order.id}-heading`}
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <h3 id={`${order.id}-heading`} className="text-sm font-semibold tracking-tight">
+                        {order.id}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">{order.equipment}</p>
+                      <Badge
+                        variant={status === 'scheduled' ? 'secondary' : 'outline'}
+                        className="mt-1 max-w-full whitespace-normal"
+                        data-status={status}
+                      >
+                        {status === 'scheduled' ? <Check aria-hidden="true" /> : <Clock3 aria-hidden="true" />}
+                        {statusLabels[status]}
+                      </Badge>
+                    </div>
+
+                    <dl className="grid grid-cols-2 gap-3 sm:col-span-2 sm:grid-cols-[8.5rem_7rem]">
+                      <div>
+                        <dt className="text-xs text-muted-foreground sm:sr-only">Horas-homem restantes</dt>
+                        <dd className="text-sm font-medium tabular-nums">{order.remainingHours} h</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-muted-foreground sm:sr-only">Data estimada</dt>
+                        <dd className={date ? 'text-sm font-semibold tabular-nums' : 'text-sm text-muted-foreground'}>
+                          {date ? (
+                            <time dateTime={date}>{dateFormatter.format(new Date(date))}</time>
+                          ) : 'Sem data'}
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                ))}
+              </CardContent>
+            </Card>
+          </section>
+
+          <section aria-labelledby="materials-heading">
+            <Card className="gap-0 py-0 shadow-none">
+              <CardHeader className="border-b px-4 py-4 sm:px-5">
+                <CardTitle id="materials-heading">Conferência de insumos</CardTitle>
+                <CardDescription>{demoOrder.id}</CardDescription>
+              </CardHeader>
+
+              <CardContent className="px-4 pt-4 sm:px-5">
+                <dl className="divide-y rounded-lg border bg-muted/40 px-3">
+                  <div className="space-y-0.5 py-2.5">
+                    <dt className="text-xs text-muted-foreground">Insumo</dt>
+                    <dd className="text-sm font-medium">{demoOrder.pendingMaterial}</dd>
+                  </div>
+                  <div className="space-y-0.5 py-2.5">
+                    <dt className="text-xs text-muted-foreground">Responsável</dt>
+                    <dd className="text-sm font-medium">{demoOrder.responsible}</dd>
+                  </div>
+                </dl>
+              </CardContent>
+
+              <CardFooter className="block px-4 pt-4 pb-4 sm:px-5">
+                <Button
+                  type="button"
+                  size="lg"
+                  className="w-full justify-between disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
+                  disabled={kitConfirmed}
+                  onClick={() => setKitConfirmed(true)}
+                >
+                  Confirmar kit
+                  {kitConfirmed ? <Check aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
+                </Button>
+                <p className="text-xs leading-relaxed text-muted-foreground not-empty:mt-3" role="status">
+                  {kitConfirmed && 'Kit confirmado. A fila e as previsões foram atualizadas.'}
+                </p>
+              </CardFooter>
+            </Card>
+          </section>
+        </div>
+      </main>
+    </>
   )
 }
