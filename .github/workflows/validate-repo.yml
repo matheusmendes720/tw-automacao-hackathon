@@ -1,0 +1,16 @@
+name: validate-repo
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Docs essenciais presentes
+        run: |
+          test -f README.md
+          test -f docs/edital/PROCEDIMENTO.md
+          test -f docs/edital/avaliacao.md
+      - name: Nenhum segredo commitado (heurística)
+        run: "! grep -rIE '(ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN PRIVATE KEY)' --exclude-dir=.git ."

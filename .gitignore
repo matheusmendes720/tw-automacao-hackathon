@@ -1,0 +1,15 @@
+# originais do edital (não commitar sem confirmar redistribuição)
+docs/edital/originals/*
+!docs/edital/originals/.gitkeep
+
+# segredo/config local
+*.env
+*.key
+*.pem
+secrets/
+__pycache__/
+node_modules/
+.venv/
+dist/
+build/
+.DS_Store
