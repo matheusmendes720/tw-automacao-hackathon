@@ -14,6 +14,10 @@ npm run dev
 
 Abra o endereço exibido no terminal. O build gera os arquivos em `dist/` e pode ser conferido com `npm run preview`.
 
+## Cenário de demonstração
+
+A OS-DEMO-01 aguarda o kit e a OS-DEMO-02 tem previsão de 04/01/2027. Na seção **Conferência de insumos**, confirme o kit. A primeira ordem entra na fila e as previsões passam a 05/01 e 06/01. Recarregue a página para repetir o cenário com as mesmas ordens, datas e capacidades fictícias.
+
 ## Verificações
 
 ```bash
