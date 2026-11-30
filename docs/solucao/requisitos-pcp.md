@@ -13,7 +13,7 @@ O **primeiro incremento** usa ordens, kits, horas e datas fictícios. Ele demons
 | RF-01 | Primeiro incremento | Listar as OS com identificador, equipamento, horas restantes, situação do kit e data estimada. Exibir o motivo quando a ordem estiver sem previsão. |
 | RF-02 | Primeiro incremento | Permitir confirmar o kit da OS de demonstração. Exibir o insumo pendente, o papel responsável pela confirmação e a situação após a ação. |
 | RF-03 | Primeiro incremento | Calcular as datas a partir da carga das OS elegíveis e da capacidade restante de cada dia da janela simulada. Recalcular a fila quando o kit for confirmado. |
-| RF-04 | Piloto | Vincular cada OS a um modelo e a uma revisão do roteiro. A revisão fornece lista e quantidades de insumos, sequência de etapas, checklist e tempos de referência. |
+| RF-04 | Piloto | Vincular cada OS a um modelo e a uma revisão do roteiro. Exibir, na sequência de produção, os insumos e quantidades que precisam estar disponíveis por etapa, a área responsável, o checklist, os tempos de referência e o que deve ser entregue à próxima área. |
 | RF-05 | Piloto | Registrar a conferência por item, quantidade necessária, separada ou reservada, falta e responsável pela próxima ação. Apontar mudanças que reabrem uma pendência. |
 | RF-06 | Piloto | Registrar início, pausa, retomada e conclusão de cada etapa, com equipe, tempo trabalhado e motivo de espera ou retrabalho. Concluir a OS após os testes e a liberação aplicáveis. |
 | RF-07 | Piloto | Manter um calendário de capacidade com dias úteis, horas disponíveis e alocações externas. Recalcular a previsão quando houver mudança de capacidade, material ou esforço restante. |

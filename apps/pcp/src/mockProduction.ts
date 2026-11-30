@@ -5,10 +5,10 @@ type RoutedOrder = ProductionOrder & { routing: RoutingReference }
 
 export const demoOrder = {
   id: 'OS-DEMO-01',
-  equipment: 'Conjunto de bombeamento',
+  equipment: 'Skid de incêndio',
   remainingHours: 24,
   routing: { modelCode: 'BOM-01', revisionId: 'R1' },
-  pendingMaterial: 'Conexão de saída',
+  pendingMaterialCode: 'HID-MANGOTE',
   responsible: 'Almoxarifado',
 }
 

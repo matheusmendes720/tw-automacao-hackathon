@@ -37,26 +37,40 @@ it('exibe o roteiro registrado de cada ordem e mantém a revisão ao confirmar o
 
   const firstOrder = within(screen.getByRole('article', { name: 'OS-DEMO-01' }))
   const secondOrder = within(screen.getByRole('article', { name: 'OS-DEMO-02' }))
-  const pumpRouting = firstOrder.getByText('Ver roteiro', { selector: 'summary' })
+  const skidRouting = firstOrder.getByText('Ver roteiro', { selector: 'summary' })
 
   expect(firstOrder.getByText('BOM-01 · Rev. R1')).toBeVisible()
   expect(secondOrder.getByText('PNL-01 · Rev. R1')).toBeVisible()
 
-  await user.click(pumpRouting)
-  expect(pumpRouting.parentElement).toHaveAttribute('open')
-  expect(firstOrder.getByText('Conexão de saída')).toBeVisible()
-  expect(firstOrder.getByText('2 un.')).toBeVisible()
-  expect(firstOrder.getByText('Montagem mecânica')).toBeVisible()
-  expect(firstOrder.getByText('16 h')).toBeVisible()
-  expect(firstOrder.getByText('Registrar pendências de montagem.')).toBeVisible()
-  expect(firstOrder.queryByText('Suporte modular')).not.toBeInTheDocument()
+  await user.click(skidRouting)
+  expect(skidRouting.parentElement).toHaveAttribute('open')
+  expect(firstOrder.getByText('24 h-homem')).toBeVisible()
+  expect(firstOrder.getByText('Bomba jockey')).toBeVisible()
+  const steps = within(firstOrder.getByRole('list', { name: 'Etapas do roteiro' }))
+  expect(steps.getByText('Montagem elétrica')).toBeVisible()
+  expect(steps.getByText('Encaminhar o conjunto identificado para acabamento e conferência.')).toBeVisible()
 
   await user.click(secondOrder.getByText('Ver roteiro', { selector: 'summary' }))
   expect(secondOrder.getByText('Canaleta')).toBeVisible()
   expect(secondOrder.getByText('3 m')).toBeVisible()
 
   await user.click(screen.getByRole('button', { name: 'Confirmar kit' }))
-  expect(pumpRouting.parentElement).toHaveAttribute('open')
+  expect(skidRouting.parentElement).toHaveAttribute('open')
   expect(firstOrder.getByText('BOM-01 · Rev. R1')).toBeVisible()
-  expect(firstOrder.getByText('16 h')).toBeVisible()
+  expect(firstOrder.getByText('24 h-homem')).toBeVisible()
+})
+
+it('mostra na conferência o insumo pendente e a etapa que vai utilizá-lo', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  const conference = within(screen.getByRole('region', { name: 'Conferência de insumos' }))
+  expect(conference.getByText('Mangotes flexíveis de inox')).toBeVisible()
+  expect(conference.getByText('Almoxarifado')).toBeVisible()
+  expect(conference.getByText('Interligações hidráulicas e suportes')).toBeVisible()
+
+  const order = within(screen.getByRole('article', { name: 'OS-DEMO-01' }))
+  await user.click(order.getByText('Ver roteiro', { selector: 'summary' }))
+  const group = order.getByRole('heading', { name: 'Interligações hidráulicas e suportes', level: 5 }).parentElement
+  expect(group).toHaveTextContent('Mangotes flexíveis de inox')
 })
