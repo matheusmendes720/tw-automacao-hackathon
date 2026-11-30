@@ -27,6 +27,7 @@ infra/        -> Dockerfile, compose, manifests k8s (cloud native)
 
 ## Status
 
+- [x] Fluxo remoto validado: celular → herdr topic → worktree → push → PR → merge (2026-11-30)
 - [ ] Edital recebido → rodar `docs/edital/PROCEDIMENTO.md`
 - [ ] Arquitetura cloud-native definida (pós-edital)
 - [ ] Pitches/entregáveis mapeados nos critérios de avaliação
