@@ -1,5 +1,6 @@
 import { ArrowRight, CalendarDays, Check, Clock3, FlaskConical, Layers3 } from 'lucide-react'
 import { useState } from 'react'
+import { OrderRouting } from '@/components/OrderRouting'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -11,7 +12,9 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { demoOrder, mockCapacity, readyOrder } from './mockProduction'
+import { mockEquipmentModels } from './mockRouting'
 import { forecastOrders } from './production'
+import { findRoutingRevision } from './routing'
 
 const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
   day: '2-digit',
@@ -129,6 +132,10 @@ export function App() {
                         </dd>
                       </div>
                     </dl>
+                    <OrderRouting
+                      reference={order.routing}
+                      revision={findRoutingRevision(mockEquipmentModels, order.routing)}
+                    />
                   </article>
                 ))}
               </CardContent>
