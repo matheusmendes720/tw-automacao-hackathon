@@ -18,7 +18,7 @@ jobs:
         run: |
           set -euo pipefail
           export LC_ALL=C.UTF-8
-          PAT='^(pesquisa|edital|scaffold|ci|deploy|docs|feat|fix|perf|test|refactor|chore)(\([a-z0-9][a-z0-9-]*\))?: [^ ].{3,98}$'
+          PAT='^(pesquisa|edital|scaffold|ci|deploy|docs|feat|fix|perf|test|refactor|chore|desafio|design|prototipo|pitch)(\([a-z0-9][a-z0-9-]*\))?: [^ ].{3,98}$'
           if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
             git fetch --no-tags origin "${BASE}"
             RANGE="origin/${BASE}..HEAD"
