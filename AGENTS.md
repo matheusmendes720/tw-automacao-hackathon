@@ -23,8 +23,11 @@ Contrato operacional para agentes que trabalham neste repo: projeto do hackathon
 
 ## Comandos
 
+- **Guia de git (padrões de commit, branches, fluxo multi-dispositivo):** `CONTRIBUTING.md`.
+- **Kit de orquestração de worktrees:** `scripts/tw.sh {new|ls|sync|state|rm|gc}` —
+  `tw.sh new <id> <slug>` substitui o passo manual de worktree (+ workspace herdr quando disponível).
 - **Instalar / Build / Test / Lint: indefinidos.** Não há manifesto nem toolchain até a arquitetura ser decidida; não criar ficheiros de toolchain só para preencher esta secção.
-- **Gate canónico:** `.github/workflows/validate-repo.yml` — presença de `README.md`, `docs/edital/PROCEDIMENTO.md`, `docs/edital/avaliacao.md` + grep de segredos.
+- **Gate canónico:** `.github/workflows/validate-repo.yml` — presença de `README.md`, `docs/edital/PROCEDIMENTO.md`, `docs/edital/avaliacao.md` + grep de segredos. Complementos: `validate-commits.yml` (padrão `<tipo>: <desc>` do CONTRIBUTING §1) e `deploy-deck.yml` (Netlify do deck em `docs/panorama/`, só ativo com secrets configurados).
 - Reproduzir localmente (Git Bash):
 
 ```bash
