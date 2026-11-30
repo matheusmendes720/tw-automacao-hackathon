@@ -44,3 +44,36 @@
 - [ ] Cronograma sujeito a alterações — reconfirmar horários em 30/11 e 03/12 — 7 (p. 9)
 - [ ] Desafios só liberados em 30/11 às 14h: as secções B e C refazem-se depois da largada — 6.b (p. 8)
 - [ ] Premiação só definida na cerimônia: não prometer valor a ninguém — 8 (p. 10)
+
+---
+
+## Estado da pré-rodada — 30/11, 21:00 (task B7)
+
+> O checklist é para rodar na véspera (02/12). Esta pré-rodada fecha **o que já é verificável
+> por evidência no repo** e deixa marcado o que só a véspera/dono resolvem. Convenção:
+> ✅ verificado com evidência · ⏳ intrínseco à véspera/dia · 🔴 decisão/ação pendente.
+
+| Linha | Estado | Evidência / o que falta |
+|-------|--------|-------------------------|
+| A — inscrição, 27/11 | ⏳ dono | fato pessoal; conferir com o líder na largada |
+| A — Termo 16–17 | 🔴 dono | **perguntar ao líder**: há menor de 18 na equipe? Se sim, Anexo I entregue em mãos à Coordenação |
+| A — equipe de 5 + líder | 🔴 dono | composição das áreas ainda "a confirmar" (backlog #32); nome do líder não registrado no repo |
+| A — presença integral 30/11–03/12 | ⏳ equipe | agendamento físico; divergência L1 (04/12?) reconfirmar com Coordenação |
+| A — kit próprio | ⏳ véspera | notebook carregado + `prototipo.html` em 2 mídias offline (sem rede garantida, 3.1.III) |
+| B — sigilo 5.1.f | ✅ | repo **PRIVATE** (verificado via API em 30/11); site Pages devolve **404 anônimo** (medido); `gh-pages` antigo só continha edital+pesquisa de fontes abertas (ls-tree ok); material derivado tem lista de remoção pré-publicação no `AGENTS.md` |
+| B — resumo da solução | ✅ rascunho canónico | `docs/solucao/resumo-solucao.md` + `business-case.md`; ⏳ confirmar **formato de entrega** com mentor/pre-banca |
+| B — protótipo | ✅ medido | `prototipo.html` validado (0 refs externas, console limpo) — `docs/prototipo/validation.md` |
+| B — pitch ensaiado | 🔴 B6 | 3× cronometradas + 1 Q&A — só com a equipe junta (02–03/12) |
+| C — slides/demoday | ⏳ 03/12 | ordem/horário de apresentação só no dia; roteiro do slide 6 pronto: `docs/solucao/slide6-roteiro.md` |
+| D — exige/não exige | ✅ | leitura fechada no digest validado (regras §3–4); aposta repo+README mantém-se apoio, não nota |
+| E — README + cessão de PI | 🔴 pré-publicação | README **não declara** a cessão (item 10) ainda — obrigatório só quando o repo voltar a público; adicionar à lista do AGENTS.md |
+| E — segredos no repo | ✅ | gate `validate-repo.yml` verde em todos os merges (PRs #1–#34); inspeção manual 30/11: 0 valores de credencial; nota operacional em `docs/panorama/panorama.html:303` menciona "token" sem valor — arquivo sai na pré-publicação |
+| F — cronograma | ⏳ 03/12 manhã | reconfirmar horários com Coordenação antes da pré-banca |
+
+**Ação nova descoberta pela pré-rodada (a):** se o repo voltar a público, o deploy do Pages
+reativa o conteúdo antigo do `gh-pages` — a lista de remoção pré-publicação do `AGENTS.md`
+deve incluir **limpar/reatualizar o branch `gh-pages` e o site**, não só o `main`.
+
+**Três itens fecháveis antes das 8h de 03/12** (ordem): (1) líder + composição registrados
+aqui; (2) Termo Anexo I confirmado; (3) ensaio B6 feito. Todo o resto do C/D/E-README é da
+véspera ou da decisão de publicação.

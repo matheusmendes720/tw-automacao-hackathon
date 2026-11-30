@@ -16,8 +16,10 @@
 
 > **Estado em 30/11/2026:** **B1, B2 e B2b concluídos**. **B5 concluído em 30/11 à noite** —
 > business case com âncoras externas (SINAPI-BA, MDPI 2026, ASQ/Feigenbaum, ABB 2023),
-> sensibilidade 3×4 e payback 0,8–1,3 mês: `docs/solucao/business-case.md`. O mapeamento do
-> desafio, a base
+> sensibilidade 3×4 e payback 0,8–1,3 mês: `docs/solucao/business-case.md`.
+> **B7 pré-rodado em 30/11 21:00** — evidências por linha em `docs/edital/submissao.md`
+> (§Estado da pré-rodada); a rodada final é 02/12 à noite; 3 ações fecháveis antes da pré-banca.
+> O mapeamento do desafio, a base
 > estratégica e o material de venda vivem em `docs/privado/` (gitignored — sigilo das
 > demandas, item 5.1.f do edital).
 >
