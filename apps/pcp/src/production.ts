@@ -10,15 +10,15 @@ export type CapacityDay = {
   availableHours: number
 }
 
-type OrderForecast = { order: ProductionOrder } & (
+type OrderForecast<Order extends ProductionOrder> = { order: Order } & (
   | { status: 'waiting-for-kit' | 'outside-window'; date: null }
   | { status: 'scheduled'; date: string }
 )
 
-export function forecastOrders(
-  orders: readonly ProductionOrder[],
+export function forecastOrders<Order extends ProductionOrder>(
+  orders: readonly Order[],
   capacity: readonly CapacityDay[],
-): OrderForecast[] {
+): OrderForecast<Order>[] {
   let totalCapacity = 0
   const planningWindow = capacity.map((day) => {
     totalCapacity += day.availableHours
