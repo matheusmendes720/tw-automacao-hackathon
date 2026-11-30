@@ -39,6 +39,7 @@ test -f README.md && test -f docs/edital/PROCEDIMENTO.md && test -f docs/edital/
 
 - `docs/edital/` — análise do edital: `PROCEDIMENTO.md` (pipeline) + templates `regras.md`, `avaliacao.md`, `submissao.md`
 - `docs/edital/originals/` — PDFs originais; **fora do git** até sabermos se são redistribuíveis
+- `docs/privado/` — notas internas sigilosas da TW (demandas do desafio): **fora do git**, nunca versionar
 - `docs/pesquisa/` — dossiês da patrocinadora e de arquitetura, com fontes
 - `docs/panorama/` — wireframes e panorama (HTML autossuficiente)
 - `apps/` — serviços da aplicação (vazio até a arquitetura)
@@ -67,6 +68,7 @@ test -f README.md && test -f docs/edital/PROCEDIMENTO.md && test -f docs/edital/
 - O CI faz grep de segredos — não contornar nem desativar esse passo.
 - Os padrões de segredo vivem só no workflow, nunca neste ficheiro (o CI varre o repo inteiro).
 - **Sigilo do edital (5.1.f):** as demandas e informações técnicas da TW Automação são confidenciales para os participantes — nunca as versionar no repo público, no texto de PR, nem em material que saia do evento.
+- **Registro vivo do desafio:** as perguntas e respostas da apresentação da TW ficam em `docs/privado/` (gitignored, fora do repo). Não resumir, parafrasear nem "deixar um resumo" desse conteúdo em `docs/`, no README, no texto de PR ou em material de pitch que saia do evento.
 
 ## Fora de escopo (não fazer sem o dono)
 

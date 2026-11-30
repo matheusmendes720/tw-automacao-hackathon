@@ -2,6 +2,10 @@
 docs/edital/originals/*
 !docs/edital/originals/.gitkeep
 
+# notas sigilosas da TW (edital 5.1.f): fora do git, nunca versionar
+docs/privado/*
+!docs/privado/.gitkeep
+
 # segredo/config local
 *.env
 *.key
