@@ -27,7 +27,7 @@ Contrato operacional para agentes que trabalham neste repo: projeto do hackathon
 - **Kit de orquestração de worktrees:** `scripts/tw.sh {new|ls|sync|state|rm|gc}` —
   `tw.sh new <id> <slug>` substitui o passo manual de worktree (+ workspace herdr quando disponível).
 - **Instalar / Build / Test / Lint: indefinidos.** Não há manifesto nem toolchain até a arquitetura ser decidida; não criar ficheiros de toolchain só para preencher esta secção.
-- **Gate canónico:** `.github/workflows/validate-repo.yml` — presença de `README.md`, `docs/edital/PROCEDIMENTO.md`, `docs/edital/avaliacao.md` + grep de segredos. Complementos: `validate-commits.yml` (padrão `<tipo>: <desc>` do CONTRIBUTING §1) e `deploy-deck.yml` (Netlify do deck em `docs/panorama/`, só ativo com secrets configurados).
+- **Gate canónico:** `.github/workflows/validate-repo.yml` — presença de `README.md`, `docs/edital/PROCEDIMENTO.md`, `docs/edital/avaliacao.md` + grep de segredos. Complementos: `validate-commits.yml` (padrão `<tipo>: <desc>` do CONTRIBUTING §1).
 - Reproduzir localmente (Git Bash):
 
 ```bash
@@ -44,7 +44,6 @@ test -f README.md && test -f docs/edital/PROCEDIMENTO.md && test -f docs/edital/
 - `docs/edital/originals/` — PDFs originais; **fora do git** até sabermos se são redistribuíveis
 - `docs/privado/` — notas internas sigilosas da TW (demandas do desafio): **fora do git**, nunca versionar
 - `docs/pesquisa/` — dossiês da patrocinadora e de arquitetura, com fontes
-- `docs/panorama/` — wireframes e panorama (HTML autossuficiente)
 - `apps/` — serviços da aplicação (vazio até a arquitetura)
 - `infra/` — Dockerfile / compose / manifests k8s (vazio até a arquitetura)
 - `.github/workflows/` — CI
