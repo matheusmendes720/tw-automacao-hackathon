@@ -6,6 +6,7 @@
 |---|--------|------------------|-------|------------------|-------|--------------|
 | B1 | Mapear o desafio real da TW (apresentado em 30/11, 14h) numa frase de problema por escuderia | I | 30/11, 17h | `task/b1-desafio-mapeado` | Baixo | Equipe |
 | B2 | Storyboard do **pitch de 7 slides** (um por critério I–V) + esboço do protótipo | I, IV | 01/12 | `task/b2-storyboard-pitch` | Baixo | Equipe |
+| B2b | Base estratégica end-to-end: requisitos, ideação, nome, cadeia de valor, desenho de produto e pitch de venda | I, II, V | 01/12 | `task/b2b-base-estrategica` | Baixo | Equipe |
 | B3 | Protótipo de baixa fidelidade digital (HTML autocontido, funciona offline) do fluxo entre áreas | II | 02/12 | `task/b3-prototipo-baixa-fidelidade` | Médio | Equipe + mentor |
 | B4 | Tese de interoperabilidade sem driver proprietário (Unified Namespace/Sparkplug B) → 1 slide de diferencial | II | 02/12 | `task/b4-tese-interoperabilidade` | Baixo | Mentor TW |
 | B5 | Business case: quem paga, quanto, o que a TW ganha, custo marginal por cliente | III, V | 02/12 | `task/b5-business-case` | Médio | Equipe + mentor |
@@ -13,12 +14,17 @@
 | B7 | Checklist de conformidade da véspera (`docs/edital/submissao.md`) | — | 02/12 | `task/b7-checklist-vespera` | Baixo | Líder |
 | B8 | README público do projeto + demo curta (prova de execução; ampara I e V, não pontua) | I, V | 03/12 | `task/b8-readme-demo` | Baixo | Equipe |
 
-> **Estado em 30/11/2026:** **B1 concluído**. O mapeamento do desafio e a direção de
-> solução vivem em `docs/privado/` (gitignored — sigilo das demandas, item 5.1.f do
-> edital). O repositório público guarda apenas a **pesquisa normativa setorial**, em
-> `docs/pesquisa/normas-sst-ergonomia-qualidade.md`, que é setorial e não descreve a
-> demanda de nenhuma empresa. A **escuderia continua ABERTA**: a composição das
-> áreas é a confirmar com o dono.
+> **Estado em 30/11/2026:** **B1, B2 e B2b concluídos**. O mapeamento do desafio, a base
+> estratégica e o material de venda vivem em `docs/privado/` (gitignored — sigilo das
+> demandas, item 5.1.f do edital).
+>
+> **O que está versionado e o que não está.** A pesquisa normativa setorial
+> (`docs/pesquisa/`) não descreve a demanda de nenhuma empresa e é segura. Mas o repositório
+> guarda também **material derivado da demanda** — `docs/desafio/`, `docs/diagnostico-fluxo-montagem.md`, `docs/guia-vsm.md`, `docs/panorama/`, `docs/prototipo/`, `docs/solucao/`, `prototipo.html` —,
+> que o `AGENTS.md` manda remover **antes** de o repositório passar a público. enquanto isso,
+> o repositório tem de continuar privado.
+>
+> A escuderia tem nome — **CADEIA** —; a composição das áreas continua a confirmar com o dono.
 
 ## Dependências
 
