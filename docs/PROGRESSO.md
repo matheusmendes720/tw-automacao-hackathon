@@ -44,13 +44,22 @@
   o ~R$ 3.600 do resumo — consistência interna confirmada).
 - Backlog: B5 marcado concluído.
 
+## 2026-11-30 (noite) — B7: pré-rodada do checklist de submissão
+- `submissao.md` ganhou "Estado da pré-rodada": 4 linhas ✅ com evidência (sigilo medido:
+  repo PRIVATE via API + Pages **404 anônimo**; protótipo validado; gate de segredos verde
+  em PRs #1–#34), linhas ⏳ da véspera e 🔴 das decisões do dono (líder/Termo não registrados).
+- **Descoberta da pré-rodada**: voltar o repo a público reativa o Pages com o `gh-pages`
+  antigo — a regra de pré-publicação do AGENTS.md deve cobrir o branch/site, não só o `main`.
+- `docs/solucao/slide6-roteiro.md`: números do case em 4 blocos + fala de 40 s + Q&A armado
+  com as fontes (E1–E4) — alimenta critério V, o desempate.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
 | B4 — tese de interoperabilidade → slide | mentor TW | até 02/12 |
-| B5 — business case com números | ~~equipe + mentor~~ **concluído** (PR em aberto nesta task) | até 02/12 |
+| B5 — business case com números | equipe + mentor | **concluído 30/11** (PR #34); M1–M5 refinalizam na pré-banca |
 | B6 — ensaios cronometrados do pitch (3×) | equipe | 02–03/12 |
-| B7 — checklist `submissao.md` | líder | véspera da pré-banca |
+| B7 — checklist `submissao.md` | líder | **pré-rodado 30/11**; rodada final 02/12 à noite |
 | Pré-banca: capturar feedback → arquitetura | equipe | 03/12, 8h |
 | Demoday: pitch 5+3 min | equipe | 03/12, 14h |
 | LICENSE + política de publicação do repo | dono | antes de tornar público |
