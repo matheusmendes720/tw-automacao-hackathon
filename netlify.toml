@@ -1,0 +1,10 @@
+# Netlify — pitch deck / panorama do hackathon TW.
+# Deploy automatizado via .github/workflows/deploy-deck.yml (secrets NETLIFY_AUTH_TOKEN + NETLIFY_SITE_ID).
+# Sem build: docs/panorama já é HTML autossuficiente.
+[build]
+  publish = "docs/panorama"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
