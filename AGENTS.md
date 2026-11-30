@@ -22,6 +22,10 @@ Contrato operacional para agentes que trabalham neste repo: projeto do hackathon
 - Commits em PT-BR no formato `<tipo>: <descrição>` — `pesquisa:`, `edital:`, `ci:`, `scaffold:`, `docs:`, e para o desafio `desafio:`, `design:`, `prototipo:`, `pitch:`.
 - Um PR por tarefa. Descrição = o quê, porquê, evidência (fonte ou captura), o que fica pendente.
 
+## Papéis de agente prontos (Codex)
+
+Em `.codex/agents/`: `implementador-atomico` (faz a mudança na worktree e pusha), `guarda-sigilo` (segredos, edital, sigilo 5.1.f — antes de commit/push/PR), `documentador-committer` (commit PT-BR, push, PR), `revisor-ci` (veredito pré-merge: atomicidade, convenções, gates) e `revisor-pr` (code review publicado no PR com achados, insights, sugestões e riscos antes de merges grandes). Em `.codex/skills/fluxo-task-atomico/SKILL.md`: a sequência canónica do pedido ao merge. Todos os papéis seguem o contrato deste ficheiro — em caso de conflito, este ficheiro prevalece.
+
 ## Comandos
 
 - **Guia de git (padrões de commit, branches, fluxo multi-dispositivo):** `CONTRIBUTING.md`.
