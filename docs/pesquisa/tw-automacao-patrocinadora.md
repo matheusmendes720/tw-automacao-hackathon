@@ -5,6 +5,11 @@
 pelas lanes de pesquisa; gate de evidência independente `not_observed`. Lacunas ao final —
 nem tudo foi confirmável sem login/cadastro.
 
+> **Complemento (30/11/2026, tarde):** segunda volta de OSINT depois de lido o edital, em
+> `docs/pesquisa/tw-automacao-osint-v2.md` — expande o cadastro (CNAEs, QSA, contactos), mapeia
+> a concorrência local, e documenta **o que a banca do GP premia** nas edições anteriores.
+> As lacunas de §6 estão actualizadas com o que o v2 fechou.
+
 ## 1. Quem são (observado)
 
 - **TW Manutenção e Automação Industrial Ltda** — CNPJ 11.609.786/0001-65, ativa desde
@@ -87,12 +92,18 @@ argumento**, dado o porte ME/capital 100k.
 
 ## 6. Lacunas de coleta (não é tudo confirmável)
 
+> **Actualizado em 30/11/2026 (tarde):** o v2 (`tw-automacao-osint-v2.md`) fecha parte destas
+> lacunas — o patrocínio passou a estar confirmado pelo regulamento, o Instagram tem handle
+> confirmado (`instagram.com/twautomacao`) e a ficha da Receita foi expandida (CNAEs, QSA,
+> contactos). **As restantes lacunas continuam abertas.**
+
 - Vagas abertas e timeline LinkedIn 2023–2026: precisam login — não acessados.
 - Escavador (perfil homônimo): HTTP 403; MPBA e PR: ocorrência só em snippet de buscador,
   não confirmada no texto; podem ser outra empresa com razão social parecida.
-- Instagram sem acesso; faturamento exige cadastro em portais pagos.
-- Nenhuma notícia/edital público mencionando o patrocínio do hackathon — motivação
-  permanece inferência. **Validar tudo no edital quando chegar.**
+- Instagram sem acesso ao conteúdo; faturamento exige cadastro em portais pagos.
+- ~~Nenhuma notícia/edital público mencionando o patrocínio do hackathon — motivação
+  permanece inferência.~~ **Resolvido:** o Regulamento do GP SENAI de Inovação 2026
+  (`GJUR26006685`) confirma a parceria e o escopo — ver `docs/edital/regras.md`.
 
 ## Sources
 
