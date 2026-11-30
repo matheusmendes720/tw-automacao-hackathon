@@ -1,0 +1,35 @@
+name: validate-commits
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: "Mensagens no padrão '<tipo>: <descricao>'"
+        env:
+          BASE: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          export LC_ALL=C.UTF-8
+          PAT='^(pesquisa|edital|scaffold|ci|deploy|docs|feat|fix|perf|test|refactor|chore|panorama|wireframe)(\([a-z0-9][a-z0-9-]*\))?: [^ ].{3,98}$'
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            git fetch --no-tags origin "${BASE}"
+            RANGE="origin/${BASE}..HEAD"
+          else
+            case "${BEFORE}" in ''|0000000000000000000000000000000000000000) RANGE="${SHA}~1..${SHA}";; *) RANGE="${BEFORE}..${SHA}";; esac
+          fi
+          bad=0
+          while IFS= read -r msg; do
+            if ! echo "${msg}" | grep -qE "${PAT}"; then
+              echo "::error::commit fora do padrão CONTRIBUTING §1: ${msg}"
+              bad=1
+            fi
+          done < <(git log --format='%s' "${RANGE}")
+          exit "${bad}"
