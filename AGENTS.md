@@ -16,6 +16,7 @@ Contrato operacional para agentes que trabalham neste repo: projeto do hackathon
 - **Nunca escrever no checkout principal em `main`.** Cada tarefa = 1 worktree + 1 workspace herdr (`repo--task`).
 - Criar a task: `herdr worktree create --cwd <repo> --branch task/<id>-<slug> --base main --path <repo>--<task> --label <id> --focus`
   (equivalente manual: `git worktree add ../<repo>--<task> -b task/<id>-<slug> main` + `herdr workspace create`).
+- **Sincroniza sempre com o remote:** um commit = uma mudança lógica, e `git push` logo a seguir. Nada de trabalho retido só em worktree/branch local; se um PR tocar vários passos, dividir em commits por passo.
 - Branch → PR → revisão → merge **humano**. `gh pr create` só com CI verde; nunca auto-merge.
 - Commits em PT-BR no formato `<tipo>: <descrição>` — `pesquisa:`, `edital:`, `ci:`, `scaffold:`, `docs:`.
 - Um PR por tarefa. Descrição = o quê, porquê, evidência (fonte ou captura), o que fica pendente.
