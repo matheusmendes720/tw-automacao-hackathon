@@ -22,7 +22,8 @@
    painéis de distribuição/automação, banco de capacitores, grupos geradores e conjuntos
    moto-bomba de incêndio [54]. **[inferência]** A competência deles é **eletro-mecânica e
    painel**; a lacuna é digital.
-2. **Três promessas do site ainda não têm produto — e a empresa diz isso em voz alta.**
+2. **Três promessas do site ainda não têm produto — e a empresa diz isso em voz alta.** E o
+   "Energy Check", a peça mais vendável do site, é **método da Grundfos** (§3.1), não produto da TW.
    *Energy Check* é um **relatório** ("o relatório que apresentamos resulta numa visão geral…")
    [52]; o contrato de manutenção promete estar "atualizado sobre as condições de operação do seu
    equipamento, **diariamente**" — com "registro de manutenção fácil com **relatórios**" [52];
@@ -116,10 +117,23 @@ comércio de material (4673700/4742300) é um canal de distribuição que ainda 
 
 | # | Promessa (palavras do site [52]) | Evidência pública | Veredicto |
 |---|----------------------------------|--------------------|----------|
-| 1 | **Energy Check**: "visão geral do consumo de energia do seu equipamento", "O relatório que apresentamos resulta numa visão geral e completa dos seus sistemas de bombeamento… poupanças financeiras, operacionais e ambientais"; lista "Gerenciamento de energia" e "Monitoramento" | Relatório humano, sem produto de acompanhamento contínuo | **Parcial** — a medição existe; o acompanhamento, não |
+| 1 | **Energy Check**: "visão geral do consumo de energia do seu equipamento", "O relatório que apresentamos resulta numa visão geral e completa dos seus sistemas de bombeamento… poupanças financeiras, operacionais e ambientais"; lista "Gerenciamento de energia" e "Monitoramento" | Relatório humano, sem produto de acompanhamento contínuo. **O texto é quase verbatim da Grundfos** — que é fornecedora da TW [52] | **Parcial** — a medição existe, mas é método do fornecedor; o acompanhamento, não |
 | 2 | **Contrato de manutenção**: "você estará atualizado sobre as condições de operação do seu equipamento, **diariamente**"; "Registro de manutenção fácil com **relatórios**"; "inspeção e reparo de conjuntos motobombas, com tempos de parada curtos" | Relatório por técnico; nenhuma telemetria | **Parcial** — o "diariamente" é humano |
 | 3 | **Garantia** (linha de serviço inteira) | **"Aguardem!"** | **Sem produto** |
 | 4 | **Bancada de testes / Central de Serviços**: 150 m³/h, 30 bar, tratamento de água automático | **"Aguardem o lançamento"** (vídeo de 2022 servido em `viewnet.com.br`) | **Em curso** |
+
+### 3.1 O "Energy Check" é método da Grundfos, não produto da TW (observado)
+
+O texto da secção CONSULTORIA E ANÁLISE — "Obtendo um **Energy Check** para encontrar formas de
+poupar energia e dinheiro" — é praticamente idêntico ao material de marketing da **Grundfos**
+("Get an Energy Check to find ways to save energy and money"), e a Grundfos distingue
+*Energy Check* de *Energy Audit* no seu pacote de otimização [70]. A Grundfos é, ao mesmo
+tempo, **fornecedora listada no site da TW** [52].
+
+**[inferência] Isto muda o pitch:** não podemos apresentar "o Energy Check da TW" como
+diferenciação — é revenda de método de fornecedor, e o fornecedor também vende telemetria. A
+diferenciação tem de ser o **dado real de campo na Bahia** e a camada que a TW não tem:
+telemetria contínua, histórico e relatório automático.
 
 **[inferência] Leitura de produto:** a TW tem um *gap de digitalização* declarado por ela própria.
 E tem uma **promessa de garantia** que é o eixo do posicionamento Plug & Play. Um sistema que
@@ -136,6 +150,16 @@ literalmente o produto que falta entre as linhas 3 e 4.
 | André Jales | Técnico de Automação na TW desde set/2018; SENAI CIMATEC (Eletrotécnica 2013–2015); painéis de comando para bombeamento e combate a incêndio; CAD; integração de painéis com motores elétricos e a combustão; **programação de CLPs, inversores de frequência, soft-starters e IHMs**; gere a equipa de montadores de painéis | [55] |
 | Irlan Rebouças | Técnico da TW (perfil público; stack Grundfos) | v1 [43] |
 | Lucas Luiz Mercês | Ex-técnico na TW (nov/2011–jul/2015); **hoje dono da LMTEC Automação** (elétrica potência, automação, segurança contra incêndio e pânico) | [56] |
+
+**Equipa pública observada** (perfis profissionais): Olimpio Furquim (sócio-gerente, LinkedIn
+desde jan/2009), André Jales (técnico de automação, set/2018–), Heide Barbara (chefe de
+oficina), Windson Andrade (porteiro), José M. Campêlo Costa Jr (estagiário), Roberto Pedrosa
+(montador de equipamentos elétricos, 2010–2012), João Kerner (analista de elétrica, IFBA) [71].
+**Felipe Augusto** (eletrotécnica) saiu da TW e está no **SENAI CIMATEC desde out/2026** [72].
+
+**[observado] Ausência reveladora:** não há **nenhum perfil público de SCADA, IHM, Python,
+dados/BI, product owner ou suporte NOC** na equipa [71]. **[inferência]** O gap interno da TW é
+exatamente a camada **software + dados + telemetria** — a eletromecânica está coberta.
 
 **Escopo declarado do sócio-diretor (LinkedIn, [54]):** medição de malha de aterramento por
 método de grampeamento; estudo energético; medição, análise, avaliação e **gerenciamento de
@@ -168,6 +192,29 @@ funcionários [51][53].
 - Sem filiais ⇒ **decisão concentrada em três sócios** ⇒ venda por **relacionamento**, com
   protótipo funcionando na.visitante, não com RFP.
 
+### 5.1 Ativo digital, propriedade intelectual e presença pública (observado)
+
+- **Sem marca ou patente confirmada.** A base antiga do INPI devolve **tela de login** (exige
+  cadastro/CAPTCHA) e o portal novo é uma app JS; a consulta pública do Google Patents para a
+  string literal "TW Automacao" devolve **0 resultados**, e não há ocorrência nas revistas do
+  INPI [73]. É **ausência de evidência**, não evidência de ausência.
+- **Ativos de marca que existem:** domínio `twautomacao.com.br`, handle `@twautomacao`, nome
+  fantasia e o rótulo **"Central de Serviços"** (vídeo no site).
+- **O site é um projeto de terceiro:** feito e hospedado pela **Viewnet Tecnologia** (cópia
+  completa em `viewnet.com.br/projetos/tw2022/`, que serve também o vídeo da Central de
+  Serviços) [74]. Há até um **manifest PWA** no site, com `display: standalone` mas
+  **`name`/`short_name` vazios** [75] — esqueleto de app sem identidade. **[inferência]**
+  "Preencher o esqueleto" e não "começar do zero": o custo de construir a camada digital é
+  baixo, porque a casa já está montada e a Viewnet já é um fornecedor conhecido da TW.
+- **Presença digital parada desde 2024:** Instagram `@twautomacao` com **149 seguidores** e
+  último post visível a **30/07/2024**; TheOrg reporta **2 pessoas e 0 vagas**; não há canal
+  oficial no YouTube nem página oficial no Facebook confirmada [71][83]. **[inferência]** A TW
+  parou de documentar obra e entrega em 2024 — lacuna de evidência, não necessariamente de
+  atividade — mas também é um espaço de marketing barato: o hackathon pode produzir cases.
+- **[inferência]** Terceirizar a camada digital é o estado atual: a TW não tem time de
+  software. É o **gap organizacional** que o desafio tem de endereçar — e o aviso
+  correspondente: sem alguém da TW que valide a camada de dados, o produto fica órfão.
+
 ## 6. Onde estão os dados (observado) — mapa de pontos de medição
 
 Da lista de setores e processos que a TW declara atender [52][53], os pontos onde uma
@@ -196,10 +243,24 @@ O que falta é o **destino** do dado (quem lê, o que compara, o que prova). É 
 | Alfacomp [66] | "automação e monitoramento de energia": medidores inteligentes, CLPs, remotas, gateways IoT, SCADA, KPIs e relatórios automatizados | **descrição de mercado idêntica à nossa** | o discurso de "monitorar energia" está saturado na região |
 | Meitech [63] | vaga: "Programador(a) de CLP e Automação Pleno" | concorre por **mão de obra** | o mercado de técnicos está apertado |
 | LMTEC Automação [56] | ex-técnico da TW; elétrica potência, automação, segurança contra incêndio e pânico | origem na própria TW | concorrente de porte e de especialidade |
+| **Dínamo Engenharia** (CNPJ 35.099.027/0030-00) [76] | automação + **telemetria IoT/M2M** | já faz a camada digital | **concorrente mais próximo do nosso gancho** — e bom benchmark de argumentário |
+| **Chaya Automação** [77] | telemetria e energia (4.0) | produto digital pronto | a TW tem a base instalada na Bahia |
+| **Pollo Engenharia** (Camaçari, 2002) [78] | manutenção industrial | 20+ anos e marca no Polo | TW+: CI + energia + locação + SKID |
+| **AutoMind** (Salvador, 1987) [79] | TI + automação industrial | 51–200 funcionários, 12.968 seguidores | a TW é mais especializada em bombeamento e quadros |
+| **VOX Manutenção Industrial** (Salvador, 2025) [80] | manutenção elétrica/mecânica | preço e agilidade de novo entrant | TW: 12+ anos, +500 serviços, actos públicos |
+| **AB AUTOMAÇÃO** (Camaçari, 2010) [81] | painéis e componentes | escopo de painel | TW integra projeto → comissionamento → manutenção |
+| **Master Bombas / MS Bombas / MANPROTEC** (BA, Camaçari) [82] | venda e manutenção de bombas | estoque e preço | TW+: escopo integrado, SKID, garantia |
+| **Grundfos** (via rede/local) [70] | Energy Check/Energy Audit + telemetria | marca e metodologia — **e é fornecedora da TW** | o "Energy Check" da TW não é próprio: o espaço é digitalizar |
 | Robotika Tecnologia em Automação (CNPJ 12.197.498/0001-03), Nova Corrente (08.589.013/0001-50), AcR Serviços [51] (lista de empresas do polo) | automação e manutenção na região | proximidade | cauda de mercado |
 
+> **Nota de robustez:** as linhas acima vêm de levantamento de fonte pública com leitura de
+> ficha, sem leitura integral de cada página; a atribuição empresa↔fonte deve ser reconfirmada
+> antes de citar qualquer uma em pitch. As quatro linhas de topo (TwoTech, Mercato, Alfacomp,
+> Meitech) e a LMTEC **foram verificadas por mim** (ver [62][63][66][69][56]).
+
 **[inferência] Conclusão de posicionamento:** a diferenciação **não** é "monitorar" nem
-"dashboard" (já é commodity local). As quatro Moulinhas defensáveis são:
+"dashboard" (já é commodity local — e o próprio "Energy Check" da TW é método de fornecedor,
+§3.1). As quatro linhas defensáveis são:
 1. **Interoperabilidade entre marcas sem driver proprietário** — a TW opera bombas Grundfos,
    Sulzer, Dancor, Thebe, Anauger, Cemar, Metaltex com acionamento Danfoss, Schneider,
    Phoenix Contact, Elesys, Clip, Terwal, e historicamente WEG/Siemens/Voges/Eaton [52][v1 42].
@@ -296,6 +357,12 @@ Cada ponto cita a linha do dossiê que o sustenta.
 5. Podemos mostrar **dados de um cliente real** (anonimizados) ou temos de usar simulação?
 6. A TW aceita que o protótipouse **OPC UA/MQTT aberto** em vez de um dashboard fechado?
    (é a objeção de segurança que o dossiê de arquitectura já prepara [v1 §4])
+7. O **"Energy Check"** é um programa da **Grundfos** executado pela TW [70]? E temos acesso aos
+   **dados de origem** (kWh, vazões, horas de operação) de algum cliente, para medir o saving?
+8. A **Viewnet** — a empresa de TI que fez o site e o PWA [74][75] — ainda é parceira da TW?
+   Podemos propor o app **sobre o esqueleto que já existe** em vez de propor um produto novo?
+9. Qual é o **cliente-âncora** (condomínio, combate a incêndio, indústria) que podemos usar
+   anonimizado no demo — e **quem assina a validação** dos dados do lado da TW?
 
 ## 11. Lacunas desta volta (honestidade sobre o que não foi possível)
 
@@ -314,6 +381,36 @@ Cada ponto cita a linha do dossiê que o sustenta.
   cliente" continua em aberto.
 - **Quem é o cliente final:** não nomeado em fonte pública; as linhas setoriais do site [52]
   dizem *tipos* de cliente, não nomes.
+- **INPI:** nenhuma marca ou patente confirmada — a base exige login/CAPTCHA, e o Google Patents
+  e as revistas do INPI não devolveram ocorrência [73]. **Um único login autorizado pelo titular
+  fecha esta lacuna**; até lá, é "não confirmado", não "não existe".
+- **Reputação:** Reclame Aqui sem perfil; ficha no Google Maps existe (o endereço coincide com o
+  CNPJ) mas rating e número de avaliações não foram extraíveis; nenhuma avaliação de cliente
+  localizada [83]. Registado como **"não confirmado"** — nunca como "zero avaliações".
+- **Headcount real:** LinkedIn diz 11–50, TheOrg diz 2, e "+100 clientes / +500 serviços" não é
+  auditável. Qualquer afirmação sobre dimensão da equipa é Intervalo, não número.
+- **Actos públicos (evidência ao nível de snippet):** "TW AUTOMAÇÃO LTDA" no Diário Oficial de
+  Salvador (2013, proc. 023/2013/28574) e fornecedor numa compra municipal em Bandeirantes/PR
+  (07/10/2020) — **PDFs não lidos integralmente**, por isso não se afirma objeto nem valor.
+- **TW ↔ TW2 Sistemas:** nomes próximos e a TW2 está no Parque Tecnológico/Áity (BA), mas **a
+  relação não está confirmada** e o domínio hoje serve página de erro — hipótese, não grupo
+  económico.
+
+## 12. Matriz de customização — o que muda se o tema for X
+
+O tema real é apresentado pela TW hoje, 30/11, às 14h, e ainda não é conhecido (§11). Esta
+matriz deixa o trabalho preparado para qualquer um dos candidatos que a OSINT torna plausíveis
+— cada linha diz **o que já sabemos que se aplica**, **o que a solução prioriza** e **a
+pergunta que decide**.
+
+| Tema provável | O que já sabemos que se aplica | Prioridade da solução | Pergunta que decide |
+|---|---|---|---|
+| **Eficiência energética de bombas** (Energy Check) | Método Grundfos [70]; a TW tem base instalada e know-how de medição [52][54]; concorrentes já vendem telemetria [62][66][77] | Série histórica + savings medido, sobre dado real; **não** vender o nome Energy Check | Têm os dados de origem (kWh, vazões, horas) dos clientes? Conseguimos medir o saving? |
+| **Status diário / manutenção preditiva** | O site já promete "atualizado diariamente" e "registro com relatórios" [52]; sem produto público | App de estado por conjunto + laudo automático + alerta de falha | Qual a falha que mais custa a eles (parada, chamado, terceirocine?) |
+| **Garantia / laudo de testes** | "Aguardem!" [52]; garantia única é o diferencial do Plug & Play [52]; bancada 150 m³/h / 30 bar por lançar [52] | Registo de ativo, teste, garantia e laudo — **vende a Garantia** | A bancada entra no desafio? Há ensaio real para demonstrar? |
+| **Combate a incêndio auditável** | CNAE 4322-3/03 [51]; banner "Este sistema encontra-se testado e operando?" [52]; GOVERNO/licitações [52] | Trilha de teste auditável, laudo assinado, conformityidade | O cliente de govt exige que tipo de registo? |
+| **Interoperabilidade multi-marca** | Bombas Grundfos/Sulzer/Dancor/… com Danfoss/Schneider/Phoenix/Clip/Terwal [52]; sem camada cloud [v1 §4] | UNS/open protocols: ler sem driver proprietário | Têm Several marcas no mesmo site? Qual cliente é o melhor caso? |
+| **Água/efluentes (se o tema for ambiental)** | A edição anterior premiou exatamente isto [58] | Rastreabilidade + validação de dados + conformidade | É este o tema? Em que processo (efluente, captação, osmose)? |
 
 ## Sources
 
@@ -337,3 +434,20 @@ Todas acessadas em **30/11/2026**.
 - [66] https://www.alfacomp.net/automacao-e-monitoramento-de-energia — Alfacomp (concorrente; descrição do mercado)
 - [67] https://www.ba.gov.br/juceb/sites/site-juceb/files/migracao_2024/arquivos/wp-content/uploads/2022/01/bol_0122.pdf — Boletim JUCEB 01/2022 (lead: consórcio)
 - [69] https://mercatoautomacao.com.br/solucoes-mercato-automacao/gerenciamento-de-energia/ — Mercato Automação (concorrente)
+
+**Fontes acrescentadas na v2.1 (segunda volta, agente de pesquisa):**
+
+- [70] https://www.grundfos.com/br/support/how-to-guides/how-to-get-a-grundfos-energy-check — Grundfos, "Energy Check" (origem do texto usado pela TW) — e https://www.grundfos.com/content/dam/global/activity-assets/wu-asset-management-optimisation/Energy-Optimization-Solutions-AF.pdf (Energy Check vs Energy Audit)
+- [71] https://theorg.com/org/tw-manutencao-e-automacao-indl-ltda — TheOrg (2 pessoas, 0 vagas) + perfis públicos da equipa no LinkedIn
+- [72] https://linkedin.com/in/felipe-augusto-60aaa9252 — Felipe Augusto (ex-TW, no SENAI CIMATEC desde out/2026)
+- [73] https://busca.inpi.gov.br/pePI/jsp/Base_pesquisa.jsp e https://servicos.busca.inpi.gov.br/marcas e https://patents.google.com/xhr/query?url=q%3D%22TW%2BAutomacao%22 e https://revistas.inpi.gov.br/rpi/ — INPI e Google Patents (nenhuma marca/patente confirmada)
+- [74] https://viewnet.com.br/projetos/tw2022/ — Viewnet Tecnologia: projeto e cópia do site da TW (2022)
+- [75] https://twautomacao.com.br/assets/img/favicons/site.webmanifest — manifest PWA do site (name/short_name vazios)
+- [76] https://www.econodata.com.br/consulta-empresa/35099027003000-dinamo-engenharia-ltda — Dínamo Engenharia (concorrente com telemetria)
+- [77] https://www.chayaautomacao.com.br/empresa-telemetria — Chaya Automação (telemetria/energia)
+- [78] https://polloeng.com.br/solucoes/industrial/ — Pollo Engenharia (manutenção industrial, Camaçari)
+- [79] https://www.automind.com.br/empresa/ — AutoMind (TI + automação)
+- [80] https://voxmanutencaoindustrial.com.br/ — VOX Manutenção Industrial
+- [81] https://www.rbautomacao.com.br/telemetria-automacao-industrial — fonte do levantamento para o conjunto de automação/telemetria de Camaçari
+- [82] https://masterbombas-com-br6.webnode.page/ e https://manprotec.com.br/ — grupo de bombas/manutenção (BA, Camaçari)
+- [83] https://www.instagram.com/twautomacao/ e https://www.reclameaqui.com.br/empresa/tw-automacao/ e https://www.google.com/maps/search/TW+Automa%C3%A7%C3%A3o,+Rua+Jurupoca,+Lauro+de+Freitas+-+BA — Instagram (149 seguidores, último post 30/07/2024), Reclame Aqui (sem perfil) e ficha no Maps
