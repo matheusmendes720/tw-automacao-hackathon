@@ -1,0 +1,48 @@
+name: validate-prototipo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ficheiros obrigatórios
+        run: |
+          set -euo pipefail
+          for f in README.md AGENTS.md prototipo.html docs/desafio/brief.md docs/desafio/design.md \
+                   docs/prototipo/brief.md docs/prototipo/states.md docs/prototipo/validation.md \
+                   docs/solucao/resumo-solucao.md; do
+            test -f "$f" || { echo "FALTA: $f"; exit 1; }
+          done
+          echo 'ficheiros: OK'
+
+      - name: O protótipo é autossuficiente
+        run: |
+          set -euo pipefail
+          if grep -nE 'https?://|<link |<script [^>]*src=|<img [^>]*src=' prototipo.html; then
+            echo 'FALHA: o protótipo referencia recursos externos'; exit 1;
+          fi
+          echo 'sem referências externas: OK'
+
+      - name: O JavaScript do protótipo faz parse
+        run: |
+          set -euo pipefail
+          sed -n '/<script>/,/<\/script>/p' prototipo.html | sed '1d;$d' > /tmp/prototipo.js
+          test -s /tmp/prototipo.js || { echo 'FALHA: script vazio'; exit 1; }
+          node --check /tmp/prototipo.js
+          echo 'script: OK'
+
+      - name: Nenhum segredo no repositório
+        run: |
+          set -euo pipefail
+          if grep -rInE '(ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|sk-[A-Za-z0-9]{32,})' \
+             --exclude-dir=.git --exclude='validate-*.yml' .; then
+            echo 'FALHA: padrão de segredo encontrado'; exit 1;
+          fi
+          echo 'segredos: OK'

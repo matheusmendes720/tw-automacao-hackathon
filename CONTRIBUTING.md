@@ -17,6 +17,10 @@ sem ponto final. Tipos aceites (o CI reprova os outros):
 | `ci:` | workflows e gates | `ci: lint de commit` |
 | `deploy:` | config/pipeline do Netlify e afins | `deploy: publish do deck` |
 | `docs:` | prosa de docs que não é pesquisa/edital | `docs: corrigir cronograma` |
+| `desafio:` | brief e conteúdo do desafio em `docs/desafio/` | `desafio: brief da TW` |
+| `design:` | plano de design do artefacto | `design: reconciliar plano e construção` |
+| `prototipo:` | protótipo e sua documentação (`docs/prototipo/`) | `prototipo: estado R2` |
+| `pitch:` | apresentação e direção de arte | `pitch: mood board` |
 | `feat:` / `fix:` / `perf:` / `test:` / `refactor:` | código (quando existir) | `fix: escala do viewer` |
 | `chore:` | manutenção sem comportamento | `chore: remover worktree morto` |
 
