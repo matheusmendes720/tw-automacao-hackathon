@@ -34,11 +34,21 @@
   qualquer re-publicação (regra no `AGENTS.md`); fluxo de task atómica com papéis Codex.
 - Backlog: **B1, B2, B2b concluídos** (estado registrado no `docs/edital/backlog.md`).
 
+## 2026-11-30 (madrugada de 01/12) — B5: business case com âncoras
+- `docs/solucao/business-case.md` criado (task `task/b5-business-case`): âncoras externas verificadas
+  uma a uma — SINAPI/Caixa 2026-BA (R$ 30,40–53,93/h montador, bandas E1), MDPI *Appl. Sci.* 2026
+  16(13):6442 (−44,75% tempo, −83,93% erros, instruções digitais), regra ASQ 15–20% COPQ,
+  ABB/Sapio 2023 (87% por contratos por resultado).
+- Bloco B **rebased** conforme exigido pelo `resumo-solucao.md` §3: R$ 78–155/skid (era 125–440).
+- Sensibilidade 3×4 e payback 0,8–1,3 mês calculados em código (caso central R$ 3.591/mês bate com
+  o ~R$ 3.600 do resumo — consistência interna confirmada).
+- Backlog: B5 marcado concluído.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
 | B4 — tese de interoperabilidade → slide | mentor TW | até 02/12 |
-| B5 — business case com números | equipe + mentor | até 02/12 |
+| B5 — business case com números | ~~equipe + mentor~~ **concluído** (PR em aberto nesta task) | até 02/12 |
 | B6 — ensaios cronometrados do pitch (3×) | equipe | 02–03/12 |
 | B7 — checklist `submissao.md` | líder | véspera da pré-banca |
 | Pré-banca: capturar feedback → arquitetura | equipe | 03/12, 8h |
