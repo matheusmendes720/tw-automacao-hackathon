@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pauta — Grand Prix SENAI de Inovação 2026 · TW Automação</title>
+<meta name="description" content="Protótipo da Pauta de Produção e Prazos: ordem de serviço com data de entrega prometida, capacidade da oficina, roteiro padronizado e custo atrelado ao equipamento. Demonstração do desafio apresentado pela TW Automação.">
+<style>
+/* ─────────────────────────────────────────────────────────────────────────
+   Tokens. 6 cores com nome. Tudo o resto é derivado (color-mix), zero hex
+   solto fora daqui. Tema claro e escuro com o mesmo peso.
+   Registo: ficha de trabalho de oficina — papel, grafite e o vermelho do skid.
+   ───────────────────────────────────────────────────────────────────────── */
+:root{
+  color-scheme: light dark;
+  --ficha:#F1EFE9;      /* papel da ficha */
+  --traco:#23262A;      /* grafite */
+  --apagado:#63686C;    /* grafite secundário — 4,9:1 sobre o papel */
+  --skid:#B03A2B;       /* vermelho do skid — acento único */
+  --alerta:#8A5F12;     /* âmbar de obra — 4,9:1 sobre o papel */
+  --feito:#3D7550;      /* verde de quadro ligado */
+  --linha:color-mix(in srgb, var(--traco) 16%, transparent);
+  --linha-forte:color-mix(in srgb, var(--traco) 34%, transparent);
+  --papel-alto:color-mix(in srgb, var(--ficha) 84%, var(--traco));
+  --selo:color-mix(in srgb, var(--traco) 6%, transparent);
+  --display:"Bahnschrift","DIN Alternate","Segoe UI Variable Display",system-ui,sans-serif;
+  --corpo:system-ui,"Segoe UI",Roboto,sans-serif;
+  --dados:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+}
+/* Tema escuro: a media query define o arranque, o atributo data-theme vence
+   nos dois sentidos porque vem depois e tem a mesma especificidade. */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ficha:#16181A; --traco:#E7E5DF; --apagado:#9BA1A6;
+    --skid:#E05A45; --alerta:#DFA64A; --feito:#63B07F;
+  }
+}
+:root[data-theme="dark"]{
+  --ficha:#16181A; --traco:#E7E5DF; --apagado:#9BA1A6;
+  --skid:#E05A45; --alerta:#DFA64A; --feito:#63B07F;
+}
+:root[data-theme="light"]{
+  --ficha:#F1EFE9; --traco:#23262A; --apagado:#63686C;
+  --skid:#B03A2B; --alerta:#8A5F12; --feito:#3D7550;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ficha);color:var(--traco);
+  font-family:var(--corpo);font-size:16px;line-height:1.5;
+  font-variant-numeric:tabular-nums;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--skid);outline-offset:2px;border-radius:2px}
+.visually-hidden{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.skip{
+  position:absolute;left:8px;top:-60px;z-index:20;
+  background:var(--traco);color:var(--ficha);padding:8px 14px;border-radius:3px;
+  font:600 .8rem var(--dados);text-decoration:none;transition:top .12s;
+}
+.skip:focus{top:8px}
+
+/* ── cabeçalho ───────────────────────────────────────────────────────── */
+.cabecalho{
+  border-bottom:2px solid var(--linha-forte);
+  padding:20px 22px 14px;
+  display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;
+}
+.selo-marca{
+  font:600 .68rem/1 var(--dados);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--skid);display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+}
+.selo-marca .reg{display:inline-block;width:26px;height:3px;background:var(--skid)}
+h1{
+  margin:6px 0 0;font-family:var(--display);font-weight:600;
+  font-size:clamp(1.9rem,4.4vw,2.7rem);letter-spacing:-.02em;line-height:1.02;
+  text-wrap:balance;
+}
+h1 .sigla{color:var(--apagado);font-weight:400}
+.sub{margin:8px 0 0;max-width:62ch;color:var(--apagado);font-size:.94rem}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  font:600 .78rem/1 var(--dados);letter-spacing:.02em;
+  padding:9px 13px;border:1px solid var(--linha-forte);border-radius:3px;
+  background:transparent;color:var(--traco);cursor:pointer;
+}
+.btn:hover{border-color:var(--traco);background:var(--selo)}
+.btn[aria-pressed="true"]{background:var(--traco);color:var(--ficha);border-color:var(--traco)}
+.btn-acento{border-color:var(--skid);color:var(--skid)}
+.btn-acento:hover{background:color-mix(in srgb,var(--skid) 12%,transparent);border-color:var(--skid)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+
+/* ── faixa de estado ─────────────────────────────────────────────────── */
+.faixa{
+  border-bottom:1px solid var(--linha);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));
+  background:var(--papel-alto);
+}
+.medidor{padding:12px 16px;border-right:1px solid var(--linha)}
+.medidor:last-child{border-right:0}
+.medidor dt{
+  font:600 .66rem/1.2 var(--dados);letter-spacing:.13em;text-transform:uppercase;
+  color:var(--apagado);margin:0 0 4px;
+}
+.medidor dd{margin:0;font-family:var(--display);font-size:1.32rem;line-height:1.1}
+.medidor dd small{font-size:.72rem;color:var(--apagado);font-family:var(--dados);letter-spacing:.04em}
+.medidor .nota{display:block;font-size:.72rem;color:var(--apagado);margin-top:3px}
+
+/* ── grelha principal ────────────────────────────────────────────────── */
+.principal{
+  display:grid;gap:0;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.25fr);
+}
+.coluna{padding:18px 20px;border-right:1px solid var(--linha);min-width:0}
+.coluna:last-child{border-right:0}
+.coluna h2{
+  font:600 .74rem/1.2 var(--dados);letter-spacing:.15em;text-transform:uppercase;
+  color:var(--apagado);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--linha);
+}
+h3{font-family:var(--display);font-size:1.05rem;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
+
+/* ── lista de encomendas ─────────────────────────────────────────────── */
+.os-lista{display:grid;gap:8px}
+.os{
+  width:100%;text-align:left;cursor:pointer;
+  border:1px solid var(--linha);border-left:3px solid var(--linha-forte);
+  border-radius:3px;background:transparent;color:inherit;padding:10px 12px;
+  display:grid;gap:5px;font:inherit;
+}
+.os:hover{background:var(--selo)}
+.os[aria-pressed="true"]{border-left-color:var(--skid);background:var(--selo)}
+.os .linha1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.os .cod{font:700 .82rem var(--dados);letter-spacing:.03em}
+.os .modelo{font-size:.82rem;color:var(--apagado)}
+.os .linha2{display:flex;justify-content:space-between;gap:10px;font:600 .74rem var(--dados);color:var(--apagado)}
+.etiqueta{
+  display:inline-flex;align-items:center;gap:5px;
+  font:700 .66rem/1 var(--dados);letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 7px;border-radius:2px;border:1px solid currentColor;white-space:nowrap;
+}
+.etiqueta[data-estado="ok"]{color:var(--feito)}
+.etiqueta[data-estado="risco"]{color:var(--alerta)}
+.etiqueta[data-estado="pendente"]{color:var(--apagado)}
+
+/* ── linha de cota ───────────────────────────────────────────────────── */
+.cota{margin:0 0 18px}
+.cota-grade{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  border-left:1px solid var(--linha-forte);border-bottom:1px solid var(--linha-forte);
+  position:relative;min-height:96px;
+}
+.dia{
+  border-right:1px solid var(--linha);padding:4px 5px;
+  font:600 .62rem/1.2 var(--dados);letter-spacing:.06em;color:var(--apagado);
+  display:flex;flex-direction:column;gap:1px;
+}
+.dia .dsemana{color:var(--apagado);opacity:.75;font-weight:400}
+.faixa-os{
+  position:absolute;left:0;right:0;bottom:10px;height:30px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));pointer-events:none;
+}
+.barra-os{
+  grid-row:1;align-self:center;height:16px;border-radius:2px;
+  background:color-mix(in srgb,var(--skid) 78%,transparent);
+  border:1px solid var(--skid);
+}
+.barra-os[data-risco="1"]{background:color-mix(in srgb,var(--alerta) 70%,transparent);border-color:var(--alerta)}
+.marca-data{
+  grid-row:1;align-self:end;justify-self:center;
+  font:700 .62rem var(--dados);letter-spacing:.04em;color:var(--skid);
+  padding-bottom:2px;position:relative;
+}
+.marca-data::before{
+  content:"";position:absolute;left:50%;top:100%;width:1px;height:22px;
+  background:var(--skid);
+}
+.marca-data.sem-data{color:var(--apagado)}
+.marca-data.sem-data::before{background:var(--apagado);opacity:.45}
+.cota-legenda{
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font:600 .68rem var(--dados);letter-spacing:.08em;text-transform:uppercase;color:var(--apagado);
+  padding-top:6px;
+}
+.cota-legenda .promessa{color:var(--skid)}
+
+/* ── barras de capacidade ────────────────────────────────────────────── */
+.barra-carga{margin:0 0 16px}
+.barra-carga .topo{
+  display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+  font:600 .74rem var(--dados);color:var(--apagado);margin-bottom:6px;
+}
+.barra-carga .topo b{color:var(--traco);font-weight:700}
+.trilho{
+  height:22px;background:var(--selo);border:1px solid var(--linha);border-radius:2px;
+  position:relative;overflow:hidden;
+}
+.trilho .cheio{
+  position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--feito) 42%,transparent);
+  border-right:2px solid var(--feito);
+}
+.trilho .cheio[data-excedido="1"]{background:color-mix(in srgb,var(--alerta) 42%,transparent);border-right-color:var(--alerta)}
+.trilho .capacidade{position:absolute;top:0;bottom:0;width:1px;background:var(--traco);opacity:.5}
+.alertas{display:grid;gap:8px;margin:0 0 16px}
+.alerta-linha{
+  display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;
+  font-size:.82rem;color:var(--traco);border-left:3px solid var(--alerta);
+  padding:6px 0 6px 9px;background:var(--selo);
+}
+.alerta-linha[data-nivel="ok"]{border-left-color:var(--feito)}
+.alerta-linha b{font-family:var(--dados);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* ── roteiro ─────────────────────────────────────────────────────────── */
+.roteiro{display:grid;gap:0;border-top:1px solid var(--linha)}
+.etapa{
+  display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid var(--linha);
+}
+.etapa .n{font:700 .7rem var(--dados);color:var(--apagado);padding-top:2px}
+.etapa .nome{font-size:.9rem}
+.etapa .nome small{display:block;color:var(--apagado);font-size:.74rem;margin-top:1px}
+.etapa .tempos{font:600 .8rem var(--dados);white-space:nowrap;text-align:right}
+.etapa .tempos .agora{color:var(--apagado)}
+.etapa .tempos .agora s{opacity:.7}
+.etapa .tempos .alvo{color:var(--feito);display:block}
+.legenda-tempos{font:600 .68rem var(--dados);letter-spacing:.04em;color:var(--apagado);margin:0 0 10px}
+.legenda-tempos .agora{color:var(--traco)}
+.legenda-tempos .alvo{color:var(--feito)}
+.custo{
+  margin-top:14px;padding-top:12px;border-top:2px solid var(--linha-forte);
+  display:grid;gap:6px;
+}
+.custo .linha{display:flex;justify-content:space-between;gap:12px;font-size:.86rem}
+.custo .linha b{font-family:var(--dados);font-weight:700}
+.custo .total{font-size:1.02rem}
+.custo .total b{font-family:var(--display);font-size:1.16rem}
+.nota-est{
+  margin-top:12px;font-size:.78rem;color:var(--apagado);
+  border-left:2px solid var(--linha-forte);padding-left:9px;
+}
+
+/* ── pé ──────────────────────────────────────────────────────────────── */
+.p{
+  border-top:2px solid var(--linha-forte);padding:18px 22px 30px;
+  display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+.p section{min-width:0}
+.p h2{
+  font:600 .7rem/1.2 var(--dados);letter-spacing:.15em;text-transform:uppercase;
+  color:var(--apagado);margin:0 0 8px;
+}
+.p p,.p li{font-size:.82rem;color:var(--traco);margin:0 0 6px}
+.p ul{margin:0;padding-left:16px}
+.p .demarca{
+  font:700 .68rem var(--dados);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--skid);border:1px solid var(--skid);padding:3px 6px;border-radius:2px;display:inline-block;margin-bottom:8px;
+}
+
+/* ── diálogo ─────────────────────────────────────────────────────────── */
+dialog{
+  border:1px solid var(--linha-forte);border-radius:3px;
+  background:var(--ficha);color:var(--traco);padding:0;max-width:560px;width:calc(100% - 32px);
+}
+dialog::backdrop{background:color-mix(in srgb,var(--traco) 52%,transparent)}
+.dlg-cab{padding:16px 18px 10px;border-bottom:1px solid var(--linha)}
+.dlg-cab h2{margin:0;font-family:var(--display);font-size:1.1rem}
+.dlg-corpo{padding:14px 18px;font-size:.88rem}
+.dlg-corpo p{margin:0 0 10px}
+.dlg-corpo p:last-child{margin:0}
+.dlg-pe{padding:12px 18px;border-top:1px solid var(--linha);display:flex;justify-content:flex-end}
+
+/* ── ecrã estreito ───────────────────────────────────────────────────── */
+@media (max-width:1080px){
+  .principal{grid-template-columns:1fr}
+  .coluna{border-right:0;border-bottom:1px solid var(--linha)}
+}
+@media (max-width:620px){
+  .cabecalho{padding:16px 14px 12px}
+  .coluna{padding:16px 14px}
+  .p{padding:16px 14px 26px}
+  .dia{padding:4px 2px;font-size:.58rem}
+  .etapa{grid-template-columns:22px minmax(0,1fr)}
+  .etapa .tempos{grid-column:2;text-align:left;margin-top:2px}
+  .medidor{border-right:0;border-bottom:1px solid var(--linha)}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#principal">Saltar para o conteúdo</a>
+
+<header class="cabecalho">
+  <div>
+    <div class="selo-marca"><span class="reg" aria-hidden="true"></span> Grand Prix SENAI de Inovação 2026 · TW Automação</div>
+    <h1>Pauta <span class="sigla">· Produção e Prazos</span></h1>
+    <p class="sub">A folha de ordem de serviço que diz <em>o que fazer</em>, <em>quanto tempo leva</em> e <em>quando fica pronto</em>. Demonstração do desafio apresentado pela TW Automação.</p>
+  </div>
+  <div class="acoes">
+    <button class="btn" id="tema" type="button" aria-pressed="false">Tema escuro</button>
+    <button class="btn btn-acento" id="fronteira" type="button">Limite do protótipo</button>
+  </div>
+</header>
+
+<div class="faixa">
+  <dl class="medidor">
+    <dt>Capacidade da janela</dt>
+    <dd id="m-capacidade">—<small> h-homem</small></dd>
+    <span class="nota" id="m-capacidade-nota">5 dias úteis</span>
+  </dl>
+  <dl class="medidor">
+    <dt>Demanda na fila</dt>
+    <dd id="m-demanda">—<small> h-homem</small></dd>
+    <span class="nota" id="m-demanda-nota">encomendas com kit confirmado</span>
+  </dl>
+  <dl class="medidor">
+    <dt>Folga da janela</dt>
+    <dd id="m-gap">—<small> h-homem</small></dd>
+    <span class="nota" id="m-gap-nota">capacidade menos demanda</span>
+  </dl>
+  <dl class="medidor">
+    <dt>Data prometida da OS</dt>
+    <dd id="m-data">—</dd>
+    <span class="nota" id="m-data-nota">selecione uma encomenda</span>
+  </dl>
+</div>
+
+<main class="principal" id="principal">
+
+  <section class="coluna" aria-labelledby="t-os">
+    <h2 id="t-os">Encomendas em aberto</h2>
+    <div class="os-lista" id="os-lista"></div>
+    <p class="nota-est">Dados de demonstração <b>DEMO</b>: não são encomendas reais da TW.<br>
+    Regra da ficha: <b>encomenda sem kit completo não entra na fila</b> — por isso uma delas ainda não tem data.</p>
+  </section>
+
+  <section class="coluna" aria-labelledby="t-prazo">
+    <h2 id="t-prazo">Prazo e capacidade</h2>
+
+    <div class="cota">
+      <div class="cota-grade" id="cota-grade"></div>
+      <div class="cota-legenda">
+        <span>Janela de 5 dias úteis · 01/12 a 07/12</span>
+        <span class="promessa" id="cota-promessa">—</span>
+      </div>
+      <div class="cota-legenda">
+        <span>05 e 06/12 são fim de semana e não contam</span>
+        <span id="cota-atraso"></span>
+      </div>
+    </div>
+
+    <div class="barra-carga">
+      <div class="topo"><span>Carga <b id="barra-demanda">—</b> h-homem</span><span>Capacidade <b id="barra-capacidade">—</b> h-homem</span></div>
+      <div class="trilho" role="img" id="barra-trilho" aria-label="Carga contra capacidade da janela">
+        <div class="cheio" id="barra-cheio"></div>
+      </div>
+    </div>
+
+    <div class="alertas" id="alertas"></div>
+
+    <div class="acoes" style="gap:8px">
+      <button class="btn" id="alocar" type="button" aria-pressed="false">Desviar 1 montador para outro serviço</button>
+      <button class="btn" id="padronizar" type="button" aria-pressed="false">Aplicar ficha de modelo R1</button>
+      <button class="btn" id="kit" type="button" aria-pressed="false">Confirmar kit da OS-241</button>
+    </div>
+    <p class="nota-est" id="nota-capacidade">A capacidade nominal da janela não é o problema. O que faz a data escorregar é a <b>alocação</b> da mão de obra, o <b>material</b> que não chega e o <b>tempo-padrão</b> das etapas.</p>
+  </section>
+
+  <section class="coluna" aria-labelledby="t-roteiro">
+    <h2 id="t-roteiro">Roteiro da encomenda</h2>
+    <h3 id="os-titulo">—</h3>
+    <p class="sub" id="os-sub" style="margin:2px 0 8px">—</p>
+    <p class="legenda-tempos"><span class="agora">45 min</span> é o tempo de hoje · <span class="alvo">25 min</span> é o tempo-alvo da ficha R1</p>
+    <div class="roteiro" id="roteiro"></div>
+    <div class="custo" id="custo"></div>
+    <p class="nota-est">Tempos-padrão e custos são <b>[estimativa]</b>: nenhum tempo real da TW foi medido. O que a ficha torna real é o <b>método</b> — sequência fixa, kit conferido, roteiro por etapa, check-list conforme NR-10 e ABNT NBR IEC 61439-1, e a promessa recalculada a cada desvio.</p>
+  </section>
+
+</main>
+
+<footer class="p">
+  <section>
+    <h2>Prova</h2>
+    <span class="demarca">Dados DEMO</span>
+    <ul>
+      <li>Tempos de relógio por etapa: <b>[estimativa]</b> de prática comum de oficina, a recalibrar por cronometragem de 3 skids.</li>
+      <li>Valor-hora da mão de obra R$ 45,00/h-homem: <b>[estimativa]</b> — a confirmar com o mentor.</li>
+      <li>Capacidade: 5 dias úteis x 8 h x montadores, com folga de 15% por setup e espera de material.</li>
+      <li>Normas de suporte: NR-10, NR-17, ABNT NBR IEC 61439-1, ABNT NBR ISO 6789-2 (torquímetro), ISO 6385 (ergonomia do trabalho).</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Não é</h2>
+    <ul>
+      <li>Não é ERP, não é MES, não é SCADA.</li>
+      <li>Não substitui o CAD nem o sistema de compras da TW.</li>
+      <li>Não integra nada: a ficha é uma folha e uma folha de cálculo.</li>
+      <li>Não promete meta de produção sem tempo medido.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Dónde entra a folha</h2>
+    <p>Uma folha de cálculo por modelo (BOM + etapas + tempos + check-list), uma <b>Pauta</b> impressa ou em PDF por encomenda, e um registo de tempos ao fim do turno exportado em CSV. Custo de licença: zero. CAPEX estimado do pacote de ergonomia: R$ 2.000 a 3.500.</p>
+    <p>Daqui sai também o <b>Livro de Garantia</b>: por skid, modelo e revisão, materiais, etapas concluídas, laudo de testes assinado e fotos — o registo que torna auditável a garantia única que a TW já vende.</p>
+  </section>
+</footer>
+
+<div aria-live="polite" class="visually-hidden" id="anuncio"></div>
+
+<dialog id="dlg-fronteira" aria-labelledby="dlg-titulo">
+  <div class="dlg-cab"><h2 id="dlg-titulo">Onde este protótipo acaba</h2></div>
+  <div class="dlg-corpo">
+    <p><b>É real:</b> o método. Sequência fixada por modelo, kit conferido antes de entrar na fila, roteiro de trabalho por etapa, check-list de testes conforme NR-10 e ABNT NBR IEC 61439-1, e a data prometida recalculada quando a mão de obra é desviada ou o tempo-padrão muda.</p>
+    <p><b>Não é real:</b> os números. Tempos e valor-hora são estimativas de demonstração; nenhuma ordem de serviço, cliente ou hora de montagem real da TW aparece aqui.</p>
+    <p><b>Quem continua o trabalho:</b> a cronometragem de 3 skids com o mentor da TW. Sem tempo medido, o business case continua estimativa — e o critério "você investiria?" fica frágil.</p>
+    <p><b>Onde entra o sistema real:</b> o cadastro de encomendas e o ERP da TW alimentam a fila; a folha de cálculo devolve o plano. Este artefacto mostra a decisão que ainda é tomada no WhatsApp.</p>
+  </div>
+  <div class="dlg-pe"><button class="btn" id="dlg-fechar" type="button">Fechar</button></div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── dados de demonstração ─────────────────────────────────────────────
+     Todos os tempos de relógio são [estimativa]. As horas-homem são
+     derivadas do roteiro (minutos de relógio x 2 pessoas / 60), para
+     que a conta da peça e a conta do prazo não puedan divergir.
+     ───────────────────────────────────────────────────────────────────────── */
+  var PESSOAS = 2;                 /* equipa de referência do trabalho-padrão */
+
+  var ROTA_M02 = [
+    {n:"Conferência de kit e separação de peças", agora:45,  alvo:25,  nota:"BOM por skid + bin etiquetado; sem kit, não entra na fila"},
+    {n:"Base: limpeza, nivelamento, marcação de furos", agora:60, alvo:40, nota:"Gabarito de marcação + nível a laser"},
+    {n:"Fixação de motobombas, alinhamento, aperto controlado", agora:150, alvo:110, nota:"Torquímetro com clique, marcação ISO 1703"},
+    {n:"Conexões de processo e vedação", agora:90, alvo:60, nota:"Kit de vedação pré-cortado, engates pré-conectados"},
+    {n:"Instrumentação: suporte, furação, tubing", agora:120, alvo:80, nota:"Suporte padronizado + gabarito de furação"},
+    {n:"Elétrica de campo: cabo, aterramento, identificação", agora:150, alvo:100, nota:"Berço de cabos, etiquetas, sequenciamento"},
+    {n:"Quadro de comando: conferência, energização, setpoints", agora:180, alvo:120, nota:"Check-list de teste por etapa"},
+    {n:"Testes funcionais, laudo e assinatura", agora:150, alvo:100, nota:"Roteiro de teste com fotos para o laudo digital"},
+    {n:"Acabamento, identificação, expedição", agora:90, alvo:60, nota:"Lista de expedição"}
+  ];
+
+  var ROTA_M01 = [
+    {n:"Conferência de kit e separação de peças", agora:45, alvo:30, nota:"BOM por modelo"},
+    {n:"Base: limpeza, nivelamento, marcação de furos", agora:45, alvo:30, nota:"Gabarito de marcação"},
+    {n:"Fixação das bombas e alinhamento", agora:90, alvo:60, nota:"Torquímetro com clique"},
+    {n:"Conexões de processo e vedação", agora:45, alvo:30, nota:"Kit de vedação pré-cortado"},
+    {n:"Instrumentação e elétrica de campo", agora:60, alvo:40, nota:"Berço de cabos + etiquetas"},
+    {n:"Quadro de comando, testes e laudo", agora:45, alvo:30, nota:"Check-list NR-10"},
+    {n:"Acabamento, identificação e expedição", agora:30, alvo:20, nota:"Livro de Garantia"}
+  ];
+
+  var ROTA_QUADRO = [
+    {n:"Conferência de kit", agora:30, alvo:20, nota:"BOM por modelo"},
+    {n:"Montagem do painel e cablagem", agora:180, alvo:120, nota:"Berço de cabos + etiquetas"},
+    {n:"Identificação, aterramento e ensaio de isolamento", agora:120, alvo:80, nota:"NR-10"},
+    {n:"Teste funcional, laudo e assinatura", agora:150, alvo:100, nota:"NBR IEC 61439-1"},
+    {n:"Acabamento e expedição", agora:60, alvo:40, nota:"Livro de Garantia"}
+  ];
+
+  var OS = [
+    {id:"OS-241", cliente:"Indústria de alimentos (DEMO)", modelo:"M-02 · Skid de recalque 2×45 kW",
+     rota:ROTA_M02, kit:false},
+    {id:"OS-242", cliente:"Condomínio residencial (DEMO)", modelo:"M-01 · Skid de pressurização 15 kW",
+     rota:ROTA_M01, kit:true},
+    {id:"OS-243", cliente:"Usina hidrelétrica (DEMO)", modelo:"Q-01 · Quadro de comando — bomba de incêndio",
+     rota:ROTA_QUADRO, kit:true}
+  ];
+
+  /* 2026-12-01 é uma terça-feira: a janela de 5 dias úteis é
+     01, 02, 03, 04 e 07 de dezembro (05 e 06 são fim de semana). */
+  var DIAS = [
+    {d:"01/12", s:"ter"}, {d:"02/12", s:"qua"}, {d:"03/12", s:"qui"},
+    {d:"04/12", s:"sex"}, {d:"07/12", s:"seg"}
+  ];
+
+  var HORAS_DIA = 8;
+  var FOLGA = 0.85;        /* setup e espera de material */
+  var VALOR_HORA = 45;     /* [estimativa] R$ por h-homem */
+  var MONTADORES_BASE = 2;
+
+  var estado = {
+    sel: "OS-241",
+    montadores: MONTADORES_BASE,
+    r1: false,
+    kit241: false,
+    tema: null
+  };
+
+  var el = function(id){ return document.getElementById(id); };
+  var num = function(v, casas){ return v.toFixed(casas).replace(".", ","); };
+  var dinheiro = function(v){ return v.toLocaleString("pt-BR",{minimumFractionDigits:2, maximumFractionDigits:2}); };
+
+  /* ── cálculo ───────────────────────────────────────────────────────── */
+
+  function hhDeRota(rota, usarAlvo){
+    var min = 0;
+    for (var i=0;i<rota.length;i++) min += usarAlvo ? rota[i].alvo : rota[i].agora;
+    return min * PESSOAS / 60;
+  }
+  function hhR0(os){ return hhDeRota(os.rota, false); }
+  function hhR1(os){ return hhDeRota(os.rota, true); }
+  function hhAtual(os){ return estado.r1 ? hhR1(os) : hhR0(os); }
+
+  function capPorDia(montadores){ return montadores * HORAS_DIA * FOLGA; }
+  function capacidadeJanela(montadores){ return DIAS.length * capPorDia(montadores); }
+
+  /* fila FIFO: só entra encomenda com kit confirmado (poka-yoke) */
+  function fila(){
+    return OS.filter(function(o){
+      if (o.id === "OS-241") return estado.kit241;
+      return o.kit;
+    });
+  }
+
+  /* simula a janela com (montadores, ficha) e devolve a data de cada OS */
+  function simular(montadores, usarR1){
+    var cap = capPorDia(montadores);
+    var restante = [];
+    for (var i=0;i<DIAS.length;i++) restante.push(cap);
+    var res = {};
+    fila().forEach(function(os){
+      var trabalho = usarR1 ? hhR1(os) : hhR0(os);
+      var inicio = -1, falta = trabalho, d = 0;
+      for (d=0; d<DIAS.length && falta > 0.001; d++){
+        if (inicio < 0 && restante[d] > 0.001) inicio = d;
+        var consome = Math.min(falta, restante[d]);
+        restante[d] -= consome;
+        falta -= consome;
+      }
+      res[os.id] = {
+        inicio: inicio < 0 ? 0 : inicio,
+        fim: Math.min(Math.max(d-1, 0), DIAS.length-1),
+        estoura: falta > 0.001
+      };
+    });
+    return res;
+  }
+
+  /* a promessa de hoje: equipa completa, ficha R0 (sem padronização) */
+  function linhaBase(){ return simular(MONTADORES_BASE, false); }
+
+  function diasDeAtraso(atual, base){
+    if (!atual || !base || atual.estoura) return 0;
+    return Math.max(0, atual.fim - base.fim);
+  }
+
+  function demandaNaFila(){
+    var total = 0;
+    fila().forEach(function(o){ total += hhAtual(o); });
+    return total;
+  }
+
+  function demandaComTodoKit(){
+    var total = 0;
+    OS.forEach(function(o){ total += hhAtual(o); });
+    return total;
+  }
+
+  /* ── desenho ───────────────────────────────────────────────────────── */
+  function pintaGrade(){
+    var html = "";
+    DIAS.forEach(function(dia){
+      html += '<div class="dia"><span>' + dia.d + '</span><span class="dsemana">' + dia.s + '</span></div>';
+    });
+    el("cota-grade").innerHTML = html;
+  }
+
+  function pintaOS(base, atual){
+    var html = "";
+    OS.forEach(function(o){
+      var hh = hhAtual(o);
+      var res = atual[o.id] || null;
+      var atraso = res ? diasDeAtraso(res, base[o.id]) : 0;
+      var data = res ? DIAS[res.fim].d : "";
+      var rotulo, pilula;
+      if (!res){
+        rotulo = "não entra na fila";
+        pilula = '<span class="etiqueta" data-estado="pendente">Sem kit</span>';
+      } else if (res.estoura){
+        rotulo = "sem data fiável";
+        pilula = '<span class="etiqueta" data-estado="risco">Sem data</span>';
+      } else if (atraso > 0){
+        rotulo = "atraso de " + atraso + (atraso === 1 ? " dia" : " dias");
+        pilula = '<span class="etiqueta" data-estado="risco">Em risco</span>';
+      } else {
+        rotulo = "promete " + data;
+        pilula = '<span class="etiqueta" data-estado="ok">No prazo</span>';
+      }
+      var hhTxt = num(hh,1) + " h-homem";
+      html += '<button class="os" type="button" data-os="' + o.id + '" aria-pressed="' + (o.id === estado.sel) + '">' +
+        '<span class="linha1"><span class="cod">' + o.id + '</span>' + pilula + '</span>' +
+        '<span class="modelo">' + o.modelo + '</span>' +
+        '<span class="linha2"><span>' + o.cliente + '</span><span>' + hhTxt + '</span></span>' +
+        '<span class="linha2"><span>' + rotulo + '</span>' +
+        '<span>' + (estado.r1 ? "ficha R1" : "ficha R0") + '</span></span>' +
+        '</button>';
+    });
+    el("os-lista").innerHTML = html;
+  }
+
+  function pintaRoteiro(){
+    var os = null;
+    for (var i=0;i<OS.length;i++) if (OS[i].id === estado.sel) os = OS[i];
+
+    var minAgora = 0, minAlvo = 0;
+    os.rota.forEach(function(e){ minAgora += e.agora; minAlvo += e.alvo; });
+
+    var hR0 = hhR0(os), hR1 = hhR1(os);
+    var hAtual = estado.r1 ? hR1 : hR0;
+    var custoR0 = hR0 * VALOR_HORA;
+    var custoR1 = hR1 * VALOR_HORA;
+    var custoAtual = hAtual * VALOR_HORA;
+    var poupanca = custoR0 - custoR1;
+
+    el("os-titulo").textContent = os.id + " · " + os.modelo;
+    el("os-sub").textContent = os.cliente + " · ficha " + (estado.r1 ? "R1 (padronizada)" : "R0 (atual)") +
+      (os.id === "OS-241" && !estado.kit241 ? " · kit por confirmar: não entra na fila" : "");
+
+    var html = "";
+    os.rota.forEach(function(e,i){
+      var agora = estado.r1
+        ? '<span class="agora"><s>' + e.agora + ' min</s></span>'
+        : '<span class="agora">' + e.agora + ' min</span>';
+      var alvo = estado.r1 ? e.alvo + ' min' : '&rarr; ' + e.alvo + ' min';
+      html += '<div class="etapa">' +
+        '<span class="n">' + String(i+1).padStart(2,"0") + '</span>' +
+        '<span class="nome">' + e.n + '<small>' + e.nota + '</small></span>' +
+        '<span class="tempos">' + agora +
+        '<span class="alvo">' + alvo + '</span></span>' +
+        '</div>';
+    });
+    el("roteiro").innerHTML = html;
+
+    var custoHtml = '<div class="linha"><span>Tempo-padrão de relógio (equipa de ' + PESSOAS + ')</span><b>' +
+      minAgora + ' min para ' + minAlvo + ' min</b></div>' +
+      '<div class="linha"><span>Horas-homem do equipamento</span><b>' + num(hAtual,1) + ' h</b></div>' +
+      '<div class="linha"><span>Custo de mão de obra na montagem</span><b>R$ ' + dinheiro(custoAtual) + '</b></div>';
+    if (estado.r1){
+      custoHtml += '<div class="linha" style="color:var(--feito)"><span>Economia face à ficha R0</span><b>R$ ' +
+        dinheiro(poupanca) + ' por equipamento</b></div>';
+    } else {
+      custoHtml += '<div class="linha"><span>Se a ficha R1 for aplicada</span><b>R$ ' +
+        dinheiro(poupanca) + ' por equipamento</b></div>';
+    }
+    custoHtml += '<div class="linha total"><span>Custo atrelado ao equipamento</span><b>R$ ' +
+      dinheiro(custoAtual) + '</b></div>';
+    el("custo").innerHTML = custoHtml;
+  }
+
+  function pintaMedidores(base, atual){
+    var cap = capacidadeJanela(estado.montadores);
+    var dem = demandaNaFila();
+    var gap = cap - dem;
+    var os = null;
+    for (var i=0;i<OS.length;i++) if (OS[i].id === estado.sel) os = OS[i];
+    var res = atual[os.id] || null;
+
+    el("m-capacidade").innerHTML = num(cap,1) + '<small> h-homem</small>';
+    el("m-capacidade-nota").textContent = DIAS.length + " dias úteis x " + estado.montadores +
+      (estado.montadores === 1 ? " montador" : " montadores") + " x " + HORAS_DIA + " h x " + Math.round(FOLGA*100) + "%";
+    el("m-demanda").innerHTML = num(dem,1) + '<small> h-homem</small>';
+    el("m-demanda-nota").textContent = fila().length + " encomenda" + (fila().length === 1 ? "" : "s") + " na fila";
+    el("m-gap").innerHTML = (gap >= 0 ? "+" : "−") + num(Math.abs(gap),1) + '<small> h-homem</small>';
+    el("m-gap-nota").textContent = gap >= 0 ? "folga nominal" : "gap: falta capacidade";
+
+    if (!res){
+      el("m-data").textContent = "sem data";
+      el("m-data-nota").textContent = "kit por confirmar: a encomenda não entra na fila";
+      el("cota-promessa").textContent = "sem promessa: kit incompleto";
+      el("cota-atraso").textContent = "";
+    } else if (res.estoura){
+      el("m-data").textContent = "sem data";
+      el("m-data-nota").textContent = "a encomenda não cabe na janela de 5 dias úteis";
+      el("cota-promessa").textContent = "sem promessa fiável";
+      el("cota-atraso").textContent = "excede a capacidade da janela";
+    } else {
+      var atraso = diasDeAtraso(res, base[os.id]);
+      el("m-data").textContent = DIAS[res.fim].d;
+      el("m-data-nota").textContent = DIAS[res.fim].s + " · a contar de 01/12";
+      el("cota-promessa").textContent = "promete " + DIAS[res.fim].d;
+      var promessaBase = base[os.id] ? DIAS[base[os.id].fim].d : "—";
+      el("cota-atraso").textContent = atraso > 0
+        ? "atraso de " + atraso + (atraso === 1 ? " dia útil" : " dias úteis") + " face à promessa de " + promessaBase
+        : "dentro da promessa inicial de " + promessaBase;
+    }
+
+    var maxV = Math.max(cap, dem, 1);
+    el("barra-demanda").textContent = num(dem,1);
+    el("barra-capacidade").textContent = num(cap,1);
+    var cheio = el("barra-cheio");
+    cheio.style.width = (dem / maxV * 100) + "%";
+    cheio.setAttribute("data-excedido", dem > cap ? "1" : "0");
+    el("barra-trilho").setAttribute("aria-label",
+      "Carga de " + num(dem,1) + " horas-homem contra capacidade de " + num(cap,1) + " horas-homem");
+    var marca = document.createElement("div");
+    marca.className = "capacidade";
+    marca.style.left = (cap / maxV * 100) + "%";
+    var trilho = el("barra-trilho");
+    var antigas = trilho.querySelectorAll(".capacidade");
+    for (var j=0;j<antigas.length;j++) antigas[j].remove();
+    trilho.appendChild(marca);
+  }
+
+  function pintaCota(base, atual){
+    var grade = el("cota-grade");
+    var faixa = document.createElement("div");
+    faixa.className = "faixa-os";
+    var os = null;
+    for (var i=0;i<OS.length;i++) if (OS[i].id === estado.sel) os = OS[i];
+    var res = atual[os.id] || null;
+
+    var cols = getComputedStyle(grade).gridTemplateColumns.split(" ").length;
+    var col = function(dia){ return Math.min(cols-1, Math.floor(dia * cols / DIAS.length)); };
+
+    if (res && !res.estoura){
+      var barra = document.createElement("div");
+      barra.className = "barra-os";
+      barra.setAttribute("data-risco", (diasDeAtraso(res, base[os.id]) > 0) ? "1" : "0");
+      barra.style.gridColumn = (col(res.inicio) + 1) + " / " + (col(res.fim) + 2);
+      var marca = document.createElement("div");
+      marca.className = "marca-data";
+      marca.style.gridColumn = (col(res.fim) + 1) + " / " + (col(res.fim) + 2);
+      marca.textContent = DIAS[res.fim].d;
+      faixa.appendChild(barra);
+      faixa.appendChild(marca);
+    } else {
+      var marca2 = document.createElement("div");
+      marca2.className = "marca-data sem-data";
+      marca2.style.gridColumn = "1 / 2";
+      marca2.textContent = "sem data";
+      faixa.appendChild(marca2);
+    }
+    var velhas = grade.querySelectorAll(".faixa-os");
+    for (var k=0;k<velhas.length;k++) velhas[k].remove();
+    grade.appendChild(faixa);
+  }
+
+  function pintaAlertas(base, atual){
+    var cap = capacidadeJanela(estado.montadores);
+    var dem = demandaNaFila();
+    var demTudo = demandaComTodoKit();
+    var itens = [];
+
+    if (estado.montadores === 1){
+      itens.push({nivel:"risco", tag:"Mão de obra",
+        txt:"1 montador está alocado ao serviço externo: a capacidade da janela caiu de " +
+            num(capacidadeJanela(2),1) + " para " + num(cap,1) + " h-homem e a data prometida escorregou."});
+    } else {
+      itens.push({nivel:"ok", tag:"Mão de obra",
+        txt:"2 montadores na montagem. A capacidade nominal da janela não é o gargalo — o gargalo é fluxo e tempo-padrão."});
+    }
+
+    if (dem > cap){
+      itens.push({nivel:"risco", tag:"Gap",
+        txt:"Demanda na fila (" + num(dem,1) + " h) acima da capacidade da janela (" + num(cap,1) + " h). " +
+            "Sem data fiável: a encomenda entra em risco e o cliente tem de ser avisado."});
+    } else {
+      itens.push({nivel:"ok", tag:"Gap",
+        txt:"Demanda na fila (" + num(dem,1) + " h) dentro da capacidade da janela (" + num(cap,1) + " h). " +
+            "A folga nominal de " + num(cap-dem,1) + " h não vira prazo: o gargalo é espera de material e retrabalho."});
+    }
+
+    if (!estado.kit241 && demTudo > cap){
+      itens.push({nivel:"risco", tag:"Material",
+        txt:"A OS-241 está fora da fila por falta de kit. Se o kit for confirmado, a demanda sobe para " +
+            num(demTudo,1) + " h contra " + num(cap,1) + " h de capacidade: a data deixa de ser fiável."});
+    } else if (estado.kit241){
+      itens.push({nivel:"ok", tag:"Material",
+        txt:"Kit da OS-241 confirmado: a encomenda entrou na fila e o poka-yoke deixou de bloquear a data."});
+    } else {
+      itens.push({nivel:"ok", tag:"Material",
+        txt:"Regra da ficha: encomenda sem kit completo não entra na fila. A OS-241 não consome capacidade nem promete data."});
+    }
+
+    if (estado.r1){
+      itens.push({nivel:"ok", tag:"Padronização",
+        txt:"Ficha R1 aplicada: tempos-padrão mais baixos (−33% no skid M-02) e menos trabalho manual por etapa."});
+    } else {
+      itens.push({nivel:"ok", tag:"Padronização",
+        txt:"Ficha R0: a sequência existe, mas cada etapa depende de quem está a fazer. A ficha R1 fixa tempos, kit e check-list."});
+    }
+
+    el("alertas").innerHTML = itens.map(function(i){
+      return '<div class="alerta-linha" data-nivel="' + i.nivel + '"><b>' + i.tag + '</b><span>' + i.txt + '</span></div>';
+    }).join("");
+  }
+
+  function pintaTudo(){
+    var base = linhaBase();
+    var atual = simular(estado.montadores, estado.r1);
+    pintaOS(base, atual);
+    pintaRoteiro();
+    pintaMedidores(base, atual);
+    pintaCota(base, atual);
+    pintaAlertas(base, atual);
+  }
+
+  function anuncia(msg){ el("anuncio").textContent = msg; }
+
+  /* ── acções ────────────────────────────────────────────────────────── */
+  el("os-lista").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-os]");
+    if (!b) return;
+    estado.sel = b.getAttribute("data-os");
+    pintaTudo();
+    var os = null;
+    for (var i=0;i<OS.length;i++) if (OS[i].id === estado.sel) os = OS[i];
+    var txt = el("m-data").textContent;
+    anuncia("Encomenda " + os.id + " seleccionada. " +
+      (txt === "sem data" ? "Sem data: o kit ainda não está confirmado." : "Data prometida " + txt + "."));
+  });
+
+  el("alocar").addEventListener("click", function(){
+    estado.montadores = estado.montadores === 2 ? 1 : 2;
+    var b = el("alocar");
+    b.setAttribute("aria-pressed", estado.montadores === 1 ? "true" : "false");
+    b.textContent = estado.montadores === 1 ? "Repor o 2.º montador" : "Desviar 1 montador para outro serviço";
+    pintaTudo();
+    anuncia(estado.montadores === 1
+      ? "Um montador foi alocado a outro serviço. A capacidade caiu e a data prometida mudou."
+      : "Os dois montadores voltaram à montagem. A data prometida foi recalculada.");
+  });
+
+  el("padronizar").addEventListener("click", function(){
+    estado.r1 = !estado.r1;
+    var b = el("padronizar");
+    b.setAttribute("aria-pressed", estado.r1 ? "true" : "false");
+    b.textContent = estado.r1 ? "Voltar à ficha R0 (atual)" : "Aplicar ficha de modelo R1";
+    pintaTudo();
+    anuncia(estado.r1
+      ? "Ficha de modelo R1 aplicada: tempos-padrão mais baixos, menos trabalho manual e custo menor por equipamento."
+      : "Ficha R0 restaurada: tempos-padrão mais altos e mais trabalho manual.");
+  });
+
+  el("kit").addEventListener("click", function(){
+    estado.kit241 = !estado.kit241;
+    var b = el("kit");
+    b.setAttribute("aria-pressed", estado.kit241 ? "true" : "false");
+    b.textContent = estado.kit241 ? "Desfazer o kit da OS-241" : "Confirmar kit da OS-241";
+    pintaTudo();
+    anuncia(estado.kit241
+      ? "Kit da OS-241 confirmado: a encomenda entrou na fila e a data da janela foi recalculada."
+      : "Kit da OS-241 desconfirmado: a encomenda saiu da fila e perdeu a data.");
+  });
+
+  el("tema").addEventListener("click", function(){
+    var escuro = document.documentElement.getAttribute("data-theme") === "dark";
+    var novo = escuro ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", novo);
+    estado.tema = novo;
+    var b = el("tema");
+    b.setAttribute("aria-pressed", novo === "dark" ? "true" : "false");
+    b.textContent = novo === "dark" ? "Tema claro" : "Tema escuro";
+  });
+
+  var dlg = el("dlg-fronteira");
+  el("fronteira").addEventListener("click", function(){ dlg.showModal(); });
+  el("dlg-fechar").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(ev){ if (ev.target === dlg) dlg.close(); });
+
+  /* ── arranque ──────────────────────────────────────────────────────── */
+  pintaGrade();
+  pintaTudo();
+})();
+</script>
+</body>
+</html>

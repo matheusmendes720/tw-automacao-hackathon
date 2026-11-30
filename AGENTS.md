@@ -4,8 +4,9 @@ Contrato operacional para agentes que trabalham neste repo: projeto do hackathon
 
 ## Estado do repo — leia antes de agir
 
-- Repo **público**: `github.com/matheusmendes720/tw-automacao-hackathon`. Branch padrão: `main`.
-- Conteúdo atual: scaffold (`apps/` e `infra/` vazios de propósito), dossiês de pesquisa e pipeline de análise do edital.
+- Repo **privado** e **fonte única**: `github.com/matheusmendes720/tw-automacao-hackathon`. Branch padrão: `main`.
+- Conteúdo atual: scaffold (`apps/` e `infra/` vazios de propósito), dossiês de pesquisa, pipeline do edital, brief do desafio (`docs/desafio/`), protótipo (`prototipo.html`) e resumo da solução (`docs/solucao/`).
+- **Se o repo voltar a ser público**, remover antes: `docs/desafio/`, `docs/prototipo/`, `docs/panorama/`, `docs/solucao/`, `docs/roadmap-lingbot.md` e `prototipo.html` (sigilo 5.1.f).
 - **Não invente a stack** (nem `package.json`, nem `pyproject.toml`, nem arquitetura cloud-native) antes do Passo 2 do `docs/edital/PROCEDIMENTO.md`. Cloud native é meio, não fim.
 - **LICENSE**: o edital **não exige** licença específica — o regime é a cessão de PI das soluções à TW/SENAI (item 10). Ainda não escolhida: decisão do dono.
 - Edital recebido e digerido em 30/11/2026: `docs/edital/regras.md` (obrigações, IP, lacunas) e `docs/edital/avaliacao.md` (critérios da banca).
@@ -18,7 +19,7 @@ Contrato operacional para agentes que trabalham neste repo: projeto do hackathon
   (equivalente manual: `git worktree add ../<repo>--<task> -b task/<id>-<slug> main` + `herdr workspace create`).
 - **Sincroniza sempre com o remote:** um commit = uma mudança lógica, e `git push` logo a seguir. Nada de trabalho retido só em worktree/branch local; se um PR tocar vários passos, dividir em commits por passo.
 - Branch → PR (rastreabilidade + gate do CI) → **merge em `main` assim que o CI está verde**. O merge é feito pelo agente, sem revisão humana adicional obrigatória (autorizado pelo dono em 30/11/2026). Nunca mergear com o CI a falhar.
-- Commits em PT-BR no formato `<tipo>: <descrição>` — `pesquisa:`, `edital:`, `ci:`, `scaffold:`, `docs:`.
+- Commits em PT-BR no formato `<tipo>: <descrição>` — `pesquisa:`, `edital:`, `ci:`, `scaffold:`, `docs:`, e para o desafio `desafio:`, `design:`, `prototipo:`, `pitch:`.
 - Um PR por tarefa. Descrição = o quê, porquê, evidência (fonte ou captura), o que fica pendente.
 
 ## Comandos
@@ -44,6 +45,11 @@ test -f README.md && test -f docs/edital/PROCEDIMENTO.md && test -f docs/edital/
 - `docs/edital/originals/` — PDFs originais; **fora do git** até sabermos se são redistribuíveis
 - `docs/privado/` — notas internas sigilosas da TW (demandas do desafio): **fora do git**, nunca versionar
 - `docs/pesquisa/` — dossiês da patrocinadora e de arquitetura, com fontes
+- `docs/desafio/` — brief do desafio (sigilo 5.1.f) + plano de design
+- `docs/prototipo/` — brief do artefacto, estados e validação, ao lado de `prototipo.html`
+- `docs/solucao/` — resumo da solução (Lean Canvas, business case, pitch)
+- `docs/panorama/` — direção de arte do pitch (mood board, wireframe, frames)
+- `prototipo.html` — protótipo autossuficiente; gate em `validate-prototipo.yml`
 - `apps/` — serviços da aplicação (vazio até a arquitetura)
 - `infra/` — Dockerfile / compose / manifests k8s (vazio até a arquitetura)
 - `.github/workflows/` — CI
