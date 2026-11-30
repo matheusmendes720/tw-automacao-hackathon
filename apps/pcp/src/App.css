@@ -1,0 +1,151 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #152221;
+  background: #f4f3ee;
+  font-synthesis: none;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+.workspace {
+  box-sizing: border-box;
+  max-width: 69rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.app-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #236151;
+}
+
+h1, h2, h3, p, dl, dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.15;
+  margin: 0.3rem 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.muted, dt {
+  color: #4a5b57;
+  font-size: 0.875rem;
+}
+
+.planning-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.panel {
+  border: 1px solid #ced6cc;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.orders {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.order {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem;
+  border: 1px solid #dce2da;
+  border-radius: 0.5rem;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+  background: #e5f1e9;
+  color: #175238;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.status[data-status='waiting-for-kit'], .status[data-status='outside-window'] {
+  background: #fff0d5;
+  color: #704400;
+}
+
+dl {
+  display: grid;
+  gap: 0.5rem;
+}
+
+dd {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.material-details {
+  margin: 1rem 0;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background: #1d5747;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #236151;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  border-color: #d4ded8;
+  background: #e9efea;
+  color: #465e53;
+  cursor: default;
+}
+
+.confirmation {
+  color: #175238;
+  font-size: 0.875rem;
+}
+
+.confirmation:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 44rem) {
+  .planning-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
