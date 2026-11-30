@@ -1,0 +1,74 @@
+# AGENTS.md
+
+Contrato operacional para agentes que trabalham neste repo: projeto do hackathon presencial da **TW Automação** (automação industrial, interoperabilidade multi-área). A stack de código ainda **não** está decidida — o repo está em fase de scaffold + pesquisa + análise do edital.
+
+## Estado do repo — leia antes de agir
+
+- Repo **público**: `github.com/matheusmendes720/tw-automacao-hackathon`. Branch padrão: `main`.
+- Conteúdo atual: scaffold (`apps/` e `infra/` vazios de propósito), dossiês de pesquisa e pipeline de análise do edital.
+- **Não invente a stack** (nem `package.json`, nem `pyproject.toml`, nem arquitetura cloud-native) antes do Passo 2 do `docs/edital/PROCEDIMENTO.md`. Cloud native é meio, não fim.
+- **LICENSE**: o edital **não exige** licença específica — o regime é a cessão de PI das soluções à TW/SENAI (item 10). Ainda não escolhida: decisão do dono.
+- Edital recebido e digerido em 30/11/2026: `docs/edital/regras.md` (obrigações, IP, lacunas) e `docs/edital/avaliacao.md` (critérios da banca).
+- Fontes canónicas: `README.md` (visão e princípios), `docs/edital/PROCEDIMENTO.md` (pipeline do edital), `docs/pesquisa/*.md` (dossiês).
+
+## Fluxo de trabalho (obrigatório)
+
+- **Nunca escrever no checkout principal em `main`.** Cada tarefa = 1 worktree + 1 workspace herdr (`repo--task`).
+- Criar a task: `herdr worktree create --cwd <repo> --branch task/<id>-<slug> --base main --path <repo>--<task> --label <id> --focus`
+  (equivalente manual: `git worktree add ../<repo>--<task> -b task/<id>-<slug> main` + `herdr workspace create`).
+- Branch → PR → revisão → merge **humano**. `gh pr create` só com CI verde; nunca auto-merge.
+- Commits em PT-BR no formato `<tipo>: <descrição>` — `pesquisa:`, `edital:`, `ci:`, `scaffold:`, `docs:`.
+- Um PR por tarefa. Descrição = o quê, porquê, evidência (fonte ou captura), o que fica pendente.
+
+## Comandos
+
+- **Instalar / Build / Test / Lint: indefinidos.** Não há manifesto nem toolchain até a arquitetura ser decidida; não criar ficheiros de toolchain só para preencher esta secção.
+- **Gate canónico:** `.github/workflows/validate-repo.yml` — presença de `README.md`, `docs/edital/PROCEDIMENTO.md`, `docs/edital/avaliacao.md` + grep de segredos.
+- Reproduzir localmente (Git Bash):
+
+```bash
+test -f README.md && test -f docs/edital/PROCEDIMENTO.md && test -f docs/edital/avaliacao.md
+```
+
+- O segundo passo do gate (grep de segredos) fica **só** no workflow: os padrões literais não são replicados aqui, senão este próprio ficheiro seria sinalizado pelo grep.
+
+- Estado do trabalho: `git status --short`, `git worktree list`, `herdr worktree list`.
+
+## Layout
+
+- `docs/edital/` — análise do edital: `PROCEDIMENTO.md` (pipeline) + templates `regras.md`, `avaliacao.md`, `submissao.md`
+- `docs/edital/originals/` — PDFs originais; **fora do git** até sabermos se são redistribuíveis
+- `docs/pesquisa/` — dossiês da patrocinadora e de arquitetura, com fontes
+- `docs/panorama/` — wireframes e panorama (HTML autossuficiente)
+- `apps/` — serviços da aplicação (vazio até a arquitetura)
+- `infra/` — Dockerfile / compose / manifests k8s (vazio até a arquitetura)
+- `.github/workflows/` — CI
+
+## Convenções de conteúdo
+
+- Docs e comentários em **PT-BR**; identificadores de código em inglês.
+- Dossiês seguem a mesma forma: `## TL;DR` (decisão em minutos) → secções numeradas → `## Sources`.
+- **Cada afirmação factual externa vem com fonte** (URL + data de acesso), marcada inline `[39]` e listada em `## Sources`.
+- Separar `[observado]` de `[inferência]`; o que não é confirmável vai para `## Lacunas de coleta`, nunca inventado.
+- Empresa com razão social, CNPJ por extenso (`11.609.786/0001-65`) e cidade, nos dossiês.
+- Extração de edital via skill `pdf` (texto, tabelas, OCR); os originais ficam sempre em `docs/edital/originals/`.
+
+## Testing
+
+- Ainda não há suíte de testes (repo sem código). Para mudanças em docs, o gate é o CI + revisão humana da tabela em `docs/edital/avaliacao.md`.
+- Ao introduzir código: um teste por comportamento novo, no mesmo pacote; CI verde antes do PR.
+
+## Security
+
+- Repo público: **nunca** credencial, token, PDF restrito ou dado de cliente da TW.
+- Segredo entra por variável de ambiente / secret do CI — nunca no git, nunca num `.env` versionado (`.env`, `*.key`, `*.pem`, `secrets/` já estão no `.gitignore`).
+- Falta uma credencial? O dono configura-a no ambiente; não pedir para colar na conversa.
+- O CI faz grep de segredos — não contornar nem desativar esse passo.
+- Os padrões de segredo vivem só no workflow, nunca neste ficheiro (o CI varre o repo inteiro).
+- **Sigilo do edital (5.1.f):** as demandas e informações técnicas da TW Automação são confidenciales para os participantes — nunca as versionar no repo público, no texto de PR, nem em material que saia do evento.
+
+## Fora de escopo (não fazer sem o dono)
+
+- Desenhar arquitetura cloud-native, escolher linguagem/framework ou escrever o primeiro serviço antes do edital.
+- Escolher licença, publicar o repo ou fazer merge.
+- Commitar os originais do edital.
