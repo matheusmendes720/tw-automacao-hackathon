@@ -24,7 +24,7 @@ Contrato operacional para agentes que trabalham neste repo: projeto do hackathon
 
 ## Papéis de agente prontos (Codex)
 
-Em `.codex/agents/`: `implementador-atomico` (faz a mudança na worktree e pusha), `guarda-sigilo` (segredos, edital, sigilo 5.1.f — antes de commit/push/PR), `documentador-committer` (commit PT-BR, push, PR) e `revisor-ci` (veredito pré-merge: atomicidade, convenções, gates). Em `.codex/skills/fluxo-task-atomico/SKILL.md`: a sequência canónica do pedido ao merge. Todos os papéis seguem o contrato deste ficheiro — em caso de conflito, este ficheiro prevalece.
+Em `.codex/agents/`: `implementador-atomico` (faz a mudança na worktree e pusha), `guarda-sigilo` (segredos, edital, sigilo 5.1.f — antes de commit/push/PR), `documentador-committer` (commit PT-BR, push, PR), `revisor-ci` (veredito pré-merge: atomicidade, convenções, gates) e `revisor-pr` (code review publicado no PR com achados, insights, sugestões e riscos antes de merges grandes). Em `.codex/skills/fluxo-task-atomico/SKILL.md`: a sequência canónica do pedido ao merge. Todos os papéis seguem o contrato deste ficheiro — em caso de conflito, este ficheiro prevalece.
 
 ## Comandos
 

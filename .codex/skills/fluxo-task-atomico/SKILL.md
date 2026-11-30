@@ -15,6 +15,7 @@ Um pedido = uma mudança lógica = uma branch = um commit = um PR = merge com CI
 | `guarda-sigilo` | Antes de qualquer commit/push/PR (segredos, edital, sigilo 5.1.f). |
 | `documentador-committer` | Escrever commit, push e PR no padrão do repo. |
 | `revisor-ci` | Antes do merge: atomicidade, convenções, gates, sigilo. |
+| `revisor-pr` | Code review publicado no PR (achados + insights + sugestões + riscos), sobretudo antes de merges grandes. |
 
 Arquivos: `.codex/agents/*.md`.
 
@@ -32,8 +33,10 @@ Arquivos: `.codex/agents/*.md`.
 6. **Commitar** — `<tipo>: <descrição PT-BR>`, ≤ 100 chars, sem ponto final. Um commit = uma mudança lógica.
 7. **Push imediato** — `GIT_TERMINAL_PROMPT=0 git push -u origin task/<id>-<slug>`. Nada fica só local.
 8. **PR** — `gh pr create` com: O quê / Porquê / Evidência (fonte ou captura) / Pendente. Um PR por task.
-9. **CI verde e merge** — `gh pr checks --watch`; depois `gh pr merge <n> --squash --delete-branch` (merge autorizado pelo dono quando o CI está verde).
-10. **Limpar** — `scripts/tw.sh rm <id>`.
+9. **Review do PR** — `revisor-pr` publica o review no PR (achados, insights, sugestões, riscos remanescentes). Merge grande exige review publicado e veredito MERGE/MERGE COM RESSALVAS.
+10. **CI verde e merge** — `gh pr checks --watch`; depois `gh pr merge <n> --squash --delete-branch` (merge autorizado pelo dono quando o CI está verde).
+11. **Limpar** — `scripts/tw.sh rm <id>`.
+
 
 ## Regras que não se negociam
 
