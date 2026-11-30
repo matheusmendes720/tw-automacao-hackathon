@@ -24,6 +24,11 @@ const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
 })
 
 const capacityHours = mockCapacity.reduce((total, day) => total + day.availableHours, 0)
+const demoRevision = findRoutingRevision(mockEquipmentModels, demoOrder.routing)
+const pendingStep = demoRevision?.steps.find((step) => (
+  step.materials.some((material) => material.code === demoOrder.pendingMaterialCode)
+))
+const pendingMaterial = pendingStep?.materials.find((material) => material.code === demoOrder.pendingMaterialCode)
 const statusLabels = {
   'waiting-for-kit': 'Aguardando kit',
   scheduled: 'Na fila',
@@ -153,12 +158,18 @@ export function App() {
                 <dl className="divide-y rounded-lg border bg-muted/40 px-3">
                   <div className="space-y-0.5 py-2.5">
                     <dt className="text-xs text-muted-foreground">Insumo</dt>
-                    <dd className="text-sm font-medium">{demoOrder.pendingMaterial}</dd>
+                    <dd className="text-sm font-medium">{pendingMaterial?.name ?? 'Insumo a identificar'}</dd>
                   </div>
                   <div className="space-y-0.5 py-2.5">
                     <dt className="text-xs text-muted-foreground">Responsável</dt>
                     <dd className="text-sm font-medium">{demoOrder.responsible}</dd>
                   </div>
+                  {pendingStep && (
+                    <div className="space-y-0.5 py-2.5">
+                      <dt className="text-xs text-muted-foreground">Necessário antes de</dt>
+                      <dd className="text-sm font-medium">{pendingStep.name}</dd>
+                    </div>
+                  )}
                 </dl>
               </CardContent>
 
