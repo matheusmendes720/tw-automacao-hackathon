@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 59 nós, 51 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
+**Números de hoje:** 60 nós, 54 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -29,6 +29,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `pitch/landing-3d` |
 | decidir se um investimento compensa | `solucao/viabilidade` | `solucao/blueprint` · `solucao/lean-canvas` · `solucao/modelo` |
 | decidir que stack de sistema compensa | `solucao/viabilidade-sistema` | `solucao/observabilidade` · `solucao/blueprint` |
+| decidir que mercado e que caminho de crescimento | `solucao/mercado` | `solucao/viabilidade-sistema` · `solucao/observabilidade` |
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | gerar as imagens e as cenas de vídeo | `pitch/cenarios` · `pitch/frames-nano` | `pitch/dreamina-video` |
@@ -74,6 +75,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `solucao/viabilidade` | solucao | `docs/solucao/viabilidade-economica.md` | Estudo de viabilidade económica a 60 meses: reconciliação, cenários, sensibilidade, Monte Carlo e portões de investimento |
 | `solucao/viabilidade-sistema` | solucao | `docs/solucao/viabilidade-sistema.md` | Viabilidade do sistema de apoio à decisão: cinco escopos de implantação, fase zero, risco × retorno por perfil, limiares de equilíbrio e simulação de infraestrutura dedicada |
 | `solucao/observabilidade` | solucao | `docs/solucao/observabilidade.md` | Plano de observabilidade, controlo e crescimento: dez pontos de tensão, seis pontos de optimização e o ciclo de melhoria contínua (CI-01 a CI-05) |
+| `solucao/mercado` | solucao | `docs/solucao/mercado-e-crescimento.md` | O mercado e o crescimento: TAM, SAM e SOM com duas lentes, a projecção de cinco anos e o ponto óptimo bayesiano de escopo, preço e ritmo |
 | `solucao/blueprint` | solucao | `docs/solucao/blueprint-cadeia.md` | O dinheiro em cada elo da cadeia de valor: o que entra, o que sai, a alavanca e o portão |
 | `solucao/modelo` | solucao | `docs/solucao/modelo/` | O modelo de viabilidade: premissas com selo, motor de cálculo, resultados derivados e testes |
 | `pitch/deck` | pitch | `docs/pitch/deck.html` | Deck do pitch, 7 slides, um por critério — variante pública, com direitos reservados |
@@ -152,6 +154,9 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `solucao/observabilidade` | implementa | `solucao/viabilidade-sistema` | o plano é a instrumentação que cada escopo do estudo compra |
 | `solucao/observabilidade` | deriva-de | `artefato/diagramas` | os dez pontos de tensão e os seis pontos de optimização vêm do diagrama |
 | `solucao/observabilidade` | deriva-de | `solucao/viabilidade` | os KPIs K1 a K6 e a regra dos portões vêm do estudo a 60 meses |
+| `solucao/mercado` | deriva-de | `solucao/viabilidade-sistema` | o valor por cliente que dimensiona o mercado é o que o estudo do sistema mede, escopo a escopo |
+| `solucao/modelo` | alimenta | `solucao/mercado` | o TAM, o SOM e o óptimo bayesiano saem do mesmo motor, não de memória |
+| `solucao/mercado` | implementa | `solucao/observabilidade` | o roadmap de cinco anos é a sequência dos portões de medição do plano de observabilidade |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -180,7 +185,7 @@ spec          design-system · product-ux · plano-product · prototipo-brief/st
                  │
 solucao       resumo · business-case · requisitos-pcp · viabilidade
                lean-canvas · blueprint · modelo
-               viabilidade-sistema · observabilidade
+               viabilidade-sistema · observabilidade · mercado
                  ▼
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
                  direcao-visual · wireframe-panorama · frames-pitch · nano-prompts
@@ -275,7 +280,7 @@ dela mesma: as menções aos ficheiros dentro dela resolvem por contenção.
 
 - Estrutura e regras do repo: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`.
 - Regulamento: `docs/edital/regras.md` (digest do `GJUR26006685`, 12 páginas).
-- Medição do grafo (46/46 documentos, 59 nós, 51 arestas declaradas, 125 citações, 3 isolados): feita em
+- Medição do grafo (47/47 documentos, 60 nós, 54 arestas declaradas, 128 citações, 3 isolados): feita em
   01/12/2026 sobre a árvore pública, com o próprio `scripts/validar-indice.mjs`.
 - Convenção de forma (TL;DR → secções numeradas → Sources) e de sigilo: o `AGENTS.md` deste
   repositório e a cláusula 5.1.f do edital.

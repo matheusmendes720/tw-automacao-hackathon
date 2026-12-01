@@ -291,6 +291,12 @@
       "o_que_e": "Lean Canvas de negócio da PAUTA reconstruído, com os requisitos VC-xx de cada bloco"
     },
     {
+      "id": "solucao/mercado",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/mercado-e-crescimento.md",
+      "o_que_e": "O mercado e o crescimento: TAM, SAM e SOM com duas lentes, a projecção de cinco anos e o ponto óptimo bayesiano de escopo, preço e ritmo"
+    },
+    {
       "id": "solucao/modelo",
       "tipo": "solucao",
       "caminho": "docs/solucao/modelo/",
@@ -597,6 +603,24 @@
       "tipo": "deriva-de",
       "para": "solucao/resumo",
       "porque": "o Lean Canvas reconstruído parte do canvas do resumo e acrescenta-lhe os requisitos por bloco"
+    },
+    {
+      "de": "solucao/mercado",
+      "tipo": "deriva-de",
+      "para": "solucao/viabilidade-sistema",
+      "porque": "o valor por cliente que dimensiona o mercado é o que o estudo do sistema mede, escopo a escopo"
+    },
+    {
+      "de": "solucao/mercado",
+      "tipo": "implementa",
+      "para": "solucao/observabilidade",
+      "porque": "o roadmap de cinco anos é a sequência dos portões de medição do plano de observabilidade"
+    },
+    {
+      "de": "solucao/modelo",
+      "tipo": "alimenta",
+      "para": "solucao/mercado",
+      "porque": "o TAM, o SOM e o óptimo bayesiano saem do mesmo motor, não de memória"
     },
     {
       "de": "solucao/modelo",
@@ -1178,6 +1202,12 @@
     },
     {
       "de": "processo/progresso",
+      "para": "solucao/mercado",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "processo/progresso",
       "para": "solucao/observabilidade",
       "tipo": "cita",
       "mencoes": 1
@@ -1474,9 +1504,9 @@
     }
   ],
   "resumo": {
-    "nos": 59,
-    "arestas_declaradas": 51,
-    "citacoes": 127,
+    "nos": 60,
+    "arestas_declaradas": 54,
+    "citacoes": 128,
     "isolados": [
       "pesquisa/arquitetura-interop",
       "protegido/privado",
