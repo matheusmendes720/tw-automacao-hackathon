@@ -1,0 +1,535 @@
+{
+  "gerado_por": "docs/solucao/modelo/calcular.mjs",
+  "fonte": "docs/solucao/modelo/premissas.csv",
+  "horizonteMeses": 60,
+  "cenarios": {
+    "conservador": {
+      "volumeSkidsMes": 4,
+      "valorHora": 30.4,
+      "investimento": {
+        "implantacao": 700,
+        "capexErgonomia": 2000,
+        "total": 2700
+      },
+      "vpl": 4645.45,
+      "tirMensal": 0.403549,
+      "tirAnual": 57.442937,
+      "paybackMeses": 3,
+      "paybackDescontado": 4.1,
+      "totalBeneficio": 123448.66,
+      "totalCustoOperacional": -15739.29,
+      "totalSustentacao": -12570.62,
+      "liquidoNoMes60": 105009.41,
+      "beneficioMes1": 566.05,
+      "skidsAcimaDoTecto": 0,
+      "fases": {
+        "curto": {
+          "de": 0,
+          "ate": 12,
+          "vpl": 3258.11,
+          "beneficio": 19457.98,
+          "custo": -2705.11,
+          "liquido": 14052.87,
+          "acumulado": 14052.86
+        },
+        "medio": {
+          "de": 13,
+          "ate": 36,
+          "vpl": 1359.63,
+          "beneficio": 49957.08,
+          "custo": -6272.98,
+          "liquido": 43684.2,
+          "acumulado": 57737.07
+        },
+        "longo": {
+          "de": 37,
+          "ate": 60,
+          "vpl": 27.71,
+          "beneficio": 54033.6,
+          "custo": -6761.2,
+          "liquido": 47272.38,
+          "acumulado": 105009.41
+        }
+      },
+      "semBlocoB": {
+        "vpl": 3672.5,
+        "paybackMeses": 3.2
+      }
+    },
+    "base": {
+      "volumeSkidsMes": 6,
+      "valorHora": 45,
+      "investimento": {
+        "implantacao": 900,
+        "capexErgonomia": 2750,
+        "total": 3650
+      },
+      "vpl": 14233.31,
+      "tirMensal": 0.641712,
+      "tirAnual": 382.321124,
+      "paybackMeses": 2,
+      "paybackDescontado": 2.5,
+      "totalBeneficio": 286692.33,
+      "totalCustoOperacional": -25136.33,
+      "totalSustentacao": -18607.7,
+      "liquidoNoMes60": 257906.14,
+      "beneficioMes1": 1256.85,
+      "skidsAcimaDoTecto": 0,
+      "fases": {
+        "curto": {
+          "de": 0,
+          "ate": 12,
+          "vpl": 10885.05,
+          "beneficio": 45188.49,
+          "custo": -4294.35,
+          "liquido": 37244.13,
+          "acumulado": 37244.13
+        },
+        "medio": {
+          "de": 13,
+          "ate": 36,
+          "vpl": 3281.4,
+          "beneficio": 116018.4,
+          "custo": -10029.3,
+          "liquido": 105989,
+          "acumulado": 143233.16
+        },
+        "longo": {
+          "de": 37,
+          "ate": 60,
+          "vpl": 66.86,
+          "beneficio": 125485.44,
+          "custo": -10812.68,
+          "liquido": 114672.98,
+          "acumulado": 257906.14
+        }
+      },
+      "semBlocoB": {
+        "vpl": 11208.88,
+        "paybackMeses": 2.3
+      }
+    },
+    "otimista": {
+      "volumeSkidsMes": 8,
+      "valorHora": 53.93,
+      "investimento": {
+        "implantacao": 1100,
+        "capexErgonomia": 3500,
+        "total": 4600
+      },
+      "vpl": 26604.44,
+      "tirMensal": 0.829144,
+      "tirAnual": 1401.731693,
+      "paybackMeses": 1.6,
+      "paybackDescontado": 1.9,
+      "totalBeneficio": 488285.09,
+      "totalCustoOperacional": -32453.32,
+      "totalSustentacao": -22300.36,
+      "liquidoNoMes60": 451231.76,
+      "beneficioMes1": 2008.35,
+      "skidsAcimaDoTecto": 0,
+      "fases": {
+        "curto": {
+          "de": 0,
+          "ate": 12,
+          "vpl": 20786.85,
+          "beneficio": 76963.49,
+          "custo": -5517,
+          "liquido": 66846.51,
+          "acumulado": 66846.49
+        },
+        "medio": {
+          "de": 13,
+          "ate": 36,
+          "vpl": 5701.44,
+          "beneficio": 197598.84,
+          "custo": -12962.74,
+          "liquido": 184635.96,
+          "acumulado": 251482.48
+        },
+        "longo": {
+          "de": 37,
+          "ate": 60,
+          "vpl": 116.15,
+          "beneficio": 213722.76,
+          "custo": -13973.58,
+          "liquido": 199749.3,
+          "acumulado": 451231.76
+        }
+      },
+      "semBlocoB": {
+        "vpl": 19700.36,
+        "paybackMeses": 1.9
+      }
+    }
+  },
+  "capacidade": {
+    "horasMes": 285.6,
+    "skidsMaxMesAtual": 8,
+    "skidsMaxMesAlvo": 12,
+    "ganhoSkidsMes": 4,
+    "ganhoPct": 50,
+    "horasPorSkidAtual": 34.5,
+    "horasPorSkidAlvo": 23.2
+  },
+  "reconciliacao": {
+    "poupancaHorasPorSkid": 13.3,
+    "poupancaHorasSkid": 11.3,
+    "poupancaHorasQuadro": 6,
+    "blocoAEmRegime": 3591,
+    "paybacksDoPacote": {
+      "min": {
+        "investimento": 2700,
+        "paybackMeses": 0.8
+      },
+      "base": {
+        "investimento": 3650,
+        "paybackMeses": 1
+      },
+      "max": {
+        "investimento": 4600,
+        "paybackMeses": 1.3
+      }
+    },
+    "businessCase": {
+      "vpl": 20322.42,
+      "paybackMeses": 0.9,
+      "nota": "adocao plena, sem custo marginal e sem sustentacao — o que o business case promete"
+    },
+    "estudo": {
+      "vpl": 14233.31,
+      "paybackMeses": 2,
+      "paybackDescontado": 2.5,
+      "nota": "com rampa de adopcao, custo marginal e sustentacao — o que se pode prometer"
+    },
+    "custoMensalSustentacao": 180
+  },
+  "curvaVolume": [
+    {
+      "volume": 0,
+      "vpl": -4990.12,
+      "paybackMeses": null,
+      "utilizacaoCapacidadePct": 0
+    },
+    {
+      "volume": 2,
+      "vpl": 1417.69,
+      "paybackMeses": 4.6,
+      "utilizacaoCapacidadePct": 16.7
+    },
+    {
+      "volume": 4,
+      "vpl": 7825.54,
+      "paybackMeses": 2.7,
+      "utilizacaoCapacidadePct": 33.3
+    },
+    {
+      "volume": 6,
+      "vpl": 14233.31,
+      "paybackMeses": 2,
+      "utilizacaoCapacidadePct": 50
+    },
+    {
+      "volume": 8,
+      "vpl": 20641.07,
+      "paybackMeses": 1.6,
+      "utilizacaoCapacidadePct": 66.7
+    },
+    {
+      "volume": 12,
+      "vpl": 33456.76,
+      "paybackMeses": 1.2,
+      "utilizacaoCapacidadePct": 100
+    }
+  ],
+  "cadeia": {
+    "elos": [
+      {
+        "id": "E1",
+        "nome": "Demanda — o segmento ancora",
+        "entra": "pedido de integracao com escopo",
+        "sai": "demanda confirmada e encaminhada",
+        "dinheiro": null,
+        "dinheiroNota": "o preco do skid nao esta confirmado (lacuna M2): o valor deste elo e a receita da operacao, que o modelo nao mede — mede o custo de servir",
+        "custo": null,
+        "alavanca": "nenhuma directa: a PAUTA nao cria demanda, reduz o custo de servir a demanda que ja existe",
+        "kpi": "pedidos confirmados por mes, medidos por 3 meses seguidos",
+        "portao": "a concentracao da demanda e o risco nº1: o caso base assume toda a demanda modelada no segmento ancora"
+      },
+      {
+        "id": "E2",
+        "nome": "Encaminhamento — da demanda a especificacao",
+        "entra": "demanda confirmada",
+        "sai": "escopo, specs e prazo de fabricacao",
+        "dinheiro": null,
+        "dinheiroNota": "as horas de triagem e especificacao nao estao cronometradas (lacuna M4): e o primeiro ponto onde a demanda se perde antes de chegar ao modelo",
+        "custo": null,
+        "alavanca": "nenhuma directa: a PAUTA comeca na execucao; o encaminhamento e o elo que responde pela qualidade do que entra",
+        "kpi": "% de pedidos com escopo completo na entrada da fabricacao",
+        "portao": "sem escopo completo, o tempo-padrao nao se aplica e a poupanca do Bloco A nao se realiza"
+      },
+      {
+        "id": "E3",
+        "nome": "Planejamento de specs e manufatura",
+        "entra": "specs e lista de materiais",
+        "sai": "skid montado e testado",
+        "dinheiro": 1822.5,
+        "dinheiroNota": "custo de mao de obra que atravessa este elo, por skid, ao valor-hora base",
+        "custo": 10935,
+        "alavanca": "a PAUTA retira 13,30 h por skid (32,8% do custo de mao de obra do elo): 598,50 R$ por skid",
+        "kpi": "horas-homem por skid, cronometradas e actualizadas a cada revisao",
+        "portao": "e este elo que abre o portao da robotizacao: o HH medido diz o que uma celula robotizada teria de substituir"
+      },
+      {
+        "id": "E4",
+        "nome": "Logistica — expedicao, transporte e instalacao",
+        "entra": "skid montado",
+        "sai": "skid instalado e aceite pelo cliente",
+        "dinheiro": 271.69,
+        "dinheiroNota": "custo de nao conformidade que chega a este elo, por skid, com 17,5% de retrabalho sobre as horas de montagem",
+        "custo": 1630.13,
+        "alavanca": "a fatia recuperavel (40,0% do retrabalho) e o que o checklist de expedicao recupera: 108,67 R$ por skid",
+        "kpi": "% de skids expedidos sem pendencia, e horas de retrabalho registadas na expedicao",
+        "portao": "expedicao sem pendencia e pre-requisito do upgrade do contrato de manutencao"
+      },
+      {
+        "id": "E5",
+        "nome": "Manutencao — pos-venda",
+        "entra": "instalacao aceite e garantia",
+        "sai": "renovacao do contrato de manutencao",
+        "dinheiro": null,
+        "dinheiroNota": "o custo da qualidade nao conformidade situa-se entre 15% e 20% das vendas (regra ASQ); sem o preco do skid, o modelo nao converte esta faixa em R$ por skid",
+        "custo": null,
+        "alavanca": "e aqui que o programa e pago: e a bolsa de upgrade do contrato de manutencao, em vez de corte de folha ou piloto gratuito",
+        "kpi": "chamadas de manutencao por skid instalado e horas gastas por chamada",
+        "portao": "o upgrade do contrato so se sustenta se as horas de manutencao por skid cairem de forma mensuravel"
+      },
+      {
+        "id": "E6",
+        "nome": "Retorno da medicao ao metodo",
+        "entra": "tempo-padrao medido, retrabalho registado, capacidade ocupada",
+        "sai": "revisao do roteiro (R1) e do plano",
+        "dinheiro": null,
+        "dinheiroNota": "o valor deste elo e a composicao: cada retrabalho evitado alimenta a revisao seguinte, e o custo do programa nunca para de ser medido",
+        "custo": 180,
+        "alavanca": "e o unico elo que cresce com o tempo em vez de se gastar: e o que distingue um metodo de uma folha de Excel",
+        "kpi": "horas de sustentacao gastas e numero de revisoes do roteiro por ano",
+        "portao": "sem este elo, o ganho de hoje desfaz-se em dois anos sem que ninguem perceba"
+      }
+    ],
+    "resumo": {
+      "custoMaoObraPorSkid": 1822.5,
+      "poupancaPorSkid": 598.5,
+      "poupancaPct": 32.8,
+      "copqPorSkid": 271.69,
+      "copqRecuperavelPorSkid": 108.68,
+      "custoMensalSustentacao": 180
+    }
+  },
+  "kpis": [
+    {
+      "id": "K1",
+      "kpi": "Horas-homem por skid",
+      "unidade": "h/skid",
+      "onde": "cronometragem do roteiro de montagem",
+      "linhaDeBase": 34.5,
+      "alvo": 23.2,
+      "selo": "estimativa",
+      "portaoQueAbre": "celula robotizada: diz o trabalho que a celula teria de substituir"
+    },
+    {
+      "id": "K2",
+      "kpi": "Volume de skids por mes",
+      "unidade": "skids/mes",
+      "onde": "contagem de ordens concluidas",
+      "linhaDeBase": 6,
+      "alvo": 8,
+      "selo": "premissa",
+      "portaoQueAbre": "ERP e robotizacao: o preco so se paga acima de um volume que a capacidade tem de sustains"
+    },
+    {
+      "id": "K3",
+      "kpi": "Utilizacao da capacidade",
+      "unidade": "%",
+      "onde": "medidor de capacidade do Painel de Oficina",
+      "linhaDeBase": 50,
+      "alvo": 100,
+      "selo": "medido",
+      "portaoQueAbre": "capacidade extra ou robotizacao: so faz sentido acima de 100% de ocupacao"
+    },
+    {
+      "id": "K4",
+      "kpi": "Retrabalho sobre as horas de montagem",
+      "unidade": "%",
+      "onde": "apontamentos de tempo por etapa",
+      "linhaDeBase": 17.5,
+      "alvo": 15,
+      "selo": "benchmark",
+      "portaoQueAbre": "upgrade do contrato de manutencao: o custo da qualidade tem de cair de forma visivel"
+    },
+    {
+      "id": "K5",
+      "kpi": "Custo de sustentacao do programa",
+      "unidade": "R$/mes",
+      "onde": "registo de horas do metodo",
+      "linhaDeBase": 180,
+      "alvo": null,
+      "selo": "estimativa",
+      "portaoQueAbre": "nenhum: este KPI e o guardiao do VPL — se crescer, o ganho encolhe"
+    },
+    {
+      "id": "K6",
+      "kpi": "Pessoas a marcar registo",
+      "unidade": "pessoas",
+      "onde": "Painel de Oficina",
+      "linhaDeBase": null,
+      "alvo": null,
+      "selo": "lacuna",
+      "portaoQueAbre": "ERP: a licenca por utilizador so se justifica quando o registo sai da officina"
+    }
+  ],
+  "sensibilidade": [
+    {
+      "premissa": "Volume (skids/mes)",
+      "vplMin": 7825.54,
+      "vplMax": 20641.07,
+      "amplitude": 12815.53,
+      "vplBase": 14233.31
+    },
+    {
+      "premissa": "Taxa de desconto (a.a.)",
+      "vplMin": 21024.73,
+      "vplMax": 8334.52,
+      "amplitude": 12690.21,
+      "vplBase": 14233.31
+    },
+    {
+      "premissa": "Valor-hora (R$/h)",
+      "vplMin": 8404.64,
+      "vplMax": 17798.36,
+      "amplitude": 9393.72,
+      "vplBase": 14233.31
+    },
+    {
+      "premissa": "Investimento inicial (R$)",
+      "vplMin": 15183.31,
+      "vplMax": 13283.31,
+      "amplitude": 1900,
+      "vplBase": 14233.31
+    },
+    {
+      "premissa": "Fatia de retrabalho recuperavel",
+      "vplMin": 13729.25,
+      "vplMax": 14989.46,
+      "amplitude": 1260.21,
+      "vplBase": 14233.31
+    },
+    {
+      "premissa": "Retrabalho (% do HH)",
+      "vplMin": 13801.28,
+      "vplMax": 14665.38,
+      "amplitude": 864.1,
+      "vplBase": 14233.31
+    }
+  ],
+  "monteCarlo": {
+    "iteracoes": 10000,
+    "semente": 20261201,
+    "vplP5": 8443.53,
+    "vplMediana": 13420.07,
+    "vplP95": 19125.47,
+    "probabilidadeVplPositivo": 1,
+    "probabilidadePaybackAte12Meses": 1,
+    "paybackMedianoMeses": 2.1
+  },
+  "portoes": {
+    "capacidadeHorasMes": 285.6,
+    "skidsMaxMesCapacidade": 12,
+    "skidsMaxMesComMetodo": 12,
+    "skidsMaxMesSemMetodo": 8,
+    "candidatos": [
+      {
+        "id": "cobot-solda",
+        "nome": "Celula robotizada de solda (cobot)",
+        "precoBrl": 280000,
+        "precoFonte": "faixa de mercado US$ 36k-73k (EVS/Lemaqui) x cambio Focus 5,60",
+        "alvoMeses": 24,
+        "volumeExigido": 23,
+        "kpiQueSustenta": "HH por skid medido + volume mensal observado por 3 meses seguidos",
+        "veredito": "exige volume acima da capacidade atual — so com mais mao de obra ou com pedido maior"
+      },
+      {
+        "id": "robo-6eixos",
+        "nome": "Robo de 6 eixos + sistema implantado",
+        "precoBrl": 840000,
+        "precoFonte": "US$ 40k-150k (EVS 2026) x cambio Focus 5,60",
+        "alvoMeses": 24,
+        "volumeExigido": 68,
+        "kpiQueSustenta": "mesmo KPI, com o preco 3x maior",
+        "veredito": "preco 3x maior exige volume 3x maior — fora de alcance no horizonte do estudo"
+      },
+      {
+        "id": "erp-mais-pessoas",
+        "nome": "ERP com mais gente, ou licenca por utilizador",
+        "precoBrl": 16500,
+        "precoFonte": "faixa de implantacao de ERP para PME (Confirp): R$ 3 mil-30 mil no primeiro ano",
+        "alvoMeses": 36,
+        "volumeExigido": null,
+        "kpiQueSustenta": "volume de pedidos e numero de pessoas a marcar, medidos no Painel de Oficina",
+        "veredito": "custo cresce com o numero de pessoas; a PAUTA nao cresce (offline, sem licenca) — o ERP so se justifica quando o registo sai da officina"
+      },
+      {
+        "id": "servidor-nuvem",
+        "nome": "Servidor em nuvem (infraestrutura de sistemas)",
+        "precoBrl": 1668,
+        "precoFonte": "plano gerenciado 1 vCPU / 2 GB a partir de R$ 139/mes (Digilink) x 12",
+        "alvoMeses": 36,
+        "volumeExigido": null,
+        "kpiQueSustenta": "necessidade real de acesso multi-utilizador e backup fora da maquina",
+        "veredito": "custo anual de infra ja e o preco de um ergonomico — irrelevante ao lado do problema de prazo"
+      },
+      {
+        "id": "erp-mensal",
+        "nome": "Assinatura mensal de ERP",
+        "precoBrl": 6960,
+        "precoFonte": "assinatura de ERP para PME (Confirp): R$ 60-1.100/mes",
+        "alvoMeses": 36,
+        "volumeExigido": null,
+        "kpiQueSustenta": "numero de transacoes por mes que hoje vive em planilha",
+        "veredito": "recorrente e sem lastro de medicao no estudo — fica como pergunta de dados, nao como numero"
+      }
+    ]
+  },
+  "premissasChave": [
+    {
+      "chave": "valor_hora_base",
+      "valor": 45,
+      "selo": "estimativa",
+      "fonte": "banda SINAPI-BA 2026 (30,40 a 53,93)"
+    },
+    {
+      "chave": "volume_base",
+      "valor": 6,
+      "selo": "premissa",
+      "fonte": "caso central do business case"
+    },
+    {
+      "chave": "hurdle_base",
+      "valor": 0.18,
+      "selo": "premissa",
+      "fonte": "Selic + spread de microempresa"
+    },
+    {
+      "chave": "horizonte_meses",
+      "valor": 60,
+      "selo": "decisao",
+      "fonte": "horizonte escolhido pelo dono"
+    },
+    {
+      "chave": "mc_seed",
+      "valor": 20261201,
+      "selo": "decisao",
+      "fonte": "PRNG determinista"
+    }
+  ]
+}

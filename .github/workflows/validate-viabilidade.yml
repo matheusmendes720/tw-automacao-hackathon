@@ -1,0 +1,61 @@
+name: validate-viabilidade
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/solucao/modelo/**'
+      - 'docs/solucao/viabilidade-economica.md'
+      - 'docs/solucao/lean-canvas-pauta.md'
+      - 'docs/solucao/blueprint-cadeia.md'
+      - '.github/workflows/validate-viabilidade.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/solucao/modelo/**'
+      - 'docs/solucao/viabilidade-economica.md'
+      - 'docs/solucao/lean-canvas-pauta.md'
+      - 'docs/solucao/blueprint-cadeia.md'
+      - '.github/workflows/validate-viabilidade.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  viabilidade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Ficheiros obrigatórios
+        run: |
+          set -euo pipefail
+          for f in docs/solucao/modelo/premissas.csv docs/solucao/modelo/calcular.mjs \
+                   docs/solucao/modelo/resultados.json docs/solucao/modelo/verificar-estudo.mjs \
+                   docs/solucao/modelo/testes/modelo.test.mjs \
+                   docs/solucao/viabilidade-economica.md docs/solucao/lean-canvas-pauta.md \
+                   docs/solucao/blueprint-cadeia.md; do
+            test -f "$f" || { echo "FALTA: $f"; exit 1; }
+          done
+          echo 'ficheiros: OK'
+
+      - name: O motor faz parse
+        run: |
+          set -euo pipefail
+          node --check docs/solucao/modelo/calcular.mjs
+          node --check docs/solucao/modelo/verificar-estudo.mjs
+          echo 'motor: OK'
+
+      - name: O modelo é reprodutível (os resultados estão em sintonia)
+        run: |
+          set -euo pipefail
+          node docs/solucao/modelo/calcular.mjs --check
+          echo 'resultados: em sintonia com as premissas'
+
+      - name: O modelo passa nos seus testes
+        run: node --test docs/solucao/modelo/testes/modelo.test.mjs
+
+      - name: O estudo não diverge do modelo
+        run: node docs/solucao/modelo/verificar-estudo.mjs
