@@ -12,3 +12,6 @@ prototypes/plano/product.md text eol=lf
 docs/knowledge-base/diagramas.html text eol=lf
 docs/prototipo/LEIA-ME.txt text eol=lf
 docs/datasets/*.csv text eol=lf
+# Grafo derivado do indice (scripts/validar-indice.mjs --emit): LF em qualquer
+# plataforma, como o data.js, para o portao poder comparar o conteudo.
+docs/grafo.json text eol=lf
