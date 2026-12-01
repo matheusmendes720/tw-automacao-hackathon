@@ -223,3 +223,70 @@ test('o pitch inteiro nao carrega nada externo', () => {
   const maus = verificar(join(raiz, 'docs', 'pitch'))
   assert.deepEqual(maus.map((m) => relative(raiz, m)), [], 'o pitch carrega recurso externo')
 })
+/* ---- a anatomia dentro da cena ---- */
+
+const MANIFESTO_CENA = 'docs/pitch/cena/anatomia-motobomba.js'
+const FIGURA_MOTOBOMBA = 'docs/pitch/anatomia/motobomba.html'
+
+/** O manifesto que a cena carrega, avaliado num contexto isolado. */
+function manifestoCena() {
+  const contexto = { globalThis: {} }
+  vm.runInNewContext(ler(MANIFESTO_CENA), contexto)
+  /* O vm cria um realm novo: os objectos de la nao sao os de ca, e a
+   * comparacao profunda do assert trata-os como diferentes. Volta-se ao
+   * realm principal antes de comparar. */
+  return JSON.parse(JSON.stringify(contexto.globalThis.ANATOMIA_MOTOBOMBA))
+}
+
+/** As pecas da figura auditada: o HTML gerado embute grupo e movimento. */
+function pecasDaFigura() {
+  const html = ler(FIGURA_MOTOBOMBA)
+  const out = []
+  for (const m of html.matchAll(/<g class="it" data-piece="([^"]+)" data-name="([^"]+)"[^>]*data-m1="([^"]+)"([^>]*)>/g)) {
+    const grupo = m[1]
+    const nome = m[2]
+    const resto = m[4]
+    const pega = (tag) => {
+      const r = resto.match(new RegExp('data-' + tag + '="([^"]+)"'))
+      return r ? r[1].split(',').map(Number) : [0, 0, 0]
+    }
+    out.push({ nome, grupo, m1: m[3].split(',').map(Number), m2: pega('m2'), m3: pega('m3') })
+  }
+  return out
+}
+
+/** Um vector do manifesto (em mm) em unidades da figura. */
+const emUnidades = (v) => v.map((x) => Math.round((x / 10) * 1000) / 1000)
+
+test('o manifesto da anatomia esta em sintonia com a figura auditada', () => {
+  const manifesto = manifestoCena()
+  const figura = pecasDaFigura()
+  assert.ok(figura.length > 30, 'a figura nao tem as pecas esperadas')
+  assert.equal(manifesto.pecas.length, figura.length,
+    'o manifesto tem de ter uma peca por peca da figura (' + manifesto.pecas.length + ' vs ' + figura.length + ')')
+  const porNome = new Map(figura.map((p) => [p.nome, p]))
+  for (const peca of manifesto.pecas) {
+    const naFigura = porNome.get(peca.nome)
+    assert.ok(naFigura, 'a figura nao tem a peca ' + peca.nome)
+    assert.equal(peca.grupo, naFigura.grupo, peca.nome + ': grupo diferente da figura')
+    for (const nivel of ['m1', 'm2', 'm3']) {
+      assert.deepEqual(emUnidades(peca[nivel]), naFigura[nivel],
+        peca.nome + ': ' + nivel + ' diferente da figura')
+    }
+  }
+})
+
+test('o manifesto esta versionado: o site publica so o que esta no git', () => {
+  const listados = execFileSync('git', ['ls-files', '--', MANIFESTO_CENA], { cwd: raiz, encoding: 'utf8' }).trim()
+  assert.equal(listados, MANIFESTO_CENA, MANIFESTO_CENA + ' nao esta versionado: a cena publicada abriria sem geometria')
+})
+
+test('a geometria auditada bate com as specs da Fig 1', () => {
+  const manifesto = manifestoCena()
+  const chapa = manifesto.pecas.find((p) => p.nome === 'base.plate')
+  assert.ok(chapa, 'falta a chapa da base')
+  assert.deepEqual(chapa.forma.metade.map((v) => v * 2), [2400, 1100, 100],
+    'a chapa da base tem de ser 2,4 x 1,1 m com 100 mm de espessura')
+  assert.equal(manifesto.unidade, 'mm', 'o manifesto tem de dizer em que unidade esta')
+  assert.equal(manifesto.niveis.length, 4, 'a anatomia tem de ter os quatro niveis')
+})
