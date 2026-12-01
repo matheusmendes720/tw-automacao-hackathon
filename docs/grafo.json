@@ -992,7 +992,25 @@
     },
     {
       "de": "processo/pacote",
+      "para": "artefato/analise-cliente",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "processo/pacote",
       "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "processo/pacote",
+      "para": "artefato/produto-pauta",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "processo/pacote",
+      "para": "spec/product-ux",
       "tipo": "cita",
       "mencoes": 3
     },
@@ -1188,7 +1206,7 @@
   "resumo": {
     "nos": 53,
     "arestas_declaradas": 21,
-    "citacoes": 116,
+    "citacoes": 119,
     "isolados": [
       "protegido/privado",
       "spec/design-system"
