@@ -13,14 +13,14 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..')
 const destino = resolve(process.argv[2] || join(raiz, 'build', 'publico'))
 
 /* ------------------------------------------------------------ 1. lista branca */
-const FICHEIROS = [
+export const FICHEIROS = [
   ['prototypes/plano/index.html', 'index.html'],
   ['prototypes/plano/app.css', 'app.css'],
   ['prototypes/plano/app.js', 'app.js'],
@@ -140,7 +140,7 @@ const CATCHALL = [
  * Se sobrar qualquer um destes padroes no conteudo publico, o build falha.
  * E o que garante que uma frase nova no repositorio privado nao vaza sem
  * alguem dar por isso. */
-const NEGADO = [
+export const NEGADO = [
   /TW Automa[cç][aã]o/i,
   /\bTW\b/,
   /GP SENAI/i,
@@ -163,7 +163,7 @@ const NEGADO = [
 ]
 
 /* ------------------------------------------------------------ execucao */
-function aplicarRegras(texto) {
+export function aplicarRegras(texto) {
   let s = texto
   for (const [re, rep] of REGRAS) {
     s = s.replace(re, rep)
@@ -185,26 +185,7 @@ function escrever(destinoRel, conteudo) {
   writeFileSync(alvo, conteudo, 'utf8')
 }
 
-mkdirSync(destino, { recursive: true })
-
-for (const [origem, alvo] of FICHEIROS) {
-  const bruto = readFileSync(join(raiz, origem), 'utf8')
-  escrever(alvo, aplicarRegras(bruto))
-}
-
-/* CSVs: os dados sao sinteticos (DEMO); so mudam os rotulos */
-for (const csv of CSVS) {
-  const bruto = readFileSync(join(raiz, 'docs', 'datasets', csv), 'utf8')
-  escrever(join('dados', csv), aplicarRegras(bruto))
-}
-
-/* ficheiros publicos escritos a mao (README e instrucoes de abertura) */
-for (const nome of ['README.md', 'LEIA-ME.txt']) {
-  const bruto = readFileSync(join(raiz, 'scripts', 'publico', nome), 'utf8')
-  escrever(nome, bruto)
-}
-
-/* ------------------------------------------------------------ verificacao */
+/* ------------------------------------------------------------ execucao */
 function percorrer(dir, acc) {
   for (const nome of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, nome.name)
@@ -214,28 +195,55 @@ function percorrer(dir, acc) {
   return acc
 }
 
-let falhou = false
-for (const ficheiro of percorrer(destino, [])) {
-  const texto = readFileSync(ficheiro, 'utf8')
-  for (const re of NEGADO) {
-    const m = texto.match(re)
-    if (m) {
+/* A construcao so corre quando este ficheiro e o programa, nunca quando e importado:
+ * o autoteste importa as regras e nao pode disparar nem um build nem um process.exit. */
+function principal() {
+  mkdirSync(destino, { recursive: true })
+
+  for (const [origem, alvo] of FICHEIROS) {
+    const bruto = readFileSync(join(raiz, origem), 'utf8')
+    escrever(alvo, aplicarRegras(bruto))
+  }
+
+  /* CSVs: os dados sao sinteticos (DEMO); so mudam os rotulos */
+  for (const csv of CSVS) {
+    const bruto = readFileSync(join(raiz, 'docs', 'datasets', csv), 'utf8')
+    escrever(join('dados', csv), aplicarRegras(bruto))
+  }
+
+  /* ficheiros publicos escritos a mao (README e instrucoes de abertura) */
+  for (const nome of ['README.md', 'LEIA-ME.txt']) {
+    const bruto = readFileSync(join(raiz, 'scripts', 'publico', nome), 'utf8')
+    escrever(nome, bruto)
+  }
+
+  let falhou = false
+  for (const ficheiro of percorrer(destino, [])) {
+    const texto = readFileSync(ficheiro, 'utf8')
+    for (const re of NEGADO) {
+      const m = texto.match(re)
+      if (m) {
+        falhou = true
+        const i = Math.max(0, m.index - 70)
+        console.error('NEGADO em ' + ficheiro.slice(destino.length + 1) + ': ' + re + ' -> ' + JSON.stringify(texto.slice(i, m.index + 70)))
+      }
+    }
+    const externo = texto.replace(/http:\/\/www\.w3\.org[^\s"']*/g, '').match(/https?:\/\//)
+    if (externo) {
       falhou = true
-      const i = Math.max(0, m.index - 70)
-      console.error('NEGADO em ' + ficheiro.slice(destino.length + 1) + ': ' + re + ' -> ' + JSON.stringify(texto.slice(i, m.index + 70)))
+      console.error('RECURSO EXTERNO em ' + ficheiro.slice(destino.length + 1))
     }
   }
-  const externo = texto.replace(/http:\/\/www\.w3\.org[^\s"']*/g, '').match(/https?:\/\//)
-  if (externo) {
-    falhou = true
-    console.error('RECURSO EXTERNO em ' + ficheiro.slice(destino.length + 1))
+
+  if (falhou) {
+    console.error('FALHA: o conteudo publico tem material que nao deve sair. Nada foi publicado.')
+    process.exit(1)
   }
+
+  console.log('publicado em ' + destino)
+  console.log('ficheiros: ' + FICHEIROS.length + ' + ' + CSVS.length + ' CSV')
 }
 
-if (falhou) {
-  console.error('FALHA: o conteudo publico tem material que nao deve sair. Nada foi publicado.')
-  process.exit(1)
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  principal()
 }
-
-console.log('publicado em ' + destino)
-console.log('ficheiros: ' + FICHEIROS.length + ' + ' + CSVS.length + ' CSV')
