@@ -463,7 +463,7 @@ etlify para publico (o
   mesmo plano. As bandas passam a ser as de 15% do contrato, o título muda quando o skid
   entra no plano (não antes), o *scrub* desce de 1 s para 0,5 s (com 1 s a câmara chegava
   atras um segundo ao scroll) e a rotação do incêndio passa a ser os 20° pedidos.
-- **A Reads**: o pull-back final é um recuo curto em torno da moto-bomba. O plano geral dos
+- **O desvio**: o pull-back final é um recuo curto em torno da moto-bomba. O plano geral dos
   seis skids que o contrato pede não é possível: a câmara olha no sentido do scroll, a fila
   fica atrás dela e a névoa (0,024) não deixa ver tudo de uma vez. Fica registado como
   desvio no §3.2 dos requisitos — fechá-lo é mexer na névoa e é uma decisão própria.
