@@ -368,6 +368,30 @@ etlify para publico (o
 - **O que fica pendente**: nenhum. A decisão está fechada; o que muda é o que passa a ser
   verificável — o produto no ar passa a dizer de que commit veio.
 
+## 2026-12-01 — A modelagem 3D em camadas: três figuras auditadas com o kit Anatomy
+
+- **A decisão**: o dono manda dar um passo atrás na modelagem 3D e refazer as figuras com o
+  skill Anatomy (MIT). É o que dá um drill-down de verdade — um artefacto real, desmontado em
+  camadas — em vez da cena scroll-driven de seis skids lado a lado.
+- **O que muda**: três figuras interativas, uma por artefacto real, cada uma com quatro camadas
+  (L0 montado · L1 conjuntos · L2 abertura · L3 peça de desgaste) em dois temas, geradas por
+  scripts versionados. As camadas **são** o catálogo de serviços da TW: cada nível é uma linha
+  de negócio, do que se entrega à peça que a Garantia e a Manutenção de Bombas facturam.
+- **A prova**: os dois portões do kit fecham verdes nas três figuras — `audit passed` (clearance,
+  ordem de profundidade, apoio, terminais, dobragens, formas que fingem: 0 problemas) e
+  `line ends: 0` (nenhuma ponta de linha a flutuar), nos dois temas. As 12 capturas de nível
+  ficam versionadas como evidência visual.
+- **A regra que a geometria impôs**: nada pode estar dentro de outra peça em espaço de tela
+  (o pintor não consegue ordenar o que se esconde). Daí duas decisões honestas: o rotor da
+  bomba **não é modelado** e a vedação mecânica é desenhada em secção, como três peças irmãs.
+- **A regra da câmara**: cada nível declara as peças que abre, e a câmara enquadra essas peças
+  nas posições em que ficam nesse nível. Pontos fixos erram sempre que uma peça se mexe.
+- **O custo**: os HTML ficam de fora do site público e do pacote de entrega — publicar material
+  novo é decisão do dono; a promoção é uma linha no manifesto.
+- **O que fica pendente**: a Fig 2 desenha uma secção vertical de 640 × 800 mm (um painel real de
+  1900 × 1620 mm mudaria a composição), e a 2.ª vaga — ETA de dosagem e booster Grundfos Hydro
+  MPC — já está especificada com medidas, mas ainda sem figura.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
@@ -382,3 +406,5 @@ etlify para publico (o
 | Chave Pay-as-you-go para o H3 (o Token Plan não paga H3) | dono | quando quiser 2K + som ambiente nativo |
 | Locução gravada pelo apresentador no lugar da voz sintética | dono | antes do demoday (03/12) |
 | LICENSE + política de publicação do repo | dono | antes de tornar público |
+| Figuras da 2.ª vaga (ETA de dosagem · booster Hydro MPC) | equipe | depois da pré-banca |
+| Promover as figuras Anatomy ao site público (hoje estão só no repo) | dono | uma linha no manifesto |

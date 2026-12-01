@@ -1,0 +1,255 @@
+/**
+ * build-fig1-motobomba.mjs — Figura 1 (Anatomy): conjunto motobomba acoplado da TW.
+ *
+ * Objeto: um conjunto motobomba acoplado sobre base metalica, montado como a TW
+ * monta (BOM observada em docs/pesquisa/casos-instalacao-skids-brasil.md, secao 5.1).
+ *
+ * Camadas de drill-down:
+ *   L0  montado       -> o produto que a TW entrega (Industrializacao de Sistemas)
+ *   L1  4 conjuntos   -> base, motor, acoplamento e bomba separados
+ *   L2  bomba aberta  -> carcaca e tampa sobem; mancal e vedacao recuam
+ *   L3  selo aberto   -> faces, anel de apoio e mola da vedacao mecanica
+ *
+ * Regra do audit que moldou o desenho: nenhuma peca dentro de outra em espaco
+ * de tela. Por isso o rotor NAO e modelado (esta dentro da carcaca fechada) e a
+ * vedacao e desenhada em seccionada, como num desenho tecnico.
+ *
+ * Escala: 1 unidade = 10 mm. Todo numero vem da BOM observada (fonte [3] do repo).
+ *
+ * Uso: node docs/pitch/anatomia/build-fig1-motobomba.mjs [--light] [--audit]
+ */
+
+import { writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { A, Dots, G, Ln, S, camerasFor, k, page, scene } from "./tw-kit.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const THEME = process.argv.includes("--light") ? "light" : "dark";
+const AUDIT = process.argv.includes("--audit");
+
+const W = 1020;
+const H = 760;
+const AXIS_Z = 54; // altura do eixo: 280 mm acima da chapa (carcaca IEC 280)
+const PLATE_Z1 = 26;
+
+const PLATE = { x: -170, y: -55, w: 240, d: 110, r: 4 };
+const P = k.fitProjection(
+  [...k.boxCorners(PLATE, 0, 96), [-40, 0, 104], [44, 0, 104]],
+  W,
+  H,
+  { pad: 30, azimuth: 38, elevation: 27 },
+);
+const at = (point) => k.iso(point, P);
+
+const X = [1, 0, 0];
+const Z = [0, 0, 1];
+const MOTOR = G.frameOf([-132, 0, AXIS_Z], X, [0, 1, 0], [0, 0, 1]);
+const PUMP = G.frameOf([-12, 0, AXIS_Z], X, [0, 1, 0], [0, 0, 1]);
+
+const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["base", "motor", "coupling", "pump"] });
+const put = sc.put;
+
+// Movimentos: L1 separa os conjuntos; L2 abre a bomba; L3 abre a vedacao.
+const SET = { base: [0, 0, 0], motor: [-40, 0, 0], coupling: [-16, 0, 0], pump: [14, 0, 0] };
+const L2_CASING = [0, 0, 42];
+const L2_COVER = [0, 0, 58];
+const L2_BACK = [-10, 0, 0];
+const L3 = { shell: [-6, 0, 0] };
+
+/* ------------------------------------------------------------------ a base */
+
+{
+  const platePart = S(k.slabOf(PLATE, 16, 10, P, 6, 0.8), { tone: "mid" }) + Ln(k.planOutline(k.insetPlan(PLATE, 6), PLATE_Z1, P), { tone: "lo" });
+  put("base", "base.plate", platePart, A.box([PLATE.x, PLATE.y, 16], [PLATE.x + PLATE.w, PLATE.y + PLATE.d, PLATE_Z1], { name: "stand.plate" }), { m1: SET.base, bias: 200 });
+
+  [ { x: -164, y: -38, w: 228, d: 8, r: 1 }, { x: -164, y: 30, w: 228, d: 8, r: 1 } ].forEach((beam, index) => {
+    const part = S(k.slabOf(beam, 6, 10, P, 4, 0.5), { tone: "lo" }) + Ln(k.planOutline(k.insetPlan(beam, 2), 16, P), { tone: "faint" });
+    put("base", `base.beam${index}`, part, A.box([beam.x, beam.y, 6], [beam.x + beam.w, beam.y + beam.d, 16], { name: `base.beam${index}` }), { m1: SET.base, bias: 180 });
+  });
+
+  [ { x: -160, y: -30, w: 14, d: 60, r: 1 }, { x: 46, y: -30, w: 14, d: 60, r: 1 } ].forEach((beam, index) => {
+    const part = S(k.slabOf(beam, 6, 10, P, 4, 0.5), { tone: "lo" }) + Ln(k.planOutline(k.insetPlan(beam, 2), 16, P), { tone: "faint" });
+    put("base", `base.cross${index}`, part, A.box([beam.x, beam.y, 6], [beam.x + beam.w, beam.y + beam.d, 16], { name: `base.cross${index}` }), { m1: SET.base, bias: 175 });
+  });
+
+  [ { x: -160, y: -38 }, { x: -160, y: 30 }, { x: 46, y: -38 }, { x: 46, y: 30 } ].forEach((corner, index) => {
+    const plan = { x: corner.x, y: corner.y, w: 14, d: 8, r: 1 };
+    const part = S(k.slabOf(plan, 0, 6, P, 3, 0.4), { tone: "lo" }) + Dots([at([corner.x + 7, corner.y + 4, 6])], { size: 0.5, tone: "lo" });
+    put("base", `base.foot${index}`, part, A.box([corner.x, corner.y, 0], [corner.x + 14, corner.y + 8, 6], { name: `stand.foot${index}` }), { m1: SET.base, bias: 160 });
+  });
+
+  const holePlan = k.insetPlan(PLATE, 10);
+  const holes = Ln(k.corners(holePlan, 0).map(([x, y]) => k.ring(x, y, 2, PLATE_Z1, P, 14)).join(""), { tone: "lo" }) + Dots(k.corners(holePlan, 0).map(([x, y]) => at([x, y, PLATE_Z1])), { size: 0.45, tone: "lo" });
+  put("base", "base.anchors", holes, A.box([holePlan.x, holePlan.y, PLATE_Z1], [holePlan.x + holePlan.w, holePlan.y + holePlan.d, PLATE_Z1 + 0.1], { name: "base.anchors" }), { m1: SET.base, bias: 205 });
+
+  const tag = { x: -152, y: -46, w: 52, d: 12, r: 1.5 };
+  const tagPart = S(k.slabOf(tag, PLATE_Z1, 1.2, P, 3, 0.3), { tone: "hi" }) + k.faceTextSvg(k.topMatrix([tag.x + 4, tag.y + 6], PLATE_Z1 + 1.3, P, "x"), "150 cv - 360 m3/h", { size: 3.2, tone: "lo" });
+  put("base", "base.tag", tagPart, A.box([tag.x, tag.y, PLATE_Z1], [tag.x + tag.w, tag.y + tag.d, PLATE_Z1 + 1.2], { name: "base.tag" }), { m1: SET.base, bias: 206 });
+}
+
+/* ------------------------------------------------------------------ o motor */
+
+{
+  const bodyProfile = [ [12, 19.6], [16, 20], [70, 20], [74, 19] ];
+  // As nervuras ficam sobre a superficie do corpo (r = 20) e fecham em duas
+  // juntas de banda, para que cada extremo caia sobre um traço (linha sem pontas soltas).
+  const bodyPart = S(G.solidOf(bodyProfile, MOTOR, P, { smooth: true }), { tone: "mid" }) + Ln(G.ribsOf(MOTOR, 18, 52, 20, 10, P, { seams: true }), { tone: "lo" });
+  put("motor", "motor.body", bodyPart, A.solid(MOTOR, bodyProfile, { name: "motor.body" }), { m1: SET.motor, bias: 40 });
+
+  const fanProfile = [ [0, 5], [1, 9], [3, 16], [6, 18], [12, 18] ];
+  const fanPart = S(G.solidOf(fanProfile, MOTOR, P, { smooth: true }), { tone: "mid" }) + Ln(G.spokesOf(MOTOR, 10, 4, 15, 10, P, { phase: 0.2 }), { tone: "faint" });
+  put("motor", "motor.fan", fanPart, A.solid(MOTOR, fanProfile, { name: "motor.fan" }), { m1: SET.motor, bias: 30 });
+
+  const shieldProfile = [ [74, 19], [82, 19], [86, 17] ];
+  put("motor", "motor.shield", S(G.solidOf(shieldProfile, MOTOR, P, { smooth: true }), { tone: "mid" }), A.solid(MOTOR, shieldProfile, { name: "motor.shield" }), { m1: SET.motor, bias: 45 });
+
+  const glandProfile = [ [86, 8], [94, 8] ];
+  const glandPart = S(G.solidOf(glandProfile, MOTOR, P, { smooth: true }), { tone: "mid" }) + Ln(G.arcOf(MOTOR, 90, 8, P, { slope: 0 }), { tone: "lo" });
+  put("motor", "motor.gland", glandPart, A.solid(MOTOR, glandProfile, { name: "motor.gland" }), { m1: SET.motor, bias: 50 });
+
+  const boxPlan = { x: -80, y: -13, w: 22, d: 26, r: 2 };
+  const lidPlan = k.insetPlan(boxPlan, 1.5);
+  const boxPart = S(k.slabOf(boxPlan, AXIS_Z + 20, 12, P, 6, 0.7), { tone: "hi" }) + S(k.slabOf(lidPlan, AXIS_Z + 32, 2, P, 6, 0.5), { tone: "hi" }) + Dots(k.corners(lidPlan, 2).map(([x, y]) => at([x, y, AXIS_Z + 34])), { size: 0.5, tone: "lo" });
+  put("motor", "motor.box", boxPart, A.box([boxPlan.x, boxPlan.y, AXIS_Z + 20], [boxPlan.x + boxPlan.w, boxPlan.y + boxPlan.d, AXIS_Z + 34], { name: "motor.box" }), { m1: SET.motor, bias: 55 });
+
+  const eyePart = S(k.cylinder(-69, 0, 3, AXIS_Z + 34, 4, P, 20), { tone: "hi" }) + Ln(k.sideArc(-69, 0, 3, AXIS_Z + 38, P, 20), { tone: "mid" });
+  put("motor", "motor.eye", eyePart, A.disc(G.frameOf([-69, 0, AXIS_Z + 34], Z, [1, 0, 0], [0, 1, 0]), 0, 4, 5.5, { name: "motor.eye" }), { m1: SET.motor, bias: 58 });
+
+  const ptPlan = { x: -128, y: -6, w: 8, d: 12, r: 1.5 };
+  put("motor", "motor.pt100", S(k.slabOf(ptPlan, AXIS_Z + 18, 4, P, 3, 0.4), { tone: "hi" }), A.box([ptPlan.x, ptPlan.y, AXIS_Z + 18], [ptPlan.x + ptPlan.w, ptPlan.y + ptPlan.d, AXIS_Z + 22], { name: "motor.pt100" }), { m1: SET.motor, bias: 34 });
+
+  const platePlan = { x: -78, y: 13, w: 16, d: 1, r: 0.4 };
+  put("motor", "motor.nameplate", S(k.slabOf(platePlan, AXIS_Z + 22, 8, P, 2, 0.3), { tone: "hi" }), A.box([platePlan.x, platePlan.y, AXIS_Z + 22], [platePlan.x + platePlan.w, platePlan.y + platePlan.d, AXIS_Z + 30], { name: "motor.nameplate" }), { m1: SET.motor, bias: 59 });
+
+  [ { x: -112, y: -24, w: 12, d: 48, r: 2 }, { x: -70, y: -24, w: 12, d: 48, r: 2 } ].forEach((foot, index) => {
+    put("motor", `motor.foot${index}`, S(k.slabOf(foot, PLATE_Z1, 8, P, 5, 0.6), { tone: "lo" }), A.box([foot.x, foot.y, PLATE_Z1], [foot.x + foot.w, foot.y + foot.d, PLATE_Z1 + 8], { name: `motor.foot${index}` }), { m1: SET.motor, bias: 20 });
+  });
+
+}
+
+/* ------------------------------------------------------------ o acoplamento */
+
+{
+  const hub1 = [ [96, 8], [104, 8] ];
+  put("coupling", "coupling.hub-motor", S(G.solidOf(hub1, MOTOR, P, { smooth: true }), { tone: "hi" }), A.solid(MOTOR, hub1, { name: "coupling.hub-motor" }), { m1: SET.coupling, bias: 60 });
+
+  const tyre = [ [104, 9], [112, 9] ];
+  // A banda do pneu e um anel sobre a propria superficie (r = 9), no meio do cubo.
+  const part = S(G.solidOf(tyre, MOTOR, P, { smooth: true }), { tone: "mid" }) + Ln(G.arcOf(MOTOR, 108, 9, P, { slope: 0 }), { tone: "lo" });
+  put("coupling", "coupling.tyre", part, A.solid(MOTOR, tyre, { name: "coupling.tyre" }), { m1: SET.coupling, bias: 64 });
+
+  const hub2 = [ [112, 8], [120, 8] ];
+  put("coupling", "coupling.hub-pump", S(G.solidOf(hub2, MOTOR, P, { smooth: true }), { tone: "hi" }), A.solid(MOTOR, hub2, { name: "coupling.hub-pump" }), { m1: SET.coupling, bias: 68 });
+}
+
+/* ------------------------------------------------------------------ a bomba */
+
+{
+  const ped = { x: 6, y: -17, w: 32, d: 34, r: 2 };
+  const pedPart = S(k.slabOf(ped, PLATE_Z1, 12, P, 5, 0.6), { tone: "lo" }) + Ln(k.planOutline(k.insetPlan(ped, 3), PLATE_Z1 + 12, P), { tone: "faint" });
+  put("pump", "pump.pedestal", pedPart, A.box([ped.x, ped.y, PLATE_Z1], [ped.x + ped.w, ped.y + ped.d, PLATE_Z1 + 12], { name: "pump.pedestal" }), { m1: SET.pump, bias: 10 });
+
+  const riser = { x: 6, y: -13, w: 12, d: 26, r: 2 };
+  put("pump", "pump.riser", S(k.slabOf(riser, PLATE_Z1 + 12, 6, P, 4, 0.5), { tone: "lo" }), A.box([riser.x, riser.y, PLATE_Z1 + 12], [riser.x + riser.w, riser.y + riser.d, PLATE_Z1 + 18], { name: "pump.riser" }), { m1: SET.pump, m2: L2_BACK, bias: 12 });
+
+  put("pump", "pump.shaft", S(G.solidOf([ [0, 1.6], [9, 1.6] ], PUMP, P, { smooth: true }), { tone: "hi", crease: "none" }), A.slide(PUMP, 0, 9, 1.6, { name: "pump.shaft" }), { m1: SET.pump, m2: L2_CASING, bias: 19 });
+
+  // Vedacao mecanica em seccionada (como num desenho tecnico): o cartucho sai
+  // do mancal em L3 em tres pecas irmas — a face rotativa, o anel de apoio e a
+  // mola. Nenhuma esta dentro de outra: e o que o audit do kit exige.
+  const sealY = -5;
+  const faceFrame = G.frameOf([-4, sealY, AXIS_Z], X, [0, 1, 0], [0, 0, 1]);
+  const faceProfile = [ [0, 3.4], [1.2, 3.4], [1.2, 1.6], [0, 1.6] ];
+  const facePart = S(G.solidOf(faceProfile, faceFrame, P, { smooth: true }), { tone: "hi" });
+  put("pump", "pump.seal-face", facePart, A.solid(faceFrame, faceProfile, { name: "pump.seal-face" }), { m1: SET.pump, m2: L2_BACK, m3: L3.shell, bias: 17 });
+
+  const ringFrame = G.frameOf([-6.4, sealY, AXIS_Z], X, [0, 1, 0], [0, 0, 1]);
+  const ringPart = S(G.solidOf([ [0, 3.4], [1.2, 3.4], [1.2, 2.2], [0, 2.2] ], ringFrame, P, { smooth: true }), { tone: "mid" });
+  put("pump", "pump.seal-ring", ringPart, A.solid(ringFrame, [ [0, 3.4], [1.2, 3.4], [1.2, 2.2], [0, 2.2] ], { name: "pump.seal-ring" }), { m1: SET.pump, m2: L2_BACK, m3: L3.shell, bias: 16 });
+
+  // A mola e uma helice: o que se desenha e o que se regista sao o mesmo
+  // volume, para o audit nao accuse a forma de estar a fingir.
+  const springFrame = G.frameOf([-8.4, sealY, AXIS_Z], X, [0, 1, 0], [0, 0, 1]);
+  const spring = k.coil(-8.4, -6.4, [sealY, AXIS_Z], 1.8, 4, "x", P);
+  const springPart = Ln(spring.back, { tone: "faint" }) + Ln(spring.front, { tone: "lo" });
+  put("pump", "pump.seal-spring", springPart, A.solid(springFrame, [ [0, 1.8], [2, 1.8] ], { name: "pump.seal-spring" }), { m1: SET.pump, m2: L2_BACK, m3: L3.shell, bias: 15 });
+
+  const housing = [ [18, 10], [30, 10] ];
+  put("pump", "pump.housing", S(G.solidOf(housing, PUMP, P, { smooth: true }), { tone: "hi" }), A.solid(PUMP, housing, { name: "pump.housing" }), { m1: SET.pump, m2: L2_BACK, bias: 23 });
+
+  const casing = [ [30, 10], [32, 16], [42, 16], [48, 13], [50, 12] ];
+  put("pump", "pump.casing", S(G.solidOf(casing, PUMP, P, { smooth: true }), { tone: "hi" }), A.solid(PUMP, casing, { name: "pump.casing" }), { m1: SET.pump, m2: L2_CASING, bias: 24 });
+
+  const cover = [ [50, 12], [56, 12] ];
+  const bolts = [];
+  for (let index = 0; index < 8; index += 1) {
+    const angle = (index / 8) * Math.PI * 2 + 0.2;
+    bolts.push(at([44, Math.cos(angle) * 10.4, AXIS_Z + Math.sin(angle) * 10.4]));
+  }
+  const coverPart = S(G.solidOf(cover, PUMP, P, { smooth: true }), { tone: "hi" }) + Dots(bolts, { size: 0.5, tone: "lo" });
+  put("pump", "pump.cover", coverPart, A.solid(PUMP, cover, { name: "pump.cover" }), { m1: SET.pump, m2: L2_COVER, bias: 28 });
+
+  const nozzleFrame = G.frameOf([28, 0, AXIS_Z + 16], Z, [1, 0, 0], [0, 1, 0]);
+  put("pump", "pump.nozzle", S(G.solidOf([ [0, 8], [18, 8] ], nozzleFrame, P, { smooth: true }), { tone: "hi" }), A.solid(nozzleFrame, [ [0, 8], [18, 8] ], { name: "pump.nozzle" }), { m1: SET.pump, m2: L2_CASING, bias: 30 });
+  put("pump", "pump.nozzle-flange", S(G.solidOf([ [18, 11], [24, 11] ], nozzleFrame, P, { smooth: true }), { tone: "hi" }), A.solid(nozzleFrame, [ [18, 11], [24, 11] ], { name: "pump.nozzle-flange" }), { m1: SET.pump, m2: L2_CASING, bias: 32 });
+
+  const gaugeFrame = G.frameOf([28, 0, AXIS_Z + 40], Z, [1, 0, 0], [0, 1, 0]);
+  put("pump", "pump.gauge-stem", S(G.solidOf([ [0, 1.6], [8, 1.6] ], gaugeFrame, P, { smooth: true }), { tone: "hi" }), A.solid(gaugeFrame, [ [0, 1.6], [8, 1.6] ], { name: "pump.gauge-stem" }), { m1: SET.pump, m2: L2_CASING, bias: 36 });
+  const gaugePart = S(G.solidOf([ [8, 5], [12, 5] ], gaugeFrame, P, { smooth: true }), { tone: "hi" }) + Ln(k.sideArc(28, 0, 5, AXIS_Z + 48, P, 20), { tone: "lo" });
+  put("pump", "pump.gauge", gaugePart, A.solid(gaugeFrame, [ [8, 5], [12, 5] ], { name: "pump.gauge" }), { m1: SET.pump, m2: L2_CASING, bias: 38 });
+}
+
+/* -------------------------------------------------------------- a cena toda */
+
+sc.resolveMoves();
+const svg = k.figureSvg({
+  width: W,
+  height: H,
+  label:
+    "Conjunto motobomba acoplado sobre base metalica, em isometrico: motor eletrico de 125 cv a esquerda, acoplamento flexivel de pneu ao centro, bomba centrifuga a direita, com pedestal, recalque instrumentado e flange de succao DN250.",
+  body: [`<g class="it-all">${sc.groups().join("")}</g>`],
+});
+
+const PIECES = {
+  base: { name: "Base metalica" },
+  motor: { name: "Motor eletrico 125 cv" },
+  coupling: { name: "Acoplamento flexivel" },
+  pump: { name: "Bomba centrifuga" },
+};
+
+const LEVELS = [
+  { say: "Montado · o conjunto como a TW entrega", pieces: [] },
+  { say: "4 conjuntos separados: base, motor, acoplamento, bomba", pieces: ["base", "motor", "coupling", "pump"] },
+  { say: "Bomba aberta: carcaca e tampa sobem, mancal e vedacao recuam", pieces: ["pump"] },
+  { say: "Vedacao fora do mancal · a peca que a Garantia cobre", pieces: ["pump"] },
+];
+
+// A camera segue as pecas: cada nivel enquadra o que esse nivel abre.
+const CAM = camerasFor(sc.items, W, H, at, [
+  { focus: null },
+  { focus: ["base", "motor", "coupling", "pump"] },
+  { focus: ["pump"] },
+  { focus: ["pump.seal-face", "pump.seal-ring", "pump.seal-spring"], zoom: 1.8 },
+]);
+
+const CAPTION =
+  "Conjunto motobomba acoplado da TW Automacao sobre base metalica: motor eletrico de 125 cv, 3600 rpm, IP-55, carcaca IEC 280 S/M; acoplamento flexivel de pneu AX50 sobre eixo de 32 mm; bomba centrifuga de 360 m3/h e 70 mca, com flange de succao DN250 PN40 e vedacao mecanica de faces de carbeto de tungstenio.";
+
+const html = page({
+  title: "Conjunto motobomba acoplado · TW Automacao",
+  theme: THEME,
+  svg,
+  pieces: PIECES,
+  levels: LEVELS,
+  cameras: CAM,
+  caption: CAPTION,
+  root: "tw",
+  width: 1060,
+  P,
+});
+
+const NAME = THEME === "light" ? "motobomba-light.html" : "motobomba.html";
+writeFileSync(join(HERE, NAME), html);
+console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
+if (AUDIT) sc.audit();

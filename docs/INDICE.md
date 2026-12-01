@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 65 nós, 65 arestas declaradas, as derivadas contadas pelo portão; 8 pendências de
+**Números de hoje:** 72 nós, 73 arestas declaradas, as derivadas contadas pelo portão; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -33,6 +33,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | decidir que arquitectura e que stack compensa | `solucao/design` | `solucao/viabilidade-sistema` · `solucao/requisitos-pcp` |
 | ver o modelo em quatro leituras | `artefato/vistas-modelo` | `solucao/mercado` · `solucao/design` |
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
+| abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | ver o insert de 58 s, plano a plano | `artefato/storyboard-broll` | `artefato/roteiro-cinematico` |
 | gerar as imagens e as cenas de vídeo | `pitch/cenarios` · `pitch/frames-nano` | `pitch/dreamina-video` |
@@ -94,6 +95,13 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/landing-3d` | pitch | `docs/pitch/landing-3d.html` | Landing page scroll-driven com cenário 3D do skid para introdução do pitch |
 | `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das seis linhas de serviço: skid, incêndio, dosagem, booster, painel e moto-bomba |
 | `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos |
+| `pitch/anatomia-3d` | pitch | `docs/pitch/anatomia-3d.md` | Modelagem 3D em camadas com o kit Anatomy: o método, as três figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga |
+| `artefato/figura-motobomba` | artefato | `docs/pitch/anatomia/motobomba.html` | Figura isométrica interativa do conjunto motobomba acoplado, em quatro camadas (tema escuro) |
+| `artefato/figura-motobomba-claro` | artefato | `docs/pitch/anatomia/motobomba-light.html` | A mesma figura do conjunto motobomba acoplado, no tema claro |
+| `artefato/figura-painel` | artefato | `docs/pitch/anatomia/painel.html` | Figura isométrica interativa da secção do painel de comando, em quatro camadas (tema escuro) |
+| `artefato/figura-painel-claro` | artefato | `docs/pitch/anatomia/painel-light.html` | A mesma secção do painel de comando, no tema claro |
+| `artefato/figura-incendio` | artefato | `docs/pitch/anatomia/incendio.html` | Figura isométrica interativa do conjunto de incêndio (NFPA 20 / NBR 16704), em quatro camadas (tema escuro) |
+| `artefato/figura-incendio-claro` | artefato | `docs/pitch/anatomia/incendio-light.html` | O mesmo conjunto de incêndio, no tema claro |
 | `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
 | `pitch/video-story` | pitch | `docs/pitch/video-story.md` | O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento |
 | `pitch/cenarios` | pitch | `docs/pitch/scenarios.md` | Catálogo de cenários do pitch: fábricas, rotinas de cliente, produtos e serviços, e o momento visual de cada um |
@@ -140,6 +148,14 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/composicao-servicos-3d` | implementa | `pitch/requisitos-simulacao-3d` | a cena 3D executa os cenários e comportamentos definidos nos requisitos |
 | `pitch/requisitos-simulacao-3d` | deriva-de | `pesquisa/casos-skids` | as specs dimensionais e os cenários vêm dos casos de instalação de skid no Brasil |
 | `pitch/requisitos-simulacao-3d` | deriva-de | `pitch/landing-3d` | a direção de arte, a paleta e o padrão scroll-driven são herdados da landing |
+| `pitch/anatomia-3d` | implementa | `pitch/requisitos-simulacao-3d` | as figuras executam os requisitos: medidas reais de catálogo e de edital, camadas e a linha de serviço que cada camada serve |
+| `pitch/anatomia-3d` | deriva-de | `pitch/composicao-servicos-3d` | a cena anterior dava breadth (seis skids lado a lado); a figura isométrica troca por profundidade sobre a mesma lista de linhas de serviço |
+| `artefato/figura-motobomba` | implementa | `pitch/anatomia-3d` | a Fig 1 materializa o método sobre a motobomba acoplada: quatro camadas, da entrega à peça de desgaste |
+| `artefato/figura-painel` | implementa | `pitch/anatomia-3d` | a Fig 2 materializa o método sobre a secção do painel de comando |
+| `artefato/figura-incendio` | implementa | `pitch/anatomia-3d` | a Fig 3 materializa o método sobre o conjunto de incêndio |
+| `artefato/figura-motobomba-claro` | espelha | `artefato/figura-motobomba` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
+| `artefato/figura-painel-claro` | espelha | `artefato/figura-painel` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
+| `artefato/figura-incendio-claro` | espelha | `artefato/figura-incendio` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
 | `processo/publicacao` | documenta | `artefato/direcao-visual` | o registo da fronteira de publicação diz como o mood board volta à árvore em versão curada |
 | `processo/publicacao` | documenta | `artefato/wireframe-panorama` | o registo da fronteira de publicação diz como o wireframe volta à árvore em versão curada |
 | `pitch/cenarios` | deriva-de | `pitch/b-roll-5min` | os cenários saem do roteiro do insert, das suas âncoras e dos seus guardrails |
