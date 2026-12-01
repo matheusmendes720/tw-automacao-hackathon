@@ -324,6 +324,15 @@
 - **O que fica pendente**: o utilizador não escolheu ainda se estas vistas entram no site, e o
   estudo continua a precisar do preço por skid (M2) e das quatro esperas com baseline.
 
+## 2026-12-01 — As vistas ficam internas (PR #90)
+- **A decisão**: o dono decide que as quatro vistas **não** entram no site público nem no pacote
+  de entrega, por agora. O artefacto continua classificado como exclusão no
+  `scripts/manifesto-meta.json`, mas a razão deixa de dizer "sem decisão do dono" e passa a
+  dizer "decisão do dono": publicar passa a ser uma mudança explícita, não um esquecimento.
+- **O que não muda**: o ficheiro, o gerador e o portão. As vistas continuam vivas e
+  regeneráveis (`node scripts/gerar-vistas.mjs --check`), prontas para quando a fronteira de
+  publicação mudar. O ficheiro é `docs/solucao/vistas-modelo.html`.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
