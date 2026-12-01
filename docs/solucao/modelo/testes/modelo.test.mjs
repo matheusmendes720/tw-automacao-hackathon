@@ -37,6 +37,7 @@ import {
   mercadoCompleto,
   projecaoMercado,
   roadmapMercado,
+  arquitetura,
 } from '../calcular.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
@@ -313,4 +314,33 @@ test('optimo bayesiano: o preco decide, o escopo ainda nao', () => {
   assert.ok(b.destaque.amplitudePreco > b.destaque.amplitudeEscopo, 'o eixo do preco tem de separar mais')
   assert.ok(b.destaque.amplitudeTop3Escopo < b.destaque.amplitudePreco, 'os tres melhores escopos nao podem decidir')
   assert.ok(b.destaque.separacaoTop5Pct < 0.05, 'o top-5 esta dentro do ruido')
+})
+
+test('arquitectura: tres cenarios, do offline ao multi-unidade', () => {
+  const a = arquitetura(p)
+  assert.equal(a.cenarios.length, 3)
+  assert.deepEqual(a.cenarios.map((c) => c.id), ['A1', 'A2', 'A3'])
+  for (const c of a.cenarios) {
+    assert.ok(c.vpl > 0, c.id + ': sem retorno')
+    assert.ok(c.stack.length >= 3, c.id + ': stack curta')
+    assert.ok(c.decisao.length > 10, c.id + ': sem decisao')
+    assert.ok(c.compra.length > 10, c.id + ': sem o que compra')
+  }
+})
+
+test('arquitectura: A2 e' + ' o passo com retorno; A3 nao se paga em caixa', () => {
+  const inc = arquitetura(p).incremental
+  assert.ok(inc[0].vplIncremental > 0, 'A1->A2 tem de ser positivo')
+  assert.ok(inc[0].roiIncremental > 1, 'A1->A2 tem de render mais do que o investido')
+  assert.ok(inc[1].vplIncremental < 0, 'A2->A3 e' + ' negativo em caixa')
+  assert.equal(inc[1].roiIncremental, null, 'o retorno de um passo negativo nao e' + ' um numero')
+  assert.ok(inc[1].capacidadeIncremental > 0, 'A3 liberta capacidade, mesmo sem caixa')
+})
+
+test('arquitectura: A1 reconcilia com o E0 do estudo de sistema', () => {
+  const a = arquitetura(p)
+  const e0 = fluxoEscopo(p, 'realista', 'E0')
+  const a1 = a.cenarios[0]
+  const df = Math.pow(1 + taxaMensal(p.hurdle_base.valor), -1)
+  assert.ok(Math.abs((e0.vpl - a1.vpl) - a1.extraCusto * df) < 2, 'a reconciliacao da A1 falhou')
 })

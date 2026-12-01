@@ -179,3 +179,9 @@ bay_ritmo_rapido;1.15;fator;premissa;adopcao mais rapida que a rampa do modelo
 bay_simulacoes;80;simulacoes;decisao;resolucao do Monte Carlo por candidato;semente fixa
 bay_iteracoes;20;iteracoes;decisao;passos da aquisicao UCB1 depois da varredura
 
+# --- arquitectura do produto: as horas que a propria arquitectura consome ---
+arq_extra_horas_a1;40;h-homem;estimativa;produtizar o metodo: fichas, checklists e o registo offline por ordem;40 h por cima dos escopos
+arq_extra_horas_a2;120;h-homem;estimativa;produto de dados: fila por capacidade, calendario, promessa com causa;120 h por cima dos escopos
+arq_extra_horas_a3;240;h-homem;estimativa;interoperabilidade, pontes para ERP e documentacao periodica;240 h por cima dos escopos
+arq_inf_a3;998;R$/mes;estimativa;3 ou mais unidades: 2 x 4 vCPU / 8 GB (Digilink);servidor da arquitectura maxima
+

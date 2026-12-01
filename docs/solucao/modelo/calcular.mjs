@@ -971,6 +971,7 @@ export function beneficioEscopo(p, e, c, r) {
  */
 export function fluxoEscopo(p, cenario, ateId, opcoes) {
   const precoSkid = (opcoes && opcoes.precoSkid) || 0
+  const capexExtra = (opcoes && opcoes.capexExtra) || null
   const c = parametrosCenario(p, cenario)
   const ordem = ['E0', 'E1', 'E2', 'E3', 'E4']
   const esc = escopos(p).filter((e) => ordem.indexOf(e.id) <= ordem.indexOf(ateId))
@@ -991,6 +992,7 @@ export function fluxoEscopo(p, cenario, ateId, opcoes) {
     let capex = 0
     let beneficio = 0
     let custo = mes <= v(p, 'fase0_meses') ? fase0 : 0
+    if (capexExtra && mes === capexExtra.mes) capex += capexExtra.valor
     for (const e of esc) {
       if (mes === e.capexMes) {
         capex += e.capexFixo ? investimento(p, c.inv).total : e.horasBuild * c.valorHora
@@ -1353,6 +1355,106 @@ export function valorClienteAno(p) {
   return out
 }
 
+
+/* ------------------------------------ a arquitectura: orcamento e retorno por cenario */
+
+/**
+ * As tres arquitecturas possiveis do produto, do minimo ao maximo, com o que
+ * cada uma custa e o que cada uma compra.
+ *
+ * A1 — a oficina offline: metodo escrito e registo na bancada, sem servidor.
+ * A2 — o produto de dados: o painel de oficina com fila, capacidade e promessa.
+ * A3 — multiplas unidades: qualidade, fluxo fisico, servidor e interoperabilidade.
+ *
+ * O que se compara nao e' a tecnologia (essa e' meio) e' o que cada arquitectura
+ * compra em decisao e o que custa ate a decision estar tomada.
+ */
+export function arquitetura(p) {
+  const defs = [
+    {
+      id: 'A1',
+      nome: 'Oficina offline: metodo escrito e registo na bancada',
+      escopos: ['E0'],
+      extraHoras: v(p, 'arq_extra_horas_a1'),
+      infraMensal: 0,
+      stack: ['fichas e checklists reutilizaveis', 'registo local por ordem', 'exportacao CSV para analise', 'sem servidor'],
+      compra: 'o tempo-padrao medido e o registo do que se faz (E0)',
+      resolve: 'M01 lista de insumos, M02 retrabalho por falta de material',
+      decisao: 'quanto tempo leva um skid — medido, não estimado',
+    },
+    {
+      id: 'A2',
+      nome: 'Produto de dados: painel de oficina com fila, capacidade e promessa',
+      escopos: ['E0', 'E1'],
+      extraHoras: v(p, 'arq_extra_horas_a2'),
+      infraMensal: 0,
+      stack: ['registo offline-first', 'fila por capacidade (RN-01 a RN-06)', 'calendario de capacidade', 'data prometida com causa', 'servidor so quando K6 > 1'],
+      compra: 'a promessa de data com base em capacidade, e a alocacao visivel (E0 + E1)',
+      resolve: 'M03 alocacao externa, M06 promessa sem base de capacidade',
+      decisao: 'que data prometer, a que cliente, e com que risco',
+    },
+    {
+      id: 'A3',
+      nome: 'Multiplas unidades: qualidade, fluxo fisico, servidor e interoperabilidade',
+      escopos: ['E0', 'E1', 'E2', 'E3', 'E4'],
+      extraHoras: v(p, 'arq_extra_horas_a3'),
+      infraMensal: v(p, 'arq_inf_a3'),
+      stack: ['base relacional por unidade', 'aceite por etapa e NCR', 'medicao das quatro esperas', 'servidor com backup e telemetria', 'OPC UA na borda e MQTT/Sparkplug B como namespace unificado', 'pontes para ERP (nivel L4 da ISA-95)'],
+      compra: 'o historico que sustenta a garantia, o fluxo fisico e a ponte com o ERP (E0 a E4)',
+      resolve: 'M04 nao conformidade com causa, M05 expedicao sem historico, E1 a E4 esperas',
+      decisao: 'onde re-layout e onde automatizar, com o custo do registo',
+    },
+  ]
+
+  const saida = []
+  for (const d of defs) {
+    const ultimo = d.escopos[d.escopos.length - 1]
+    const p2 = { ...p, infra_mensal_e4: { ...p.infra_mensal_e4, valor: d.infraMensal } }
+    const extraValor = d.extraHoras * v(p, 'valor_hora_base')
+    const extraMes = Math.max(1, Math.ceil(d.extraHoras / v(p, 'equipa_horas_mes')))
+    const f = fluxoEscopo(p2, 'realista', ultimo, { capexExtra: { mes: extraMes, valor: extraValor } })
+    saida.push({
+      id: d.id,
+      nome: d.nome,
+      escopos: d.escopos,
+      stack: d.stack,
+      compra: d.compra,
+      resolve: d.resolve,
+      decisao: d.decisao,
+      extraHoras: d.extraHoras,
+      extraCusto: arred(extraValor),
+      extraMes,
+      infraMensal: d.infraMensal,
+      infra60Meses: arred(d.infraMensal * v(p, 'horizonte_meses')),
+      vpl: f.vpl,
+      paybackMeses: f.paybackMeses,
+      paybackDescontado: f.paybackDescontado,
+      capacidadeDescontada: f.capacidadeDescontada,
+      custoDescontado: f.custoDescontado,
+      beneficioTotal: f.beneficioTotal,
+    })
+  }
+
+  /* O incremental: o que a proxima arquitectura compra face a anterior. */
+  const incremental = []
+  for (let i = 1; i < saida.length; i += 1) {
+    const ant = saida[i - 1]
+    const atual = saida[i]
+    const custoInc = arred(atual.custoDescontado - ant.custoDescontado)
+    const vplInc = arred(atual.vpl - ant.vpl)
+    incremental.push({
+      de: ant.id,
+      para: atual.id,
+      vplIncremental: vplInc,
+      custoIncremental: custoInc,
+      roiIncremental: vplInc > 0 ? arred(vplInc / custoInc, 3) : null,
+      capacidadeIncremental: arred(atual.capacidadeDescontada - ant.capacidadeDescontada),
+    })
+  }
+
+  return { cenarios: saida, incremental }
+}
+
 /* --------------------------------------------- o mercado com o contexto do motor */
 
 /**
@@ -1664,6 +1766,7 @@ export function correrModelo(p) {
     infraSimulacao: infraSimulacao(p),
     tensao: tensao(p),
     pontosOptimizacao: pontosOptimizacao(),
+    arquitetura: arquitetura(p),
     mercado: mkt,
     projecaoMercado: projecaoMercado(p, mkt),
     projecaoMercadoOtimo: projecaoMercado(p, mkt, fracaoOtima),

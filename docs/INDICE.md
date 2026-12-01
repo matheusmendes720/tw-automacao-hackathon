@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 60 nós, 54 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
+**Números de hoje:** 61 nós, 58 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -30,6 +30,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | decidir se um investimento compensa | `solucao/viabilidade` | `solucao/blueprint` · `solucao/lean-canvas` · `solucao/modelo` |
 | decidir que stack de sistema compensa | `solucao/viabilidade-sistema` | `solucao/observabilidade` · `solucao/blueprint` |
 | decidir que mercado e que caminho de crescimento | `solucao/mercado` | `solucao/viabilidade-sistema` · `solucao/observabilidade` |
+| decidir que arquitectura e que stack compensa | `solucao/design` | `solucao/viabilidade-sistema` · `solucao/requisitos-pcp` |
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | gerar as imagens e as cenas de vídeo | `pitch/cenarios` · `pitch/frames-nano` | `pitch/dreamina-video` |
@@ -76,6 +77,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `solucao/viabilidade-sistema` | solucao | `docs/solucao/viabilidade-sistema.md` | Viabilidade do sistema de apoio à decisão: cinco escopos de implantação, fase zero, risco × retorno por perfil, limiares de equilíbrio e simulação de infraestrutura dedicada |
 | `solucao/observabilidade` | solucao | `docs/solucao/observabilidade.md` | Plano de observabilidade, controlo e crescimento: dez pontos de tensão, seis pontos de optimização e o ciclo de melhoria contínua (CI-01 a CI-05) |
 | `solucao/mercado` | solucao | `docs/solucao/mercado-e-crescimento.md` | O mercado e o crescimento: TAM, SAM e SOM com duas lentes, a projecção de cinco anos e o ponto óptimo bayesiano de escopo, preço e ritmo |
+| `solucao/design` | solucao | `docs/solucao/design-system-study.md` | O modelo lógico, o desenho do sistema e o orçamento por arquitectura: o que se sabe, que módulos e arestas, e o retorno de A1, A2 e A3 |
 | `solucao/blueprint` | solucao | `docs/solucao/blueprint-cadeia.md` | O dinheiro em cada elo da cadeia de valor: o que entra, o que sai, a alavanca e o portão |
 | `solucao/modelo` | solucao | `docs/solucao/modelo/` | O modelo de viabilidade: premissas com selo, motor de cálculo, resultados derivados e testes |
 | `pitch/deck` | pitch | `docs/pitch/deck.html` | Deck do pitch, 7 slides, um por critério — variante pública, com direitos reservados |
@@ -157,6 +159,10 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `solucao/mercado` | deriva-de | `solucao/viabilidade-sistema` | o valor por cliente que dimensiona o mercado é o que o estudo do sistema mede, escopo a escopo |
 | `solucao/modelo` | alimenta | `solucao/mercado` | o TAM, o SOM e o óptimo bayesiano saem do mesmo motor, não de memória |
 | `solucao/mercado` | implementa | `solucao/observabilidade` | o roadmap de cinco anos é a sequência dos portões de medição do plano de observabilidade |
+| `solucao/design` | deriva-de | `solucao/viabilidade-sistema` | a arquitectura compra os escopos do estudo, com o custo da própria construção por cima |
+| `solucao/design` | deriva-de | `solucao/requisitos-pcp` | as seis regras RN-01 a RN-06 são a norma que o desenho não pode violar |
+| `solucao/design` | implementa | `solucao/observabilidade` | o desenho do registo é o que torna medíveis os pontos de tensão do plano |
+| `solucao/modelo` | alimenta | `solucao/design` | o orçamento e o retorno de cada arquitectura saem do mesmo motor, não de memória |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -167,8 +173,8 @@ Consequências, que são o motivo de existirem:
 
 - um documento novo que cite um caminho **inexistente** faz o portão falhar — a não ser que a menção
   esteja registada em §6 com a razão (dívida conhecida);
-- um documento novo que **ninguém** cite e que não cite ninguém aparece como nó isolado — hoje são dois,
-  e um índice honesto mostra-os em vez de os esconder;
+- um documento novo que **ninguém** cite e que não cite ninguém aparece como nó isolado — hoje é um
+  (o privado, por desenho), e um índice honesto mostra-o em vez de o esconder;
 - mover ou renomear um ficheiro parte as arestas, e o portão diz exactamente quais.
 
 ## 5. Camadas e o grafo
@@ -186,6 +192,7 @@ spec          design-system · product-ux · plano-product · prototipo-brief/st
 solucao       resumo · business-case · requisitos-pcp · viabilidade
                lean-canvas · blueprint · modelo
                viabilidade-sistema · observabilidade · mercado
+              design
                  ▼
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
                  direcao-visual · wireframe-panorama · frames-pitch · nano-prompts
@@ -213,10 +220,10 @@ O que o grafo diz hoje, em três leituras:
 
 1. **A espinha é curta.** Edital → pesquisa → spec → solução → artefato → entrega. Tudo o que não se liga a
    esta cadeia é apoio (processo, contrato).
-2. **Isolados:** três, e o portão nomeia-os — `protegido/privado` por desenho (o conteúdo dele não se lê
-   daqui), `spec/design-system` (genérico, não documenta aquela peça em particular) e
-   `pesquisa/arquitetura-interop` (dossiê de método sem citação mútua). O
-   `processo/vsm` deixou de ser isolado: o plano de observabilidade cita-o como método.
+2. **Isolados:** um, e o portão nomeia-o — `protegido/privado` por desenho (o conteúdo dele não se lê
+   daqui). O `processo/vsm` deixou de ser isolado quando o plano de observabilidade o cita como
+   método; `spec/design-system` e `pesquisa/arquitetura-interop` deixaram de ser isolados
+   quando o estudo do design system os cita como as fontes do desenho.
 3. **A árvore é menor do que era.** O material do cliente saiu da árvore pública — ficou no arquivo
    privado, fora do git. O que o grafo conta agora é o método e o produto: a spec, a solução, as peças
    e o pitch.
@@ -280,7 +287,7 @@ dela mesma: as menções aos ficheiros dentro dela resolvem por contenção.
 
 - Estrutura e regras do repo: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`.
 - Regulamento: `docs/edital/regras.md` (digest do `GJUR26006685`, 12 páginas).
-- Medição do grafo (47/47 documentos, 60 nós, 54 arestas declaradas, 128 citações, 3 isolados): feita em
+- Medição do grafo (48/48 documentos, 61 nós, 58 arestas declaradas, 134 citações, 1 isolado): feita em
   01/12/2026 sobre a árvore pública, com o próprio `scripts/validar-indice.mjs`.
 - Convenção de forma (TL;DR → secções numeradas → Sources) e de sigilo: o `AGENTS.md` deste
   repositório e a cláusula 5.1.f do edital.
