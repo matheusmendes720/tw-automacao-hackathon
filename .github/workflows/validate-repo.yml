@@ -12,6 +12,8 @@ jobs:
           test -f README.md
           test -f docs/edital/PROCEDIMENTO.md
           test -f docs/edital/avaliacao.md
+      - name: O índice central está em sintonia com o repo
+        run: node scripts/validar-indice.mjs
       - name: Nenhum segredo commitado (heurística)
         run: "! grep -rIE '(ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN PRIVATE KEY)' --exclude-dir=.git --exclude='validate-*.yml' ."
       - name: Texto sem caracteres corrompidos (CJK/cirílico)
