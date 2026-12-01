@@ -176,7 +176,7 @@ test('a camara enquadra cada skid em vez de o atravessar', () => {
   assert.ok(Number(enq[1]) < Number(espaco[1]),
     'a distancia de enquadramento (' + enq[1] + ') tem de ser menor que o espaco entre estacoes (' + espaco[1] + ')')
   assert.equal(Number(banda[1]), 0.15, 'as bandas de cena tem de ser as de 15% do contrato (secao 3.2)')
-  assert.match(comp, /z: estacoes\[i\] \+ ENQUADRAMENTO/, 'a camara tem de viajar ate a estacao, nao a um ponto do caminho')
+  assert.match(comp, /z: estacoes\[i\] \+ \(i === 5 \? ENQUADRAMENTO_MOTOBOMBA : ENQUADRAMENTO\)/, 'a camara tem de viajar ate a estacao, nao a um ponto do caminho')
   assert.match(comp, /Math\.floor\(\(self\.progress - VIA\) \/ BANDA\)/, 'o indice da cena tem de seguir a banda de 15% e a chegada da camara')
 })
 
@@ -223,6 +223,27 @@ test('o pitch inteiro nao carrega nada externo', () => {
   const maus = verificar(join(raiz, 'docs', 'pitch'))
   assert.deepEqual(maus.map((m) => relative(raiz, m)), [], 'o pitch carrega recurso externo')
 })
+test('a cena consome a geometria auditada da anatomia', () => {
+  const comp = ler('docs/pitch/composicao-servicos-3d.html')
+  assert.match(comp, /src="cena\/anatomia-motobomba\.js"/, 'a cena tem de carregar o manifesto da anatomia')
+  assert.match(comp, /globalThis\.ANATOMIA_MOTOBOMBA/, 'a cena tem de ler o manifesto')
+  /* Os niveis do drill vem do manifesto: a cena nao escreve os nomes das
+   * camadas por sua conta. */
+  assert.match(comp, /ANATOMIA\.niveis/, 'os niveis da anatomia tem de vir do manifesto')
+  assert.match(comp, /const BANDA_ANATOMIA = \[/, 'a cena tem de ter a banda do drill')
+  assert.match(comp, /id="scene-drill"/, 'a cena tem de mostrar o nivel da anatomia')
+})
+
+test('a moto-bomba vem num plano mais perto que os skids', () => {
+  const comp = ler('docs/pitch/composicao-servicos-3d.html')
+  const motobomba = comp.match(/const ENQUADRAMENTO_MOTOBOMBA = ([\d.]+)/)
+  const enq = comp.match(/const ENQUADRAMENTO = ([\d.]+)/)
+  const espaco = comp.match(/const stationSpacing = (\d+)/)
+  assert.ok(motobomba && enq && espaco, 'a camara tem de ter as constantes de enquadramento')
+  assert.ok(Number(motobomba[1]) < Number(enq[1]), 'a moto-bomba vem mais perto que os skids')
+  assert.ok(Number(motobomba[1]) < Number(espaco[1]), 'o plano da moto-bomba tem de ser menor que o espaco entre estacoes')
+})
+
 /* ---- a anatomia dentro da cena ---- */
 
 const MANIFESTO_CENA = 'docs/pitch/cena/anatomia-motobomba.js'
