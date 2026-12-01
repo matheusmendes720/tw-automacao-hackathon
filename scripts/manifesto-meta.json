@@ -49,6 +49,12 @@
       "titulo": "B-roll do pitch",
       "descricao": "O insert de cinco minutos, quadro a quadro, para o demoday."
     },
+    "docs/pitch/landing-3d.html": {
+      "ordem": 85,
+      "host": "pages",
+      "titulo": "Landing page 3D do pitch",
+      "descricao": "Introducao scroll-driven com cenario 3D de skid para abrir a apresentacao."
+    },
     "prototypes/plano/index.html": {
       "ordem": 90,
       "host": "netlify",
