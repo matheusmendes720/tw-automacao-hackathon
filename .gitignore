@@ -7,6 +7,8 @@ docs/privado/*
 !docs/privado/.gitkeep
 
 # scratch local
+# pastas-temporarias de execucoes de teste antigas (o destino certo e o TMP do sistema)
+site-teste-*/
 *.tmp
 .tmp/
 .tmp-prompts.json
