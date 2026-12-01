@@ -46,6 +46,14 @@ function ler(rel) {
   return readFileSync(join(raiz, ...rel.split('/')), 'utf8')
 }
 
+/** As cenas declaradas na pagina: o array 'scenes' do script inline. */
+function cenasDaPagina() {
+  const html = ler('docs/pitch/composicao-servicos-3d.html')
+  const m = html.match(/const scenes = (\[[\s\S]*?\n    \]);/)
+  assert.ok(m, 'nao encontrei o array de cenas na pagina')
+  return vm.runInNewContext(m[1])
+}
+
 /** URLs que a pagina carrega de fora. O namespace do XML nao conta. */
 function externos(html) {
   return [...html.matchAll(/https?:\/\/[^\s"'<>)]+/g)]
@@ -128,6 +136,38 @@ test('o motor local expoe a API que as paginas usam', () => {
     assert.match(motor, new RegExp(api), 'o motor nao expoe ' + api)
   }
 })
+
+test('cada cena tem texto alternativo', () => {
+  const cenas = cenasDaPagina()
+  assert.ok(cenas.length >= 6, 'a cena tem de ter pelo menos 6 cenas')
+  cenas.forEach((c, i) => {
+    assert.ok(typeof c.alt === 'string' && c.alt.length > 60,
+      'a cena ' + (i + 1) + ' (' + c.title + ') nao tem texto alternativo utilizavel')
+  })
+})
+
+test('a pagina expoe a alternativa e os controlos que o contrato exige', () => {
+  const comp = ler('docs/pitch/composicao-servicos-3d.html')
+  /* Requisito nao-funcional de acessibilidade: texto alternativo por cena,
+   * controlos de play/pause e velocidade. */
+  assert.match(comp, /role="img"/, 'o contentor do canvas tem de ter texto alternativo')
+  assert.match(comp, /aria-live="polite"/, 'a mudanca de cena tem de ser anunciada')
+  assert.match(comp, /id="btn-pause"/, 'falta o controlo de play\/pause')
+  assert.match(comp, /id="btn-speed"/, 'falta o controlo de velocidade')
+  assert.match(comp, /prefers-reduced-motion/, 'a pagina ignora quem pede menos movimento')
+  assert.match(comp, /@media \(max-width: 760px\)/, 'falta o layout de ecra estreito')
+})
+
+test('a pausa trava o movimento da cena mas nao a navegacao por scroll', () => {
+  const comp = ler('docs/pitch/composicao-servicos-3d.html')
+  assert.match(comp, /const passo = motion\.paused \? 0 : motion\.speed/,
+    'a pausa tem de travar o movimento proprio da cena')
+  /* O scrub da camera nao pode depender da pausa: quem para a cena ainda
+   * tem de conseguir viajar entre skids com o scroll. */
+  assert.doesNotMatch(comp, /scrub\s*[:=][^;\n]*motion\.paused/,
+    'a pausa nao pode travar a navegacao por scroll')
+})
+
 
 test('o verificador barra o recurso externo e deixa passar a ligacao', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'tw-rede-'))

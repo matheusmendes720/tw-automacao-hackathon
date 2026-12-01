@@ -255,6 +255,66 @@
     .status-pill.running { color: var(--verde); border-color: rgba(138,155,106,0.4); }
     .status-pill.test { color: var(--dourado); border-color: rgba(224,164,88,0.4); }
     .status-pill.alarm { color: var(--vermelho); border-color: rgba(198,95,95,0.4); }
+
+    /* Texto alternativo: quem nao ve a cena le-a. */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    /* A alternativa tambem se ve: a descricao da cena e util para todos. */
+    .scene-alt {
+      margin-top: 0.6rem;
+      max-width: 360px;
+      pointer-events: auto;
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: rgba(168, 178, 193, 0.85);
+    }
+    .scene-alt summary {
+      cursor: pointer;
+      color: var(--cinza);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.66rem;
+    }
+    .scene-alt[open] summary { margin-bottom: 0.45rem; }
+    .scene-alt p { margin: 0; }
+
+    /* Quem pede menos movimento recebe menos movimento. */
+    @media (prefers-reduced-motion: reduce) {
+      .scene-label,
+      .intro,
+      .status-pill,
+      #progress-fill,
+      button {
+        transition: none !important;
+      }
+      .hint::before { animation: none !important; }
+    }
+
+    /* Ecrã estreito: a cena encolhe, o texto acompanha. */
+    @media (max-width: 760px) {
+      .ui-layer { padding: 1.1rem 1.2rem; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+      .scene-label { justify-self: stretch; text-align: left; }
+      .scene-label p,
+      .scene-ref,
+      .scene-alt { max-width: 100%; }
+      .bottom-bar { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+      .controls { flex-wrap: wrap; gap: 0.5rem; }
+      button { padding: 0.55rem 0.9rem; font-size: 0.72rem; }
+      .legend { max-width: 100%; }
+      .progress { width: 120px; }
+      .status-pill { top: 0.6rem; left: auto; right: 1.2rem; transform: none; font-size: 0.62rem; }
+    }
   </style>
 </head>
 <body>
@@ -265,8 +325,12 @@
   </div>
 
   <div class="vignette"></div>
-  <div id="canvas-container"></div>
+  <!-- O contentor carrega o texto alternativo da cena; o canvas e
+       decorativo e fica oculto a leitores de ecra. -->
+  <div id="canvas-container" role="img" aria-label="Cena 3D interativa: composição dos serviços da TW Automação"></div>
   <div id="scroll-track"></div>
+
+  <p class="sr-only" id="scene-live" aria-live="polite"></p>
 
   <div class="status-pill" id="status-pill">Sistema em standby</div>
 
@@ -280,6 +344,10 @@
         <h2 id="scene-title"></h2>
         <p id="scene-desc"></p>
         <p class="scene-ref" id="scene-ref"></p>
+        <details class="scene-alt" id="scene-alt-box">
+          <summary>Descrição da cena</summary>
+          <p id="scene-alt-text"></p>
+        </details>
       </div>
     </div>
     <div></div>
@@ -292,6 +360,8 @@
         <button id="btn-explode">Explodir peças</button>
         <button id="btn-rotate">Rotação automática</button>
         <button id="btn-autoplay">Apresentação</button>
+        <button id="btn-pause" aria-pressed="false" title="Pausa o movimento da cena; o scroll continua a navegar">Pausar</button>
+        <button id="btn-speed" aria-label="Velocidade da cena: 1×">Velocidade 1×</button>
       </div>
     </div>
   </div>
@@ -312,26 +382,32 @@
       { title: 'Base de processo',
         desc: 'Skid estrutural com tubulação DN 200–250 PN40, válvulas e instrumentação 4–20 mA para controle de vazão e pressão.',
         ref: 'WEG W22 125 cv · Grundfos CR · skid 2,0–3,0 × 1,0–1,5 m',
+        alt: 'Skid de processo visto de frente: base metálica cinzenta com uma bomba vertical azul à esquerda, uma bomba auxiliar cinzenta ao centro, um instrumento dourado à direita, tubulação azul em curva a passar por cima, e à frente duas válvulas — uma verde e uma vermelha — com dois instrumentos de pressão e as suas linhas de sinal acesas.',
         tag: 'Ref. WEG W22 + Grundfos CR' },
       { title: 'Combate a incêndio',
         desc: 'Conjunto de combate a incêndio no modelo da NFPA 20 / NBR 16704: bomba principal, jockey com reservatório e painel com sinos de alarme.',
         ref: 'FB Bombas FBFS: bomba principal elétrica, jockey e painel · NFPA 20 / NBR 16704',
+        alt: 'Conjunto de incêndio sobre base vermelha, visto de frente: à esquerda a bomba diesel com o motor cinzento, ao centro a bomba elétrica com o seu motor, à direita a bomba jockey mais pequena; à frente, um controlador e um painel, com três lâmpadas vermelhas de estado.',
         tag: 'Ref. NFPA 20 · NBR 16704' },
       { title: 'Dosagem química',
         desc: 'Preparação e dosagem de produtos químicos: tanques de 2.500 L, agitadores em inox e bomba dosadora comandada pela vazão.',
         ref: 'Grundfos DME 375–940 l/h até 10 bar · dosagem limitada a 60% da capacidade nominal',
+        alt: 'Skid de dosagem verde, visto de frente: à esquerda um tanque branco com tampa e agitador, ao centro a bomba dosadora dourada com o motor cinzento, tubulação verde a ligar as duas; à frente, um medidor de vazão, uma válvula solenoide azul e uma lâmpada verde.',
         tag: 'Ref. Grundfos DME 375–940 l/h' },
       { title: 'Booster de pressão',
         desc: 'Conjunto de pressurização sobre base comum, com bombas CR em paralelo, colector e quadro de controlo.',
         ref: 'Grundfos Hydro MPC: 2–6 bombas, 0–1080 m³/h, 155 m, 16 bar, PN10/PN16',
+        alt: 'Skid do booster sobre base azul, visto de frente: três bombas verticais cinzentas em linha, cada uma com o seu motor e uma lâmpada azul; à frente, um inversor escuro com um pressostato vermelho e um cabo de sinal aceso.',
         tag: 'Ref. Grundfos Hydro MPC' },
       { title: 'Painel de comando',
         desc: 'Rack DIN com CLP, módulos de I/O, inversor de frequência, disjuntores, bornes e IHM — a porta fora do enquadramento.',
         ref: 'Schneider Modicon M241/M340 · IHM ≥ 4" · painel 1900 × 1620 × 600 mm, RAL 7035, IP-55',
+        alt: 'Painel de comando sem porta, visto de frente: rack escuro com o CLP no topo, o inversor por baixo, a IHM e três disjuntores dourados, dois barramentos horizontais e a ventilação no topo; à direita, a botoneira de emergência vermelha.',
         tag: 'Ref. Schneider Modicon M241' },
       { title: 'Moto-bomba acoplada',
         desc: 'Motor elétrico, bomba centrífuga e acoplamento flexível em base comum — o conjunto entregue e depois ensaiado.',
         ref: 'WEG W22 125 cv / 1.780 rpm · Grundfos CR 5-10 (~0,15 × 0,6 m) · ~810 kg',
+        alt: 'Conjunto moto-bomba em perfil, visto de lado: à esquerda o motor cinzento, ao centro o eixo e o acoplamento escuro sobre o suporte, à direita o corpo da bomba azul com a tampa, a sucção atrás e o recalque à frente; junto à bomba, uma válvula de retenção verde e uma de globo vermelha.',
         tag: 'Ref. WEG W22 + Grundfos CR' }
     ];
 
@@ -343,6 +419,9 @@
     const progressFill = document.getElementById('progress-fill');
     const scrollHint = document.getElementById('scroll-hint');
     const statusPill = document.getElementById('status-pill');
+    const sceneAltText = document.getElementById('scene-alt-text');
+    const sceneLive = document.getElementById('scene-live');
+    const canvasContainer = document.getElementById('canvas-container');
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -351,6 +430,8 @@
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     container.appendChild(renderer.domElement);
+    /* O canvas e decorativo: o texto alternativo vive no contentor. */
+    renderer.domElement.setAttribute('aria-hidden', 'true');
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(palette.bg);
@@ -492,6 +573,23 @@
       return line;
     }
 
+    /* O matiz do LED vem do hex da cor. A conta anterior (cor >> 16 & 255 / 255)
+     * liava a precedencia e dava sempre 1: todas as luzes saiam vermelhas. */
+    function matizHex(hex) {
+      const r = ((hex >> 16) & 255) / 255;
+      const g = ((hex >> 8) & 255) / 255;
+      const b = (hex & 255) / 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const d = max - min;
+      if (d === 0) return 0;
+      let h;
+      if (max === r) h = ((g - b) / d) % 6;
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      return (h / 6 + 1) % 1;
+    }
+
     function createLED(parent, position, color, name = 'led') {
       const geo = new THREE.SphereGeometry(0.04, 12, 12);
       const mat = new THREE.MeshBasicMaterial({ color });
@@ -504,7 +602,7 @@
       light.position.copy(position);
       parent.add(light);
 
-      leds.push({ mesh, light, baseInt: 0.4, phase: Math.random() * Math.PI * 2, color });
+      leds.push({ mesh, light, baseInt: 0.4, phase: Math.random() * Math.PI * 2, color, hue: matizHex(color) });
       return mesh;
     }
 
@@ -734,10 +832,14 @@
     const ambientParticlesCount = 180;
     const ambientParticleGeo = new THREE.BufferGeometry();
     const ambientParticlePos = new Float32Array(ambientParticlesCount * 3);
+    /* A posicao de base fica guardada: a cena passa a derivar a posicao do
+     * tempo, e nao a soma-la - assim a pausa trava mesmo o movimento. */
+    const ambientBase = new Float32Array(ambientParticlesCount);
     for (let i = 0; i < ambientParticlesCount; i++) {
       ambientParticlePos[i * 3] = (Math.random() - 0.5) * 80;
       ambientParticlePos[i * 3 + 1] = Math.random() * 30;
       ambientParticlePos[i * 3 + 2] = -Math.random() * 220 + 20;
+      ambientBase[i] = ambientParticlePos[i * 3 + 1];
     }
     ambientParticleGeo.setAttribute('position', new THREE.BufferAttribute(ambientParticlePos, 3));
     const ambientParticleMat = new THREE.PointsMaterial({ color: palette.azul, size: 0.1, transparent: true, opacity: 0.25 });
@@ -805,12 +907,17 @@
       window.scrollTo(0, 0);
       const endY = document.body.scrollHeight - window.innerHeight;
       const distance = Math.max(0, endY - startY);
-      const startTime = performance.now();
+      /* O avanco acumula-se em vez de vir do relogio: assim a pausa e a
+       * velocidade mudam a meio sem salto. */
+      let acc = 0;
+      let last = performance.now();
       if (autoplayRaf) cancelAnimationFrame(autoplayRaf);
       function step(now) {
         if (!autoplay) return;
-        const elapsed = now - startTime;
-        const t = Math.min(elapsed / duration, 1);
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        acc += dt * (motion.paused ? 0 : motion.speed);
+        const t = Math.min(acc / (duration / 1000), 1);
         const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         const targetY = Math.round(startY + distance * eased);
         window.scrollTo(0, targetY);
@@ -868,15 +975,64 @@
       .to(camera.rotation, { x: -0.08, y: 0, z: 0, duration: 0.14 }, 0.70)
       .to(camera.rotation, { x: -0.2, y: 0.3, z: 0, duration: 0.14 }, 0.84);
 
+    /* ---- movimento: pausa, velocidade e preferencia do sistema ---- */
+    /* A cena tem movimento proprio (particulas, pulsos, LED, rotacao) e um
+     * movimento de navegacao (o scroll). A pausa trava o primeiro e deixa o
+     * segundo: quem para a cena ainda consegue viajar entre skids. */
+    const motion = { paused: false, speed: 1 };
+    const VELOCIDADES = [0.5, 1, 2];
+    const btnPause = document.getElementById('btn-pause');
+    const btnSpeed = document.getElementById('btn-speed');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function setPaused(paused) {
+      motion.paused = paused;
+      btnPause.textContent = paused ? 'Retomar' : 'Pausar';
+      btnPause.classList.toggle('active', paused);
+      btnPause.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
+
+    function setSpeed(speed) {
+      motion.speed = speed;
+      btnSpeed.textContent = 'Velocidade ' + speed + '×';
+      btnSpeed.setAttribute('aria-label', 'Velocidade da cena: ' + speed + '×');
+      btnSpeed.classList.toggle('active', speed !== 1);
+    }
+
+    btnPause.addEventListener('click', () => setPaused(!motion.paused));
+    btnSpeed.addEventListener('click', () => {
+      const i = VELOCIDADES.indexOf(motion.speed);
+      setSpeed(VELOCIDADES[(i + 1) % VELOCIDADES.length]);
+    });
+
+    /* Quem pede menos movimento recebe menos movimento: sem suavizacao a
+     * camara salta de cena em cena em vez de deslizar, e a cena comeca parada. */
+    function applyReducedMotion() {
+      if (cameraTimeline.trigger) cameraTimeline.trigger.scrub = prefersReduced.matches ? 0 : 1;
+      setPaused(prefersReduced.matches);
+    }
+
+    applyReducedMotion();
+    if (prefersReduced.addEventListener) prefersReduced.addEventListener('change', applyReducedMotion);
+    else if (prefersReduced.addListener) prefersReduced.addListener(applyReducedMotion);
+
     let currentScene = -1;
     function updateSceneLabel(idx) {
       if (idx === currentScene) return;
       currentScene = idx;
       sceneLabel.classList.remove('active');
       setTimeout(() => {
-        sceneTitle.textContent = scenes[idx].title;
-        sceneDesc.textContent = scenes[idx].desc;
-        sceneRef.textContent = scenes[idx].ref;
+        const cena = scenes[idx];
+        sceneTitle.textContent = cena.title;
+        sceneDesc.textContent = cena.desc;
+        sceneRef.textContent = cena.ref;
+        sceneAltText.textContent = cena.alt;
+        /* O texto alternativo vive em tres sitio: no contentor (para quem
+         * chega por Tab), na zona viva (para quem navega por scroll) e no
+         * painel visivel (para quem ve mas nao distingue a cena). */
+        canvasContainer.setAttribute('aria-label',
+          'Cena ' + (idx + 1) + ' de ' + scenes.length + ': ' + cena.title + '. ' + cena.alt);
+        sceneLive.textContent = 'Cena ' + (idx + 1) + ' de ' + scenes.length + ': ' + cena.title + '. ' + cena.alt;
         sceneLabel.classList.add('active');
       }, 150);
     }
@@ -907,7 +1063,9 @@
     let time = 0;
     function animate() {
       requestAnimationFrame(animate);
-      time += 0.005;
+      /* O passo do movimento e zero em pausa e escalado pela velocidade. */
+      const passo = motion.paused ? 0 : motion.speed;
+      time += 0.005 * passo;
 
       const mountBands = [
         [0.00, 0.14],
@@ -932,7 +1090,7 @@
         const positions = sys.mesh.geometry.attributes.position.array;
         const progress = sys.mesh.geometry.attributes.progress.array;
         for (let i = 0; i < sys.count; i++) {
-          progress[i] += sys.speed * 0.01;
+          progress[i] += sys.speed * 0.01 * passo;
           if (progress[i] > 1) progress[i] -= 1;
           const p = sys.curve.getPoint(progress[i]);
           positions[i * 3] = p.x;
@@ -951,7 +1109,7 @@
       leds.forEach(led => {
         const intensity = 0.3 + (Math.sin(time * 4 + led.phase) + 1) * 0.35;
         led.light.intensity = led.baseInt * intensity * 2;
-        led.mesh.material.color.setHSL(led.color >> 16 & 255 / 255, 0.8, 0.3 + intensity * 0.4);
+        led.mesh.material.color.setHSL(led.hue, 0.8, 0.3 + intensity * 0.4);
       });
 
       stations.forEach((station, i) => {
@@ -959,12 +1117,12 @@
         const active = dist < 22;
 
         if (active && autoRotate) {
-          station.rotation.y += 0.002;
+          station.rotation.y += 0.002 * passo;
         }
 
         if (i === 1 && active && station.userData.fireTest) {
           const ft = station.userData.fireTest;
-          ft.timer += 0.016;
+          ft.timer += 0.016 * passo;
           if (ft.timer > 1.8) {
             ft.timer = 0;
             ft.step = (ft.step + 1) % ft.leds.length;
@@ -985,7 +1143,7 @@
       ambientParticles.rotation.y = time * 0.05;
       const ambientPositions = ambientParticles.geometry.attributes.position.array;
       for (let i = 0; i < ambientParticlesCount; i++) {
-        ambientPositions[i * 3 + 1] += Math.sin(time + i) * 0.008;
+        ambientPositions[i * 3 + 1] = ambientBase[i] + Math.sin(time + i) * 0.35;
       }
       ambientParticles.geometry.attributes.position.needsUpdate = true;
 
