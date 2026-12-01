@@ -54,13 +54,22 @@ function linhaNaoPublicado(item, prefixo) {
   )
 }
 
+/** O endereco publico de um artefacto: o link proprio do manifesto; sem link,
+ * o caminho do repo. O construtor do site e o catalogo usam esta mesma funcao:
+ * e o que garante que a ligacao e o ficheiro publicado sao o mesmo. */
+export function publicoDe(e) {
+  const link = e && e.link ? String(e.link).trim() : ''
+  if (link.startsWith('/')) return link
+  return '/' + (e ? e.caminho : '')
+}
+
 /** Pre-visualizacao: iframe para pages, frase + link para netlify. */
 function previa(e, urlNetlify) {
   if (e.host === 'netlify') {
     const url = urlNetlify ? esc(urlNetlify) : ''
     return (
       '      <div class="previa-host">\n' +
-      '        <p class="nota-host">Este artefacto vive num host proprio, fora do Pages — por decisao.</p>\n' +
+      '        <p class="nota-host">Este artefato vive num host próprio, fora do Pages — por decisão.</p>\n' +
       (url ? `        <p><a class="abrir-host" href="${url}">abrir no host dedicado</a></p>\n` : '') +
       '      </div>'
     )
@@ -68,20 +77,27 @@ function previa(e, urlNetlify) {
   // pages (e qualquer outro host com conteudo servido no sitio): iframe lazy, propocao fixa, sem borda.
   return (
     '      <figure class="previa">\n' +
-    `        <iframe src="/${esc(e.caminho)}" loading="lazy" title="${esc(e.titulo)}"></iframe>\n` +
-    '        <figcaption class="legenda">pre-visualizacao embutida</figcaption>\n' +
+    `        <iframe src="${esc(publicoDe(e))}" loading="lazy" title="${esc(e.titulo)}"></iframe>\n` +
+    '        <figcaption class="legenda">pré-visualização embutida</figcaption>\n' +
     '      </figure>'
   )
 }
 
 /** Um <article> do catalogo, na ordem dada. */
-function artigo(e, i, urlNetlify) {
+function artigo(e, i, urlNetlify, media) {
   const posicao = numPt(i + 1)
   /* Só o que é servido no próprio sitio ganha ligação interna. Um artefacto de host
    * proprio (netlify) liga-se pelo host dele em `previa`; uma ligação para /<caminho>
    * daria 404 no site publicado — foi o que aconteceu na primeira publicacao. */
   const ligacaoLocal = e.host === 'pages'
-    ? `      <a class="abrir" href="/${esc(e.caminho)}">abrir artefacto</a>\n`
+    ? `      <a class="abrir" href="${esc(publicoDe(e))}">abrir artefato</a>\n`
+    : ''
+  /* A media que o artefacto traz (frames, imagens, video) fica indexada aqui:
+   * e o que permite inspeccionar a media sem abrir a pagina. */
+  const itens = (media && media[publicoDe(e)]) || []
+  const blocoMedia = itens.length
+    ? '      <p class="media"><span class="rotulo">media</span>' +
+      itens.map((m) => `<a href="${esc(m.url)}">${esc(m.nome)}</a>`).join(' · ') + '</p>\n'
     : ''
   return (
     '    <article class="pecas">\n' +
@@ -90,8 +106,10 @@ function artigo(e, i, urlNetlify) {
     `        <h2 class="titulo">${esc(e.titulo)}</h2>\n` +
     '      </header>\n' +
     `      <p class="linha-descricao">${esc(e.descricao)}</p>\n` +
-    `      <p class="caminho"><span class="rotulo">caminho</span><code>${esc(e.caminho)}</code></p>\n` +
+    `      <p class="caminho"><span class="rotulo">endereço</span><code>${esc(publicoDe(e))}</code></p>\n` +
+    `      <p class="caminho"><span class="rotulo">fonte</span><code>${esc(e.caminho)}</code></p>\n` +
     ligacaoLocal +
+    blocoMedia +
     previa(e, urlNetlify) + '\n' +
     '    </article>'
   )
@@ -140,6 +158,9 @@ const ESTILO = [
   '.caminho{margin:.2rem 0 .9rem;font-size:.9rem;color:var(--suave);display:flex;gap:.6rem;flex-wrap:wrap;}',
   '.caminho .rotulo{text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;color:var(--vermelho);align-self:center;}',
   '.caminho code{background:var(--painel);border:1px solid var(--linha);padding:.1rem .5rem;color:var(--grafite);}',
+  '.media{font-size:.85rem;color:var(--suave);display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline;}',
+  '.media .rotulo{text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;color:var(--vermelho);}',
+  '.media a{color:var(--grafite);border-bottom:1px solid var(--linha);}',
   /* o unico acento: o vermelho do skid no link, sem sublinhado decorativo */
   'a.abrir,a.abrir-host{',
   '  display:inline-block;color:var(--vermelho);text-decoration:none;',
@@ -183,7 +204,7 @@ export function gerarHub(entradas, opcoes) {
   const excl = pares(o.exclusoes)
   const fora = pares(o.foraDoGit)
 
-  const artigos = lista.map((e, i) => artigo(e, i, o.urlNetlify)).join('\n    <hr class="cota">\n')
+  const artigos = lista.map((e, i) => artigo(e, i, o.urlNetlify, o.media)).join('\n    <hr class="cota">\n')
 
   const naoPublicados = []
   for (const item of fora) naoPublicados.push(linhaNaoPublicado(item, 'fora do git · '))
@@ -202,7 +223,7 @@ export function gerarHub(entradas, opcoes) {
     '  <meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '  <meta name="robots" content="noindex">\n' +
     `  <meta name="build-sha" content="${esc(sha)}">\n` +
-    '  <title>Catálogo de artefactos — leitura na ordem</title>\n' +
+    '  <title>Catálogo de artefatos — leitura na ordem</title>\n' +
     '  <style>\n' + ESTILO + '\n  </style>\n' +
     '</head>\n' +
     '<body>\n' +
@@ -210,12 +231,12 @@ export function gerarHub(entradas, opcoes) {
     `    <h1 class="nome">${esc(nome)}</h1>\n` +
     '    <div class="chave">\n' +
     `      <span>commit <code>${esc(sha)}</code></span>\n` +
-    `      <span>${total} artefacto(s) listados</span>\n` +
+    `      <span>${total} artefato(s) listados</span>\n` +
     '    </div>\n' +
     '    <p class="lede">Esta é a ordem de leitura dos artefactos: cada peça abaixo é um documento autossuficiente, apresentada da introdução à entrega.</p>\n' +
     '  </header>\n' +
     '  <main>\n' +
-    (artigos || '    <p class="vazio">Sem artefactos nesta remessa.</p>') + '\n' +
+    (artigos || '    <p class="vazio">Sem artefatos nesta remessa.</p>') + '\n' +
     '  </main>\n' +
     '  <hr class="cota">\n' +
     '  <section class="nao-publicados">\n' +
