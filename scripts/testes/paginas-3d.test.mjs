@@ -167,6 +167,18 @@ test('a pausa trava o movimento da cena mas nao a navegacao por scroll', () => {
   assert.doesNotMatch(comp, /scrub\s*[:=][^;\n]*motion\.paused/,
     'a pausa nao pode travar a navegacao por scroll')
 })
+test('a camara enquadra cada skid em vez de o atravessar', () => {
+  const comp = ler('docs/pitch/composicao-servicos-3d.html')
+  const enq = comp.match(/const ENQUADRAMENTO = ([\d.]+)/)
+  const espaco = comp.match(/const stationSpacing = (\d+)/)
+  const banda = comp.match(/const BANDA = ([\d.]+)/)
+  assert.ok(enq && espaco && banda, 'a camara tem de ter as constantes de enquadramento')
+  assert.ok(Number(enq[1]) < Number(espaco[1]),
+    'a distancia de enquadramento (' + enq[1] + ') tem de ser menor que o espaco entre estacoes (' + espaco[1] + ')')
+  assert.equal(Number(banda[1]), 0.15, 'as bandas de cena tem de ser as de 15% do contrato (secao 3.2)')
+  assert.match(comp, /z: estacoes\[i\] \+ ENQUADRAMENTO/, 'a camara tem de viajar ate a estacao, nao a um ponto do caminho')
+  assert.match(comp, /Math\.floor\(\(self\.progress - VIA\) \/ BANDA\)/, 'o indice da cena tem de seguir a banda de 15% e a chegada da camara')
+})
 
 
 test('o verificador barra o recurso externo e deixa passar a ligacao', () => {
