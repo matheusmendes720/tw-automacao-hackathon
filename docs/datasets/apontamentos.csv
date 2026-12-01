@@ -1,0 +1,42 @@
+# DADOS SINTÉTICOS — DEMO — não usar em produção
+order_id,etapa,montador,data,minutos_realizados,minutos_padrao,status,notas
+OS-DEMO-05,preparacao,DEMO-MONTADOR-02,2026-12-07,185,180,concluido,Corte e marcação sem intercorrência
+OS-DEMO-05,montagem_mecanica,DEMO-MONTADOR-01,2026-12-08,340,360,concluido,Ajuste dimensional de acoplamento
+OS-DEMO-06,preparacao,DEMO-MONTADOR-01,2026-12-08,130,120,pausado,Pausa por realocação da equipe para serviço externo
+OS-DEMO-05,montagem_hidraulica,DEMO-MONTADOR-02,2026-12-09,320,300,concluido,Tubulação montada e testada
+OS-DEMO-06,montagem_mecanica,DEMO-MONTADOR-01,2026-12-09,175,180,concluido,Base nivelada conforme desenho
+OS-DEMO-07,preparacao,DEMO-MONTADOR-04,2026-12-09,255,270,concluido,Corte e marcação sem intercorrência
+OS-DEMO-05,montagem_eletrica,DEMO-MONTADOR-03,2026-12-10,250,270,retrabalho,Retrabalho após inspeção de solda
+OS-DEMO-06,montagem_hidraulica,DEMO-MONTADOR-03,2026-12-10,160,150,concluido,Ajuste de suportes após alinhamento
+OS-DEMO-07,montagem_mecanica,DEMO-MONTADOR-05,2026-12-10,480,480,concluido,Ajuste dimensional de acoplamento
+OS-DEMO-05,acabamento_testes,DEMO-MONTADOR-01,2026-12-11,250,240,concluido,Acabamento e teste de estanqueidade
+OS-DEMO-06,montagem_eletrica,DEMO-MONTADOR-01,2026-12-11,110,120,concluido,Ligação do quadro concluída
+OS-DEMO-07,montagem_hidraulica,DEMO-MONTADOR-04,2026-12-11,455,450,concluido,Tubulação montada e testada
+OS-DEMO-06,acabamento_testes,DEMO-MONTADOR-04,2026-12-14,95,90,concluido,Teste funcional e liberação da ordem
+OS-DEMO-07,montagem_eletrica,DEMO-MONTADOR-02,2026-12-14,465,480,concluido,Rerrote do cabo do sensor
+OS-DEMO-09,preparacao,DEMO-MONTADOR-05,2026-12-14,165,150,concluido,Separação de material conferida com o almoxarifado
+OS-DEMO-10,preparacao,DEMO-MONTADOR-05,2026-12-14,250,240,concluido,Corte e marcação sem intercorrência
+OS-DEMO-07,acabamento_testes,DEMO-MONTADOR-01,2026-12-15,480,480,retrabalho,Retrabalho após inspeção de solda
+OS-DEMO-09,montagem_mecanica,DEMO-MONTADOR-02,2026-12-16,215,210,concluido,Base nivelada conforme desenho
+OS-DEMO-10,montagem_mecanica,DEMO-MONTADOR-04,2026-12-16,480,480,concluido,Ajuste dimensional de acoplamento
+OS-DEMO-12,preparacao,DEMO-MONTADOR-02,2026-12-16,185,180,retrabalho,Retrabalho após inspeção de solda
+OS-DEMO-09,montagem_hidraulica,DEMO-MONTADOR-02,2026-12-17,170,180,concluido,Ajuste de suportes após alinhamento
+OS-DEMO-10,montagem_hidraulica,DEMO-MONTADOR-03,2026-12-17,440,450,concluido,Tubulação montada e testada
+OS-DEMO-12,montagem_mecanica,DEMO-MONTADOR-05,2026-12-17,340,360,concluido,Base nivelada conforme desenho
+OS-DEMO-09,montagem_eletrica,DEMO-MONTADOR-01,2026-12-18,160,150,pausado,Pausa por realocação da equipe para serviço externo
+OS-DEMO-10,montagem_eletrica,DEMO-MONTADOR-04,2026-12-18,415,390,concluido,Rerrote do cabo do sensor
+OS-DEMO-20,preparacao,DEMO-MONTADOR-01,2026-12-18,250,240,concluido,Corte e marcação sem intercorrência
+OS-DEMO-09,acabamento_testes,DEMO-MONTADOR-02,2026-12-21,110,120,concluido,Teste funcional e liberação da ordem
+OS-DEMO-10,acabamento_testes,DEMO-MONTADOR-02,2026-12-21,300,330,concluido,Acabamento e teste de estanqueidade
+OS-DEMO-12,montagem_hidraulica,DEMO-MONTADOR-05,2026-12-21,325,300,concluido,Ajuste de suportes após alinhamento
+OS-DEMO-12,montagem_eletrica,DEMO-MONTADOR-01,2026-12-22,275,270,concluido,Ligação do quadro concluída
+OS-DEMO-20,montagem_mecanica,DEMO-MONTADOR-03,2026-12-22,480,480,pausado,Pausa por realocação da equipe para serviço externo
+OS-DEMO-12,acabamento_testes,DEMO-MONTADOR-02,2026-12-23,235,240,concluido,Teste funcional e liberação da ordem
+OS-DEMO-20,montagem_hidraulica,DEMO-MONTADOR-04,2026-12-23,460,450,concluido,Tubulação montada e testada
+OS-DEMO-20,montagem_eletrica,DEMO-MONTADOR-03,2026-12-24,370,390,concluido,Rerrote do cabo do sensor
+OS-DEMO-15,preparacao,DEMO-MONTADOR-01,2026-12-28,250,270,concluido,Separação de material conferida com o almoxarifado
+OS-DEMO-15,montagem_mecanica,DEMO-MONTADOR-02,2026-12-29,480,480,retrabalho,Retrabalho após inspeção de solda
+OS-DEMO-15,montagem_hidraulica,DEMO-MONTADOR-01,2026-12-30,480,450,concluido,Ajuste de suportes após alinhamento
+OS-DEMO-15,montagem_eletrica,DEMO-MONTADOR-02,2026-12-31,470,480,concluido,Ligação do quadro concluída
+OS-DEMO-15,acabamento_testes,DEMO-MONTADOR-01,2027-01-04,335,480,em_andamento,Etapa em andamento na data de referência do cenário
+OS-DEMO-20,acabamento_testes,DEMO-MONTADOR-02,2027-01-04,230,330,em_andamento,Etapa em andamento na data de referência do cenário

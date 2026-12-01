@@ -33,7 +33,7 @@
 | IDs duplicados | **[]** (nenhum) |
 | Referências ARIA / `href="#"` partidas | **[]** (nenhuma) |
 | Botões sem nome acessível | **0** — 10 botões, todos com texto próprio |
-| Skip-link | `Saltar para o conteúdo` → `#principal`; ao focar, `top = 8 px` (visível); ao激活 com Enter, `location.hash = "#principal"` e `scrollY = 290` |
+| Skip-link | `Saltar para o conteúdo` → `#principal`; ao focar, `top = 8 px` (visível); ao ativar com Enter, `location.hash = "#principal"` e `scrollY = 290` |
 | Foco visível | `outline: 2px solid` no acento, verificado por Tab sequencial nos botões |
 | Consola | **0 erros** e **0 `pageerror`** em desktop e em mobile |
 
@@ -97,8 +97,8 @@ A validação **não foi decorativa**: apanhou **doze defeitos**, um deles fatal
 | 2 | Capacidade incoerente: a linha de cota contava 108,8 h e o medidor 80 h | alta | Modelo único: 5 dias úteis × montadores × 8 h × 0,85 = **68,0 h**; medidor e cota usam a mesma fórmula |
 | 3 | `08/12` rotulado "seg" e sombreado como fim de semana (01/12/2026 é terça) | alta | Janela corrigida para os 5 dias úteis reais: **01, 02, 03, 04 e 07/12**; fim de semana (05 e 06/12) fora da contagem |
 | 4 | "Economia face à ficha R0" imprimia valor **negativo** com a ficha R1 activa | alta | Custo R0 e custo R1 calculados separadamente; a diferença é sempre apresentada como poupança positiva |
-| 5 | `绝缘` (chinês) numa etapa do roteiro do quadro | média | "ensaio de isolamento" |
-| 6 | `窄` (chinês) num comentário CSS | baixa | "ecrã estreito" |
+| 5 | caractere CJK numa etapa do roteiro do quadro | média | "ensaio de isolamento" |
+| 6 | caractere CJK num comentário CSS | baixa | "ecrã estreito" |
 | 7 | `àChecksum` no rodapé (texto corrompido) | média | "um registo de tempos ao fim do turno exportado em CSV" |
 | 8 | Roteiro M-01 somava 420 min (14,0 h) em vez dos 360 min (12,0 h) do plano | média | Roteiro corrigido; as horas-homem derivam do roteiro, logo não há mais divergência a corrigir à mão |
 | 9 | `promising from 01/12` (inglês) na nota do medidor | baixa | "a contar de 01/12" |

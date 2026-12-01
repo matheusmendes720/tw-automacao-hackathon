@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TW Automação - Diagramas da engenharia reversa do negócio</title>
+<script>
+(function () {
+  var t = 'light';
+  try {
+    var guardado = localStorage.getItem('tw-diagramas-tema');
+    if (guardado) { t = guardado; }
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) { t = 'dark'; }
+  } catch (e) { t = 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f3f6f9;
+  --ink: #16212b;
+  --muted: #5a6a78;
+  --line: #d2dae1;
+  --accent: #0d6f8e;
+  --on-accent: #ffffff;
+  --ok: #1d7a4c;
+  --warn: #95580a;
+  --risk: #a32727;
+  --t-prep: #0d6f8e;
+  --t-fab: #95580a;
+  --t-mont: #5a3d9c;
+  --t-acab: #1d7a4c;
+  --t-test: #a8326b;
+  --shadow: 0 1px 2px rgba(16,32,43,.07), 0 10px 26px rgba(16,32,43,.07);
+  --radius: 12px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0d151b;
+    --surface: #141f27;
+    --surface-2: #1b2831;
+    --ink: #e7eff4;
+    --muted: #9aabb8;
+    --line: #2c3c47;
+    --accent: #5cb8d8;
+    --on-accent: #06131a;
+    --ok: #57c18c;
+    --warn: #e0a34a;
+    --risk: #e2726e;
+    --t-prep: #5cb8d8;
+    --t-fab: #e0a34a;
+    --t-mont: #a98ee0;
+    --t-acab: #57c18c;
+    --t-test: #e07aa5;
+    --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 26px rgba(0,0,0,.38);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d151b;
+  --surface: #141f27;
+  --surface-2: #1b2831;
+  --ink: #e7eff4;
+  --muted: #9aabb8;
+  --line: #2c3c47;
+  --accent: #5cb8d8;
+  --on-accent: #06131a;
+  --ok: #57c18c;
+  --warn: #e0a34a;
+  --risk: #e2726e;
+  --t-prep: #5cb8d8;
+  --t-fab: #e0a34a;
+  --t-mont: #a98ee0;
+  --t-acab: #57c18c;
+  --t-test: #e07aa5;
+  --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 26px rgba(0,0,0,.38);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.pular {
+  position: absolute; left: -9999px; top: 0; z-index: 20;
+  background: var(--accent); color: var(--on-accent);
+  padding: .55rem .9rem; border-radius: 0 0 8px 0; text-decoration: none;
+}
+.pular:focus { left: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 5px; }
+.envolucro { max-width: 1240px; margin: 0 auto; padding: 1rem .85rem 3rem; }
+.topo {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topo-linha {
+  max-width: 1240px; margin: 0 auto; padding: 1.1rem .85rem .8rem;
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between;
+}
+.sobrancelha {
+  margin: 0 0 .25rem; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700;
+}
+h1 { margin: 0; font-size: clamp(1.2rem, 1rem + 1.1vw, 1.7rem); line-height: 1.25; }
+.sub { margin: .45rem 0 0; color: var(--muted); font-size: .92rem; max-width: 72ch; }
+.btn-tema {
+  font: inherit; font-size: .85rem; white-space: nowrap; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  border-radius: 999px; padding: .4rem .85rem;
+}
+.abas {
+  max-width: 1240px; margin: 0 auto; padding: 0 .85rem .85rem;
+  display: flex; flex-wrap: wrap; gap: .5rem;
+}
+.aba {
+  font: inherit; font-size: .9rem; cursor: pointer;
+  padding: .5rem .85rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--muted);
+}
+.aba[aria-selected="true"] {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--on-accent); font-weight: 600;
+}
+.painel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem; box-shadow: var(--shadow); margin-top: 1rem;
+}
+[hidden] { display: none !important; }
+h2 { margin: 0 0 .35rem; font-size: 1.12rem; }
+h3 { margin: 1.2rem 0 .4rem; font-size: .96rem; letter-spacing: .02em; }
+.lead { margin: 0 0 .9rem; color: var(--muted); font-size: .92rem; max-width: 90ch; }
+.figura { margin: 0; }
+.svg-scroll {
+  overflow-x: auto; overflow-y: hidden;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+  padding: .35rem;
+}
+.diag { display: block; }
+.diag text { font-family: inherit; }
+.s-band { font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: var(--accent); }
+.s-tit { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.s-det { font-size: 10px; fill: var(--muted); }
+.s-num { font-size: 10px; font-weight: 700; fill: var(--muted); }
+.s-lbl { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.s-sm { font-size: 9.5px; fill: var(--muted); }
+.s-xs { font-size: 9px; fill: var(--muted); }
+.s-risk { font-size: 10px; font-weight: 600; fill: var(--risk); }
+.s-warn { font-size: 10px; font-weight: 600; fill: var(--warn); }
+.s-ok { font-size: 10px; font-weight: 600; fill: var(--ok); }
+.s-mk { font-size: 11px; font-weight: 700; fill: var(--surface); }
+.s-mw { font-size: 10px; font-weight: 700; fill: var(--surface); }
+.legenda { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+.legenda li {
+  display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem;
+  padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface-2); color: var(--ink);
+}
+.legenda .pt { width: 11px; height: 11px; border-radius: 3px; background: var(--c); flex: 0 0 auto; }
+.legenda .pt-linha { width: 18px; height: 0; border-top: 2px dashed var(--muted); flex: 0 0 auto; }
+.legenda .pt-cheia { width: 18px; height: 0; border-top: 2px solid var(--accent); flex: 0 0 auto; }
+.legenda .pt-risco {
+  width: 15px; height: 15px; border-radius: 50%; background: var(--risk); color: var(--on-accent);
+  font-size: .6rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+}
+.tabela-scroll {
+  overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  margin-top: .5rem;
+}
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .88rem; }
+caption { caption-side: top; text-align: left; font-size: .84rem; color: var(--muted); padding: .5rem .6rem; }
+th, td { padding: .5rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th {
+  background: var(--surface-2); font-size: .76rem; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--muted); font-weight: 700;
+}
+tbody tr:last-child td { border-bottom: 0; }
+code {
+  font-family: var(--mono); font-size: .84em; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 4px; padding: .05em .32em;
+  overflow-wrap: anywhere;
+}
+td code { white-space: nowrap; }
+.nota {
+  border-left: 4px solid var(--warn); background: var(--surface-2);
+  padding: .6rem .85rem; border-radius: 0 8px 8px 0; margin: .55rem 0; font-size: .9rem;
+}
+.nota.risco { border-left-color: var(--risk); }
+.nota b { color: var(--ink); }
+.fontes {
+  margin-top: 1.1rem; border-top: 1px dashed var(--line); padding-top: .7rem;
+  font-size: .84rem; color: var(--muted);
+}
+.fontes p { margin: .25rem 0; }
+.fontes strong { color: var(--ink); }
+.pe { margin-top: 1.4rem; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .8rem; }
+.pe p { margin: .25rem 0; }
+@media (max-width: 560px) {
+  .painel { padding: .75rem; }
+  .topo-linha { padding: .9rem .7rem .7rem; }
+  .abas { padding: 0 .7rem .7rem; }
+  h1 { font-size: 1.12rem; }
+}
+@media print {
+  .abas, .btn-tema, .pular { display: none; }
+  .painel { box-shadow: none; break-inside: avoid; }
+  .painel[hidden] { display: block !important; }
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <div>
+      <p class="sobrancelha">TW Automação - engenharia reversa do negócio</p>
+      <h1>Cadeia de valor, mapa de processo, árvore de causas e curva de capacidade</h1>
+      <p class="sub">Esqueleto visual dos factos que hoje estão documentados no repositório. Onde o valor ainda não foi medido, o esquema escreve "por medir" em vez de inventar um número. Cada vista traz a tabela de dados equivalente ao desenho e a lista de fontes.</p>
+    </div>
+    <button id="botao-tema" class="btn-tema" type="button" aria-pressed="false">Tema: claro</button>
+  </div>
+  <nav class="abas" role="tablist" aria-label="Vistas do diagrama">
+    <button class="aba" role="tab" id="aba-1" type="button" aria-controls="painel-1" aria-selected="true" tabindex="0" data-titulo="Cadeia de valor">1 - Cadeia de valor</button>
+    <button class="aba" role="tab" id="aba-2" type="button" aria-controls="painel-2" aria-selected="false" tabindex="-1" data-titulo="Mapa de processo por área">2 - Mapa de processo</button>
+    <button class="aba" role="tab" id="aba-3" type="button" aria-controls="painel-3" aria-selected="false" tabindex="-1" data-titulo="Árvore de causas">3 - Árvore de causas</button>
+    <button class="aba" role="tab" id="aba-4" type="button" aria-controls="painel-4" aria-selected="false" tabindex="-1" data-titulo="Capacidade e gap">4 - Capacidade e gap</button>
+  </nav>
+  <p id="anuncio" class="sr-only" role="status" aria-live="polite"></p>
+</header>
+<main class="envolucro" id="conteudo">
+
+  <section class="painel" role="tabpanel" id="painel-1" aria-labelledby="aba-1" tabindex="0">
+    <h2>Vista 1 - Cadeia de valor</h2>
+    <p class="lead">Onze nós, do fornecedor ao cliente final, com o fluxo de valor por cima e a cadeia de informação por baixo. Os círculos vermelhos numerados são os pontos de ruído: o ponto onde a informação se perde e o prazo deixa de ser confiável.</p>
+<figure class="figura">
+  <div class="svg-scroll">
+    <svg class="diag" viewBox="0 0 2430 470" width="2430" height="470" role="img" aria-labelledby="v1-tit v1-desc">
+      <title id="v1-tit">Cadeia de valor da TW Automação: onze nós em fluxo de valor e cinco elos em fluxo de informação</title>
+      <desc id="v1-desc">Diagrama com onze nós, do fornecedor ao cliente final, ligados por setas cheias no fluxo de valor. Por baixo, cinco elos - almoxarifado, planejamento, montagem, gestor e cliente - ligados por setas a tracejado no fluxo de informação. Cinco pontos de ruído numerados de 1 a 5.</desc>
+      <defs>
+        <marker id="v1seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/>
+        </marker>
+        <marker id="v1setaRisco" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="var(--risk)"/>
+        </marker>
+        <marker id="v1setaTracejada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="var(--muted)"/>
+        </marker>
+      </defs>
+
+      <text x="20" y="20" class="s-band">FLUXO DE VALOR - MATERIAL E CAPACIDADE</text>
+      <rect x="20" y="28" width="220" height="3" fill="var(--accent)"/>
+      <text x="1105" y="44" text-anchor="middle" class="s-risk">retrabalho depois do teste: a não conformidade volta à montagem mecânica</text>
+
+      <path d="M1435,84 V54 H775 V84" fill="none" stroke="var(--risk)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#v1setaRisco)"/>
+
+      <g>
+        <rect x="20" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="38" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="38" y="108" text-anchor="middle" class="s-num">1</text>
+        <text x="54" y="108" class="s-tit">Fornecedor</text>
+        <text x="30" y="140" class="s-det">motores, bombas,</text>
+        <text x="30" y="153" class="s-det">instrumentação, chapa, perfil</text>
+      </g>
+      <g>
+        <rect x="240" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="258" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="258" y="108" text-anchor="middle" class="s-num">2</text>
+        <text x="274" y="108" class="s-tit">Compras / Almoxarifado</text>
+        <text x="250" y="140" class="s-det">encomenda, item, prazo</text>
+      </g>
+      <g>
+        <rect x="460" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="478" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="478" y="108" text-anchor="middle" class="s-num">3</text>
+        <text x="494" y="108" class="s-tit">Fabricação mecânica</text>
+        <text x="470" y="140" class="s-det">estrutura, manifolds</text>
+      </g>
+      <g>
+        <rect x="680" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="698" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="698" y="108" text-anchor="middle" class="s-num">4</text>
+        <text x="714" y="108" class="s-tit">Montagem mecânica</text>
+        <text x="690" y="140" class="s-det">bombas, motores,</text>
+        <text x="690" y="153" class="s-det">interligações</text>
+      </g>
+      <g>
+        <rect x="900" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="918" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="918" y="108" text-anchor="middle" class="s-num">5</text>
+        <text x="934" y="108" class="s-tit">Montagem elétrica</text>
+        <text x="910" y="140" class="s-det">painéis, cablagem</text>
+      </g>
+      <g>
+        <rect x="1120" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="1138" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="1138" y="108" text-anchor="middle" class="s-num">6</text>
+        <text x="1154" y="108" class="s-tit">Acabamento</text>
+        <text x="1130" y="140" class="s-det">pintura, identificação</text>
+      </g>
+      <g>
+        <rect x="1340" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="1358" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="1358" y="108" text-anchor="middle" class="s-num">7</text>
+        <text x="1374" y="108" class="s-tit">Testes e supervisão</text>
+        <text x="1350" y="140" class="s-det">relatório de ensaios</text>
+      </g>
+      <g>
+        <rect x="1560" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="1578" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="1578" y="108" text-anchor="middle" class="s-num">8</text>
+        <text x="1594" y="108" class="s-tit">Expedição</text>
+        <text x="1570" y="140" class="s-det">equipamento, livro de garantia</text>
+      </g>
+      <g>
+        <rect x="1780" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="1798" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="1798" y="108" text-anchor="middle" class="s-num">9</text>
+        <text x="1814" y="108" class="s-tit">Transporte</text>
+        <text x="1790" y="140" class="s-det">equipamento</text>
+      </g>
+      <g>
+        <rect x="2000" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="2018" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="2018" y="108" text-anchor="middle" class="s-num">10</text>
+        <text x="2034" y="108" class="s-tit">Instalação no site</text>
+        <text x="2034" y="121" class="s-tit">do cliente</text>
+        <text x="2010" y="153" class="s-det">equipamento instalado</text>
+      </g>
+      <g>
+        <rect x="2220" y="84" width="190" height="96" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="2238" cy="104" r="9" fill="var(--surface-2)" stroke="var(--line)"/>
+        <text x="2238" y="108" text-anchor="middle" class="s-num">11</text>
+        <text x="2254" y="108" class="s-tit">Cliente final</text>
+        <text x="2230" y="140" class="s-det">conjunto em operação</text>
+      </g>
+
+      <line x1="210" y1="132" x2="236" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+      <line x1="430" y1="132" x2="456" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+      <line x1="650" y1="132" x2="676" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+      <line x1="870" y1="132" x2="896" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+      <line x1="1090" y1="132" x2="1116" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+      <line x1="1310" y1="132" x2="1336" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+      <line x1="1530" y1="132" x2="1556" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+      <line x1="1750" y1="132" x2="1776" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+      <line x1="1970" y1="132" x2="1996" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+      <line x1="2190" y1="132" x2="2216" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+
+      <g>
+        <circle cx="422" cy="78" r="12" fill="var(--risk)"/>
+        <text x="422" y="82" text-anchor="middle" class="s-mk">1</text>
+      </g>
+      <g>
+        <circle cx="642" cy="78" r="12" fill="var(--risk)"/>
+        <text x="642" y="82" text-anchor="middle" class="s-mk">2</text>
+      </g>
+      <g>
+        <circle cx="862" cy="78" r="12" fill="var(--risk)"/>
+        <text x="862" y="82" text-anchor="middle" class="s-mk">3</text>
+      </g>
+      <g>
+        <circle cx="1522" cy="78" r="12" fill="var(--risk)"/>
+        <text x="1522" y="82" text-anchor="middle" class="s-mk">4</text>
+      </g>
+      <g>
+        <circle cx="2402" cy="78" r="12" fill="var(--risk)"/>
+        <text x="2402" y="82" text-anchor="middle" class="s-mk">5</text>
+      </g>
+
+      <text x="20" y="232" class="s-band">FLUXO DE INFORMAÇÃO - QUEM PERGUNTA O QUÊ A QUEM</text>
+      <rect x="20" y="240" width="220" height="3" fill="var(--muted)" stroke-dasharray="6 4"/>
+
+      <g>
+        <rect x="235" y="252" width="200" height="70" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-dasharray="5 4"/>
+        <text x="249" y="280" class="s-lbl">Almoxarifado</text>
+        <text x="249" y="302" class="s-det">separa e confere o kit</text>
+      </g>
+      <g>
+        <rect x="455" y="252" width="200" height="70" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-dasharray="5 4"/>
+        <text x="469" y="280" class="s-lbl">Planejamento</text>
+        <text x="469" y="302" class="s-det">sabe o que falta</text>
+      </g>
+      <g>
+        <rect x="895" y="252" width="200" height="70" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-dasharray="5 4"/>
+        <text x="909" y="280" class="s-lbl">Montagem</text>
+        <text x="909" y="302" class="s-det">executa e responde</text>
+      </g>
+      <g>
+        <rect x="1555" y="252" width="200" height="70" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-dasharray="5 4"/>
+        <text x="1569" y="280" class="s-lbl">Gestor</text>
+        <text x="1569" y="302" class="s-det">promete a data</text>
+      </g>
+      <g>
+        <rect x="2215" y="252" width="200" height="70" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-dasharray="5 4"/>
+        <text x="2229" y="280" class="s-lbl">Cliente</text>
+        <text x="2229" y="302" class="s-det">pede a data</text>
+      </g>
+
+      <line x1="435" y1="287" x2="451" y2="287" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#v1setaTracejada)"/>
+      <line x1="655" y1="287" x2="891" y2="287" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#v1setaTracejada)"/>
+      <line x1="1095" y1="287" x2="1551" y2="287" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#v1setaTracejada)"/>
+      <line x1="1755" y1="287" x2="2211" y2="287" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#v1setaTracejada)"/>
+
+      <text x="20" y="356" class="s-sm">Diagrama largo: deslize na horizontal. Tabela equivalente logo abaixo.</text>
+      <text x="20" y="378" class="s-sm">Ruído numerado: 1 lista de insumos desatualizada (M01) · 2 conferência de kit feita tarde (M02) · 3 equipa alocada a serviço externo (M03) · 4 retrabalho depois do teste (M04) · 5 data prometida sem base de capacidade (M06 + :159).</text>
+    </svg>
+  </div>
+  <ul class="legenda">
+    <li><span class="pt-cheia"></span>Fluxo de valor (seta cheia)</li>
+    <li><span class="pt-linha"></span>Fluxo de informação (seta a tracejado)</li>
+    <li><span class="pt-risco">1</span>Ponto de ruído numerado</li>
+  </ul>
+</figure>
+
+<h3>Cadeia de valor - os 11 nós</h3>
+<div class="tabela-scroll">
+  <table>
+    <caption>Tabela equivalente ao desenho. A coluna "Nó na fonte" usa a numeração da tabela em <code>docs/knowledge-base/engenharia-reversa-negocio.md:63-73</code>.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Nó</th>
+        <th scope="col">O que flui</th>
+        <th scope="col">Ponto de ruído</th>
+        <th scope="col">Efeito do ruído</th>
+        <th scope="col">Nó na fonte</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1 · Fornecedor</th><td>motores, bombas, instrumentação, chapa, perfil</td><td>-</td><td>lead time real vive na cabeça de quem telefonou</td><td>nó 1</td></tr>
+      <tr><th scope="row">2 · Compras / Almoxarifado</th><td>encomenda, item, prazo</td><td>1 · lista de insumos desatualizada (M01)</td><td>item errado ou em falta na bancada; compra urgente</td><td>nó 2</td></tr>
+      <tr><th scope="row">3 · Fabricação mecânica</th><td>estrutura, manifolds</td><td>2 · conferência de kit feita tarde (M02)</td><td>hora-homem em espera; retrabalho de montagem; o montador para a meio</td><td>nós 3 → 4</td></tr>
+      <tr><th scope="row">4 · Montagem mecânica</th><td>bombas, motores, interligações</td><td>3 · equipa alocada a serviço externo (M03)</td><td>data prometida escorrega sem aviso; fila parada sem motivo registado</td><td>nó 5</td></tr>
+      <tr><th scope="row">5 · Montagem elétrica</th><td>painéis, cablagem</td><td>-</td><td>entrada e saída do quadro sem critério de aceite escrito</td><td>nó 6</td></tr>
+      <tr><th scope="row">6 · Acabamento</th><td>pintura, identificação</td><td>-</td><td>idem: sem critério de aceite escrito</td><td>nó 7</td></tr>
+      <tr><th scope="row">7 · Testes e supervisão</th><td>relatório de ensaios</td><td>4 · retrabalho depois do teste (M04)</td><td>retrabalho e custo escondido; a não conformidade volta sem causa registada</td><td>nó 8 → 5</td></tr>
+      <tr><th scope="row">8 · Expedição</th><td>equipamento, livro de garantia</td><td>-</td><td>garantia em papel, sem histórico</td><td>nó 9</td></tr>
+      <tr><th scope="row">9 · Transporte</th><td>equipamento</td><td>-</td><td>a promessa termina na doca (M05)</td><td>nó 10 (junto)</td></tr>
+      <tr><th scope="row">10 · Instalação no site do cliente</th><td>equipamento instalado</td><td>-</td><td>a promessa termina na doca, não no site (M05)</td><td>nó 10 (junto)</td></tr>
+      <tr><th scope="row">11 · Cliente final</th><td>conjunto em operação</td><td>5 · data prometida sem base de capacidade</td><td>o cliente não sabe a data; o gap só aparece quando já é tarde (M06)</td><td>nó 11 / transversal</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="lead" style="margin-top:.6rem">A sequência de 11 nós usada no desenho é a do enunciado desta peça. A tabela da fonte separa "Conferência de kit" como nó próprio e junta "Transporte e instalação no site", por isso a coluna "Nó na fonte" não coincide com a numeração do desenho.</p>
+
+<h3>Cadeia de informação - os 5 elos</h3>
+<div class="tabela-scroll">
+  <table>
+    <caption>Elos do fluxo de informação, na ordem do enunciado desta peça.</caption>
+    <thead>
+      <tr><th scope="col">Elo</th><th scope="col">Quem</th><th scope="col">O que acontece</th><th scope="col">Onde está escrito</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Almoxarifado</td><td>separa e confere o kit</td><td><code>apps/pcp/src/mockRouting.ts:8-14</code></td></tr>
+      <tr><th scope="row">2</th><td>Planejamento</td><td>é avisado quando há falta de material</td><td><code>apps/pcp/src/mockRouting.ts:14</code></td></tr>
+      <tr><th scope="row">3</th><td>Montagem</td><td>executa e responde caso a caso</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:75-77</code></td></tr>
+      <tr><th scope="row">4</th><td>Gestor</td><td>promete a data sem base</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:159-166</code></td></tr>
+      <tr><th scope="row">5</th><td>Cliente</td><td>pede a data</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:75-77</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="nota"><b>A direção real da informação é o contrário.</b> Na fonte, a cadeia de informação corre ao contrário e mais devagar: o cliente pergunta, o gestor pergunta ao almoxarifado, o almoxarifado pergunta à oficina e a oficina responde caso a caso. Cada volta custa um dia e ninguém a escreve (<code>docs/knowledge-base/engenharia-reversa-negocio.md:75-77</code>). O desenho mantém a ordem do enunciado desta peça.</div>
+
+<div class="fontes">
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:63-73</code> - os onze nós da cadeia reconstruída, o dono de cada um, o que flui e onde a informação se perde.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:133-138</code> - modos de falha M01 a M05 e M06: gatilho, ponto na cadeia, efeito e sinal observável.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:75-77</code> - a cadeia de informação e o custo de cada volta.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:159-166</code> - da falta de kit à promessa sem base e às decisões que hoje não têm base.</p>
+  <p><strong>Fonte:</strong> <code>docs/desafio/brief.md:16-18</code> - "sem saber o prazo que vamos entregar", mão de obra alocada a outro serviço externo, falta de padronização e ergonomia.</p>
+</div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" tabindex="0" hidden>
+    <h2>Vista 2 - Mapa de processo por área</h2>
+    <p class="lead">O roteiro R1 do skid de incêndio, desenhado por área. Cada caixa traz o código, o nome, as horas de referência e a passagem: o que tem de estar pronto e conferido para a etapa seguinte.</p>
+<figure class="figura">
+  <div class="svg-scroll">
+    <svg class="diag" viewBox="0 0 2010 1935" width="2010" height="1935" role="img" aria-labelledby="v2-tit v2-desc"><title id="v2-tit">Mapa de processo por área do roteiro R1 do skid de incêndio</title><desc id="v2-desc">Diagrama de seis faixas horizontais, uma por área: almoxarifado, fabricação mecânica, montagem mecânica, montagem elétrica, acabamento e testes e supervisão. Oito etapas do roteiro R1, com código, nome, horas de referência, insumos e a passagem para a etapa seguinte. Quatro pontos de espera entre áreas estão marcados como espera por medir.</desc><defs><marker id="v2seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker><marker id="v2setaEspera" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--warn)"/></marker></defs><text x="14" y="26" class="s-band">MAPA DE PROCESSO POR ÁREA - ROTEIRO R1 DO SKID DE INCÊNDIO</text><text x="14" y="46" class="s-sm">8 etapas · 24 h de referência (R1) · 23 h em R2 · o roteiro não modela a espera: os 4 pontos entre áreas estão marcados como "espera: por medir".</text><rect x="0" y="60" width="2010" height="294" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><rect x="10" y="179" width="6" height="56" rx="3" fill="var(--t-prep)"/><text x="26" y="201" class="s-lbl">Almoxarifado</text><text x="26" y="219" class="s-sm">Total da área: 3 h de referência</text><text x="26" y="235" class="s-xs">cor = tipo de etapa: preparação</text><rect x="0" y="354" width="2010" height="294" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1"/><rect x="10" y="473" width="6" height="56" rx="3" fill="var(--t-fab)"/><text x="26" y="495" class="s-lbl">Fabricação mecânica</text><text x="26" y="513" class="s-sm">Total da área: 8 h de referência</text><text x="26" y="529" class="s-xs">cor = tipo de etapa: fabricação</text><rect x="0" y="648" width="2010" height="294" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><rect x="10" y="767" width="6" height="56" rx="3" fill="var(--t-mont)"/><text x="26" y="789" class="s-lbl">Montagem mecânica</text><text x="26" y="807" class="s-sm">Total da área: 7 h de referência</text><text x="26" y="823" class="s-xs">cor = tipo de etapa: montagem</text><rect x="0" y="942" width="2010" height="294" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1"/><rect x="10" y="1061" width="6" height="56" rx="3" fill="var(--t-mont)"/><text x="26" y="1083" class="s-lbl">Montagem elétrica</text><text x="26" y="1101" class="s-sm">Total da área: 2 h de referência</text><text x="26" y="1117" class="s-xs">cor = tipo de etapa: montagem</text><rect x="0" y="1236" width="2010" height="294" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/><rect x="10" y="1355" width="6" height="56" rx="3" fill="var(--t-acab)"/><text x="26" y="1377" class="s-lbl">Acabamento</text><text x="26" y="1395" class="s-sm">Total da área: 1 h de referência</text><text x="26" y="1411" class="s-xs">cor = tipo de etapa: acabamento</text><rect x="0" y="1530" width="2010" height="294" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1"/><rect x="10" y="1649" width="6" height="56" rx="3" fill="var(--t-test)"/><text x="26" y="1671" class="s-lbl">Testes e supervisão</text><text x="26" y="1689" class="s-sm">Total da área: 3 h de referência</text><text x="26" y="1705" class="s-xs">cor = tipo de etapa: teste</text><g><rect x="210" y="67" width="200" height="280" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="220" y="77" width="52" height="22" rx="6" fill="var(--t-prep)"/><text x="246" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">KIT</text><text x="280" y="92" class="s-xs">preparação</text><text x="222" y="125" class="s-tit">Preparação e conferência</text><text x="222" y="139" class="s-tit">dos materiais</text><text x="222" y="159" class="s-sm">Área: Almoxarifado</text><text x="222" y="177" class="s-lbl">3 h de referência</text><text x="222" y="190" class="s-xs">R1: 3 h · R2: 3 h</text><line x1="222" y1="201" x2="398" y2="201" stroke="var(--line)"/><text x="222" y="215" class="s-xs" font-weight="700">INSUMOS</text><text x="222" y="227" class="s-xs">nenhum - etapa de conferência</text><line x1="222" y1="293" x2="398" y2="293" stroke="var(--line)"/><text x="222" y="305" class="s-xs" font-weight="700">PASSAGEM</text><text x="222" y="317" class="s-xs">kit conferido entregue à</text><text x="222" y="328" class="s-xs">fabricação; falta avisada</text></g><g><rect x="435" y="361" width="200" height="280" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="445" y="371" width="52" height="22" rx="6" fill="var(--t-fab)"/><text x="471" y="386" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">BASE</text><text x="505" y="386" class="s-xs">fabricação</text><text x="447" y="419" class="s-tit">Estrutura e sobrebases</text><text x="447" y="453" class="s-sm">Área: Fabricação mecânica</text><text x="447" y="471" class="s-lbl">4 h de referência</text><text x="447" y="484" class="s-xs">R1: 4 h · R2: 4 h</text><line x1="447" y1="495" x2="623" y2="495" stroke="var(--line)"/><text x="447" y="509" class="s-xs" font-weight="700">INSUMOS</text><text x="447" y="521" class="s-xs">EST-BASE (1 un.)</text><text x="447" y="532" class="s-xs">EST-PERFIL (6 m)</text><line x1="447" y1="587" x2="623" y2="587" stroke="var(--line)"/><text x="447" y="599" class="s-xs" font-weight="700">PASSAGEM</text><text x="447" y="611" class="s-xs">estrutura e sobrebases</text><text x="447" y="622" class="s-xs">conferidas, liberadas</text></g><g><rect x="660" y="361" width="200" height="280" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="670" y="371" width="52" height="22" rx="6" fill="var(--t-fab)"/><text x="696" y="386" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">MAN</text><text x="730" y="386" class="s-xs">fabricação</text><text x="672" y="419" class="s-tit">Fabricação dos manifolds</text><text x="672" y="433" class="s-tit">de sucção e recalque</text><text x="672" y="453" class="s-sm">Área: Fabricação mecânica</text><text x="672" y="471" class="s-lbl">4 h de referência</text><text x="672" y="484" class="s-xs">R1: 4 h · R2: 4 h</text><line x1="672" y1="495" x2="848" y2="495" stroke="var(--line)"/><text x="672" y="509" class="s-xs" font-weight="700">INSUMOS</text><text x="672" y="521" class="s-xs">MAN-TUBO (8 m)</text><text x="672" y="532" class="s-xs">MAN-CONEXAO (6 un.)</text><line x1="672" y1="587" x2="848" y2="587" stroke="var(--line)"/><text x="672" y="599" class="s-xs" font-weight="700">PASSAGEM</text><text x="672" y="611" class="s-xs">manifolds identificados e</text><text x="672" y="622" class="s-xs">encaminhados à integração</text></g><g><rect x="885" y="655" width="200" height="280" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="895" y="665" width="52" height="22" rx="6" fill="var(--t-mont)"/><text x="921" y="680" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">BOMPAS</text><text x="955" y="680" class="s-xs">montagem</text><text x="897" y="713" class="s-tit">Instalação das bombas</text><text x="897" y="727" class="s-tit">e motores</text><text x="897" y="747" class="s-sm">Área: Montagem mecânica</text><text x="897" y="765" class="s-lbl">4 h de referência</text><text x="897" y="778" class="s-xs">R1: 4 h · R2: 3 h (-1 h)</text><line x1="897" y1="789" x2="1073" y2="789" stroke="var(--line)"/><text x="897" y="803" class="s-xs" font-weight="700">INSUMOS</text><text x="897" y="815" class="s-xs">BOM-DIESEL (1 un.)</text><text x="897" y="826" class="s-xs">BOM-ELETRICA (1 un.)</text><text x="897" y="837" class="s-xs">BOM-JOCKEY (1 un.)</text><text x="897" y="848" class="s-xs">BOM-MOTOR (3 un.)</text><text x="897" y="859" class="s-xs">BOM-FIXADOR (12 un.)</text><line x1="897" y1="881" x2="1073" y2="881" stroke="var(--line)"/><text x="897" y="893" class="s-xs" font-weight="700">PASSAGEM</text><text x="897" y="905" class="s-xs">bases ocupadas; conjuntos</text><text x="897" y="916" class="s-xs">prontos para interligação</text></g><g><rect x="1110" y="655" width="200" height="280" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="1120" y="665" width="52" height="22" rx="6" fill="var(--t-mont)"/><text x="1146" y="680" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">HID</text><text x="1180" y="680" class="s-xs">montagem</text><text x="1122" y="713" class="s-tit">Interligações hidráulicas</text><text x="1122" y="727" class="s-tit">e suportes</text><text x="1122" y="747" class="s-sm">Área: Montagem mecânica</text><text x="1122" y="765" class="s-lbl">3 h de referência</text><text x="1122" y="778" class="s-xs">R1: 3 h · R2: 3 h</text><line x1="1122" y1="789" x2="1298" y2="789" stroke="var(--line)"/><text x="1122" y="803" class="s-xs" font-weight="700">INSUMOS</text><text x="1122" y="815" class="s-xs">HID-VALVULA (6 un.)</text><text x="1122" y="826" class="s-xs">HID-FLANGE (4 un.)</text><text x="1122" y="837" class="s-xs">HID-MANGOTE (2 un.)</text><text x="1122" y="848" class="s-xs">HID-PERFIL (3 m)</text><line x1="1122" y1="881" x2="1298" y2="881" stroke="var(--line)"/><text x="1122" y="893" class="s-xs" font-weight="700">PASSAGEM</text><text x="1122" y="905" class="s-xs">conjunto hidráulico liberado</text><text x="1122" y="916" class="s-xs">para a montagem elétrica</text></g><g><rect x="1335" y="949" width="200" height="280" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="1345" y="959" width="52" height="22" rx="6" fill="var(--t-mont)"/><text x="1371" y="974" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">ELET</text><text x="1405" y="974" class="s-xs">montagem</text><text x="1347" y="1007" class="s-tit">Painéis de comando e</text><text x="1347" y="1021" class="s-tit">interligações elétricas</text><text x="1347" y="1041" class="s-sm">Área: Montagem elétrica</text><text x="1347" y="1059" class="s-lbl">2 h de referência</text><text x="1347" y="1072" class="s-xs">R1: 2 h · R2: 2 h</text><line x1="1347" y1="1083" x2="1523" y2="1083" stroke="var(--line)"/><text x="1347" y="1097" class="s-xs" font-weight="700">INSUMOS</text><text x="1347" y="1109" class="s-xs">ELE-PAINEL (3 un.)</text><text x="1347" y="1120" class="s-xs">ELE-PRENSA (8 un.)</text><text x="1347" y="1131" class="s-xs">ELE-CABO (15 m)</text><text x="1347" y="1142" class="s-xs">ELE-TERMINAL (12 un.)</text><text x="1347" y="1153" class="s-xs">ELE-PRESSOSTATO (3 un.)</text><text x="1347" y="1164" class="s-xs">ELE-MANOMETRO (2 un.)</text><line x1="1347" y1="1175" x2="1523" y2="1175" stroke="var(--line)"/><text x="1347" y="1187" class="s-xs" font-weight="700">PASSAGEM</text><text x="1347" y="1199" class="s-xs">conjunto identificado para</text><text x="1347" y="1210" class="s-xs">acabamento e conferência</text></g><g><rect x="1560" y="1243" width="200" height="280" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="1570" y="1253" width="52" height="22" rx="6" fill="var(--t-acab)"/><text x="1596" y="1268" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">ACAB</text><text x="1630" y="1268" class="s-xs">acabamento</text><text x="1572" y="1301" class="s-tit">Pintura e acabamento</text><text x="1572" y="1335" class="s-sm">Área: Acabamento</text><text x="1572" y="1353" class="s-lbl">1 h de referência</text><text x="1572" y="1366" class="s-xs">R1: 1 h · R2: 1 h</text><line x1="1572" y1="1377" x2="1748" y2="1377" stroke="var(--line)"/><text x="1572" y="1391" class="s-xs" font-weight="700">INSUMOS</text><text x="1572" y="1403" class="s-xs">ACA-PROTECAO (1,5 L)</text><line x1="1572" y1="1469" x2="1748" y2="1469" stroke="var(--line)"/><text x="1572" y="1481" class="s-xs" font-weight="700">PASSAGEM</text><text x="1572" y="1493" class="s-xs">skid acabado entregue à</text><text x="1572" y="1504" class="s-xs">inspeção e aos testes</text></g><g><rect x="1785" y="1537" width="200" height="280" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="1795" y="1547" width="52" height="22" rx="6" fill="var(--t-test)"/><text x="1821" y="1562" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">TESTES</text><text x="1855" y="1562" class="s-xs">teste</text><text x="1797" y="1595" class="s-tit">Inspeção, testes e</text><text x="1797" y="1609" class="s-tit">liberação final</text><text x="1797" y="1629" class="s-sm">Área: Testes e supervisão</text><text x="1797" y="1647" class="s-lbl">3 h de referência</text><text x="1797" y="1660" class="s-xs">R1: 3 h · R2: 3 h</text><line x1="1797" y1="1671" x2="1973" y2="1671" stroke="var(--line)"/><text x="1797" y="1685" class="s-xs" font-weight="700">INSUMOS</text><text x="1797" y="1697" class="s-xs">nenhum - etapa de ensaio</text><line x1="1797" y1="1763" x2="1973" y2="1763" stroke="var(--line)"/><text x="1797" y="1775" class="s-xs" font-weight="700">PASSAGEM</text><text x="1797" y="1787" class="s-xs">skid identificado e relatório</text><text x="1797" y="1798" class="s-xs">de testes para liberação</text></g><path d="M410,207 H423 V501 H435" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v2setaEspera)"/><g><rect x="408" y="344" width="30" height="20" rx="10" fill="var(--warn)"/><text x="423" y="358" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">E1</text></g><line x1="635" y1="501" x2="660" y2="501" stroke="var(--accent)" stroke-width="2" marker-end="url(#v2seta)"/><path d="M860,501 H873 V795 H885" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v2setaEspera)"/><g><rect x="858" y="638" width="30" height="20" rx="10" fill="var(--warn)"/><text x="873" y="652" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">E2</text></g><line x1="1085" y1="795" x2="1110" y2="795" stroke="var(--accent)" stroke-width="2" marker-end="url(#v2seta)"/><path d="M1310,795 H1323 V1089 H1335" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v2setaEspera)"/><g><rect x="1308" y="932" width="30" height="20" rx="10" fill="var(--warn)"/><text x="1323" y="946" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">E3</text></g><path d="M1535,1089 H1548 V1383 H1560" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v2seta)"/><path d="M1760,1383 H1773 V1677 H1785" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v2setaEspera)"/><g><rect x="1758" y="1520" width="30" height="20" rx="10" fill="var(--warn)"/><text x="1773" y="1534" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">E4</text></g><g><rect x="10" y="1845" width="1990" height="80" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="26" y="1870" class="s-lbl">PONTOS DE ESPERA / COLA ENTRE ÁREAS - NENHUM TEMPO ESTÁ MEDIDO</text><g><rect x="26" y="1882" width="30" height="20" rx="10" fill="var(--warn)"/><text x="41" y="1896" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">E1</text></g><text x="64" y="1896" class="s-sm">KIT → BASE - espera: por medir</text><g><rect x="516" y="1882" width="30" height="20" rx="10" fill="var(--warn)"/><text x="531" y="1896" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">E2</text></g><text x="554" y="1896" class="s-sm">MAN → BOMPAS - espera: por medir</text><g><rect x="1006" y="1882" width="30" height="20" rx="10" fill="var(--warn)"/><text x="1021" y="1896" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">E3</text></g><text x="1044" y="1896" class="s-sm">HID → ELET - espera: por medir</text><g><rect x="1496" y="1882" width="30" height="20" rx="10" fill="var(--warn)"/><text x="1511" y="1896" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">E4</text></g><text x="1534" y="1896" class="s-sm">ACAB → TESTES - espera: por medir</text><text x="26" y="1918" class="s-xs">O roteiro não modela a espera entre áreas: o tempo de espera é desconhecido e fica por medir - docs/knowledge-base/engenharia-reversa-negocio.md:118-119.</text></g></svg>
+  </div>
+  <ul class="legenda">
+    <li><span class="pt" style="--c:var(--t-prep)"></span>preparação</li>
+    <li><span class="pt" style="--c:var(--t-fab)"></span>fabricação</li>
+    <li><span class="pt" style="--c:var(--t-mont)"></span>montagem</li>
+    <li><span class="pt" style="--c:var(--t-acab)"></span>acabamento</li>
+    <li><span class="pt" style="--c:var(--t-test)"></span>teste</li>
+    <li><span class="pt-cheia"></span>passagem de etapa</li>
+    <li><span class="pt-linha" style="border-color:var(--warn)"></span>passagem com ponto de espera (E1-E4)</li>
+  </ul>
+</figure>
+<h3>Roteiro R1 - as 8 etapas</h3>
+<div class="tabela-scroll">
+  <table>
+    <caption>Tabela equivalente ao desenho. "Cor" é o tipo de etapa, não o estado da etapa. A coluna "Passagem" transcreve o campo <code>handoff</code> do roteiro.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Código</th><th scope="col">Etapa</th><th scope="col">Área</th><th scope="col">Cor / tipo</th>
+        <th scope="col">h R1</th><th scope="col">h R2</th><th scope="col">Insumos</th>
+        <th scope="col">Passagem (handoff)</th><th scope="col">Ponto de espera a jusante</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><code>KIT</code></th><td>Preparação e conferência dos materiais</td><td>Almoxarifado</td><td>preparação</td><td>3</td><td>3</td><td>-</td><td>Entregar o kit conferido à fabricação. Avisar o planejamento se houver falta.</td><td>E1 - espera: por medir</td></tr>
+      <tr><th scope="row"><code>BASE</code></th><td>Estrutura e sobrebases</td><td>Fabricação mecânica</td><td>fabricação</td><td>4</td><td>4</td><td>EST-BASE (1 un.), EST-PERFIL (6 m)</td><td>Disponibilizar a estrutura e as sobrebases conferidas para a montagem.</td><td>sem marca (mesma área)</td></tr>
+      <tr><th scope="row"><code>MAN</code></th><td>Fabricação dos manifolds de sucção e recalque</td><td>Fabricação mecânica</td><td>fabricação</td><td>4</td><td>4</td><td>MAN-TUBO (8 m), MAN-CONEXAO (6 un.)</td><td>Identificar os manifolds conferidos e encaminhá-los à integração hidráulica.</td><td>E2 - espera: por medir</td></tr>
+      <tr><th scope="row"><code>BOMPAS</code></th><td>Instalação das bombas e motores</td><td>Montagem mecânica</td><td>montagem</td><td>4</td><td><strong>3</strong></td><td>BOM-DIESEL (1 un.), BOM-ELETRICA (1 un.), BOM-JOCKEY (1 un.), BOM-MOTOR (3 un.), BOM-FIXADOR (12 un.)</td><td>Sinalizar as bases ocupadas e os conjuntos prontos para interligação.</td><td>sem marca (mesma área)</td></tr>
+      <tr><th scope="row"><code>HID</code></th><td>Interligações hidráulicas e suportes</td><td>Montagem mecânica</td><td>montagem</td><td>3</td><td>3</td><td>HID-VALVULA (6 un.), HID-FLANGE (4 un.), HID-MANGOTE (2 un.), HID-PERFIL (3 m)</td><td>Liberar o conjunto hidráulico com os suportes conferidos para a montagem elétrica.</td><td>E3 - espera: por medir</td></tr>
+      <tr><th scope="row"><code>ELET</code></th><td>Painéis de comando e interligações elétricas</td><td>Montagem elétrica</td><td>montagem</td><td>2</td><td>2</td><td>ELE-PAINEL (3 un.), ELE-PRENSA (8 un.), ELE-CABO (15 m), ELE-TERMINAL (12 un.), ELE-PRESSOSTATO (3 un.), ELE-MANOMETRO (2 un.)</td><td>Encaminhar o conjunto identificado para acabamento e conferência.</td><td>sem marca neste esquema</td></tr>
+      <tr><th scope="row"><code>ACAB</code></th><td>Pintura e acabamento</td><td>Acabamento</td><td>acabamento</td><td>1</td><td>1</td><td>ACA-PROTECAO (1,5 L)</td><td>Entregar o skid acabado à inspeção e aos testes.</td><td>E4 - espera: por medir</td></tr>
+      <tr><th scope="row"><code>TESTES</code></th><td>Inspeção, testes e liberação final</td><td>Testes e supervisão</td><td>teste</td><td>3</td><td>3</td><td>-</td><td>Encaminhar à supervisão o skid identificado e o relatório de testes para liberação.</td><td>fim do roteiro</td></tr>
+      <tr><th scope="row">Soma</th><td>8 etapas do roteiro R1</td><td>6 áreas</td><td>-</td><td><strong>24</strong></td><td><strong>23</strong></td><td>-</td><td>-</td><td>4 pontos de espera: por medir</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="nota"><b>O que não está no desenho: a espera.</b> O roteiro declara a passagem de cada etapa, mas não modela o tempo entre áreas - "as passagens entre áreas são o ponto de espera - e o tempo de espera é desconhecido" (<code>docs/knowledge-base/engenharia-reversa-negocio.md:118-119</code>). Por isso os quatro pontos E1 a E4 ficam marcados como <b>espera: por medir</b>, sem números inventados.</div>
+<div class="nota"><b>As horas são de referência, não medidas.</b> As 24 h são as horas de referência do procedimento padrão transcrito para código; não há medição de campo nem variabilidade por modelo, lote ou equip (<code>docs/knowledge-base/engenharia-reversa-negocio.md:114-117</code>). A área total por faixa é a soma das horas de referência das etapas dessa área.</div>
+
+<div class="fontes">
+  <p><strong>Fonte:</strong> <code>apps/pcp/src/mockRouting.ts:8-14</code> (KIT), <code>:17-27</code> (BASE), <code>:29-39</code> (MAN), <code>:40-54</code> (BOMPAS), <code>:56-68</code> (HID), <code>:70-84</code> (ELET), <code>:86-95</code> (ACAB), <code>:97-108</code> (TESTES) - código, nome, área responsável, horas de referência, insumos e passagem (<code>handoff</code>) de cada etapa.</p>
+  <p><strong>Fonte:</strong> <code>apps/pcp/src/mockRouting.ts:112-117</code> - revisão R2 do skid: <code>BOMPAS</code> passa de 4 h para 3 h; a soma passa de 24 h para 23 h.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:89-99</code> - tabela do roteiro com áreas, horas R1/R2 e a soma 24 h / 23 h.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:118-119</code> - o roteiro não modela a espera; o tempo de espera é desconhecido, por medir.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:105-106</code> - a passagem está escrita: cada etapa declara o que tem de estar pronto e conferido para a seguinte.</p>
+</div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" tabindex="0" hidden>
+    <h2>Vista 3 - Árvore de causas</h2>
+    <p class="lead">De cima para baixo: o efeito de topo, a causa-raiz, os quatro ramos e a forma como cada um se manifesta. À direita, os pontos de otimização que a própria análise aponta.</p>
+<figure class="figura">
+  <div class="svg-scroll">
+    <svg class="diag" viewBox="0 0 1740 600" width="1740" height="600" role="img" aria-labelledby="v3-tit v3-desc"><title id="v3-tit">Árvore de causas: o método de montagem não está escrito</title><desc id="v3-desc">No topo, o efeito de topo, prazo não confiável. Abaixo, a causa-raiz, o método de montagem não está escrito, que se decompõe em quatro ramos: sem tempo-padrão por etapa, método reinventado a cada pedido, sem conferência de kit antes de começar e gestão em folha de cálculo. Cada ramo mostra como se manifesta. À direita, cinco pontos de otimização.</desc><defs><marker id="v3seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker><marker id="v3setaT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--muted)"/></marker></defs><g><rect x="395" y="24" width="440" height="70" rx="10" fill="var(--surface)" stroke="var(--risk)" stroke-width="2"/><text x="615" y="46" text-anchor="middle" class="s-xs" font-weight="700" fill="var(--risk)">EFEITO DE TOPO</text><text x="615" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">prazo não confiável</text></g><line x1="615" y1="94" x2="615" y2="138" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><text x="626" y="122" class="s-sm">explica-se por</text><g><rect x="355" y="140" width="520" height="70" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="615" y="162" text-anchor="middle" class="s-xs" font-weight="700" fill="var(--accent)">CAUSA-RAIZ</text><text x="615" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">O método de montagem não está escrito</text></g><path d="M615,210 V250 M165,250 H1065" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M165,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><path d="M465,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><path d="M765,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><path d="M1065,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="30" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="44" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO A</text><text x="44" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Sem tempo-padrão por etapa</text><text x="44" y="378" class="s-xs">M06 · md:114-115, :138</text></g><line x1="165" y1="392" x2="165" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="30" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="44" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="44" y="492" font-size="11" fill="var(--ink)">Impossível calcular a data prometida</text><text x="44" y="508" font-size="11" fill="var(--ink)">e perde-se o pedido</text></g><g><rect x="330" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="344" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO B</text><text x="344" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Método reinventado a cada pedido</text><text x="344" y="378" class="s-xs">M09, M11 · md:141, :143</text></g><line x1="465" y1="392" x2="465" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="330" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="344" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="344" y="492" font-size="11" fill="var(--ink)">Risco ergonómico recriado a cada pedido</text><text x="344" y="508" font-size="11" fill="var(--ink)">e perda de know-how com a</text><text x="344" y="524" font-size="11" fill="var(--ink)">rotação de pessoal</text></g><g><rect x="630" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="644" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO C</text><text x="644" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Sem conferência de kit</text><text x="644" y="356" font-size="12.5" font-weight="600" fill="var(--ink)">antes de começar</text><text x="644" y="378" class="s-xs">M02 · md:134</text></g><line x1="765" y1="392" x2="765" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="630" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="644" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="644" y="492" font-size="11" fill="var(--ink)">O montador descobre a falta a meio</text><text x="644" y="508" font-size="11" fill="var(--ink)">→ hora-homem em espera</text></g><g><rect x="930" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="944" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO D</text><text x="944" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Gestão em folha de cálculo</text><text x="944" y="378" class="s-xs">M12 · md:144</text></g><line x1="1065" y1="392" x2="1065" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="930" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="944" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="944" y="492" font-size="11" fill="var(--ink)">Erro na conta de prazo, sem</text><text x="944" y="508" font-size="11" fill="var(--ink)">rastreabilidade, e não escala para</text><text x="944" y="524" font-size="11" fill="var(--ink)">mais de 5 ordens simultâneas</text></g><line x1="1230" y1="24" x2="1230" y2="585" stroke="var(--line)" stroke-dasharray="4 4"/><text x="1260" y="40" class="s-band">PONTOS DE OTIMIZAÇÃO</text><path d="M875,175 H1215" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/><path d="M1215,101 V501" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/><text x="1000" y="167" class="s-sm">ataca</text><path d="M1215,101 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="58" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="88" font-size="12.5" font-weight="600" fill="var(--ink)">Roteiro por modelo com revisão (R0→R1)</text><text x="1276" y="108" class="s-sm">O1 + O6 · ataca M01, M02, M09</text><text x="1276" y="126" class="s-xs">md:182, :187 · RF-04 em requisitos-pcp.md:16</text></g><path d="M1215,201 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="158" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="188" font-size="12.5" font-weight="600" fill="var(--ink)">Poka-yoke de kit</text><text x="1276" y="208" class="s-sm">O2 · ataca M02</text><text x="1276" y="226" class="s-xs">md:183 · RN-01 em requisitos-pcp.md:37</text></g><path d="M1215,301 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="258" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="288" font-size="12.5" font-weight="600" fill="var(--ink)">Calendário de capacidade com alocações externas</text><text x="1276" y="308" class="s-sm">O3 · ataca M03</text><text x="1276" y="326" class="s-xs">md:184 · RF-07 em requisitos-pcp.md:19</text></g><path d="M1215,401 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="358" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="388" font-size="12.5" font-weight="600" fill="var(--ink)">Registo de revisões de prazo</text><text x="1276" y="408" class="s-sm">O4 · ataca M05, M08</text><text x="1276" y="426" class="s-xs">md:185 · RF-08 em requisitos-pcp.md:20</text></g><path d="M1215,501 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="458" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="488" font-size="12.5" font-weight="600" fill="var(--ink)">Custo atrelado ao equipamento</text><text x="1276" y="508" class="s-sm">O5 · ataca M06, M09</text><text x="1276" y="526" class="s-xs">md:186 · md:109-110</text></g></svg>
+  </div>
+  <ul class="legenda">
+    <li><span class="pt-cheia"></span>relação de causa</li>
+    <li><span class="pt-linha"></span>ligação ao ponto de otimização</li>
+  </ul>
+</figure>
+<h3>A árvore, em tabela</h3>
+<div class="tabela-scroll">
+  <table>
+    <caption>Causa-raiz, ramos e efeito de topo.</caption>
+    <thead>
+      <tr><th scope="col">Nível</th><th scope="col">Conteúdo</th><th scope="col">Como se manifesta</th><th scope="col">Onde está escrito</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Efeito de topo</th><td>prazo não confiável</td><td>dor central: assumir e manter um prazo de entrega confiável</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:11-13</code></td></tr>
+      <tr><th scope="row">Causa-raiz</th><td>O método de montagem não está escrito</td><td>síntese do que o roteiro não resolve: sem tempos reais, sem variabilidade, sem espera modelada</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:112-121</code></td></tr>
+      <tr><th scope="row">Ramo A</th><td>Sem tempo-padrão por etapa</td><td>impossível calcular a data prometida e perde-se o pedido</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:114-115</code>, <code>:138</code> (M06)</td></tr>
+      <tr><th scope="row">Ramo B</th><td>Método reinventado a cada pedido</td><td>risco ergonómico recriado a cada pedido e perda de know-how com a rotação de pessoal</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:143</code> (M11), <code>:141</code> (M09)</td></tr>
+      <tr><th scope="row">Ramo C</th><td>Sem conferência de kit antes de começar</td><td>o montador descobre a falta a meio → hora-homem em espera</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:134</code> (M02), <code>docs/solucao/requisitos-pcp.md:37</code> (RN-01)</td></tr>
+      <tr><th scope="row">Ramo D</th><td>Gestão em folha de cálculo</td><td>erro na conta de prazo, sem rastreabilidade, e não escala para mais de 5 ordens simultâneas</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:144</code> (M12)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Pontos de otimização</h3>
+<div class="tabela-scroll">
+  <table>
+    <caption>Os pontos de otimização da própria análise, com o modo de falha que cada um ataca e o esforço qualificado na fonte.</caption>
+    <thead>
+      <tr><th scope="col">Ponto</th><th scope="col">Intervenção</th><th scope="col">Ataca</th><th scope="col">Esforço (fonte)</th><th scope="col">Como medir</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">O1 + O6</th><td>Roteiro por modelo com revisão (R0→R1)</td><td>M01, M02, M09</td><td>Médio</td><td>nº de divergências por revisão; curva de aprendizado por montador</td></tr>
+      <tr><th scope="row">O2</th><td>Poka-yoke de kit: a ordem só entra na fila com kit completo</td><td>M02</td><td>Baixo</td><td>% de ordens sem retrabalho por falta</td></tr>
+      <tr><th scope="row">O3</th><td>Calendário de capacidade com alocações externas</td><td>M03</td><td>Baixo</td><td>desvio entre data estimada e prometida</td></tr>
+      <tr><th scope="row">O4</th><td>Registo de revisões de prazo com causa</td><td>M05, M08</td><td>Médio</td><td>% de revisões com causa registada</td></tr>
+      <tr><th scope="row">O5</th><td>Custo atrelado ao equipamento (tempos-padrão medidos)</td><td>M06, M09</td><td>Baixo</td><td>desvio entre tempo real e padrão</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="nota risco"><b>O ramo D tem uma parte por confirmar.</b> "Não escala para mais de 5 ordens simultâneas" vem do enunciado desta peça e não está confirmado em nenhuma linha do repositório - fica como pergunta para a visita (Q11: há plano de mais unidades, mais linhas ou outra oficina?). O resto do ramo D (erro na conta de prazo, sem rastreabilidade) está em <code>docs/knowledge-base/engenharia-reversa-negocio.md:144</code> (M12 - cada registo num sítio diferente, ninguém sabe quem prometeu).</div>
+<div class="nota"><b>A causa-raiz é uma síntese, não uma citação.</b> O texto "O método de montagem não está escrito"resume o que o roteiro não resolve - "não há tempos reais", "não há variabilidade", "não modela a espera" e "só cobre dois tipos de equipamento" (<code>docs/knowledge-base/engenharia-reversa-negocio.md:112-121</code>) - e o "falta padronização" do enunciado da TW (<code>docs/desafio/brief.md:18</code>). Os modos de falha M01 a M12 são plausíveis, não confirmados: cada um precisa de um exemplo real na visita antes de virar slide (<code>docs/knowledge-base/engenharia-reversa-negocio.md:271-272</code>).</div>
+<div class="nota"><b>Efeito esperado sem medição.</b> A fonte qualifica o efeito esperado de cada intervenção porque ainda não há medição: nenhum destes números está no repositório (<code>docs/knowledge-base/engenharia-reversa-negocio.md:177-178</code>).</div>
+
+<div class="fontes">
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:112-121</code> - "O que o roteiro não resolve": sem tempos reais, sem variabilidade, sem espera modelada.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:133-144</code> - catálogo de modos de falha M01 a M12: gatilho, ponto na cadeia, efeito, sinal observável e o que medir.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:159-166</code> - da falta de kit à ordem sem data e ao gestor que promete sem base; as decisões que hoje não têm base.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:182-188</code> - pontos de otimização O1 a O7: intervenção, modo que ataca, esforço, efeito esperado, como medir e risco.</p>
+  <p><strong>Fonte:</strong> <code>docs/solucao/requisitos-pcp.md:37</code> (RN-01, kit confirmado) e <code>:16-20</code> (RF-04, RF-06, RF-07, RF-08).</p>
+  <p><strong>Fonte:</strong> <code>docs/solucao/resumo-solucao.md:34</code> - biblioteca de modelos versionada, ficha R0→R1.</p>
+  <p><strong>Fonte:</strong> <code>docs/desafio/brief.md:18</code> - "falta padronização e ergonomia".</p>
+</div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-4" aria-labelledby="aba-4" tabindex="0" hidden>
+    <h2>Vista 4 - Capacidade e gap</h2>
+    <p class="lead">Esquema de conceito, não medição: a área é a capacidade acumulada da janela de 5 dias úteis, a linha é a carga acumulada de 3 encomendas. A linha ultrapassa a capacidade e o gap fica marcado.</p>
+<figure class="figura">
+  <div class="svg-scroll">
+    <svg class="diag" viewBox="0 0 1340 570" width="1340" height="570" role="img" aria-labelledby="v4-tit v4-desc"><title id="v4-tit">Capacidade da janela de 5 dias úteis e gap face à carga acumulada</title><desc id="v4-desc">Esquema de conceito. Eixo horizontal: cinco dias úteis. Eixo vertical: horas-homem acumuladas. A área é a capacidade acumulada, 68,0 horas-homem no fim da janela. A linha é a carga acumulada de três encomendas de 24 horas, 72 horas, que ultrapassa a capacidade. A área entre as duas é o gap, de 4,0 horas-homem. Uma linha a tracejado marca os 80 h nominais, sem a folga de 15 por cento.</desc><defs><pattern id="v4hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--risk)" opacity="0.08"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--risk)" stroke-width="2" opacity="0.5"/></pattern><marker id="v4seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker></defs><text x="14" y="24" class="s-band">CAPACIDADE DA JANELA E CARGA ACUMULADA - ESQUEMA DE CONCEITO</text><text x="14" y="44" class="s-sm">2 montadores × 8 h × 0,85 × 5 dias úteis = 68,0 h de capacidade, contra 72 h de carga acumulada (3 encomendas × 24 h). A carga é uma linha interpolada só para o esquema: a distribuição real da carga ao longo dos dias não está medida.</text><line x1="110" y1="430.0" x2="1030" y2="430.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="100" y="434" text-anchor="end" class="s-sm">0</text><line x1="110" y1="342.5" x2="1030" y2="342.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="100" y="346.5" text-anchor="end" class="s-sm">20</text><line x1="110" y1="255.0" x2="1030" y2="255.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="100" y="259" text-anchor="end" class="s-sm">40</text><line x1="110" y1="167.5" x2="1030" y2="167.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="100" y="171.5" text-anchor="end" class="s-sm">60</text><line x1="110" y1="80.0" x2="1030" y2="80.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="100" y="84" text-anchor="end" class="s-sm">80</text><text x="14" y="66" class="s-lbl">h-homem acumuladas</text><text x="100" y="434" text-anchor="end" class="s-sm">0</text><path d="M110,430 H294 V370.5 H478 V311 H662 V251.5 H846 V192 H1030 V132.5 V430 Z" fill="var(--accent)" opacity="0.16"/><path d="M294,370.5 L478,311 L662,251.5 L846,192 L1030,132.5 L1030,115 L846,178 L662,241 L478,304 L294,367 Z" fill="url(#v4hatch)" stroke="var(--risk)" stroke-width="1"/><path d="M110,430 H294 V370.5 H478 V311 H662 V251.5 H846 V192 H1030 V132.5" fill="none" stroke="var(--accent)" stroke-width="2.5"/><line x1="110" y1="80" x2="1030" y2="80" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 5"/><line x1="110" y1="430" x2="1030" y2="115" stroke="var(--accent)" stroke-width="3" marker-end="url(#v4seta)"/><line x1="110" y1="80" x2="110" y2="430" stroke="var(--line)" stroke-width="1.5"/><line x1="110" y1="430" x2="1030" y2="430" stroke="var(--line)" stroke-width="1.5"/><text x="600" y="74" text-anchor="middle" class="s-sm">80 h nominais: se a folga de 15% fosse ignorada, as 72 h caberiam</text><text x="330" y="378" class="s-sm">capacidade acumulada</text><text x="330" y="392" class="s-xs">(2 montadores × 8 h × 0,85 × 5 dias)</text><text x="202" y="450" text-anchor="middle" class="s-sm">D1</text><text x="386" y="450" text-anchor="middle" class="s-sm">D2</text><text x="570" y="450" text-anchor="middle" class="s-sm">D3</text><text x="754" y="450" text-anchor="middle" class="s-sm">D4</text><text x="938" y="450" text-anchor="middle" class="s-sm">D5</text><text x="570" y="472" text-anchor="middle" class="s-lbl">5 dias úteis</text><text x="1042" y="76" class="s-lbl">80 h - capacidade nominal</text><text x="1042" y="90" class="s-xs">2 × 8 h × 5 dias, sem a folga</text><text x="1042" y="112" class="s-lbl">72 h - carga acumulada</text><text x="1042" y="126" class="s-xs">3 encomendas × 24 h</text><text x="1042" y="148" class="s-lbl">68,0 h - capacidade da janela</text><text x="1042" y="162" class="s-xs">2 × 8 h × 0,85 × 5 dias</text><text x="1042" y="184" class="s-risk">gap 4,0 h no fim da janela</text><text x="1042" y="198" class="s-xs">a carga ultrapassa a capacidade</text><rect x="14" y="496" width="22" height="14" fill="var(--accent)" opacity="0.2" stroke="var(--accent)"/><text x="44" y="507" class="s-sm">capacidade acumulada da janela (área)</text><line x1="470" y1="503" x2="510" y2="503" stroke="var(--accent)" stroke-width="3"/><text x="520" y="507" class="s-sm">carga acumulada (linha)</text><rect x="800" y="496" width="22" height="14" fill="url(#v4hatch)" stroke="var(--risk)"/><text x="830" y="507" class="s-sm">gap</text><line x1="960" y1="503" x2="1000" y2="503" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 5"/><text x="1010" y="507" class="s-sm">80 h nominais</text><text x="14" y="540" class="s-xs">Diagrama esquemático: os pontos de controlo são as horas acumuladas no fim de cada dia. Capacidade por dia = 13,6 h; carga interpolada = 14,4 h por dia.</text></svg>
+  </div>
+</figure>
+<h3>Capacidade e gap, em tabela</h3>
+<div class="tabela-scroll">
+  <table>
+    <caption>Valores que o desenho representa. A carga acumulada é interpolada para o esquema: a distribuição real da carga ao longo dos dias não está medida.</caption>
+    <thead>
+      <tr><th scope="col">Momento</th><th scope="col">Capacidade acumulada (h-homem)</th><th scope="col">Carga acumulada (h-homem)</th><th scope="col">Gap (h)</th><th scope="col">Nota</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Fim do dia 1</th><td>13,6</td><td>14,4</td><td>0,8</td><td>carga interpolada (72 h ÷ 5 dias)</td></tr>
+      <tr><th scope="row">Fim do dia 2</th><td>27,2</td><td>28,8</td><td>1,6</td><td>carga interpolada</td></tr>
+      <tr><th scope="row">Fim do dia 3</th><td>40,8</td><td>43,2</td><td>2,4</td><td>carga interpolada</td></tr>
+      <tr><th scope="row">Fim do dia 4</th><td>54,4</td><td>57,6</td><td>3,2</td><td>carga interpolada</td></tr>
+      <tr><th scope="row">Fim do dia 5</th><td><strong>68,0</strong></td><td><strong>72,0</strong></td><td><strong>4,0</strong></td><td>a carga acumulada ultrapassa a capacidade da janela</td></tr>
+      <tr><th scope="row">Referência sem folga</th><td>80,0</td><td>72,0</td><td>-8,0 (sobra)</td><td>2 × 8 h × 5 dias: a carga caberia se os 12 h de folga (15%) não fossem descontados</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="nota risco"><b>A folga de 15% desaparece.</b> Com 2 montadores, a capacidade nominal da janela é 2 × 8 h × 5 dias = 80 h. A folga de setup e espera de material (0,85) baixa isso para 68,0 h, e aí as 72 h de carga acumulada já não cabem: o gap é de 4,0 h. Os 12 h de folga são exatamente a diferença entre o cenário que cabe e o que não cabe - e o 0,85 é um número único, não decomposto: a folga real pode ser maior que 15% e não é auditável (<code>docs/knowledge-base/evidencia-base.md:444</code>).</div>
+<div class="nota risco"><b>A divergência 68 h (documento) vs 48 h (mock 3 × 16 h) continua por resolver.</b> A fórmula do documento dá 68,0 h para 5 dias úteis com 2 montadores (<code>docs/solucao/resumo-solucao.md:69-70</code>); o mock de produção define a capacidade como 3 dias de 16 h, ou seja 48 h (<code>apps/pcp/src/mockProduction.ts:23-27</code>). Não são a mesma janela: a reconciliação fica por fazer antes de o número entrar num slide.</div>
+<div class="nota"><b>As 72 h são de referência, não de medição.</b> 24 h é a soma das horas de referência do roteiro R1 do skid de incêndio (<code>docs/knowledge-base/engenharia-reversa-negocio.md:99</code>); não há tempo real medido por etapa. O dado de "3 encomendas" é o cenário que este esquema representa, não uma fila observada.</div>
+
+<div class="fontes">
+  <p><strong>Fonte:</strong> <code>docs/solucao/resumo-solucao.md:69-70</code> - capacidade por dia = montadores × 8 h × 0,85 (folga de setup e espera de material); capacidade da janela = 5 dias úteis × capacidade por dia, 68,0 h-homem com 2 montadores.</p>
+  <p><strong>Fonte:</strong> <code>docs/solucao/resumo-solucao.md:71-72</code> - demanda na fila = soma das horas-homem das encomendas com kit confirmado; data prometida = simulação FIFO dia a dia.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:99</code> - soma de 24 h de referência do roteiro R1 (23 h em R2), base das 3 × 24 h = 72 h do esquema.</p>
+  <p><strong>Fonte:</strong> <code>apps/pcp/src/mockProduction.ts:23-27</code> - capacidade do mock: 3 dias (04, 05 e 06/01/2027) de 16 h cada, 48 h - a divergência por resolver.</p>
+  <p><strong>Fonte:</strong> <code>docs/knowledge-base/evidencia-base.md:444</code> - o factor 0,85 é um número único e não decomposto; a folga real pode ser maior que 15% e não é auditável.</p>
+</div>
+  </section>
+
+  <footer class="pe">
+    <p>Peça de trabalho para a visita técnica. Diagrama desenhado à mão em SVG, sem rede e sem dependências externas: CSS e JavaScript inline, sem CDN, sem fontes remotas, sem canvas.</p>
+    <p>Todas as horas de referência são as do procedimento padrão transcrito em <code>apps/pcp/src/mockRouting.ts</code>; nenhuma delas é uma medição de campo.</p>
+    <p>Ficheiro referenciado em <code>docs/knowledge-base/engenharia-reversa-negocio.md:309</code>.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  var raiz = document.documentElement;
+  var botao = document.getElementById('botao-tema');
+  var anuncio = document.getElementById('anuncio');
+  var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var paineis = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+  function tema() { return raiz.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function aplicarTema(valor) {
+    raiz.setAttribute('data-theme', valor);
+    if (botao) {
+      botao.textContent = 'Tema: ' + (valor === 'dark' ? 'escuro' : 'claro');
+      botao.setAttribute('aria-pressed', valor === 'dark' ? 'true' : 'false');
+    }
+    try { localStorage.setItem('tw-diagramas-tema', valor); } catch (e) { /* sem persistencia */ }
+  }
+  if (botao) {
+    botao.addEventListener('click', function () {
+      aplicarTema(tema() === 'dark' ? 'light' : 'dark');
+    });
+    aplicarTema(tema());
+  }
+
+  function activar(indice, moverFoco) {
+    abas.forEach(function (aba, i) {
+      var activa = (i === indice);
+      aba.setAttribute('aria-selected', activa ? 'true' : 'false');
+      aba.setAttribute('tabindex', activa ? '0' : '-1');
+      if (paineis[i]) { paineis[i].hidden = !activa; }
+    });
+    if (moverFoco && abas[indice]) { abas[indice].focus(); }
+    if (anuncio && abas[indice]) {
+      var t = abas[indice].getAttribute('data-titulo') || abas[indice].textContent;
+      anuncio.textContent = 'Vista activa: ' + t;
+    }
+  }
+
+  abas.forEach(function (aba, i) {
+    aba.addEventListener('click', function () { activar(i, false); });
+    aba.addEventListener('keydown', function (ev) {
+      var proximo = null;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { proximo = (i + 1) % abas.length; }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { proximo = (i - 1 + abas.length) % abas.length; }
+      else if (ev.key === 'Home') { proximo = 0; }
+      else if (ev.key === 'End') { proximo = abas.length - 1; }
+      if (proximo !== null) { ev.preventDefault(); activar(proximo, true); }
+    });
+  });
+  activar(0, false);
+})();
+</script>
+</body>
+</html>

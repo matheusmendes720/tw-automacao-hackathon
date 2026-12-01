@@ -1,0 +1,26 @@
+# DADOS SINTÉTICOS — DEMO — não usar em produção
+order_id,cliente,modelo,equipment,hours,priority,kit_confirmed,date_entered,due_date,status,etapa_atual,valor_estimado_brl
+OS-DEMO-01,DEMO-SANEAMENTO-01,DEMO-SKID-BASE,Conjunto de bombeamento,24.0,alta,false,2026-12-01,2027-01-15,aguardando_material,nao_iniciada,1872.00
+OS-DEMO-02,DEMO-MINERACAO-02,DEMO-SKID-DOS,Skid de dosagem,12.0,normal,true,2026-12-02,2027-01-16,planejada,nao_iniciada,936.00
+OS-DEMO-03,DEMO-AGRO-03,DEMO-SKID-BASE,Conjunto de bombeamento,27.8,normal,true,2026-12-03,2027-01-17,planejada,nao_iniciada,2168.40
+OS-DEMO-04,DEMO-PETRO-04,DEMO-SKID-INC,Skid de incêndio,29.0,urgente,false,2026-12-04,2027-01-18,aguardando_material,nao_iniciada,2262.00
+OS-DEMO-05,DEMO-ALIMENTOS-05,DEMO-SKID-TRF,Skid de transferência,21.1,normal,true,2026-12-07,2027-01-21,concluida,liberada,1645.80
+OS-DEMO-06,DEMO-EDIFICACOES-06,DEMO-SKID-BST,Skid de booster,10.9,baixa,true,2026-12-08,2027-01-22,concluida,liberada,850.20
+OS-DEMO-07,DEMO-LATICINIOS-07,DEMO-SKID-REC,Skid de refrigeração,33.6,normal,true,2026-12-09,2027-01-12,concluida,liberada,2620.80
+OS-DEMO-08,DEMO-CERAMICA-08,DEMO-SKID-BASE,Conjunto de bombeamento,23.9,normal,false,2026-12-10,2027-01-24,aguardando_material,nao_iniciada,1864.20
+OS-DEMO-09,DEMO-TEXTIL-09,DEMO-SKID-DOS,Skid de dosagem,13.4,normal,true,2026-12-11,2027-01-14,concluida,liberada,1045.20
+OS-DEMO-10,DEMO-QUIMICA-10,DEMO-SKID-INC,Skid de incêndio,30.8,alta,true,2026-12-14,2027-01-28,concluida,liberada,2402.40
+OS-DEMO-11,DEMO-SANEAMENTO-01,DEMO-SKID-REC,Skid de refrigeração,37.1,normal,true,2026-12-15,2027-01-19,planejada,nao_iniciada,2893.80
+OS-DEMO-12,DEMO-MINERACAO-02,DEMO-SKID-TRF,Skid de transferência,21.4,normal,true,2026-12-16,2027-01-21,concluida,liberada,1669.20
+OS-DEMO-13,DEMO-AGRO-03,DEMO-SKID-INC,Skid de incêndio,30.9,normal,false,2026-12-17,2027-01-31,aguardando_material,nao_iniciada,2410.20
+OS-DEMO-14,DEMO-PETRO-04,DEMO-SKID-BASE,Conjunto de bombeamento,28.4,normal,true,2026-12-18,2027-01-27,planejada,nao_iniciada,2215.20
+OS-DEMO-15,DEMO-ALIMENTOS-05,DEMO-SKID-REC,Skid de refrigeração,32.0,normal,true,2026-12-21,2027-02-04,em_andamento,acabamento_testes,2496.00
+OS-DEMO-16,DEMO-EDIFICACOES-06,DEMO-SKID-DOS,Skid de dosagem,13.1,baixa,true,2026-12-22,2027-02-05,planejada,nao_iniciada,1021.80
+OS-DEMO-17,DEMO-LATICINIOS-07,DEMO-SKID-BASE,Conjunto de bombeamento,28.9,normal,false,2026-12-23,2027-02-06,aguardando_material,nao_iniciada,2254.20
+OS-DEMO-18,DEMO-CERAMICA-08,DEMO-SKID-BST,Skid de booster,11.0,normal,true,2026-12-24,2027-02-07,planejada,nao_iniciada,858.00
+OS-DEMO-19,DEMO-TEXTIL-09,DEMO-SKID-TRF,Skid de transferência,20.9,normal,true,2026-12-28,2027-02-11,planejada,nao_iniciada,1630.20
+OS-DEMO-20,DEMO-QUIMICA-10,DEMO-SKID-INC,Skid de incêndio,28.4,alta,true,2026-12-17,2027-01-31,em_andamento,acabamento_testes,2215.20
+OS-DEMO-21,DEMO-SANEAMENTO-01,DEMO-SKID-TRF,Skid de transferência,22.7,normal,true,2027-01-04,2027-02-18,planejada,nao_iniciada,1770.60
+OS-DEMO-22,DEMO-MINERACAO-02,DEMO-SKID-REC,Skid de refrigeração,34.2,alta,false,2027-01-05,2027-02-19,aguardando_material,nao_iniciada,2667.60
+OS-DEMO-23,DEMO-AGRO-03,DEMO-SKID-DOS,Skid de dosagem,14.2,normal,true,2027-01-07,2027-02-21,planejada,nao_iniciada,1107.60
+OS-DEMO-24,DEMO-PETRO-04,DEMO-SKID-BST,Skid de booster,10.6,normal,true,2027-01-11,2027-02-25,planejada,nao_iniciada,826.80
