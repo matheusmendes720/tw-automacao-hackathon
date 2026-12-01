@@ -8,6 +8,10 @@ it('abre a tela de ordens de produção', () => {
 
   expect(screen.getByRole('heading', { name: 'Ordens de produção' })).toBeVisible()
   expect(screen.getByText('Dados simulados')).toBeVisible()
+  // 5 dias uteis x 13,6 h = 68,0 h-homem: o total tem de ser arredondado para
+  // nao aparecer 67,99999999999999 (soma binaria de 13,6).
+  expect(screen.getByText('68')).toBeVisible()
+  expect(screen.getByText('5 dias simulados')).toBeVisible()
 })
 
 it('libera a ordem após a confirmação do kit e recalcula toda a fila', async () => {
