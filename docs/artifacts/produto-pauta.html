@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAUTA — cockpit de produção</title>
+<meta name="description" content="Protótipo do produto de dados PAUTA: planejamento de recursos, decisão gerencial e logística entre estoque e SLA de instalação presencial.">
+<style>
+  :root {
+    --paper: oklch(0.985 0.006 240);
+    --surface: oklch(0.965 0.008 240);
+    --surface-2: oklch(0.94 0.01 240);
+    --ink: oklch(0.24 0.02 250);
+    --ink-soft: oklch(0.45 0.02 250);
+    --line: oklch(0.86 0.012 250);
+    --line-strong: oklch(0.7 0.02 250);
+
+    --accent: oklch(0.52 0.15 245);
+    --accent-ink: oklch(0.995 0.002 250);
+    --accent-soft: oklch(0.92 0.03 245);
+
+    --ok: oklch(0.58 0.15 150);
+    --ok-soft: oklch(0.92 0.04 150);
+    --warn: oklch(0.66 0.16 75);
+    --warn-soft: oklch(0.95 0.05 85);
+    --danger: oklch(0.55 0.21 25);
+    --danger-soft: oklch(0.94 0.05 25);
+
+    --chip: oklch(0.9 0.015 250);
+    --focus: oklch(0.52 0.15 245);
+
+    --mono: "Cascadia Code", "SF Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --cond: "Arial Narrow", "Segoe UI Condensed", "Roboto Condensed", sans-serif;
+
+    --measure: 68ch;
+    --radius: 6px;
+    --shadow: 0 1px 2px oklch(0.2 0.02 250 / 0.06), 0 4px 16px oklch(0.2 0.02 250 / 0.06);
+  }
+
+  :root[data-theme="dark"] {
+    --paper: oklch(0.19 0.015 250);
+    --surface: oklch(0.23 0.018 250);
+    --surface-2: oklch(0.28 0.02 250);
+    --ink: oklch(0.92 0.01 250);
+    --ink-soft: oklch(0.68 0.015 250);
+    --line: oklch(0.32 0.015 250);
+    --line-strong: oklch(0.42 0.02 250);
+
+    --accent: oklch(0.72 0.13 245);
+    --accent-ink: oklch(0.14 0.02 250);
+    --accent-soft: oklch(0.3 0.04 245);
+
+    --ok: oklch(0.7 0.13 150);
+    --ok-soft: oklch(0.3 0.04 150);
+    --warn: oklch(0.75 0.13 80);
+    --warn-soft: oklch(0.32 0.04 80);
+    --danger: oklch(0.68 0.16 25);
+    --danger-soft: oklch(0.32 0.05 25);
+
+    --chip: oklch(0.3 0.015 250);
+    --shadow: 0 1px 2px oklch(0 0 0 / 0.4), 0 6px 20px oklch(0 0 0 / 0.4);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: oklch(0.19 0.015 250);
+      --surface: oklch(0.23 0.018 250);
+      --surface-2: oklch(0.28 0.02 250);
+      --ink: oklch(0.92 0.01 250);
+      --ink-soft: oklch(0.68 0.015 250);
+      --line: oklch(0.32 0.015 250);
+      --line-strong: oklch(0.42 0.02 250);
+      --accent: oklch(0.72 0.13 245);
+      --accent-ink: oklch(0.14 0.02 250);
+      --accent-soft: oklch(0.3 0.04 245);
+      --ok: oklch(0.7 0.13 150);
+      --ok-soft: oklch(0.3 0.04 150);
+      --warn: oklch(0.75 0.13 80);
+      --warn-soft: oklch(0.32 0.04 80);
+      --danger: oklch(0.68 0.16 25);
+      --danger-soft: oklch(0.32 0.05 25);
+      --chip: oklch(0.3 0.015 250);
+      --shadow: 0 1px 2px oklch(0 0 0 / 0.4), 0 6px 20px oklch(0 0 0 / 0.4);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-feature-settings: "tnum" 0;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+  /* Masthead */
+  .masthead {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px;
+    background: color-mix(in oklch, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--cond); font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; font-size: 15px;
+  }
+  .brand .mark {
+    display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 5px;
+    background: var(--accent); color: var(--accent-ink);
+    font-family: var(--mono); font-weight: 700; font-size: 13px;
+  }
+  .masthead .tag {
+    margin-left: auto;
+    font-family: var(--mono); font-size: 11px; color: var(--ink-soft);
+    padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px;
+  }
+  .theme-btn {
+    font-family: var(--mono); font-size: 11px;
+    padding: 5px 10px; cursor: pointer;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .theme-btn:hover { border-color: var(--line-strong); }
+
+  /* Tab rail */
+  .rail {
+    position: sticky; top: 51px; z-index: 10;
+    display: flex; gap: 4px; overflow-x: auto;
+    padding: 8px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: thin;
+  }
+  .rail button {
+    flex: 0 0 auto;
+    font-family: var(--cond); font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
+    font-size: 12.5px;
+    padding: 8px 14px; cursor: pointer;
+    background: transparent; color: var(--ink-soft);
+    border: 1px solid transparent; border-radius: var(--radius);
+  }
+  .rail button:hover { color: var(--ink); background: var(--surface-2); }
+  .rail button[aria-selected="true"] {
+    color: var(--accent-ink); background: var(--accent);
+    border-color: var(--accent);
+  }
+  .rail button .hot {
+    display: inline-block; margin-left: 6px;
+    font-family: var(--mono); font-size: 10px;
+    padding: 1px 5px; border-radius: 999px; background: var(--danger); color: #fff;
+  }
+
+  .shell { max-width: 1200px; margin: 0 auto; padding: 24px 16px 72px; }
+
+  section[role="tabpanel"] { display: none; }
+  section[role="tabpanel"].active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Generic blocks */
+  h1 { font-family: var(--cond); font-weight: 700; letter-spacing: 0.02em; font-size: clamp(26px, 4vw, 38px); margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-family: var(--cond); font-weight: 700; letter-spacing: 0.02em; font-size: 20px; margin: 28px 0 12px; }
+  h3 { font-family: var(--cond); font-weight: 700; font-size: 15px; margin: 20px 0 8px; }
+  .lede { color: var(--ink-soft); max-width: var(--measure); margin: 0 0 20px; }
+  .grid { display: grid; gap: 14px; }
+  .cols-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .cols-4 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  }
+  .card h3 { margin-top: 0; }
+  .card .kicker { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin: 0 0 6px; }
+
+  /* KPI */
+  .kpi .value { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 30px; font-weight: 700; line-height: 1; }
+  .kpi .unit { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-left: 2px; }
+  .kpi .label { font-family: var(--cond); font-size: 12.5px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 6px; }
+  .kpi .delta { font-family: var(--mono); font-size: 12px; margin-top: 8px; display: inline-block; padding: 2px 7px; border-radius: 4px; }
+  .delta.up { background: var(--danger-soft); color: var(--danger); }
+  .delta.down { background: var(--ok-soft); color: var(--ok); }
+  .delta.flat { background: var(--chip); color: var(--ink-soft); }
+
+  /* Pills */
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-soft); }
+  .pill.scheduled { border-color: color-mix(in oklch, var(--accent) 45%, var(--line)); color: var(--accent); } .pill.scheduled::before { background: var(--accent); }
+  .pill.waiting { border-color: color-mix(in oklch, var(--warn) 45%, var(--line)); color: var(--warn); } .pill.waiting::before { background: var(--warn); }
+  .pill.outside { border-color: color-mix(in oklch, var(--danger) 45%, var(--line)); color: var(--danger); } .pill.outside::before { background: var(--danger); }
+  .pill.done { border-color: color-mix(in oklch, var(--ok) 45%, var(--line)); color: var(--ok); } .pill.done::before { background: var(--ok); }
+  .pill.risk { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); } .pill.risk::before { background: var(--warn); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: 0.25; } }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { font-family: var(--cond); text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px; color: var(--ink-soft); text-align: left; padding: 8px 10px; border-bottom: 2px solid var(--line-strong); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:hover td { background: var(--surface-2); }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+  .mono { font-family: var(--mono); font-size: 12.5px; }
+  .scroll { overflow-x: auto; }
+
+  /* Capacity meter */
+  .meter { display: flex; flex-direction: column; gap: 10px; }
+  .meter .bar { height: 26px; border-radius: 4px; background: var(--surface-2); position: relative; overflow: hidden; border: 1px solid var(--line); }
+  .meter .fill { height: 100%; border-radius: 3px 0 0 3px; transition: width .5s ease; }
+  .meter .bar .val { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .meter .row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); }
+  .fill.ok { background: var(--ok); }
+  .fill.warn { background: var(--warn); }
+  .fill.full { background: var(--danger); }
+
+  /* Toggle (poka-yoke confirm kit) */
+  .confirm {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  }
+  .confirm .sw { position: relative; width: 46px; height: 26px; flex: 0 0 auto; }
+  .confirm input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  .confirm .track { display: block; width: 100%; height: 100%; background: var(--line-strong); border-radius: 999px; transition: background .2s; }
+  .confirm .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px oklch(0 0 0/0.3); }
+  .confirm input:checked + .track { background: var(--ok); }
+  .confirm input:checked + .track::after { transform: translateX(20px); }
+  .confirm .conf-label { font-family: var(--mono); font-size: 12.5px; }
+  .confirm[data-ok="true"] { border-color: color-mix(in oklch, var(--ok) 50%, var(--line)); background: var(--ok-soft); }
+
+  /* Severity stripe */
+  .stripe { display: flex; height: 10px; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); }
+  .stripe span { display: block; height: 100%; }
+  .stripe .s-ok { background: var(--ok); } .stripe .s-warn { background: var(--warn); } .stripe .s-danger { background: var(--danger); }
+
+  /* Story / timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline li { padding: 0 0 20px 28px; position: relative; border-left: 2px solid var(--line); margin-left: 10px; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+  .timeline li.danger::before { background: var(--danger); }
+  .timeline li.warn::before { background: var(--warn); }
+  .timeline li.ok::before { background: var(--ok); }
+  .timeline .step-t { font-family: var(--cond); font-weight: 700; font-size: 14px; }
+  .timeline .step-d { color: var(--ink-soft); font-size: 13px; }
+
+  .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 14px; border-radius: 0 var(--radius) var(--radius) 0; margin: 18px 0; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .callout.danger { border-color: var(--danger); background: var(--danger-soft); }
+  .callout .ct { font-weight: 700; font-family: var(--cond); }
+  .callout p { margin: 4px 0 0; font-size: 13px; }
+
+  /* buttons */
+  .btn {
+    font-family: var(--cond); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 12.5px;
+    padding: 9px 16px; cursor: pointer; border-radius: var(--radius); border: 1px solid var(--line-strong);
+    background: var(--surface); color: var(--ink);
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+  .status-live { font-family: var(--mono); font-size: 12px; } /* aria-live */
+
+  .foot { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+
+  figure { margin: 18px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 10px; }
+  figcaption { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); padding: 8px 4px 0; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: var(--mono); font-size: 11px; }
+  svg .lbl { font-size: 10.5px; }
+
+  @media (max-width: 640px) {
+    .shell { padding: 16px 12px 56px; }
+    .kpi .value { font-size: 26px; }
+    .masthead .tag { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand"><span class="mark">TW</span> PAUTA · cockpit de produção</div>
+  <div class="tag">offline · demo · dados sintéticos</div>
+  <button class="theme-btn" id="themeBtn" aria-label="Alternar tema" type="button">tema</button>
+</header>
+
+<nav class="rail" role="tablist" aria-label="Módulos do produto">
+  <button role="tab" id="tab-dashboard" aria-selected="true" aria-controls="panel-dashboard">Visão geral</button>
+  <button role="tab" id="tab-ordens" aria-selected="false" aria-controls="panel-ordens">Ordens</button>
+  <button role="tab" id="tab-capacidade" aria-selected="false" aria-controls="panel-capacidade">Capacidade</button>
+  <button role="tab" id="tab-estoque" aria-selected="false" aria-controls="panel-estoque">Estoque <span class="hot">3</span></button>
+  <button role="tab" id="tab-instalacao" aria-selected="false" aria-controls="panel-instalacao">Instalação</button>
+  <button role="tab" id="tab-jornada" aria-selected="false" aria-controls="panel-jornada">A jornada</button>
+</nav>
+
+<div class="shell">
+
+  <!-- ============ DASHBOARD ============ -->
+  <section role="tabpanel" id="panel-dashboard" class="active" aria-labelledby="tab-dashboard">
+    <h1>Visão geral — fábrica pautada</h1>
+    <p class="lede">Do caos gerencial à ordem: capacidade, ordens, estoque e SLA de instalação reunidos num único painel offline. Números <strong>sintéticos</strong> de demonstração.</p>
+
+    <div class="grid cols-4">
+      <div class="card kpi">
+        <div class="kicker">Carga da semana</div>
+        <div><span class="value" id="kpiCarga">75</span><span class="unit">%</span></div>
+        <div class="label">36 h-h ocupado · 48 h-h disponível</div>
+        <span class="delta down" id="kpiCargaDelta">-10 pts vs ontem</span>
+      </div>
+      <div class="card kpi">
+        <div class="kicker">Ordens ativas</div>
+        <div><span class="value">6</span></div>
+        <div class="label">4 scheduled · 1 kit · 1 fora</div>
+        <span class="delta flat">estável</span>
+      </div>
+      <div class="card kpi">
+        <div class="kicker">Em risco</div>
+        <div><span class="value" style="color:var(--danger)">1</span><span class="unit">OS</span></div>
+        <div class="label">OS-002 entrega amanhã</div>
+        <span class="delta up">ação imediata</span>
+      </div>
+      <div class="card kpi">
+        <div class="kicker">SLA instalação</div>
+        <div><span class="value">92</span><span class="unit">%</span></div>
+        <div class="label">dentro do prazo (30d)</div>
+        <span class="delta down">+3 pts</span>
+      </div>
+    </div>
+
+    <h2>Capacidade da semana</h2>
+    <div class="card meter">
+      <div class="row"><span>seg 04/jan</span><span class="num">12 / 16 h-h</span></div>
+      <div class="bar"><div class="fill ok" style="width:75%"></div><div class="val">75%</div></div>
+      <div class="row"><span>ter 05/jan</span><span class="num">14 / 16 h-h</span></div>
+      <div class="bar"><div class="fill warn" style="width:88%"></div><div class="val">88%</div></div>
+      <div class="row"><span>qua 06/jan</span><span class="num">16 / 16 h-h</span></div>
+      <div class="bar"><div class="fill full" style="width:100%"></div><div class="val">100% · pico</div></div>
+      <div class="row"><span>qui 07/jan</span><span class="num">4 / 16 h-h</span></div>
+      <div class="bar"><div class="fill ok" style="width:25%"></div><div class="val">25% · folga</div></div>
+    </div>
+    <p class="lede" style="margin-top:10px">Folga da janela: 12 h-h (25%). Pico em 06/jan concentra risco — ver aba <a href="#panel-capacidade" data-goto="capacidade">Capacidade</a>.</p>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Composição da fila por status</h3>
+        <div class="stripe"><span class="s-ok" style="flex:66"></span><span class="s-warn" style="flex:17"></span><span class="s-danger" style="flex:17"></span></div>
+        <table>
+          <thead><tr><th>Status</th><th class="num">Qtd</th><th class="num">h-h</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill scheduled">scheduled</span></td><td class="num">4</td><td class="num">142.0</td></tr>
+            <tr><td><span class="pill waiting">waiting-for-kit</span></td><td class="num">1</td><td class="num">28.0</td></tr>
+            <tr><td><span class="pill outside">outside-window</span></td><td class="num">1</td><td class="num">52.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Alertas de hoje</h3>
+        <div class="callout danger"><div class="ct">OS-002 — entrega amanhã, kit parcial</div><p>Falta 1 conexão DN80 e 2 parafusos M16. Confirmar kit bloqueia execução.</p></div>
+        <div class="callout warn"><div class="ct">Capacidade 06/jan a 100%</div><p>Sem folga para absorver atraso. Realocar ou reprogramar 1 ordem.</p></div>
+        <div class="callout"><div class="ct">Tempo-padrão M-02 · BasePrep revisado</div><p>Mediana caiu de 42 → 40 min após 8 coletas (aba Capacidade).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORDENS ============ -->
+  <section role="tabpanel" id="panel-ordens" aria-labelledby="tab-ordens">
+    <h1>Ordens de serviço</h1>
+    <p class="lede">Fila FIFO consumida por capacidade. O <strong>poka-yoke de kit</strong> (RN-01) impede uma OS de entrar na fila sem material completo — cada confirmação recalcula a data prometida.</p>
+
+    <div class="scroll card">
+      <table>
+        <thead>
+          <tr><th>OS</th><th>Equipamento</th><th>Modelo</th><th class="num">H-h restante</th><th>Status</th><th class="num">Data prometida</th><th>Kit</th><th>Ação</th></tr>
+        </thead>
+        <tbody id="ordensBody">
+          <!-- preenchido via JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" aria-live="polite" role="status" id="ordemFeedback">
+      <div class="ct">Pronto para interagir</div>
+      <p>Ative o toggle "Kit" numa ordem para simular a confirmação poka-yoke e o recálculo de prazo.</p>
+    </div>
+  </section>
+
+  <!-- ============ CAPACIDADE ============ -->
+  <section role="tabpanel" id="panel-capacidade" aria-labelledby="tab-capacidade">
+    <h1>Capacidade & previsão</h1>
+    <p class="lede">O motor <span class="mono">forecastOrders()</span> (FIFO puro, O(n×m)) consome capacidade cumulativa dia a dia para gerar uma data prometida auditável. Regras: RN-01 (kit bloqueia), RN-02 (FIFO), RN-03 (fora da janela).</p>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Medidor de capacidade interativo</h3>
+        <div class="meter">
+          <div class="row"><span id="capLabel">demanda 36 h-h</span><span class="num" id="capVal">36 / 48 h-h</span></div>
+          <div class="bar">
+            <div class="fill" id="capFill" style="width:75%; background: var(--warn)"></div>
+            <div class="val" id="capPct">75%</div>
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn" type="button" data-cap="-6">- 6 h-h</button>
+          <button class="btn" type="button" data-cap="-2">- 2 h-h</button>
+          <button class="btn" type="button" data-cap="0">reset</button>
+          <button class="btn" type="button" data-cap="2">+ 2 h-h</button>
+          <button class="btn" type="button" data-cap="6">+ 6 h-h</button>
+        </div>
+        <p class="lede" style="margin-top:10px">Simule adicionar/remover capacidade e veja a carga re-agendar, como faria ao aceitar um novo pedido.</p>
+      </div>
+      <div class="card">
+        <h3>Divergência de capacidade (pendente)</h3>
+        <div class="callout warn"><div class="ct">48 h-h ≠ 68 h-h do brief</div><p>Mock usa 48 h-h (3 dias × 16). Brief indica 68 h-h (5 montadores × 8h × 0.85 × 2?). Resolver com cronometragem real (L2) antes de produção.</p></div>
+        <table>
+          <thead><tr><th>Hipótese</th><th class="num">h-h/sem</th><th>Fonte</th></tr></thead>
+          <tbody>
+            <tr><td>Mock atual</td><td class="num">48</td><td class="mono">capacity.json</td></tr>
+            <tr><td>Brief (5×8×0.85×2)</td><td class="num">68</td><td class="mono">brief.md</td></tr>
+            <tr><td>Alvo cronometragem</td><td class="num">?</td><td class="mono">L2 — visita</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>Evolução do forecast (v2)</h2>
+    <div class="grid cols-3">
+      <div class="card"><div class="kicker">v1 · atual</div><h3>FIFO puro</h3><p class="lede">Consome horas na ordem de chegada. Datas de ponto único, sem intervalo de confiança.</p></div>
+      <div class="card"><div class="kicker">v2 · proposta</div><h3>FIFO ponderado + Monte Carlo</h3><p class="lede">priority × efficiency normaliza h-h; 1000 iterações geram [P10, P90] na data.</p></div>
+      <div class="card"><div class="kicker">v3 · futura</div><h3>Análise de sensibilidade</h3><p class="lede">"Se o montador X sair Y dias, qual impacto no resto da fila?" recálculo automático.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ ESTOQUE ============ -->
+  <section role="tabpanel" id="panel-estoque" aria-labelledby="tab-estoque">
+    <h1>Estoque & logística</h1>
+    <p class="lede">Material entre estoque e SLA de instalação: o kit completo é pré-condição (RN-01). Lead time real de insumo (L4) alimenta a regra de material no forecast.</p>
+
+    <div class="grid cols-3">
+      <div class="card kpi"><div class="kicker">Itens com lead time alto</div><div><span class="value" style="color:var(--danger)">3</span></div><div class="label">risco de parada</div></div>
+      <div class="card kpi"><div class="kicker">Kits incompletos</div><div><span class="value" style="color:var(--warn)">1</span></div><div class="label">OS-003 aguarda</div></div>
+      <div class="card kpi"><div class="kicker">Perda material/mês</div><div><span class="value">2.3</span><span class="unit">%</span></div><div class="label">estimativa inicial</div></div>
+    </div>
+
+    <div class="scroll card">
+      <table>
+        <thead><tr><th>Insumo</th><th class="num">Estoque</th><th class="num">Ponto pedido</th><th class="num">Lead time</th><th>Situação</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">bomba centrífuga 5HP</td><td class="num">4</td><td class="num">3</td><td class="num">12 d</td><td><span class="pill done">ok</span></td></tr>
+          <tr><td class="mono">vedação mecânica Ø32</td><td class="num">2</td><td class="num">6</td><td class="num">18 d</td><td><span class="pill outside">abaixo do ponto</span></td></tr>
+          <tr><td class="mono">conexão DN80 inox</td><td class="num">1</td><td class="num">8</td><td class="num">22 d</td><td><span class="pill outside">smart-falta OS-002</span></td></tr>
+          <tr><td class="mono">parafuso M16 inox</td><td class="num">20</td><td class="num">120</td><td class="num">5 d</td><td><span class="pill outside">smart-falta OS-002</span></td></tr>
+          <tr><td class="mono">chapa base 1200×900</td><td class="num">10</td><td class="num">4</td><td class="num">9 d</td><td><span class="pill done">ok</span></td></tr>
+          <tr><td class="mono">painel elétrico IP54</td><td class="num">3</td><td class="num">2</td><td class="num">15 d</td><td><span class="pill scheduled">sob demanda</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn"><div class="ct">Regra de material no forecast</div><p>O lead time real (L4) de cada insumo entra como <span class="mono">material.supplierLeadTime</span>. Itens com lead time &gt; janela de planejamento criam alerta antecipado, antes de virar parada na bancada.</p></div>
+  </section>
+
+  <!-- ============ INSTALACAO ============ -->
+  <section role="tabpanel" id="panel-instalacao" aria-labelledby="tab-instalacao">
+    <h1>Instalação no cliente</h1>
+    <p class="lede">Da entrega do skid à instalação presencial: SLA entre faturamento e partida no site. O último registro do sistema é a entrega + livro de garantia (etapa 9 · Expedition).</p>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Etapa 9 · Expedition (checklist poka-yoke)</h3>
+        <div class="confirm" data-ok="false" id="expeditionKit">
+          <span class="sw"><input type="checkbox" id="expToggle" aria-label="Confirmar entrega completa"><span class="track"></span></span>
+          <span class="conf-label">Confirmação de entrega + livro de garantia digital</span>
+        </div>
+        <ul class="timeline" style="margin-top:14px">
+          <li class="done"><div class="step-t">Entrega no site</div><div class="step-d">Transporte + conferência de itens no local.</div></li>
+          <li class="done"><div class="step-t">Fixação e base</div><div class="step-d">Nivelamento do skid, ancoragem, segurança.</div></li>
+          <li class="done"><div class="step-t">Conexões hidráulicas / elétricas</div><div class="step-d">Acoplamento ao processo do cliente.</div></li>
+          <li><div class="step-t">Teste funcional no site</div><div class="step-d">Partida, vazão, pressão, proteções.</div></li>
+          <li><div class="step-t">Livro de garantia + aceite</div><div class="step-d">Documento digital assinado no tablet.</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>SLA — tempo até partida</h3>
+        <div class="meter">
+          <div class="row"><span>coleta → entrega</span><span class="num">92% no prazo</span></div>
+          <div class="bar"><div class="fill ok" style="width:92%"></div><div class="val">92%</div></div>
+        </div>
+        <table style="margin-top:12px">
+          <thead><tr><th>Indicador</th><th class="num">Meta</th><th class="num">Real</th></tr></thead>
+          <tbody>
+            <tr><td>Δ(deliveredDate, estimatedDate)</td><td class="num">≤ 0</td><td class="num">+1.2 d</td></tr>
+            <tr><td>Entrega no prazo (30d)</td><td class="num">95%</td><td class="num">92%</td></tr>
+            <tr><td>Retrabalho pós-teste</td><td class="num">&lt;10%</td><td class="num">estima-se 15–25%</td></tr>
+          </tbody>
+        </table>
+        <div class="callout danger"><div class="ct">Retrabalho é a maior fuga de HH</div><p>Bloco B estima 15–25% das HH em refugo pós-teste. O livro de garantia digital + registo de refugo fecha a métrica real (L4/L5).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JORNADA ============ -->
+  <section role="tabpanel" id="panel-jornada" aria-labelledby="tab-jornada">
+    <h1>A jornada do cliente → ordem</h1>
+    <p class="lede">Storytelling da transformação: do caos gerencial à investigação por caso, especificação, orçamento e serviço on-demand para cada cliente.</p>
+
+    <ol class="timeline">
+      <li class="danger"><div class="step-t">Hoje — caos gerencial</div><div class="step-d">Método não escrito, prazo sem data prometida, Excel como único sistema. Estoque parado, risco ergonômico recriado.</div></li>
+      <li class="warn"><div class="step-t">Investigação por caso</div><div class="step-d">Cada cliente vira uma ficha de investigação: volume, mix, variação de configuração, prazos típicos.</div></li>
+      <li class="warn"><div class="step-t">Especificação do serviço</div><div class="step-d">Roteiro versionado (R0→R1) com etapas padronizadas e horas-homem derivadas por modelo.</div></li>
+      <li><div class="step-t">Orçamento auditável</div><div class="step-d">Data prometida gerada por simulação FIFO de capacidade, não por conta manual.</div></li>
+      <li><div class="step-t">Serviço on-demand</div><div class="step-d">Kit confirmado → entra na fila → montagem rastreada → entrega + livro de garantia.</div></li>
+      <li class="ok"><div class="step-t">Instalação presencial</div><div class="step-d">Partida no cliente dentro do SLA, com histórico de tempos acumulando para melhorar o padrão.</div></li>
+    </ol>
+
+    <div class="grid cols-2">
+      <div class="card"><h3>Dados que alimentam cada etapa</h3><table><thead><tr><th>Etapa</th><th>Fonte de dado</th></tr></thead><tbody><tr><td>Investigação</td><td class="mono">perguntas-cliente.md (blocos A–I)</td></tr><tr><td>Especificação</td><td class="mono">standard_times.csv (L1)</td></tr><tr><td>Orçamento</td><td class="mono">forecastOrders() + capacity</td></tr><tr><td>On-demand</td><td class="mono">timesheets.json (L2)</td></tr><tr><td>Instalação</td><td class="mono">changelog.json (L5)</td></tr></tbody></table></div>
+      <div class="card"><h3>Widgets interativos neste protótipo</h3><ul style="margin:0; padding-left:18px"><li>Toggle poka-yoke de kit (aba Ordens) — trava/libera fila.</li><li>Medidor de capacidade (aba Capacidade) — simula aceitar pedido.</li><li>Checklist de expedição (aba Instalação) — fecha a OS.</li><li>Tema claro/escuro — botão no topo.</li></ul></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>PAUTA · produto de dados · v1.0</span>
+    <span>dados sintéticos de demonstração · offline-first</span>
+    <span>edição 5.1.f — sem conteúdo confidencial</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- theme toggle ---------- */
+  var themeBtn = document.getElementById("themeBtn");
+  var root = document.documentElement;
+  function setTheme(t) {
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem("pauta-theme", t); } catch (e) {}
+  }
+  // restore explicit choice; otherwise leave attribute unset so the media query rules system preference
+  try {
+    var saved = localStorage.getItem("pauta-theme");
+    if (saved === "dark" || saved === "light") { root.setAttribute("data-theme", saved); }
+  } catch (e) {}
+  themeBtn.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    setTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.rail button[role="tab"]'));
+  function activate(id) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.id === id ? "true" : "false"); });
+    var panels = document.querySelectorAll('section[role="tabpanel"]');
+    panels.forEach(function (p) {
+      p.classList.toggle("active", p.id === "panel-" + id.replace("tab-", ""));
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { activate(t.id); });
+  });
+
+  /* deep-link goto from dashboard link */
+  document.querySelectorAll('[data-goto]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      activate("tab-" + a.getAttribute("data-goto"));
+    });
+  });
+
+  /* ---------- ordens table + poka-yoke ---------- */
+  var ORDENS = [
+    { id: "OS-001", eq: "Skid M-02", model: "M-02", h: 34.5, status: "scheduled", date: "05/01", kit: true },
+    { id: "OS-002", eq: "Skid P-01", model: "P-01", h: 52.0, status: "scheduled", date: "05/01", kit: false },
+    { id: "OS-003", eq: "Skid E-03", model: "E-03", h: 28.0, status: "waiting", date: "—", kit: false },
+    { id: "OS-004", eq: "Quadro Q-01", model: "Q-01", h: 16.5, status: "scheduled", date: "08/01", kit: true },
+    { id: "OS-005", eq: "Skid M-03", model: "M-03", h: 11.0, status: "outside", date: "fora", kit: true },
+    { id: "OS-006", eq: "Skid P-02", model: "P-02", h: 8.0, status: "done", date: "29/12", kit: true }
+  ];
+
+  var statusMap = {
+    scheduled: { cls: "scheduled", txt: "scheduled" },
+    waiting: { cls: "waiting", txt: "waiting-for-kit" },
+    outside: { cls: "outside", txt: "outside-window" },
+    done: { cls: "done", txt: "completed" }
+  };
+
+  var tbody = document.getElementById("ordensBody");
+  var feedback = document.getElementById("ordemFeedback");
+
+  function renderOrdens() {
+    tbody.innerHTML = "";
+    ORDENS.forEach(function (o, i) {
+      var s = statusMap[o.status];
+      var tr = document.createElement("tr");
+      var kitHtml = '<label class="sw" style="position:relative;width:40px;height:22px;display:inline-block">'
+        + '<input type="checkbox" data-i="' + i + '"' + (o.kit ? " checked" : "") + ' aria-label="Kit confirmado ' + o.id + '">'
+        + '<span class="track"></span></label>';
+
+      var btnDisabled = o.status === "done" ? " disabled" : "";
+      var action = '<button class="btn" data-recalc="' + i + '"' + btnDisabled + '>recalcular</button>';
+
+      tr.innerHTML = "<td class='mono'>" + o.id + "</td>"
+        + "<td>" + o.eq + "</td>"
+        + "<td class='mono'>" + o.model + "</td>"
+        + "<td class='num'>" + o.h.toFixed(1) + "</td>"
+        + "<td><span class='pill " + s.cls + "'>" + s.txt + "</span></td>"
+        + "<td class='num'>" + o.date + "</td>"
+        + "<td>" + kitHtml + "</td>"
+        + "<td>" + action + "</td>";
+      tbody.appendChild(tr);
+    });
+  }
+
+  tbody.addEventListener("change", function (e) {
+    var cb = e.target.closest('input[type="checkbox"][data-i]');
+    if (!cb) return;
+    var i = +cb.getAttribute("data-i");
+    var o = ORDENS[i];
+    o.kit = cb.checked;
+    var newStatus = o.kit ? "scheduled" : "waiting";
+    o.status = newStatus;
+    if (o.kit && o.date === "—") { o.date = "06/01"; }
+    renderOrdens();
+    feedback.innerHTML = "<div class='ct'>" + o.id + " — kit <strong>" + (o.kit ? "confirmado" : "desmarcado") + "</strong>, prazo recalculado: " + o.date + "</div>"
+      + "<p>RN-01 aplicada: " + (o.kit ? "ordem liberada para a fila FIFO." : "ordem retirada da fila (waiting-for-kit).") + "</p>";
+  });
+
+  tbody.addEventListener("click", function (e) {
+    var b = e.target.closest('[data-recalc]');
+    if (!b) return;
+    var i = +b.getAttribute("data-recalc");
+    var o = ORDENS[i];
+    feedback.innerHTML = "<div class='ct'>" + o.id + " recalculada</div>"
+      + "<p>Simulação: h-h restante " + o.h.toFixed(1) + " consumido via FIFO na capacidade atual.</p>";
+  });
+
+  /* ---------- capacity meter ---------- */
+  var capLabel = document.getElementById("capLabel");
+  var capVal = document.getElementById("capVal");
+  var capFill = document.getElementById("capFill");
+  var capPct = document.getElementById("capPct");
+  var CAP = 48, DEM = 36;
+
+  function renderCap() {
+    var pct = Math.round((DEM / CAP) * 100);
+    var col;
+    if (pct >= 100) { col = "var(--danger)"; }
+    else if (pct >= 85) { col = "var(--warn)"; }
+    else { col = "var(--ok)"; }
+    capFill.style.width = Math.min(pct, 100) + "%";
+    capFill.style.background = col;
+    capPct.textContent = pct + "%";
+    capVal.textContent = DEM + " / " + CAP + " h-h";
+    capLabel.textContent = "demanda " + DEM + " h-h contratada";
+  }
+  document.querySelectorAll("[data-cap]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = +b.getAttribute("data-cap");
+      if (d === 0) { DEM = 36; CAP = 48; }
+      else { CAP = Math.max(8, CAP + d); }
+      renderCap();
+    });
+  });
+
+  /* ---------- expedition checklist ---------- */
+  var expToggle = document.getElementById("expToggle");
+  var expKit = document.getElementById("expeditionKit");
+  expToggle.addEventListener("change", function () {
+    expKit.setAttribute("data-ok", expToggle.checked ? "true" : "false");
+    var lis = expKit.parentElement.querySelectorAll(".timeline li");
+    // visual cue: completed steps go ok-colored
+    lis.forEach(function (li, idx) {
+      if (expToggle.checked) { li.classList.add("ok"); } else { li.classList.remove("ok"); }
+    });
+  });
+
+  renderOrdens();
+  renderCap();
+})();
+</script>
+</body>
+</html>
