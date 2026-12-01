@@ -39,22 +39,15 @@ caminho dos datasets como argumento; sem argumento usa `docs/datasets/`).
 ```powershell
 # da raiz do repositório, com o worktree limpo
 node prototypes/plano/gerar-data.mjs      # garante que data.js bate certo com os CSV
-$stage = Join-Path $env:TEMP 'pauta-pkg'
-New-Item -ItemType Directory -Force -Path $stage | Out-Null
-New-Item -ItemType Directory -Force -Path (Join-Path $stage 'dados') | Out-Null
-Copy-Item prototypes/plano/index.html,prototypes/plano/app.css,prototypes/plano/app.js,prototypes/plano/data.js,prototypes/plano/product.md,prototypes/plano/gerar-data.mjs $stage
-Copy-Item docs/knowledge-base/diagramas.html $stage
-Copy-Item docs/artifacts/produto-pauta.html $stage
-Copy-Item docs/knowledge-base/product-ux.md $stage
-Copy-Item docs/prototipo/LEIA-ME.txt $stage
-Copy-Item docs/datasets/*.csv (Join-Path $stage 'dados')
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-[System.IO.Compression.ZipFile]::CreateFromDirectory($stage, 'docs/prototipo/pacote-artefactos.zip', 'Optimal', $false)
+python scripts/gerar-pacote.py            # reconstrói o ZIP e verifica-o byte a byte
 ```
 
-> Os ficheiros do pacote estão com **LF garantido** por `.gitattributes` (`eol=lf`). Sem
-> isso, um clone num Windows traria CRLF, o ZIP reconstruído nesse Windows não bateria
-> certo com o checkout do CI (Linux, LF) e o gate falharia sem que nada estivesse errado.
+> O construtor normaliza **CRLF para LF** ao ler cada ficheiro: é o que o filtro de
+> limpeza do git faz com um ficheiro de texto, e é o que o checkout do CI (Linux) tem.
+> Sem essa normalização, um ficheiro reescrito à mão num Windows traria CRLF, o ZIP
+> reconstruído nesse Windows não bateria certo com o checkout do CI e o gate falharia
+> sem que nada estivesse errado. O `.gitattributes` (`eol=lf`) cobre o checkout, não o
+> que se escreve por cima depois.
 
 ## 4. O que o CI garante
 
