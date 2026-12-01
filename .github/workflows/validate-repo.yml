@@ -12,6 +12,29 @@ jobs:
           test -f README.md
           test -f docs/edital/PROCEDIMENTO.md
           test -f docs/edital/avaliacao.md
+
+      # Um workflow com YAML invalido nao corre — e o GitHub marca-o como falha
+      # sem log, o que parece um problema do Pages e nao do ficheiro. Este portao
+      # ve o erro no sitio certo, antes de o workflow chegar ao main.
+      - name: Os workflows sao YAML valido
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, sys
+          try:
+              import yaml
+          except ImportError:
+              print('PyYAML ausente: passo ignorado')
+              sys.exit(0)
+          falhou = False
+          for f in sorted(glob.glob('.github/workflows/*.yml')):
+              try:
+                  yaml.safe_load(open(f, encoding='utf-8'))
+              except Exception as e:
+                  print('FALHA: %s nao e YAML valido: %s' % (f, e))
+                  falhou = True
+          sys.exit(1 if falhou else 0)
+          PY
       - name: O índice central está em sintonia com o repo
         run: node scripts/validar-indice.mjs
       - name: O portão do índice não é vazio (autoteste)
