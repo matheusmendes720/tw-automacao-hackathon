@@ -263,6 +263,30 @@ prompts acima são a versão de 6 s por segmento, que é a que encaixa neste cor
 4. **Vertical / 4:3.** O master é 16:9; se o projetor for 4:3, o recorte faz-se no editor, nunca
    no deck.
 
+## 11. O segundo filme: os 3 clipes Dreamina (DV-01 a DV-03)
+
+- **O que é:** o mesmo insert de 18 s (3 beats de 6 s) noutro registo visual — plano alto de
+  *overview* do galpão inteiro, macro de medição e travessia rápida de fecho. Os prompts, as
+  specs do vendor (Seedance), o few-shot prompting e as 15 fontes estão em
+  `docs/pitch/dreamina-video.md`.
+- **O mesmo script monta os dois filmes:** o corte passou a ser lido de um ficheiro JSON, e o
+  `montar-film.ps1` tem um corte por filme:
+  `pwsh -File docs/pitch/video-story/montar-film.ps1 -Corte docs/pitch/video-story/corte-dreamina.json`
+- **O que falta:** os 3 clipes. A Dreamina **não tem via programática** — o catálogo de connectors
+  devolve vazio para `seedance`/`dreamina`/`volcengine`/`ark` e não há chave Ark/Volcengine no
+  ambiente — por isso a geração é manual. Quando os MP4s chegarem a
+  `docs/pitch/video-story/output/videos/` com os nomes do corte, o comando acima produz
+  `pauta-film-dv.mp4`, `pauta-film-dv-legendado.mp4` e `pauta-film-dv.srt`.
+- **A locução já está:** `vo-DV1.mp3` a `vo-DV3.mp3` (Matrix TTS, voz `Portuguese_Narrator`,
+  5,15 / 5,41 / 5,76 s — todas dentro do slot de 6 s; o `node_id` em `narracao-dv.json`).
+- **Prova de que o refactor não mexeu no filme que já estava:** com o corte do Hailuo, o script
+  refactorizado reproduz o stream de vídeo, o film legendado e o SRT **byte a byte** face ao que
+  está commitado (`framemd5` do stream e comparação de bytes do `.srt`).
+- **Duas armadilhas do PowerShell que o script fixa:** (a) um `foreach` não reescreve um
+  **parâmetro** com o mesmo nome (o PowerShell não distingue maiúsculas) — por isso a variável do
+  loop se chama `$beat`; (b) a cultura do utilizador escrevia `0,6` no filtro do ffmpeg — o script
+  fixa a cultura invariante, senão o filtro falha.
+
 ## Sources
 
 - Roteiro do insert de 45 s, os 10 planos e os guardrails: `docs/pitch/b-roll-pauta-5min.md`.

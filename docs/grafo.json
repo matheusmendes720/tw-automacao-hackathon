@@ -273,28 +273,10 @@
       "o_que_e": "Notas internas sigilosas (5.1.f): fora do git e fora deste grafo"
     },
     {
-      "id": "solucao/blueprint",
-      "tipo": "solucao",
-      "caminho": "docs/solucao/blueprint-cadeia.md",
-      "o_que_e": "O dinheiro em cada elo da cadeia de valor: o que entra, o que sai, a alavanca e o portão"
-    },
-    {
       "id": "solucao/business-case",
       "tipo": "solucao",
       "caminho": "docs/solucao/business-case.md",
       "o_que_e": "Business case com âncoras externas verificadas e análise de sensibilidade"
-    },
-    {
-      "id": "solucao/lean-canvas",
-      "tipo": "solucao",
-      "caminho": "docs/solucao/lean-canvas-pauta.md",
-      "o_que_e": "Lean Canvas de negócio da PAUTA reconstruído, com os requisitos VC-xx de cada bloco"
-    },
-    {
-      "id": "solucao/modelo",
-      "tipo": "solucao",
-      "caminho": "docs/solucao/modelo/",
-      "o_que_e": "O modelo de viabilidade: premissas com selo, motor de cálculo, resultados derivados e testes"
     },
     {
       "id": "solucao/requisitos-pcp",
@@ -307,12 +289,6 @@
       "tipo": "solucao",
       "caminho": "docs/solucao/resumo-solucao.md",
       "o_que_e": "Documento canónico da solução: Lean Canvas, business case e pitch"
-    },
-    {
-      "id": "solucao/viabilidade",
-      "tipo": "solucao",
-      "caminho": "docs/solucao/viabilidade-economica.md",
-      "o_que_e": "Estudo de viabilidade económica a 60 meses: reconciliação, cenários, sensibilidade, Monte Carlo e portões de investimento"
     },
     {
       "id": "spec/design-system",
@@ -563,46 +539,10 @@
       "porque": "o registo da fronteira de publicação diz como o wireframe volta à árvore em versão curada"
     },
     {
-      "de": "solucao/blueprint",
-      "tipo": "deriva-de",
-      "para": "artefato/diagramas",
-      "porque": "a cadeia de seis elos vem do mapa de processo da engenharia reversa"
-    },
-    {
-      "de": "solucao/blueprint",
-      "tipo": "implementa",
-      "para": "solucao/viabilidade",
-      "porque": "o blueprint é a materialização elo a elo do estudo de viabilidade"
-    },
-    {
       "de": "solucao/business-case",
       "tipo": "deriva-de",
       "para": "solucao/resumo",
       "porque": "o bloco B do business case segue os números do resumo §3"
-    },
-    {
-      "de": "solucao/lean-canvas",
-      "tipo": "deriva-de",
-      "para": "solucao/resumo",
-      "porque": "o Lean Canvas reconstruído parte do canvas do resumo e acrescenta-lhe os requisitos por bloco"
-    },
-    {
-      "de": "solucao/modelo",
-      "tipo": "alimenta",
-      "para": "solucao/viabilidade",
-      "porque": "os números do estudo saem do modelo, não de memória"
-    },
-    {
-      "de": "solucao/viabilidade",
-      "tipo": "deriva-de",
-      "para": "solucao/business-case",
-      "porque": "o estudo reconcilia o business case e corrige o payback para um valor que se pode prometer"
-    },
-    {
-      "de": "solucao/viabilidade",
-      "tipo": "deriva-de",
-      "para": "solucao/lean-canvas",
-      "porque": "o estudo assenta nos nove blocos e nos requisitos VC-xx do canvas"
     },
     {
       "de": "spec/product-ux",
@@ -986,6 +926,12 @@
     },
     {
       "de": "pitch/video-story",
+      "para": "artefato/video-story",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-story",
       "para": "edital/regras",
       "tipo": "cita",
       "mencoes": 1
@@ -995,6 +941,12 @@
       "para": "pitch/b-roll-5min",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "pitch/video-story",
+      "para": "pitch/dreamina-video",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/video-story",
@@ -1100,25 +1052,7 @@
     },
     {
       "de": "processo/progresso",
-      "para": "solucao/blueprint",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "processo/progresso",
       "para": "solucao/business-case",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "processo/progresso",
-      "para": "solucao/lean-canvas",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "processo/progresso",
-      "para": "solucao/viabilidade",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1127,30 +1061,6 @@
       "para": "pitch/aviso",
       "tipo": "cita",
       "mencoes": 1
-    },
-    {
-      "de": "solucao/blueprint",
-      "para": "artefato/diagramas",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "solucao/blueprint",
-      "para": "solucao/business-case",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "solucao/blueprint",
-      "para": "solucao/modelo",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "solucao/blueprint",
-      "para": "solucao/viabilidade",
-      "tipo": "cita",
-      "mencoes": 2
     },
     {
       "de": "solucao/business-case",
@@ -1171,36 +1081,6 @@
       "mencoes": 2
     },
     {
-      "de": "solucao/lean-canvas",
-      "para": "artefato/diagramas",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "solucao/lean-canvas",
-      "para": "solucao/business-case",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "solucao/lean-canvas",
-      "para": "solucao/modelo",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "solucao/lean-canvas",
-      "para": "solucao/requisitos-pcp",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "solucao/lean-canvas",
-      "para": "solucao/resumo",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
       "de": "solucao/requisitos-pcp",
       "para": "solucao/resumo",
       "tipo": "cita",
@@ -1215,42 +1095,6 @@
     {
       "de": "solucao/resumo",
       "para": "processo/prototipo-validacao",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "solucao/viabilidade",
-      "para": "pesquisa/casos-skids",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "solucao/viabilidade",
-      "para": "solucao/blueprint",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "solucao/viabilidade",
-      "para": "solucao/business-case",
-      "tipo": "cita",
-      "mencoes": 3
-    },
-    {
-      "de": "solucao/viabilidade",
-      "para": "solucao/lean-canvas",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "solucao/viabilidade",
-      "para": "solucao/modelo",
-      "tipo": "cita",
-      "mencoes": 4
-    },
-    {
-      "de": "solucao/viabilidade",
-      "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1330,9 +1174,9 @@
     }
   ],
   "resumo": {
-    "nos": 57,
-    "arestas_declaradas": 45,
-    "citacoes": 111,
+    "nos": 53,
+    "arestas_declaradas": 39,
+    "citacoes": 95,
     "isolados": [
       "pesquisa/arquitetura-interop",
       "processo/vsm",
@@ -1345,35 +1189,7 @@
       "RN-03",
       "RN-04",
       "RN-05",
-      "RN-06",
-      "VC-01",
-      "VC-02",
-      "VC-03",
-      "VC-04",
-      "VC-05",
-      "VC-06",
-      "VC-07",
-      "VC-08",
-      "VC-09",
-      "VC-10",
-      "VC-11",
-      "VC-12",
-      "VC-13",
-      "VC-14",
-      "VC-15",
-      "VC-16",
-      "VC-17",
-      "VC-18",
-      "VC-19",
-      "VC-20",
-      "VC-21",
-      "VC-22",
-      "VC-23",
-      "VC-24",
-      "VC-25",
-      "VC-26",
-      "VC-27",
-      "VC-28"
+      "RN-06"
     ],
     "regras_citadas": [
       "RN-01",
