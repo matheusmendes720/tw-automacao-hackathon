@@ -46,6 +46,10 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 [System.IO.Compression.ZipFile]::CreateFromDirectory($stage, 'docs/prototipo/pacote-artefactos.zip', 'Optimal', $false)
 ```
 
+> Os ficheiros do pacote estão com **LF garantido** por `.gitattributes` (`eol=lf`). Sem
+> isso, um clone num Windows traria CRLF, o ZIP reconstruído nesse Windows não bateria
+> certo com o checkout do CI (Linux, LF) e o gate falharia sem que nada estivesse errado.
+
 ## 4. O que o CI garante
 
 - `validate-plano.yml` regenera `data.js` e falha se deixar de bater certo com os CSV;
