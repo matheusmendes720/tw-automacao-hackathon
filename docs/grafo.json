@@ -63,6 +63,12 @@
       "o_que_e": "Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta"
     },
     {
+      "id": "artefato/vistas-modelo",
+      "tipo": "artefato",
+      "caminho": "docs/solucao/vistas-modelo.html",
+      "o_que_e": "As quatro vistas do modelo de viabilidade: mercado, risco × retorno, preço e arquitectura, geradas do motor"
+    },
+    {
       "id": "artefato/wireframe-panorama",
       "tipo": "artefato",
       "caminho": "docs/panorama/wireframe.html",
@@ -413,6 +419,18 @@
       "porque": "o pacote (MP4, legendas, falas, pipeline) é a materialização do guia do animatic"
     },
     {
+      "de": "artefato/vistas-modelo",
+      "tipo": "deriva-de",
+      "para": "solucao/design",
+      "porque": "a vista da arquitectura é a leitura visual do estudo do design system"
+    },
+    {
+      "de": "artefato/vistas-modelo",
+      "tipo": "deriva-de",
+      "para": "solucao/mercado",
+      "porque": "a vista do mercado é a leitura visual do estudo de mercado e crescimento"
+    },
+    {
       "de": "contrato/agents",
       "tipo": "documenta",
       "para": "contrato/contributing",
@@ -643,6 +661,12 @@
     {
       "de": "solucao/modelo",
       "tipo": "alimenta",
+      "para": "artefato/vistas-modelo",
+      "porque": "o ficheiro é gerado do `resultados.json`: nenhum número escrito à mão"
+    },
+    {
+      "de": "solucao/modelo",
+      "tipo": "alimenta",
       "para": "solucao/design",
       "porque": "o orçamento e o retorno de cada arquitectura saem do mesmo motor, não de memória"
     },
@@ -737,6 +761,12 @@
       "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 4
+    },
+    {
+      "de": "artefato/vistas-modelo",
+      "para": "solucao/modelo",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "contrato/agents",
@@ -1570,9 +1600,9 @@
     }
   ],
   "resumo": {
-    "nos": 61,
-    "arestas_declaradas": 58,
-    "citacoes": 134,
+    "nos": 62,
+    "arestas_declaradas": 61,
+    "citacoes": 135,
     "isolados": [
       "protegido/privado"
     ],
