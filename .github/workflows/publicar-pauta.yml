@@ -51,9 +51,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${GH_TOKEN}" ]; then
-            echo "::warning::PAUTA_PUBLIC_TOKEN nao esta configurado: a variante publica nao foi sincronizada. O site publico mantem a ultima versao publicada."
-            echo "Para activar o sync automatico: gh secret set PAUTA_PUBLIC_TOKEN --repo matheusmendes720/tw-automacao-hackathon < token.txt"
-            exit 0
+            echo "::error::PAUTA_PUBLIC_TOKEN nao esta configurado: a variante publica NAO foi publicada e o site continua na ultima versao."
+            echo "Um run verde com o site parado e pior do que um run vermelho: o verde esconde a espera. Para activar: gh secret set PAUTA_PUBLIC_TOKEN --repo matheusmendes720/tw-automacao-hackathon < token.txt"
+            exit 1
           fi
           git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/matheusmendes720/pauta.git" publica
           cd publica
