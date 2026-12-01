@@ -1,0 +1,71 @@
+name: publicar-pauta
+
+# Constroi a variante publica do prototipo (sem sigilo) e publica-a no
+# repositorio publico, que tem o GitHub Pages ligado. Cada merge em main
+# actualiza o sitio.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'prototypes/plano/**'
+      - 'docs/knowledge-base/diagramas.html'
+      - 'docs/datasets/**'
+      - 'scripts/publicar-pauta.mjs'
+      - 'scripts/publico/**'
+      - '.github/workflows/publicar-pauta.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-pauta
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Construir a variante publica
+        run: node scripts/publicar-pauta.mjs build/publico
+
+      - name: O site publico nao depende da rede
+        run: |
+          set -euo pipefail
+          if grep -rnE 'https?://' build/publico --include='*.html' --include='*.css' --include='*.js' \
+             | grep -v 'www.w3.org'; then
+            echo 'FALHA: o site publico referencia recursos externos'; exit 1
+          fi
+          echo 'sem rede: OK'
+
+      - name: Publicar no repositorio publico
+        env:
+          GH_TOKEN: ${{ secrets.PAUTA_PUBLIC_TOKEN }}
+          ORIGEM: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then
+            echo 'FALHA: o segredo PAUTA_PUBLIC_TOKEN nao esta configurado neste repositorio'
+            exit 1
+          fi
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/matheusmendes720/pauta.git" publica
+          cd publica
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm -rf dados
+          rm -f index.html app.css app.js data.js product.md diagramas.html gerar-data.mjs README.md LEIA-ME.txt
+          cp -r ../build/publico/. .
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'a variante publica ja estava em sintonia: nada a publicar'
+          else
+            git commit -m "publicado: variante publica do prototipo PAUTA (${ORIGEM:0:7})"
+            git push
+            echo 'publicado no repositorio publico'
+          fi

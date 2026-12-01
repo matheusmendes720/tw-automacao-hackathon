@@ -1,0 +1,34 @@
+PAUTA - Plano de Producao e Prazos
+Prototipo de um produto de dados para a montagem industrial (variante publica)
+
+COMO ABRIR
+  1. Descompacte (ou clone) este repositorio.
+  2. Abra "index.html" com duplo clique. Nao precisa de internet, nem de
+     servidor, nem de instalar nada.
+  3. "diagramas.html" tambem se abre sozinho.
+
+O QUE ESTA AQUI
+  index.html     Prototipo: seis vistas (painel, fila, materiais, instalacoes,
+                 custo, limites). Deep-link por vista: index.html#materiais
+  app.css        Tokens de design: cores, gradientes, espaco e tipo.
+  app.js         Motor de previsao FIFO por capacidade acumulada, regra do kit,
+                 custo e simulacoes.
+  data.js        Dados sinteticos gerados a partir de dados/*.csv.
+  gerar-data.mjs Gerador dos dados. Regenerar: node gerar-data.mjs
+  dados/         Os seis CSV de origem (mesmos dados, em texto simples).
+  product.md     Especificacao de UX e de produto.
+  diagramas.html Cadeia de valor, mapa de processo por area, arvore de causas
+                 e curva de capacidade.
+  README.md      O mesmo que este ficheiro, com mais detalhe.
+
+O QUE E METODO E O QUE E PREMISSA
+  Metodo: motor de previsao FIFO por capacidade acumulada, modelo de roteiro
+  por etapa com areas, materiais e passagens, e as regras de negocio.
+  Premissa: todos os numeros sao sinteticos (horas de referencia, valor da
+  hora, lead times, estoque, prazos prometidos, valores de encomenda). Existem
+  para mostrar o raciocinio, nao para decidir preco. A vista "Limites" do
+  prototipo diz o mesmo dentro do artefacto.
+
+DADOS SINTETICOS
+  Todos os clientes, unidades, equipas, encomendas e materiais sao ficticios e
+  rotulados como tal no data.js e em cada CSV.
