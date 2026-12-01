@@ -81,3 +81,6 @@ jobs:
 
       - name: O portão do publicador não é vazio (autoteste)
         run: node --test scripts/testes/publicar-pauta.test.mjs
+
+      - name: Os workflows não são diffs colados (autoteste)
+        run: node --test scripts/testes/workflows.test.mjs
