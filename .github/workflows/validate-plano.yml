@@ -41,7 +41,7 @@ jobs:
       - name: O protótipo é autossuficiente (sem rede)
         run: |
           set -euo pipefail
-          if grep -nE 'https?://|<link |<script [^>]*src="http|<img [^>]*src="http' \
+          if grep -nE 'https?://|<link [^>]*href="(http|//)|<script [^>]*src="(http|//)|<img [^>]*src="(http|//)' \
                --exclude=gerar-data.mjs prototypes/plano/index.html prototypes/plano/app.css prototypes/plano/app.js \
                | grep -v 'www.w3.org'; then
             echo 'FALHA: o protótipo referencia recursos externos'; exit 1
