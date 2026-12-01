@@ -28,9 +28,9 @@
 5. **Estilo visual:** fundo escuro (#0e1116), metais com roughness 0,3–0,5, cores funcionais
    (vermelho incêndio, azul processo, verde dosagem, dourado instrumentação), iluminação de
    estúdio com rim light azul.
-6. **Próximas lacunas a fechar com o mentor/TW:** modelos que mais saem, marcas predominantes
-   nos skids atuais, dimensões típicas da base metálica da oficina, e se a bancada de testes
-   (a bancada de testes da oficina) entra no pitch.
+6. **Próximas lacunas a fechar com a empresa:** modelos que mais saem, marcas predominantes
+   nos skids atuais, dimensões típicas da base metálica da oficina, e se a bancada de testes da
+   oficina entra no pitch.
 
 ## 1. Cenários prioritários (prioridade = volume + dor do cliente)
 
