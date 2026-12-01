@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync, mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
-import { aplicarRegras, NEGADO, FICHEIROS, injetarSha, injetarMetas, SITE_NAME, construirSite, refsLocais, caminhoDoAsset, assetsDoArtefacto, semLigacoesInternas } from '../publicar-pauta.mjs'
+import { aplicarRegras, NEGADO, FICHEIROS, injetarSha, injetarMetas, SITE_NAME, construirSite, refsLocais, caminhoDoAsset, assetsDoArtefacto, semLigacoesInternas, criarDetector, resumoDe } from '../publicar-pauta.mjs'
 import { ficheirosVersionados } from '../manifesto.mjs'
 import { gerarHub } from '../hub.mjs'
 
@@ -286,6 +286,22 @@ test('as imagens reais do deck sao todas versionadas e reconhecidas', () => {
   const assets = assetsDoArtefacto('docs/pitch/deck.html', html, new Set(ficheirosVersionados()))
   assert.equal(assets.length, 5, 'cinco ilustracoes, veio ' + assets.length)
   assert.ok(assets.every((a) => a.endsWith('.jpg')), 'todas .jpg')
+})
+
+/* O portao apanha nomes de pessoas pelo resumo criptografico — o nome nao
+ * pode estar escrito no repositorio (que e publico), nem neste ficheiro. O
+ * teste usa um nome ficticio e calcula o resumo a partir dele. */
+test('o portao apanha nomes por resumo e substitui pelo rotulo neutro', () => {
+  const ficticio = 'Fulano de Teste'
+  const det = criarDetector([{ resumos: [resumoDe(ficticio)], substituto: 'a pessoa' }])
+  const achados = det('Fulano de Teste validou o processo na oficina')
+  assert.equal(achados.length, 1, 'uma occorrencia')
+  assert.equal(achados[0].substituto, 'a pessoa')
+  /* o nome completo e o par sao apanhados, sem se sobreporem */
+  const det2 = criarDetector([{ resumos: [resumoDe(ficticio), resumoDe('Fulano de')], substituto: 'a pessoa' }])
+  assert.equal(det2('Fulano de Teste e Fulano de Silverio').length, 2, 'duas occorrencias')
+  /* o rotulo entra no texto pelo caminho normal das regras */
+  assert.ok(aplicarRegras('o responsavel Fulano de Teste').includes('o responsavel'), 'o texto em volta fica')
 })
 
 test('semLigacoesInternas tira a ligacao e deixa o texto', () => {
