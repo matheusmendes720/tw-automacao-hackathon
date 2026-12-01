@@ -68,6 +68,11 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 Portanto: depois do merge em `main`, o pacote de entrega nunca fica a falar de
 uma versão antiga do protótipo.
 
+> **Acrescentar uma entrada ao pacote custa três passos, não um:** a linha na tabela da §2,
+o `ESPERADO` do `validate-plano.yml` e a reconstrução do ZIP. A §2 é o contrato escrito e o
+`ESPERADO` é a cópia que o CI executa — o CI **não** lê a §2, por isso os dois mudam à mão, no
+mesmo commit.
+
 ## 5. Sigilo
 
 O ZIP leva o aviso de sigilo do §5.1.f (ver `docs/prototipo/LEIA-ME.txt`). A
