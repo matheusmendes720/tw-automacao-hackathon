@@ -823,12 +823,464 @@ export function kpis(p) {
   ]
 }
 
+/* ------------------------------------------------- escopos do sistema */
+
+/** Parametros de cada cenario do sistema. */
+export function parametrosCenario(p, cenario) {
+  const defs = {
+    pessimista: {
+      volume: v(p, 'volume_conserv'), valorHora: v(p, 'valor_hora_min'),
+      retrabalhoPct: v(p, 'retrabalho_pct_min'), retrabalhoCorte: v(p, 'retrabalho_corte_min'),
+      inv: 'min', riscoMult: v(p, 'risco_pess_mult'),
+    },
+    realista: {
+      volume: v(p, 'volume_base'), valorHora: v(p, 'valor_hora_base'),
+      retrabalhoPct: v(p, 'retrabalho_pct_base'), retrabalhoCorte: v(p, 'retrabalho_corte_base'),
+      inv: 'base', riscoMult: 1,
+    },
+    optimista: {
+      volume: v(p, 'volume_otim'), valorHora: v(p, 'valor_hora_max'),
+      retrabalhoPct: v(p, 'retrabalho_pct_max'), retrabalhoCorte: v(p, 'retrabalho_corte_max'),
+      inv: 'max', riscoMult: v(p, 'risco_otim_mult'),
+    },
+  }
+  if (!defs[cenario]) throw new Error('cenario desconhecido: ' + cenario)
+  return defs[cenario]
+}
+
+/** Rampa de adopcao contada a partir do mes em que o escopo entra em uso. */
+export function rampaDesde(p, mesDesdeLive) {
+  const r = ['ramp_m1', 'ramp_m2', 'ramp_m3', 'ramp_m4', 'ramp_m5']
+  const i = Math.min(Math.max(mesDesdeLive, 1) - 1, r.length - 1)
+  return v(p, r[i])
+}
+
+/**
+ * Os cinco escopos de implantacao, do metodo ao sistema. Cada escopo compra uma
+ * coisa concreta, ataca modos de falha nomeados e tem um custo de build (horas da
+ * equipa) e um custo recorrente. O mes em que entra em uso depende de quanto a
+ * equipa consegue construir por mes: e' a capacidade de build a ser gerida.
+ */
+export function escopos(p) {
+  const defs = [
+    {
+      id: 'E0',
+      nome: 'Método escrito e registo na bancada',
+      compra: 'tempo-padrão cronometrado, poka-yoke de kit, checklist de expedição e registo de execução',
+      ataca: 'M01, M02, M09, M11',
+      horasBuild: 0,
+      opexHorasMes: v(p, 'sustentacao_horas_mes'),
+      infraMensal: 0,
+      capExtra: v(p, 'cap_extra_e0'),
+      riscoBase: 0,
+      beneficio: 'blocoA',
+      live: v(p, 'fase0_meses') + 1,
+      capexMes: 1,
+      capexFixo: true,
+    },
+    {
+      id: 'E1',
+      nome: 'Painel de oficina: fila, capacidade, alocações e promessa de data',
+      compra: 'a hora de entrada de cada ordem, o medidor de capacidade, as alocações externas e a data prometida com base',
+      ataca: 'M03, M06',
+      horasBuild: v(p, 'build_horas_e1'),
+      opexHorasMes: v(p, 'manut_horas_mes_e1'),
+      infraMensal: 0,
+      capExtra: v(p, 'cap_extra_e1'),
+      riscoBase: v(p, 'risco_e1'),
+      beneficio: 'gap',
+    },
+    {
+      id: 'E2',
+      nome: 'Expedição e qualidade: aceite escrito, NCR e histórico de garantia',
+      compra: 'o critério de aceite por etapa, a não conformidade registada e o histórico que sustenta a garantia',
+      ataca: 'M04, M05',
+      horasBuild: v(p, 'build_horas_e2'),
+      opexHorasMes: v(p, 'manut_horas_mes_e2'),
+      infraMensal: 0,
+      capExtra: 0,
+      riscoBase: v(p, 'risco_e2'),
+      beneficio: 'qualidade',
+    },
+    {
+      id: 'E3',
+      nome: 'Fluxo físico: esperas entre áreas, tempos-distância e ocupação',
+      compra: 'a medição das quatro esperas entre áreas, do percurso e do espaço ocupado — o que decide o re-layout',
+      ataca: 'E1 a E4 (esperas), M02',
+      horasBuild: v(p, 'build_horas_e3'),
+      opexHorasMes: v(p, 'manut_horas_mes_e3'),
+      infraMensal: 0,
+      capExtra: v(p, 'cap_extra_e3'),
+      riscoBase: v(p, 'risco_e3'),
+      beneficio: 'nenhum',
+    },
+    {
+      id: 'E4',
+      nome: 'Infraestrutura dedicada: servidor, multi-utilizador, backup e telemetria',
+      compra: 'o acesso fora da máquina da oficina, com backup e telemetria — o que hoje o PAUTA não faz por ser offline',
+      ataca: 'M12 (registo disperso), E4 (multi-unidade)',
+      horasBuild: v(p, 'build_horas_e4'),
+      opexHorasMes: v(p, 'manut_horas_mes_e4'),
+      infraMensal: v(p, 'infra_mensal_e4'),
+      capExtra: 0,
+      riscoBase: v(p, 'risco_e4'),
+      beneficio: 'nenhum',
+    },
+  ]
+
+  let anterior = defs[0].live
+  for (const e of defs) {
+    if (e.horasBuild > 0) {
+      const meses = Math.ceil(e.horasBuild / v(p, 'equipa_horas_mes'))
+      e.buildMeses = meses
+      e.live = anterior + meses
+      e.capexMes = e.live
+      anterior = e.live
+    } else {
+      e.buildMeses = 0
+    }
+  }
+  return defs
+}
+
+/** O beneficio de um escopo, em R$ por mes, para um cenario e uma fraccao de adopcao. */
+export function beneficioEscopo(p, e, c, r) {
+  if (e.beneficio === 'blocoA') {
+    const a = blocoA(p, 1, c.volume * r, c.valorHora).valor
+    const b = blocoB(p, 1, c.volume * r, c.valorHora, c.retrabalhoPct, c.retrabalhoCorte).valor
+    return a + b
+  }
+  if (e.beneficio === 'gap') {
+    return v(p, 'gap_horas_janela') * v(p, 'janelas_mes') * c.valorHora * r
+  }
+  if (e.beneficio === 'qualidade') {
+    const alvo = blocoB(p, 1, c.volume * r, c.valorHora, c.retrabalhoPct, v(p, 'fator_b_e2')).valor
+    const base = blocoB(p, 1, c.volume * r, c.valorHora, c.retrabalhoPct, c.retrabalhoCorte).valor
+    return Math.max(0, alvo - base)
+  }
+  return 0
+}
+
+/**
+ * O fluxo de caixa do programa do sistema ate um escopo, com a fase zero
+ * (instrumentar antes de medir) a pagar a sua conta. Mes 0 e' o investimento;
+ * do mes 1 ao 60 entram os beneficios de cada escopo a partir do mes em que
+ * entra em uso, menos os custos recorrentes.
+ */
+export function fluxoEscopo(p, cenario, ateId) {
+  const c = parametrosCenario(p, cenario)
+  const ordem = ['E0', 'E1', 'E2', 'E3', 'E4']
+  const esc = escopos(p).filter((e) => ordem.indexOf(e.id) <= ordem.indexOf(ateId))
+  const horizonte = v(p, 'horizonte_meses')
+  const discount = v(p, 'hurdle_base')
+  const fase0 = v(p, 'fase0_meses') > 0 ? (v(p, 'fase0_horas') * v(p, 'fase0_custo_hora')) / v(p, 'fase0_meses') : 0
+
+  const linhas = []
+  let acumulado = 0
+  let vpl = 0
+  let capexTotal = 0
+  let custoTotal = 0
+  let custoDescontado = 0
+  let capacidadeDescontada = 0
+  let beneficioTotal = 0
+
+  for (let mes = 1; mes <= horizonte; mes += 1) {
+    let capex = 0
+    let beneficio = 0
+    let custo = mes <= v(p, 'fase0_meses') ? fase0 : 0
+    for (const e of esc) {
+      if (mes === e.capexMes) {
+        capex += e.capexFixo ? investimento(p, c.inv).total : e.horasBuild * c.valorHora
+      }
+      if (mes >= e.live) {
+        const r = rampaDesde(p, mes - e.live + 1)
+        beneficio += beneficioEscopo(p, e, c, r)
+        custo += e.opexHorasMes * c.valorHora + e.infraMensal
+      }
+    }
+    const liquido = beneficio - custo - capex
+    acumulado += liquido
+    const df = Math.pow(1 + taxaMensal(discount), -mes)
+    vpl += liquido * df
+    capexTotal += capex
+    custoTotal += custo
+    custoDescontado += (custo + capex) * df
+    beneficioTotal += beneficio
+    for (const e of esc) {
+      if (mes >= e.live && e.capExtra > 0) {
+        capacidadeDescontada += e.capExtra * df
+      }
+    }
+    linhas.push({
+      mes,
+      capex: arred(-capex),
+      beneficio: arred(beneficio),
+      custo: arred(-custo),
+      liquido: arred(liquido),
+      acumulado: arred(acumulado),
+      descontado: arred(liquido * df),
+    })
+  }
+
+  return {
+    cenario,
+    ateEscopo: ateId,
+    linhas,
+    vpl: arred(vpl),
+    capexTotal: arred(capexTotal),
+    custoTotal: arred(custoTotal),
+    custoDescontado: arred(custoDescontado),
+    capacidadeDescontada: arred(capacidadeDescontada),
+    beneficioTotal: arred(beneficioTotal),
+    liquidoNoMes60: arred(acumulado),
+    paybackMeses: paybackSimples(linhas),
+    paybackDescontado: paybackDescontadoMeses(linhas),
+  }
+}
+
+/* ------------------------------------------------------ risco x retorno */
+
+/**
+ * Risco x retorno por escopo: o valor esperado do incremento de cada escopo,
+ * descontando a probabilidade de o escopo nao entrar em uso. Se nao entrar, o
+ * CAPEX fica gasto e o beneficio nao vem.
+ */
+export function riscoRetorno(p) {
+  const ordem = ['E0', 'E1', 'E2', 'E3', 'E4']
+  const cenarios = ['pessimista', 'realista', 'optimista']
+  const perfis = [
+    { id: 'equilibrado', pesos: { pessimista: v(p, 'perfil_eq_pess'), realista: v(p, 'perfil_eq_real'), optimista: v(p, 'perfil_eq_otim') } },
+    { id: 'conservador', pesos: { pessimista: v(p, 'perfil_cau_pess'), realista: v(p, 'perfil_cau_real'), optimista: v(p, 'perfil_cau_otim') } },
+    { id: 'ousado', pesos: { pessimista: v(p, 'perfil_ous_pess'), realista: v(p, 'perfil_ous_real'), optimista: v(p, 'perfil_ous_otim') } },
+  ]
+  const esc = escopos(p)
+  const porEscopo = {}
+
+  for (const e of esc) {
+    const linhas = []
+    for (const cen of cenarios) {
+      const c = parametrosCenario(p, cen)
+      const atual = fluxoEscopo(p, cen, e.id)
+      const anterior = ordem.indexOf(e.id) > 0 ? fluxoEscopo(p, cen, ordem[ordem.indexOf(e.id) - 1]) : null
+      const vplInc = anterior ? arred(atual.vpl - anterior.vpl) : atual.vpl
+      const custoInc = anterior ? arred(atual.custoDescontado - anterior.custoDescontado) : atual.custoDescontado
+      const capacidadeInc = anterior ? arred(atual.capacidadeDescontada - anterior.capacidadeDescontada) : atual.capacidadeDescontada
+      const risco = Math.min(0.95, e.riscoBase * c.riscoMult)
+      const vplEsperado = arred(vplInc - risco * (vplInc + custoInc))
+      linhas.push({
+        cenario: cen,
+        volume: c.volume,
+        valorHora: c.valorHora,
+        vplAcumulado: atual.vpl,
+        vplIncremental: vplInc,
+        custoDescontadoIncremental: custoInc,
+        capacidadeDescontadaIncremental: capacidadeInc,
+        riscoNaoAdoacao: arred(risco),
+        vplEsperado: vplEsperado,
+        paybackMeses: atual.paybackMeses,
+      })
+    }
+    porEscopo[e.id] = linhas
+  }
+
+  const perfisSaida = []
+  for (const pe of perfis) {
+    const linha = { perfil: pe.id, pesos: pe.pesos, escopos: {} }
+    for (const e of esc) {
+      let soma = 0
+      for (const cen of cenarios) {
+        const l = porEscopo[e.id].find((x) => x.cenario === cen)
+        soma += pe.pesos[cen] * l.vplEsperado
+      }
+      linha.escopos[e.id] = arred(soma)
+    }
+    perfisSaida.push(linha)
+  }
+
+  return { cenarios, perfis: perfisSaida, porEscopo }
+}
+
+/* ------------------------------------------------------ limiar de equilibrio */
+
+/**
+ * O preco minimo por skid que faz cada escopo compensar. E' a resposta a lacuna
+ * M2 (o preco do skid): o numero que o dono tem de fixar para decidir.
+ */
+export function quebraEven(p) {
+  const ordem = ['E0', 'E1', 'E2', 'E3', 'E4']
+  const out = []
+  for (const e of escopos(p)) {
+    const f = fluxoEscopo(p, 'realista', e.id)
+    const anterior = ordem.indexOf(e.id) > 0 ? fluxoEscopo(p, 'realista', ordem[ordem.indexOf(e.id) - 1]) : null
+    const custoInc = anterior ? arred(f.custoDescontado - anterior.custoDescontado) : f.custoDescontado
+    const capacidadeInc = anterior ? arred(f.capacidadeDescontada - anterior.capacidadeDescontada) : f.capacidadeDescontada
+    out.push({
+      escopo: e.id,
+      nome: e.nome,
+      custoDescontado: custoInc,
+      capacidadeDescontada: capacidadeInc,
+      precoEquilibrio: capacidadeInc > 0 ? arred(custoInc / capacidadeInc) : null,
+      custoAnualEquivalente: arred(custoInc / (v(p, 'horizonte_meses') / 12)),
+      retornoEmCaixa: f.vpl,
+    })
+  }
+  return out
+}
+
+/* ------------------------------------------- infraestrutura por escopo de implantacao */
+
+/**
+ * O custo da infraestrutura dedicada conforme o escopo de implantacao inicial.
+ * O desenho offline-first do PAUTA e' o que torna a infraestrutura desnecessaria
+ * enquanto houver uma so pessoa a marcar registo.
+ */
+export function infraSimulacao(p) {
+  const horizonte = v(p, 'horizonte_meses')
+  const discount = v(p, 'hurdle_base')
+  const df = (mes) => Math.pow(1 + taxaMensal(discount), -mes)
+  const soma = (mes) => {
+    let s = 0
+    for (let m = mes; m <= horizonte; m += 1) s += df(m)
+    return s
+  }
+  const defs = [
+    { id: 'I1', nome: '1 oficina (o caso de hoje)', vps: v(p, 'infra_1_vps'), pessoas: 1, gatilho: 'não se justifica: o PAUTA é offline' },
+    { id: 'I2', nome: '2 oficinas, registo partilhado', vps: v(p, 'infra_2_vps'), pessoas: 2, gatilho: 'K6 (pessoas a marcar registo) > 1 e acesso simultâneo' },
+    { id: 'I3', nome: '3 ou mais unidades', vps: v(p, 'infra_3_vps'), pessoas: 3, gatilho: 'segunda unidade com registo próprio a integrar' },
+  ]
+  return defs.map((d) => ({
+    id: d.id,
+    nome: d.nome,
+    vpsMensal: d.vps,
+    pessoas: d.pessoas,
+    custoAno: arred(d.vps * 12),
+    custo60Meses: arred(d.vps * 60),
+    custoDescontado60Meses: arred(d.vps * soma(1)),
+    horasEquipaPorAno: arred(d.vps * 12 / v(p, 'fase0_custo_hora')),
+    gatilho: d.gatilho,
+  }))
+}
+
+/* ----------------------------------------------- pontos de tensao observaveis */
+
+/**
+ * Os pontos de tensao da cadeia, com o que se observa, o KPI, a cadencia e o
+ * gatilho. Os modos de falha vem do diagrama publico; o observavel e o KPI sao
+ * a traducao para o que o sistema tem de registar.
+ */
+export function tensao(p) {
+  return [
+    {
+      id: 'M01', nome: 'Lista de insumos desatualizada', elo: 'Compras / Almoxarifado',
+      efeito: 'item errado ou em falta na bancada; compra urgente',
+      observavel: 'conferência do kit registada antes de a ordem entrar na fila',
+      kpi: '% de ordens com kit completo na entrada da montagem', limiar: '≥ 95%',
+      cadencia: 'semanal', dono: 'Almoxarifado',
+      gatilho: 'duas semanas seguidas abaixo do limiar revê a lista de insumos',
+      escopo: 'E0',
+    },
+    {
+      id: 'M02', nome: 'Conferência de kit feita tarde', elo: 'Fabricação mecânica',
+      efeito: 'hora-homem em espera; retrabalho de montagem; o montador para a meio',
+      observavel: 'conferência do kit antes de começar, com hora de entrada e de arranque',
+      kpi: '% de ordens sem retrabalho por falta de material', limiar: '≥ 90%',
+      cadencia: 'semanal', dono: 'Montagem',
+      gatilho: 'qualquer retrabalho por falta abre revisão do kit antes do fim do mês',
+      escopo: 'E0',
+    },
+    {
+      id: 'M03', nome: 'Equipa alocada a serviço externo', elo: 'Montagem mecânica',
+      efeito: 'data prometida escorrega sem aviso; fila parada sem motivo registado',
+      observavel: 'alocação externa registada na capacidade da janela',
+      kpi: 'desvio entre data estimada e data prometida (dias)', limiar: '≤ 1 dia',
+      cadencia: 'semanal', dono: 'Gestão',
+      gatilho: 'desvio acima do limiar em duas janelas abre revisão de alocação',
+      escopo: 'E1',
+    },
+    {
+      id: 'M04', nome: 'Retrabalho depois do teste', elo: 'Testes e supervisão',
+      efeito: 'retrabalho e custo escondido; a não conformidade volta sem causa registada',
+      observavel: 'não conformidade registada com causa, etapa e horas',
+      kpi: '% de retrabalho com causa registada', limiar: '≥ 90%',
+      cadencia: 'mensal', dono: 'Qualidade',
+      gatilho: 'causa não registada em mais de um caso no mês revê o critério de aceite',
+      escopo: 'E2',
+    },
+    {
+      id: 'M05', nome: 'A promessa termina na doca', elo: 'Expedição / Transporte / Instalação',
+      efeito: 'a garantia em papel, sem histórico; a instalação no site fica fora do registo',
+      observavel: 'expedição com checklist e instalação com registo de arranque',
+      kpi: '% de skids expedidos com histórico completo', limiar: '≥ 95%',
+      cadencia: 'mensal', dono: 'Expedição',
+      gatilho: 'qualquer skid expedido sem histórico abre devolução da informação ao ciclo',
+      escopo: 'E2',
+    },
+    {
+      id: 'M06', nome: 'Data prometida sem base de capacidade', elo: 'transversal',
+      efeito: 'o cliente não sabe a data; o gap só aparece quando já é tarde',
+      observavel: 'data prometida calculada a partir da capacidade e do tempo-padrão medido',
+      kpi: '% de promessas com data derivada da capacidade', limiar: '100%',
+      cadencia: 'semanal', dono: 'Gestão',
+      gatilho: 'qualquer promessa sem base entra na revisão mensal de capacidade',
+      escopo: 'E1',
+    },
+    {
+      id: 'E1', nome: 'Espera entre KIT e BASE', elo: 'Almoxarifado → Fabricação mecânica',
+      efeito: 'tempo de espera desconhecido — o roteiro não modela a passagem entre áreas',
+      observavel: 'hora de libertação do kit e hora de arranque da fabrication',
+      kpi: 'espera média entre KIT e BASE (h)', limiar: 'a medir',
+      cadencia: 'mensal', dono: 'Produção',
+      gatilho: 'espera acima da mediana de 3 meses abre estudo de fluxo da área',
+      escopo: 'E3',
+    },
+    {
+      id: 'E2', nome: 'Espera entre MAN e BOMPAS', elo: 'Fabricação mecânica → Montagem mecânica',
+      efeito: 'tempo de espera desconhecido — o roteiro não modela a passagem entre áreas',
+      observavel: 'hora de libertação do manifold e hora de arranque da instalação de bombas',
+      kpi: 'espera média entre MAN e BOMPAS (h)', limiar: 'a medir',
+      cadencia: 'mensal', dono: 'Produção',
+      gatilho: 'espera acima da mediana de 3 meses abre estudo de fluxo da área',
+      escopo: 'E3',
+    },
+    {
+      id: 'E3', nome: 'Espera entre HID e ELET', elo: 'Montagem mecânica → Montagem elétrica',
+      efeito: 'tempo de espera desconhecido — o roteiro não modela a passagem entre áreas',
+      observavel: 'hora de libertação do conjunto hidráulico e hora de arranque do painel',
+      kpi: 'espera média entre HID e ELET (h)', limiar: 'a medir',
+      cadencia: 'mensal', dono: 'Produção',
+      gatilho: 'espera acima da mediana de 3 meses abre estudo de fluxo da área',
+      escopo: 'E3',
+    },
+    {
+      id: 'E4', nome: 'Espera entre ACAB e TESTES', elo: 'Acabamento → Testes e supervisão',
+      efeito: 'tempo de espera desconhecido — o roteiro não modela a passagem entre áreas',
+      observavel: 'hora de entrega do skid acabado e hora de arranque do ensaio',
+      kpi: 'espera média entre ACAB e TESTES (h)', limiar: 'a medir',
+      cadencia: 'mensal', dono: 'Produção',
+      gatilho: 'espera acima da mediana de 3 meses abre estudo de fluxo da área',
+      escopo: 'E3',
+    },
+  ]
+}
+
+/** Os pontos de otimizacao do diagrama, com o KPI que ja existe para cada um. */
+export function pontosOptimizacao() {
+  return [
+    { id: 'O1', nome: 'Roteiro por modelo com revisão (R0→R1)', ataca: 'M01, M02, M09', esforco: 'Médio', kpi: 'nº de divergências por revisão; curva de aprendizado por montador', escopo: 'E0' },
+    { id: 'O2', nome: 'Poka-yoke de kit: a ordem só entra na fila com kit completo', ataca: 'M02', esforco: 'Baixo', kpi: '% de ordens sem retrabalho por falta', escopo: 'E0' },
+    { id: 'O3', nome: 'Calendário de capacidade com alocações externas', ataca: 'M03', esforco: 'Baixo', kpi: 'desvio entre data estimada e prometida', escopo: 'E1' },
+    { id: 'O4', nome: 'Registo de revisões de prazo com causa', ataca: 'M05, M08', esforco: 'Médio', kpi: '% de revisões com causa registada', escopo: 'E2' },
+    { id: 'O5', nome: 'Custo atrelado ao equipamento (tempos-padrão medidos)', ataca: 'M06, M09', esforco: 'Baixo', kpi: 'desvio entre tempo real e padrão', escopo: 'E1' },
+    { id: 'O6', nome: 'Decomposição da folga de 15% em esperas nomeadas', ataca: 'M01, M02, M09', esforco: 'Médio', kpi: 'folga declarada por área, com nome e causa', escopo: 'E3' },
+  ]
+}
+
 /* --------------------------------------------- teste de resistencia da lacuna M1 */
 
 /**
  * O cenario que a lacuna M1 impoe: a cronometragem mostrar 8 h de poupanca por skid
  * na montagem em vez das 11,3 h do modelo de tempo-padrao. E' o teste de
- * resistencia do estudo - o primeiro trabalho a fazer decide o VPL, e este
+ * resistencia do estudo — o primeiro trabalho a fazer decide o VPL, e este
  * numero tem de vir do modelo, nunca de memoria.
  */
 export function cenarioCronometragem(p) {
@@ -868,7 +1320,26 @@ export function correrModelo(p) {
     curvaVolume: curvaVolume(p),
     cadeia: cadeia(p),
     kpis: kpis(p),
+    escopos: escopos(p),
+    faseZero: {
+      horas: v(p, 'fase0_horas'),
+      meses: v(p, 'fase0_meses'),
+      custo: arred(v(p, 'fase0_horas') * v(p, 'fase0_custo_hora')),
+      custoMensal: arred((v(p, 'fase0_horas') * v(p, 'fase0_custo_hora')) / v(p, 'fase0_meses')),
+    },
+    fluxosEscopo: ['E0', 'E1', 'E2', 'E3', 'E4'].reduce((acc, id) => {
+      acc[id] = ['pessimista', 'realista', 'optimista'].reduce((a, cen) => {
+        a[cen] = fluxoEscopo(p, cen, id)
+        return a
+      }, {})
+      return acc
+    }, {}),
+    riscoRetorno: riscoRetorno(p),
     cronometragem: cenarioCronometragem(p),
+    quebraEven: quebraEven(p),
+    infraSimulacao: infraSimulacao(p),
+    tensao: tensao(p),
+    pontosOptimizacao: pontosOptimizacao(),
     sensibilidade: sensibilidade(p),
     monteCarlo: monteCarlo(p),
     portoes: portoes(p),

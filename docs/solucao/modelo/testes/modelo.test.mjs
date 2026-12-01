@@ -24,6 +24,13 @@ import {
   cadeia,
   taxaMensal,
   cenarioCronometragem,
+  escopos,
+  fluxoEscopo,
+  riscoRetorno,
+  quebraEven,
+  infraSimulacao,
+  tensao,
+  pontosOptimizacao,
 } from '../calcular.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
@@ -142,6 +149,81 @@ test('cronometragem: com 8 h por skid o VPL cai mas o payback cabe no ano', () =
   const base = cenarios(p).base
   assert.ok(c.vpl < base.vpl, 'poupar menos tem de dar um VPL menor')
   assert.ok(c.paybackMeses <= 12, 'o payback continua a caber no ano')
+})
+
+test('escopos: os cinco escopos entram em uso em meses derivados do build', () => {
+  const e = escopos(p)
+  assert.equal(e.length, 5)
+  assert.deepEqual(e.map((x) => x.id), ['E0', 'E1', 'E2', 'E3', 'E4'])
+  /* E0 e' a fase zero (2 meses) e sobe no mes 3; cada escopo seguinte soma os
+   * meses de build da equipa (84 h por mes). */
+  assert.deepEqual(e.map((x) => x.live), [3, 5, 7, 8, 9])
+  assert.deepEqual(e.map((x) => x.buildMeses), [0, 2, 2, 1, 1])
+  assert.equal(e[1].horasBuild, 120)
+  assert.equal(e[3].horasBuild, 80)
+  for (const x of e) {
+    assert.ok(x.nome.length > 10, x.id + ': escopo sem nome')
+    assert.ok(x.ataca.length > 3, x.id + ': escopo sem modos de falha')
+  }
+})
+
+test('fluxo por escopo: o VPL sobe ate E2 e desce em E3 e E4', () => {
+  const vpl = escopos(p).map((e) => fluxoEscopo(p, 'realista', e.id).vpl)
+  assert.ok(vpl[0] < vpl[1] && vpl[1] < vpl[2], 'E0->E2 tem de subir')
+  assert.ok(vpl[3] < vpl[2] && vpl[4] < vpl[3], 'E3 e E4 consomem caixa: tem de descer')
+  /* A fase zero e' um custo que o estudo anterior nao tinha: E0 vale menos do
+   * que o caso base sem instrumentar. */
+  const base = cenarios(p).base.vpl
+  assert.ok(vpl[0] < base, 'a fase zero tem de custar')
+})
+
+test('risco x retorno: E0 nao tem risco de nao-adopcao e a ordem nao muda', () => {
+  const rr = riscoRetorno(p)
+  const e0 = rr.porEscopo.E0.find((l) => l.cenario === 'realista')
+  assert.equal(e0.riscoNaoAdoacao, 0)
+  assert.equal(e0.vplEsperado, e0.vplIncremental)
+  for (const p2 of rr.perfis) {
+    const e = p2.escopos
+    assert.ok(e.E0 > e.E1 && e.E1 > e.E2, p2.perfil + ': E0 > E1 > E2')
+    assert.ok(e.E2 > e.E3 && e.E3 > e.E4, p2.perfil + ': E2 > E3 > E4')
+    assert.ok(e.E4 < 0, p2.perfil + ': E4 tem de ser negativo em valor esperado')
+  }
+})
+
+test('limiar de equilibrio: so os escopos com capacidade tem preco', () => {
+  const q = quebraEven(p)
+  const comPreco = q.filter((x) => x.precoEquilibrio !== null).map((x) => x.escopo)
+  assert.deepEqual(comPreco, ['E0', 'E1', 'E3'])
+  const e0 = q.find((x) => x.escopo === 'E0')
+  assert.ok(Math.abs(e0.precoEquilibrio - 91.19) < 0.01, 'preco de E0: ' + e0.precoEquilibrio)
+})
+
+test('infraestrutura: tres tamanhos, com o gatilho operacional escrito', () => {
+  const i = infraSimulacao(p)
+  assert.deepEqual(i.map((x) => x.id), ['I1', 'I2', 'I3'])
+  assert.equal(i[0].vpsMensal, 139)
+  assert.equal(i[0].custoAno, 1668)
+  assert.equal(i[1].vpsMensal, 499)
+  assert.equal(i[2].custo60Meses, 59880)
+  for (const x of i) assert.ok(x.gatilho.length > 10, x.id + ': sem gatilho')
+})
+
+test('tensao e optimizacao: dez pontos observaveis e seis pontos de accao', () => {
+  const t = tensao(p)
+  assert.equal(t.length, 10)
+  for (const x of t) {
+    assert.ok(x.observavel.length > 10, x.id + ': sem observavel')
+    assert.ok(x.kpi.length > 5, x.id + ': sem KPI')
+    assert.ok(['semanal', 'mensal'].includes(x.cadencia), x.id + ': cadencia invalida')
+    assert.ok(x.dono.length > 2, x.id + ': sem dono')
+    assert.ok(['E0', 'E1', 'E2', 'E3', 'E4'].includes(x.escopo), x.id + ': escopo invalido')
+  }
+  const o = pontosOptimizacao()
+  assert.equal(o.length, 6)
+  for (const x of o) {
+    assert.ok(x.kpi.length > 5, x.id + ': sem KPI')
+    assert.ok(x.esforco.length > 2, x.id + ': sem esforco')
+  }
 })
 
 test('sustentacao: manter o metodo custa e o modelo mostra-o', () => {

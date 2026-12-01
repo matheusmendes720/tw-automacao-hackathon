@@ -86,6 +86,54 @@ alvo_payback_meses;24;meses;decisao;alvo de payback para investimento futuro;2 a
 alvo_payback_alto;36;meses;decisao;faixa aceitavel de payback;3 anos
 mc_iteracoes;10000;iteracoes;decisao;Monte Carlo;10 mil cenarios
 mc_seed;20261201;semente;decisao;PRNG determinista;reprodutibilidade do gate
+# --- fase zero: partir de zero medicao ---
+fase0_horas;80;h-equipa;premissa;campanha de cronometragem e registo inicial;duas semanas de equipa a 20 h por semana
+fase0_meses;2;meses;premissa;ate ao primeiro dado confiavel;instrumentar antes de medir
+fase0_custo_hora;45;R$/h-equipa;premissa;valor-hora do modelo;custo de oportunidade da equipa
+equipa_horas_mes;84;h-equipa;premissa;20 h por semana x 4,2 semanas;capacidade de build da equipa
+
+# --- escopos do sistema ---
+build_horas_e1;120;h-equipa;premissa;painel de oficina: fila, capacidade, alocacoes e promessa de data;8 semanas
+build_horas_e2;100;h-equipa;premissa;expedicao, aceite escrito, NCR e historico de garantia;7 semanas
+build_horas_e3;80;h-equipa;premissa;medicao de fluxo entre areas: esperas E1-E4, tempos-distancia, WIP e ocupacao;5 semanas
+build_horas_e4;40;h-equipa;premissa;infraestrutura dedicada: servidor, acesso multi-utilizador, backup e telemetria;2 semanas
+manut_horas_mes_e1;2;h/mes;premissa;manter o painel vivo;ordens, capacidade e promessas de data
+manut_horas_mes_e2;1.5;h/mes;premissa;codigo de aceite, NCR e historico de garantia;1,5 h por mes
+manut_horas_mes_e3;1;h/mes;premissa;campanha de tempos-distancia e ocupacao;1 h por mes
+manut_horas_mes_e4;1;h/mes;premissa;servidor, backup e telemetria;1 h por mes
+infra_mensal_e4;139;R$/mes;benchmark;plano gerenciado 1 vCPU / 2 GB (Digilink);servidor dedicado minimo
+
+# --- gap e capacidade por escopo ---
+gap_horas_janela;4;h-homem;medido;capacidade e gap, vista 4 do diagrama;carga de 72 h contra 68 h de capacidade
+janelas_mes;4.2;janelas/mes;premissa;21 dias uteis / 5 dias por janela;4,2 janelas por mes
+cap_extra_e0;4;skids/mes;medido;8 para 12 skids/mes com o metodo escrito;tecto da operacao
+cap_extra_e1;1;skids/mes;estimativa;metade da folga oculta de 12 h por janela, auditada pelo painel;alocacao visivel
+cap_extra_e3;1;skids/mes;premissa;as 4 esperas entre areas sao o unico alvo;por medir
+fator_b_e2;0.60;fator;premissa;com aceite escrito e NCR a causa do retrabalho fica registada;40% para 60%
+
+# --- risco de execucao por escopo (probabilidade de nao entrar em uso) ---
+risco_e1;0.15;fator;premissa;painel nao entrar em uso diario;risco organizacional
+risco_e2;0.20;fator;premissa;aceite escrito e NCR nao serem preenchidos;risco organizacional
+risco_e3;0.25;fator;premissa;campanha de fluxo nao ter execucao;risco organizacional
+risco_e4;0.30;fator;premissa;infra sem utilizador multi-utilizador;risco organizacional
+risco_pess_mult;2.0;fator;premissa;multiplicador do risco no cenario pessimista;2x o risco realista
+risco_otim_mult;0.33;fator;premissa;multiplicador do risco no cenario optimista;um terco do risco realista
+
+# --- perfis de risco (o dono escolhe o perfil) ---
+perfil_eq_pess;0.25;fator;premissa;perfil equilibrado;25% pessimista
+perfil_eq_real;0.50;fator;premissa;perfil equilibrado;50% realista
+perfil_eq_otim;0.25;fator;premissa;perfil equilibrado;25% optimista
+perfil_cau_pess;0.50;fator;premissa;perfil conservador;50% pessimista
+perfil_cau_real;0.40;fator;premissa;perfil conservador;40% realista
+perfil_cau_otim;0.10;fator;premissa;perfil conservador;10% optimista
+perfil_ous_pess;0.10;fator;premissa;perfil ousado;10% pessimista
+perfil_ous_real;0.40;fator;premissa;perfil ousado;40% realista
+perfil_ous_otim;0.50;fator;premissa;perfil ousado;50% optimista
+
+# --- infraestrutura por escopo de implantacao ---
+infra_1_vps;139;R$/mes;benchmark;1 oficina: 1 vCPU / 2 GB (Digilink);servidor unico
+infra_2_vps;499;R$/mes;benchmark;2 oficinas: 4 vCPU / 8 GB (Digilink);servidor maior
+infra_3_vps;998;R$/mes;estimativa;3 ou mais unidades: 2 x 4 vCPU / 8 GB;dois servidores
 
 # --- teste de resistencia: o que a cronometragem (lacuna M1) pode dizer ---
 cronometragem_poupanca_min;8;h-homem;premissa;pior caso plausivel da cronometragem da montagem;8 h em vez das 11,3 h do modelo de tempo-padrao
