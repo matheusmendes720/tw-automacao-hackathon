@@ -289,6 +289,23 @@ outra em espaço de tela*, porque o pintor não consegue ordenar o que se escond
 decisões honestas: o **rotor da bomba não é modelado** (está dentro da carcaca fechada) e a
 **vedação é desenhada em seccionada**, com as faces, o anel e a mola como peças irmãs.
 
+### 6.1 A mesma figura dentro da cena 3D
+
+```bash
+node docs/pitch/anatomia/build-fig1-motobomba.mjs --cena   # -> docs/pitch/cena/anatomia-motobomba.js
+```
+
+A Fig 1 não vive só no desenho. Com `--cena` o mesmo builder exporta a geometria que o audit
+registou — cada peça com a forma verdadeira (corpo de revolução ou caixa), em milímetros, e os
+três vetores de movimento das camadas L1 a L3 — para `docs/pitch/cena/anatomia-motobomba.js`. A
+cena `docs/pitch/composicao-servicos-3d.html` lê esse ficheiro e transforma-o em malha:
+trinta e sete peças e um drill de quatro níveis, que o scroll abre dentro da banda da
+moto-bomba.
+
+**Uma fonte, duas saídas.** O desenho e a cena não podem discordar: o autoteste compara o
+manifesto com a figura já versionada (`docs/pitch/anatomia/motobomba.html`) e falha se uma peça,
+um grupo ou um vetor divergirem. Para mudar a geometria, muda-se a figura e corre-se o gerador
+de novo.
 ## 7. Lacunas — o que a visita técnica tem de fechar
 
 | # | Pergunta | Para que serve na figura |

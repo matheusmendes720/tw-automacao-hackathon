@@ -527,4 +527,26 @@ etlify para publico (o
   autoteste novo (`scripts/testes/paginas-3d.test.mjs`) e o portao novo (`validate-pitch-3d.yml`)
   fecham a porta, e o deploy do site passa a falhar se voltar a haver uma referencia externa.
 - **O que fica pendente**: as paginas 3D continuam a ser um blockout de primitivas - a geometria
-  auditada do kit Anatomy ainda nao entra na cena; e as decisoes de catalogo continuam ao dono.
+  auditada do kit Anatomy ainda nao entra na cena (resolvido no mesmo dia, ver a entrada seguinte); e as decisoes de catalogo continuam ao dono.
+
+## 2026-12-01 - A anatomia entra na cena 3D
+
+- **O problema**: a moto-bomba da cena era um blockout de caixas e cilindros. O repositório tinha a
+  geometria auditada da Fig 1 (o kit Anatomy) noutro artefacto, e a cena usava primitivas: duas
+  fontes para o mesmo objeto, e a peça de desgaste — a vedação, que é o argumento da Garantia —
+  nem aparecia.
+- **O que muda**: o builder da Fig 1 passa a exportar (`--cena`) a geometria que o audit registou
+  para `docs/pitch/cena/anatomia-motobomba.js` — 37 peças, cada uma com a forma verdadeira (corpo
+  de revolução ou caixa) em milímetros, com os vetores das três camadas. A cena lê o manifesto e
+  desenha o conjunto: o scroll dentro da banda da moto-bomba abre as quatro camadas da figura
+  (L0 montado, L1 os quatro conjuntos, L2 a bomba aberta, L3 a vedação fora do mancal), e a linha
+  do nível é lida do manifesto, não escrita à mão.
+- **A prova**: os vetores da Fig 1 batem com a direção que o contrato já pedia (motor à esquerda,
+  bomba à direita, acoplamento ao centro) sem ajustes; a chapa da base auditada dá 2,4 × 1,1 m
+  com 100 mm, como a spec; o autoteste compara o manifesto com a figura versionada e falha se
+  divergirem (21/21 nas páginas 3D); no browser, 45 chamadas de desenho e 5 262 triângulos na
+  moto-bomba, 0,43 ms de submissão GL por frame a 1920×1080, consola sem erros nem avisos, sem
+  overflow a 390 px.
+- **O que fica pendente**: as figuras da Fig 1 a Fig 3 continuam fora do site público (decisão do
+  dono, uma linha no manifesto); e a cena 3D agora mostra geometria auditada e primitivas ao mesmo
+  tempo — as outras cinco estações continuam a ser primitivas.

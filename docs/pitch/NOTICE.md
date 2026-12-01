@@ -12,3 +12,11 @@ paginas 3D abram sem rede:
 O three.js foi copiado da distribuicao oficial sem alteracao, com o banner de
 licenca intacto. O motor de animacao substitui o GSAP, que deixou de ser
 carregado de CDN.
+
+### Geometria gerada
+
+A figura da motobomba e a geometria que a cena 3D desenha são geradas pelo kit Anatomy
+([wheresryan22/anatomy](https://github.com/wheresryan22/anatomy), MIT), instalado como ferramenta
+de desenvolvimento — não é uma dependência da página. O que fica versionado aqui é o
+**resultado** (`docs/pitch/cena/anatomia-motobomba.js`), não o kit: a página abre sem rede e sem
+nada instalado.

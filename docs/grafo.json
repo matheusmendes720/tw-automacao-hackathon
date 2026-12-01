@@ -1132,7 +1132,7 @@
       "de": "pitch/anatomia-3d",
       "para": "artefato/figura-motobomba",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "pitch/anatomia-3d",
@@ -1144,7 +1144,7 @@
       "de": "pitch/anatomia-3d",
       "para": "pitch/composicao-servicos-3d",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "pitch/anatomia-3d",
@@ -1238,6 +1238,12 @@
     },
     {
       "de": "pitch/composicao-servicos-3d",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/composicao-servicos-3d",
       "para": "pitch/requisitos-simulacao-3d",
       "tipo": "cita",
       "mencoes": 1
@@ -1311,6 +1317,12 @@
     {
       "de": "pitch/requisitos-simulacao-3d",
       "para": "pesquisa/casos-skids",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "para": "pitch/anatomia-3d",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1884,7 +1896,7 @@
   "resumo": {
     "nos": 73,
     "arestas_declaradas": 77,
-    "citacoes": 152,
+    "citacoes": 154,
     "isolados": [
       "protegido/privado"
     ],
