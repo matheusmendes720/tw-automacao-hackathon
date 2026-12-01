@@ -9327,6 +9327,1798 @@
       "escopo": "E3"
     }
   ],
+  "mercado": {
+    "universo": {
+      "unidadesLocais": 213300,
+      "empresas": 358400,
+      "nota": "unidades locais industriais com 5 ou mais pessoas ocupadas (IBGE PIA 2024)"
+    },
+    "penetracaoDigital": {
+      "peloMenosUma": 0.69,
+      "dezOuMais": 0.07,
+      "nota": "industrias brasileiras por numero de tecnologias digitais em uso (CNI, edicao abril/2022)"
+    },
+    "referenciaOperacional": {
+      "melhoriaLighthouse": 0.5,
+      "nota": "melhoria media em custo de conversao, tempos de ciclo e taxas de defeito nos farois (WEF GLN 2025)"
+    },
+    "valorPorClienteAno": {
+      "pessimista": 30066.82,
+      "realista": 63900.9,
+      "optimista": 101164.05
+    },
+    "tam": {
+      "clientes": 213300,
+      "valorPorAno": 13630061970,
+      "leitura": "tecto aritmetico: toda a base industrial com 5+ pessoas a correr o programa ao valor medido no ancora"
+    },
+    "sam": {
+      "clientes": 42660,
+      "valorPorAno": 2726012394,
+      "fatia": 0.2,
+      "leitura": "a fatia que fabrica sob encomenda — o dado que o dono tem de fixar"
+    },
+    "curvaFatia": [
+      {
+        "fatia": 0.1,
+        "clientes": 21330,
+        "valorPorAno": 1363006197
+      },
+      {
+        "fatia": 0.2,
+        "clientes": 42660,
+        "valorPorAno": 2726012394
+      },
+      {
+        "fatia": 0.3,
+        "clientes": 63990,
+        "valorPorAno": 4089018591
+      }
+    ],
+    "topDown": [
+      {
+        "id": "automacao-br",
+        "nome": "Controlo industrial e automacao de fabrica no Brasil",
+        "usdMilhoes": 521.8,
+        "brlMilhoes": 2922.08,
+        "cagr": 0.079,
+        "ano": 2025,
+        "fonte": "MarketsandMarkets — Brazil Industrial Control & Factory Automation 2025-2030"
+      },
+      {
+        "id": "mes-br",
+        "nome": "Manufacturing Execution Systems no Brasil",
+        "usdMilhoes": 393.85,
+        "brlMilhoes": 2205.56,
+        "cagr": 0.1003,
+        "ano": 2025,
+        "fonte": "Reed Intelligence — Brazil Manufacturing Execution Systems Market 2026-2034"
+      },
+      {
+        "id": "aps-global",
+        "nome": "Advanced Planning & Scheduling (referencia global)",
+        "usdMilhoes": 2280,
+        "brlMilhoes": 12768,
+        "cagr": 0.1049,
+        "ano": 2025,
+        "fonte": "Valuemarketresearch — Advanced Planning & Scheduling Software Market 2026-2034"
+      }
+    ]
+  },
+  "projecaoMercado": {
+    "anos": [
+      {
+        "ano": 1,
+        "clientesNovos": 2,
+        "clientesAtivos": 2,
+        "valorCriadoPorAno": 127801.8,
+        "receitaPorAno": 38340.54,
+        "parteDoSam": 0.000047,
+        "pvReceitaAcumulada": 32491.98
+      },
+      {
+        "ano": 2,
+        "clientesNovos": 3,
+        "clientesAtivos": 5,
+        "valorCriadoPorAno": 319504.5,
+        "receitaPorAno": 95851.35,
+        "parteDoSam": 0.000117,
+        "pvReceitaAcumulada": 101330.93
+      },
+      {
+        "ano": 3,
+        "clientesNovos": 4,
+        "clientesAtivos": 9,
+        "valorCriadoPorAno": 575108.1,
+        "receitaPorAno": 172532.43,
+        "parteDoSam": 0.000211,
+        "pvReceitaAcumulada": 206339.49
+      },
+      {
+        "ano": 4,
+        "clientesNovos": 5,
+        "clientesAtivos": 14,
+        "valorCriadoPorAno": 894612.6,
+        "receitaPorAno": 268383.78,
+        "parteDoSam": 0.000328,
+        "pvReceitaAcumulada": 344768.86
+      },
+      {
+        "ano": 5,
+        "clientesNovos": 6,
+        "clientesAtivos": 20,
+        "valorCriadoPorAno": 1278018,
+        "receitaPorAno": 383405.4,
+        "parteDoSam": 0.000469,
+        "pvReceitaAcumulada": 512358.9
+      }
+    ],
+    "clientesPrevistos": 20,
+    "valorCriadoNoAno5": 1278018,
+    "receitaNoAno5": 383405.4,
+    "parteDoSamNoAno5": 0.000469,
+    "pvReceitaCincoAnos": 512358.9,
+    "captura": 0.3
+  },
+  "projecaoMercadoOtimo": {
+    "anos": [
+      {
+        "ano": 1,
+        "clientesNovos": 2,
+        "clientesAtivos": 2,
+        "valorCriadoPorAno": 127801.8,
+        "receitaPorAno": 76681.08,
+        "parteDoSam": 0.000047,
+        "pvReceitaAcumulada": 64983.97
+      },
+      {
+        "ano": 2,
+        "clientesNovos": 3,
+        "clientesAtivos": 5,
+        "valorCriadoPorAno": 319504.5,
+        "receitaPorAno": 191702.7,
+        "parteDoSam": 0.000117,
+        "pvReceitaAcumulada": 202661.86
+      },
+      {
+        "ano": 3,
+        "clientesNovos": 4,
+        "clientesAtivos": 9,
+        "valorCriadoPorAno": 575108.1,
+        "receitaPorAno": 345064.86,
+        "parteDoSam": 0.000211,
+        "pvReceitaAcumulada": 412678.99
+      },
+      {
+        "ano": 4,
+        "clientesNovos": 5,
+        "clientesAtivos": 14,
+        "valorCriadoPorAno": 894612.6,
+        "receitaPorAno": 536767.56,
+        "parteDoSam": 0.000328,
+        "pvReceitaAcumulada": 689537.72
+      },
+      {
+        "ano": 5,
+        "clientesNovos": 6,
+        "clientesAtivos": 20,
+        "valorCriadoPorAno": 1278018,
+        "receitaPorAno": 766810.8,
+        "parteDoSam": 0.000469,
+        "pvReceitaAcumulada": 1024717.79
+      }
+    ],
+    "clientesPrevistos": 20,
+    "valorCriadoNoAno5": 1278018,
+    "receitaNoAno5": 766810.8,
+    "parteDoSamNoAno5": 0.000469,
+    "pvReceitaCincoAnos": 1024717.79,
+    "captura": 0.6
+  },
+  "roadmapMercado": [
+    {
+      "ano": 1,
+      "objetivo": "Provar o programa num segundo sitio e fechar o preco",
+      "escopo": "E0",
+      "oQueMedir": [
+        "M01 lista de insumos",
+        "M02 retrabalho por falta de material",
+        "horas reais por skid contra o tempo-padrao"
+      ],
+      "portao": "tempo real por skid medido em dois sites antes de vender a terceiros",
+      "desbloqueia": "E1, se a medicao confirmar a poupanca de horas",
+      "clientesPrevistos": 2
+    },
+    {
+      "ano": 2,
+      "objetivo": "Tornar o registo parte do dia a dia e mostrar a data prometida",
+      "escopo": "E1",
+      "oQueMedir": [
+        "M03 alocacao externa",
+        "M06 promessa com base de capacidade",
+        "K6 pessoas a marcar registo"
+      ],
+      "portao": "K6 acima de 1 justifica a infra-estrutura dedicada (I2)",
+      "desbloqueia": "E2, se a promessa de data for cumprida em 95% das ordens",
+      "clientesPrevistos": 3
+    },
+    {
+      "ano": 3,
+      "objetivo": "Sustentar a garantia com historico e recuperar retrabalho",
+      "escopo": "E2",
+      "oQueMedir": [
+        "M04 nao conformidade com causa",
+        "M05 expedicao com historico completo",
+        "esperas E1 a E4 (primeira medicao)"
+      ],
+      "portao": "media das quatro esperas por area — o dado que decide o re-layout (E3)",
+      "desbloqueia": "E3 ou o investimento em automacao, conforme o que a espera mostrar",
+      "clientesPrevistos": 4
+    },
+    {
+      "ano": 4,
+      "objetivo": "Medir o layout fisico e escolher a proxima tecnologia",
+      "escopo": "E3",
+      "oQueMedir": [
+        "O6 decomposicao da folga de 15%",
+        "tempo-distancia entre areas",
+        "ocupacao util por area"
+      ],
+      "portao": "volume sustentado acima do tecto atual justifica a celula robotizada",
+      "desbloqueia": "celula robotizada ou ERP, pelo portao de volume do modelo",
+      "clientesPrevistos": 5
+    },
+    {
+      "ano": 5,
+      "objetivo": "Escalar o produto: multiplas unidades, infra e reinvestimento",
+      "escopo": "E4",
+      "oQueMedir": [
+        "K6 acima de 1 em tres clientes seguidos",
+        "tempo de resposta do registo",
+        "custo de servir por cliente por ano"
+      ],
+      "portao": "margem por cliente acima do custo de servir em tres clientes seguidos",
+      "desbloqueia": "reinvestimento no proprio produto (o que se mede e o que se replica)",
+      "clientesPrevistos": 6
+    }
+  ],
+  "otimoBayesiano": {
+    "candidatos": 105,
+    "simulacoesPorCandidato": 80,
+    "iteracoesAquisicao": 20,
+    "mapaPrecos": {
+      "P20": "bay_preco_frac_1",
+      "P40": "bay_preco_frac_2",
+      "P60": "bay_preco_frac_3",
+      "P80": "bay_preco_frac_4",
+      "P90": "bay_preco_frac_5",
+      "P95": "bay_preco_frac_6",
+      "P99": "bay_preco_frac_7"
+    },
+    "optimo": {
+      "candidato": "E1/P60/base",
+      "escopo": "E1",
+      "preco": "P60",
+      "ritmo": "base",
+      "avaliacoes": 13,
+      "valorEsperado": 84603.64,
+      "pSobrevivencia": 0.8231,
+      "vplMedio": 29448.44,
+      "paybackMedio": 14.1,
+      "precoSkid": 499.9
+    },
+    "ranking": [
+      {
+        "candidato": "E1/P60/base",
+        "escopo": "E1",
+        "preco": "P60",
+        "ritmo": "base",
+        "avaliacoes": 13,
+        "valorEsperado": 84603.64,
+        "pSobrevivencia": 0.8231,
+        "vplMedio": 29448.44,
+        "paybackMedio": 14.1,
+        "precoSkid": 499.9
+      },
+      {
+        "candidato": "E2/P60/rapido",
+        "escopo": "E2",
+        "preco": "P60",
+        "ritmo": "rapido",
+        "avaliacoes": 8,
+        "valorEsperado": 84562.55,
+        "pSobrevivencia": 0.7703,
+        "vplMedio": 25267.63,
+        "paybackMedio": 16.5,
+        "precoSkid": 532.51
+      },
+      {
+        "candidato": "E0/P60/base",
+        "escopo": "E0",
+        "preco": "P60",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 83659.86,
+        "pSobrevivencia": 0.9625,
+        "vplMedio": 37216.84,
+        "paybackMedio": 10,
+        "precoSkid": 424.3
+      },
+      {
+        "candidato": "E0/P60/rapido",
+        "escopo": "E0",
+        "preco": "P60",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 83659.86,
+        "pSobrevivencia": 0.9625,
+        "vplMedio": 42095.5,
+        "paybackMedio": 8.6,
+        "precoSkid": 424.3
+      },
+      {
+        "candidato": "E1/P60/rapido",
+        "escopo": "E1",
+        "preco": "P60",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 82092.79,
+        "pSobrevivencia": 0.8,
+        "vplMedio": 26289.13,
+        "paybackMedio": 13.4,
+        "precoSkid": 499.9
+      },
+      {
+        "candidato": "E2/P60/lento",
+        "escopo": "E2",
+        "preco": "P60",
+        "ritmo": "lento",
+        "avaliacoes": 2,
+        "valorEsperado": 81477.46,
+        "pSobrevivencia": 0.7438,
+        "vplMedio": 10047.19,
+        "paybackMedio": 23.1,
+        "precoSkid": 532.51
+      },
+      {
+        "candidato": "E0/P60/lento",
+        "escopo": "E0",
+        "preco": "P60",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 81365.31,
+        "pSobrevivencia": 0.9375,
+        "vplMedio": 23876.41,
+        "paybackMedio": 12.4,
+        "precoSkid": 424.3
+      },
+      {
+        "candidato": "E2/P60/base",
+        "escopo": "E2",
+        "preco": "P60",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 79299.75,
+        "pSobrevivencia": 0.725,
+        "vplMedio": 18675.16,
+        "paybackMedio": 17.8,
+        "precoSkid": 532.51
+      },
+      {
+        "candidato": "E3/P60/rapido",
+        "escopo": "E3",
+        "preco": "P60",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 77892.94,
+        "pSobrevivencia": 0.7125,
+        "vplMedio": 17985.79,
+        "paybackMedio": 19.2,
+        "precoSkid": 532.51
+      },
+      {
+        "candidato": "E1/P60/lento",
+        "escopo": "E1",
+        "preco": "P60",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 73932.53,
+        "pSobrevivencia": 0.725,
+        "vplMedio": 12255.48,
+        "paybackMedio": 18,
+        "precoSkid": 499.9
+      },
+      {
+        "candidato": "E0/P80/rapido",
+        "escopo": "E0",
+        "preco": "P80",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 72586.52,
+        "pSobrevivencia": 0.625,
+        "vplMedio": 7095,
+        "paybackMedio": 14.5,
+        "precoSkid": 565.74
+      },
+      {
+        "candidato": "E0/P80/base",
+        "escopo": "E0",
+        "preco": "P80",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 71041.19,
+        "pSobrevivencia": 0.6125,
+        "vplMedio": 4409.78,
+        "paybackMedio": 17.8,
+        "precoSkid": 565.74
+      },
+      {
+        "candidato": "E3/P60/base",
+        "escopo": "E3",
+        "preco": "P60",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 67730.3,
+        "pSobrevivencia": 0.625,
+        "vplMedio": 10209.9,
+        "paybackMedio": 19.7,
+        "precoSkid": 532.51
+      },
+      {
+        "candidato": "E2/P80/rapido",
+        "escopo": "E2",
+        "preco": "P80",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 67295.96,
+        "pSobrevivencia": 0.4625,
+        "vplMedio": -5691.23,
+        "paybackMedio": 26.4,
+        "precoSkid": 710.01
+      },
+      {
+        "candidato": "E4/P60/rapido",
+        "escopo": "E4",
+        "preco": "P60",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 64916.69,
+        "pSobrevivencia": 0.6,
+        "vplMedio": 5162.29,
+        "paybackMedio": 20.6,
+        "precoSkid": 532.51
+      },
+      {
+        "candidato": "E3/P60/lento",
+        "escopo": "E3",
+        "preco": "P60",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 63374.88,
+        "pSobrevivencia": 0.5875,
+        "vplMedio": -1038.7,
+        "paybackMedio": 26.7,
+        "precoSkid": 532.51
+      },
+      {
+        "candidato": "E1/P80/rapido",
+        "escopo": "E1",
+        "preco": "P80",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 62724.01,
+        "pSobrevivencia": 0.4625,
+        "vplMedio": -1120.31,
+        "paybackMedio": 21.1,
+        "precoSkid": 666.54
+      },
+      {
+        "candidato": "E2/P80/base",
+        "escopo": "E2",
+        "preco": "P80",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 61441.83,
+        "pSobrevivencia": 0.425,
+        "vplMedio": -4461.38,
+        "paybackMedio": 27.3,
+        "precoSkid": 710.01
+      },
+      {
+        "candidato": "E1/P80/base",
+        "escopo": "E1",
+        "preco": "P80",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 60894.98,
+        "pSobrevivencia": 0.45,
+        "vplMedio": -5258.25,
+        "paybackMedio": 23.2,
+        "precoSkid": 666.54
+      },
+      {
+        "candidato": "E4/P60/base",
+        "escopo": "E4",
+        "preco": "P60",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 60561.27,
+        "pSobrevivencia": 0.5625,
+        "vplMedio": -2508.71,
+        "paybackMedio": 23.4,
+        "precoSkid": 532.51
+      },
+      {
+        "candidato": "E0/P80/lento",
+        "escopo": "E0",
+        "preco": "P80",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 58678.54,
+        "pSobrevivencia": 0.5125,
+        "vplMedio": 1088.34,
+        "paybackMedio": 19.9,
+        "precoSkid": 565.74
+      },
+      {
+        "candidato": "E2/P40/base",
+        "escopo": "E2",
+        "preco": "P40",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 56038.03,
+        "pSobrevivencia": 0.8,
+        "vplMedio": 50804.47,
+        "paybackMedio": 10.7,
+        "precoSkid": 355
+      },
+      {
+        "candidato": "E1/P40/rapido",
+        "escopo": "E1",
+        "preco": "P40",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 55642.07,
+        "pSobrevivencia": 0.85,
+        "vplMedio": 65571.79,
+        "paybackMedio": 8,
+        "precoSkid": 333.27
+      },
+      {
+        "candidato": "E3/P80/rapido",
+        "escopo": "E3",
+        "preco": "P80",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 55632.69,
+        "pSobrevivencia": 0.3875,
+        "vplMedio": -9576.03,
+        "paybackMedio": 30.2,
+        "precoSkid": 710.01
+      },
+      {
+        "candidato": "E0/P40/lento",
+        "escopo": "E0",
+        "preco": "P40",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 55256.91,
+        "pSobrevivencia": 1,
+        "vplMedio": 48172.51,
+        "paybackMedio": 7.9,
+        "precoSkid": 282.87
+      },
+      {
+        "candidato": "E0/P40/base",
+        "escopo": "E0",
+        "preco": "P40",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 55256.91,
+        "pSobrevivencia": 1,
+        "vplMedio": 66701.02,
+        "paybackMedio": 6.3,
+        "precoSkid": 282.87
+      },
+      {
+        "candidato": "E0/P40/rapido",
+        "escopo": "E0",
+        "preco": "P40",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 55256.91,
+        "pSobrevivencia": 1,
+        "vplMedio": 71045.22,
+        "paybackMedio": 5.9,
+        "precoSkid": 282.87
+      },
+      {
+        "candidato": "E1/P40/lento",
+        "escopo": "E1",
+        "preco": "P40",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 54751.01,
+        "pSobrevivencia": 0.8375,
+        "vplMedio": 36765.35,
+        "paybackMedio": 11.1,
+        "precoSkid": 333.27
+      },
+      {
+        "candidato": "E1/P40/base",
+        "escopo": "E1",
+        "preco": "P40",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 54751.01,
+        "pSobrevivencia": 0.8375,
+        "vplMedio": 58511.96,
+        "paybackMedio": 8.7,
+        "precoSkid": 333.27
+      },
+      {
+        "candidato": "E2/P40/lento",
+        "escopo": "E2",
+        "preco": "P40",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 54133.56,
+        "pSobrevivencia": 0.775,
+        "vplMedio": 28253.77,
+        "paybackMedio": 14.4,
+        "precoSkid": 355
+      },
+      {
+        "candidato": "E4/P40/base",
+        "escopo": "E4",
+        "preco": "P40",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 53316.32,
+        "pSobrevivencia": 0.7625,
+        "vplMedio": 40535.9,
+        "paybackMedio": 13.1,
+        "precoSkid": 355
+      },
+      {
+        "candidato": "E3/P40/lento",
+        "escopo": "E3",
+        "preco": "P40",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 53226.32,
+        "pSobrevivencia": 0.7625,
+        "vplMedio": 25264.64,
+        "paybackMedio": 16.4,
+        "precoSkid": 355
+      },
+      {
+        "candidato": "E3/P40/rapido",
+        "escopo": "E3",
+        "preco": "P40",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 53226.32,
+        "pSobrevivencia": 0.7625,
+        "vplMedio": 46237.37,
+        "paybackMedio": 11.6,
+        "precoSkid": 355
+      },
+      {
+        "candidato": "E2/P40/rapido",
+        "escopo": "E2",
+        "preco": "P40",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 53181.32,
+        "pSobrevivencia": 0.7625,
+        "vplMedio": 52587.77,
+        "paybackMedio": 9.9,
+        "precoSkid": 355
+      },
+      {
+        "candidato": "E3/P40/base",
+        "escopo": "E3",
+        "preco": "P40",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 52274.09,
+        "pSobrevivencia": 0.75,
+        "vplMedio": 42652.17,
+        "paybackMedio": 12.4,
+        "precoSkid": 355
+      },
+      {
+        "candidato": "E4/P40/lento",
+        "escopo": "E4",
+        "preco": "P40",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 49507.39,
+        "pSobrevivencia": 0.7125,
+        "vplMedio": 16307.93,
+        "paybackMedio": 17.7,
+        "precoSkid": 355
+      },
+      {
+        "candidato": "E1/P80/lento",
+        "escopo": "E1",
+        "preco": "P80",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 48091.79,
+        "pSobrevivencia": 0.3625,
+        "vplMedio": -6900.97,
+        "paybackMedio": 25.1,
+        "precoSkid": 666.54
+      },
+      {
+        "candidato": "E4/P40/rapido",
+        "escopo": "E4",
+        "preco": "P40",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 42841.74,
+        "pSobrevivencia": 0.625,
+        "vplMedio": 24987.99,
+        "paybackMedio": 13.1,
+        "precoSkid": 355
+      },
+      {
+        "candidato": "E4/P60/lento",
+        "escopo": "E4",
+        "preco": "P60",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 41687.79,
+        "pSobrevivencia": 0.4,
+        "vplMedio": -11152.8,
+        "paybackMedio": 27.7,
+        "precoSkid": 532.51
+      },
+      {
+        "candidato": "E1/P90/rapido",
+        "escopo": "E1",
+        "preco": "P90",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 40447.42,
+        "pSobrevivencia": 0.275,
+        "vplMedio": -15832.25,
+        "paybackMedio": 27.1,
+        "precoSkid": 749.85
+      },
+      {
+        "candidato": "E0/P90/base",
+        "escopo": "E0",
+        "preco": "P90",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 38929,
+        "pSobrevivencia": 0.3125,
+        "vplMedio": -7694.9,
+        "paybackMedio": 20.8,
+        "precoSkid": 636.45
+      },
+      {
+        "candidato": "E1/P95/rapido",
+        "escopo": "E1",
+        "preco": "P95",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 36484.54,
+        "pSobrevivencia": 0.2375,
+        "vplMedio": -20760.87,
+        "paybackMedio": 28.1,
+        "precoSkid": 791.51
+      },
+      {
+        "candidato": "E4/P80/rapido",
+        "escopo": "E4",
+        "preco": "P80",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 34257.54,
+        "pSobrevivencia": 0.25,
+        "vplMedio": -16493.27,
+        "paybackMedio": 29.4,
+        "precoSkid": 710.01
+      },
+      {
+        "candidato": "E3/P80/base",
+        "escopo": "E3",
+        "preco": "P80",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 34167.54,
+        "pSobrevivencia": 0.25,
+        "vplMedio": -15099.51,
+        "paybackMedio": 31,
+        "precoSkid": 710.01
+      },
+      {
+        "candidato": "E0/P99/rapido",
+        "escopo": "E0",
+        "preco": "P99",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 33789.74,
+        "pSobrevivencia": 0.25,
+        "vplMedio": -16606.55,
+        "paybackMedio": 20.8,
+        "precoSkid": 700.1
+      },
+      {
+        "candidato": "E2/P80/lento",
+        "escopo": "E2",
+        "preco": "P80",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 30219.79,
+        "pSobrevivencia": 0.225,
+        "vplMedio": -12551.4,
+        "paybackMedio": 31.7,
+        "precoSkid": 710.01
+      },
+      {
+        "candidato": "E0/P90/rapido",
+        "escopo": "E0",
+        "preco": "P90",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 30207.2,
+        "pSobrevivencia": 0.25,
+        "vplMedio": -10649.14,
+        "paybackMedio": 21.6,
+        "precoSkid": 636.45
+      },
+      {
+        "candidato": "E3/P20/lento",
+        "escopo": "E3",
+        "preco": "P20",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 26826.45,
+        "pSobrevivencia": 0.875,
+        "vplMedio": 57744.55,
+        "paybackMedio": 11.7,
+        "precoSkid": 177.5
+      },
+      {
+        "candidato": "E0/P95/base",
+        "escopo": "E0",
+        "preco": "P95",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 26665.87,
+        "pSobrevivencia": 0.2125,
+        "vplMedio": -16300.76,
+        "paybackMedio": 22,
+        "precoSkid": 671.81
+      },
+      {
+        "candidato": "E0/P95/rapido",
+        "escopo": "E0",
+        "preco": "P95",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 26665.87,
+        "pSobrevivencia": 0.2125,
+        "vplMedio": -14934.67,
+        "paybackMedio": 22.2,
+        "precoSkid": 671.81
+      },
+      {
+        "candidato": "E1/P20/base",
+        "escopo": "E1",
+        "preco": "P20",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 25861.56,
+        "pSobrevivencia": 0.9125,
+        "vplMedio": 99544.15,
+        "paybackMedio": 6.6,
+        "precoSkid": 166.63
+      },
+      {
+        "candidato": "E2/P20/base",
+        "escopo": "E2",
+        "preco": "P20",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 24970.8,
+        "pSobrevivencia": 0.825,
+        "vplMedio": 80416.79,
+        "paybackMedio": 8.4,
+        "precoSkid": 177.5
+      },
+      {
+        "candidato": "E1/P20/rapido",
+        "escopo": "E1",
+        "preco": "P20",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 24595.33,
+        "pSobrevivencia": 0.875,
+        "vplMedio": 100085.92,
+        "paybackMedio": 6.2,
+        "precoSkid": 166.63
+      },
+      {
+        "candidato": "E2/P20/rapido",
+        "escopo": "E2",
+        "preco": "P20",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 24518.14,
+        "pSobrevivencia": 0.8125,
+        "vplMedio": 89953.81,
+        "paybackMedio": 7.5,
+        "precoSkid": 177.5
+      },
+      {
+        "candidato": "E1/P20/lento",
+        "escopo": "E1",
+        "preco": "P20",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 24173.25,
+        "pSobrevivencia": 0.8625,
+        "vplMedio": 61642.2,
+        "paybackMedio": 8.5,
+        "precoSkid": 166.63
+      },
+      {
+        "candidato": "E2/P20/lento",
+        "escopo": "E2",
+        "preco": "P20",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 23612.81,
+        "pSobrevivencia": 0.7875,
+        "vplMedio": 55464.26,
+        "paybackMedio": 10.1,
+        "precoSkid": 177.5
+      },
+      {
+        "candidato": "E0/P20/lento",
+        "escopo": "E0",
+        "preco": "P20",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 23412.15,
+        "pSobrevivencia": 1,
+        "vplMedio": 68017.9,
+        "paybackMedio": 6.3,
+        "precoSkid": 141.43
+      },
+      {
+        "candidato": "E0/P20/base",
+        "escopo": "E0",
+        "preco": "P20",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 23412.15,
+        "pSobrevivencia": 1,
+        "vplMedio": 98028.5,
+        "paybackMedio": 5.1,
+        "precoSkid": 141.43
+      },
+      {
+        "candidato": "E0/P20/rapido",
+        "escopo": "E0",
+        "preco": "P20",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 23412.15,
+        "pSobrevivencia": 1,
+        "vplMedio": 100533.25,
+        "paybackMedio": 4.8,
+        "precoSkid": 141.43
+      },
+      {
+        "candidato": "E0/P90/lento",
+        "escopo": "E0",
+        "preco": "P90",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 23229.76,
+        "pSobrevivencia": 0.2,
+        "vplMedio": -8722.21,
+        "paybackMedio": 24.8,
+        "precoSkid": 636.45
+      },
+      {
+        "candidato": "E3/P80/lento",
+        "escopo": "E3",
+        "preco": "P80",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 22459.28,
+        "pSobrevivencia": 0.175,
+        "vplMedio": -16831.14,
+        "paybackMedio": 35.3,
+        "precoSkid": 710.01
+      },
+      {
+        "candidato": "E3/P20/base",
+        "escopo": "E3",
+        "preco": "P20",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 21847.15,
+        "pSobrevivencia": 0.7375,
+        "vplMedio": 68320.67,
+        "paybackMedio": 9.1,
+        "precoSkid": 177.5
+      },
+      {
+        "candidato": "E4/P20/base",
+        "escopo": "E4",
+        "preco": "P20",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 21484.49,
+        "pSobrevivencia": 0.725,
+        "vplMedio": 62054.83,
+        "paybackMedio": 9.6,
+        "precoSkid": 177.5
+      },
+      {
+        "candidato": "E3/P20/rapido",
+        "escopo": "E3",
+        "preco": "P20",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 20489.16,
+        "pSobrevivencia": 0.7,
+        "vplMedio": 71273.48,
+        "paybackMedio": 8.5,
+        "precoSkid": 177.5
+      },
+      {
+        "candidato": "E2/P90/rapido",
+        "escopo": "E2",
+        "preco": "P90",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 19307.79,
+        "pSobrevivencia": 0.1375,
+        "vplMedio": -23785.27,
+        "paybackMedio": 28.6,
+        "precoSkid": 798.76
+      },
+      {
+        "candidato": "E1/P95/base",
+        "escopo": "E1",
+        "preco": "P95",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 19038.42,
+        "pSobrevivencia": 0.1375,
+        "vplMedio": -24973.25,
+        "paybackMedio": 29.6,
+        "precoSkid": 791.51
+      },
+      {
+        "candidato": "E4/P20/lento",
+        "escopo": "E4",
+        "preco": "P20",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 18768.51,
+        "pSobrevivencia": 0.65,
+        "vplMedio": 25889.54,
+        "paybackMedio": 13.1,
+        "precoSkid": 177.5
+      },
+      {
+        "candidato": "E4/P20/rapido",
+        "escopo": "E4",
+        "preco": "P20",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 18315.85,
+        "pSobrevivencia": 0.6375,
+        "vplMedio": 54510.39,
+        "paybackMedio": 8.9,
+        "precoSkid": 177.5
+      },
+      {
+        "candidato": "E1/P90/base",
+        "escopo": "E1",
+        "preco": "P90",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 17748.71,
+        "pSobrevivencia": 0.1375,
+        "vplMedio": -18905.41,
+        "paybackMedio": 28.1,
+        "precoSkid": 749.85
+      },
+      {
+        "candidato": "E2/P90/base",
+        "escopo": "E2",
+        "preco": "P90",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 17106.63,
+        "pSobrevivencia": 0.125,
+        "vplMedio": -23869.11,
+        "paybackMedio": 30.3,
+        "precoSkid": 798.76
+      },
+      {
+        "candidato": "E4/P80/base",
+        "escopo": "E4",
+        "preco": "P80",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 16695.15,
+        "pSobrevivencia": 0.1375,
+        "vplMedio": -23061.85,
+        "paybackMedio": 30.9,
+        "precoSkid": 710.01
+      },
+      {
+        "candidato": "E0/P99/base",
+        "escopo": "E0",
+        "preco": "P99",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 14554.87,
+        "pSobrevivencia": 0.125,
+        "vplMedio": -22133.5,
+        "paybackMedio": 25.8,
+        "precoSkid": 700.1
+      },
+      {
+        "candidato": "E0/P95/lento",
+        "escopo": "E0",
+        "preco": "P95",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 13758.75,
+        "pSobrevivencia": 0.125,
+        "vplMedio": -13376.1,
+        "paybackMedio": 21,
+        "precoSkid": 671.81
+      },
+      {
+        "candidato": "E2/P95/base",
+        "escopo": "E2",
+        "preco": "P95",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 13703.45,
+        "pSobrevivencia": 0.1,
+        "vplMedio": -28957.56,
+        "paybackMedio": 31.2,
+        "precoSkid": 843.13
+      },
+      {
+        "candidato": "E3/P90/base",
+        "escopo": "E3",
+        "preco": "P90",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 12749.3,
+        "pSobrevivencia": 0.1,
+        "vplMedio": -25397.26,
+        "paybackMedio": 32.5,
+        "precoSkid": 798.76
+      },
+      {
+        "candidato": "E2/P95/rapido",
+        "escopo": "E2",
+        "preco": "P95",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 11377.39,
+        "pSobrevivencia": 0.0875,
+        "vplMedio": -30910.71,
+        "paybackMedio": 32.5,
+        "precoSkid": 843.13
+      },
+      {
+        "candidato": "E0/P99/lento",
+        "escopo": "E0",
+        "preco": "P99",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 8784.41,
+        "pSobrevivencia": 0.0875,
+        "vplMedio": -18686.28,
+        "paybackMedio": 27.3,
+        "precoSkid": 700.1
+      },
+      {
+        "candidato": "E1/P99/base",
+        "escopo": "E1",
+        "preco": "P99",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 8697.37,
+        "pSobrevivencia": 0.075,
+        "vplMedio": -27321.99,
+        "paybackMedio": 21.3,
+        "precoSkid": 824.84
+      },
+      {
+        "candidato": "E1/P99/rapido",
+        "escopo": "E1",
+        "preco": "P99",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 8697.37,
+        "pSobrevivencia": 0.075,
+        "vplMedio": -29871.02,
+        "paybackMedio": 26.4,
+        "precoSkid": 824.84
+      },
+      {
+        "candidato": "E3/P90/rapido",
+        "escopo": "E3",
+        "preco": "P90",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 8346.98,
+        "pSobrevivencia": 0.075,
+        "vplMedio": -27106.65,
+        "paybackMedio": 35.3,
+        "precoSkid": 798.76
+      },
+      {
+        "candidato": "E1/P95/lento",
+        "escopo": "E1",
+        "preco": "P95",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 8134.59,
+        "pSobrevivencia": 0.075,
+        "vplMedio": -23662.49,
+        "paybackMedio": 30.2,
+        "precoSkid": 791.51
+      },
+      {
+        "candidato": "E3/P95/base",
+        "escopo": "E3",
+        "preco": "P95",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 6770.28,
+        "pSobrevivencia": 0.0625,
+        "vplMedio": -36125.07,
+        "paybackMedio": 34.5,
+        "precoSkid": 843.13
+      },
+      {
+        "candidato": "E1/P90/lento",
+        "escopo": "E1",
+        "preco": "P90",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": 5367.6,
+        "pSobrevivencia": 0.0625,
+        "vplMedio": -19109.89,
+        "paybackMedio": 23.6,
+        "precoSkid": 749.85
+      },
+      {
+        "candidato": "E2/P99/rapido",
+        "escopo": "E2",
+        "preco": "P99",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 4798.88,
+        "pSobrevivencia": 0.05,
+        "vplMedio": -40352.58,
+        "paybackMedio": 31.3,
+        "precoSkid": 878.63
+      },
+      {
+        "candidato": "E3/P99/rapido",
+        "escopo": "E3",
+        "preco": "P99",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 2417.91,
+        "pSobrevivencia": 0.0375,
+        "vplMedio": -38852.72,
+        "paybackMedio": 39.7,
+        "precoSkid": 878.63
+      },
+      {
+        "candidato": "E3/P95/rapido",
+        "escopo": "E3",
+        "preco": "P95",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": 2118.17,
+        "pSobrevivencia": 0.0375,
+        "vplMedio": -33250.4,
+        "paybackMedio": 30,
+        "precoSkid": 843.13
+      },
+      {
+        "candidato": "E4/P90/base",
+        "escopo": "E4",
+        "preco": "P90",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": 1833.49,
+        "pSobrevivencia": 0.0375,
+        "vplMedio": -35555.14,
+        "paybackMedio": 34.4,
+        "precoSkid": 798.76
+      },
+      {
+        "candidato": "E4/P90/rapido",
+        "escopo": "E4",
+        "preco": "P90",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": -367.67,
+        "pSobrevivencia": 0.025,
+        "vplMedio": -36661.34,
+        "paybackMedio": 28.8,
+        "precoSkid": 798.76
+      },
+      {
+        "candidato": "E4/P80/lento",
+        "escopo": "E4",
+        "preco": "P80",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -867.25,
+        "pSobrevivencia": 0.025,
+        "vplMedio": -28375.45,
+        "paybackMedio": 38.7,
+        "precoSkid": 710.01
+      },
+      {
+        "candidato": "E4/P99/rapido",
+        "escopo": "E4",
+        "preco": "P99",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": -2344.03,
+        "pSobrevivencia": 0.0125,
+        "vplMedio": -46824.01,
+        "paybackMedio": 38.1,
+        "precoSkid": 878.63
+      },
+      {
+        "candidato": "E4/P95/rapido",
+        "escopo": "E4",
+        "preco": "P95",
+        "ritmo": "rapido",
+        "avaliacoes": 1,
+        "valorEsperado": -2443.94,
+        "pSobrevivencia": 0.0125,
+        "vplMedio": -43322.07,
+        "paybackMedio": 38.3,
+        "precoSkid": 843.13
+      },
+      {
+        "candidato": "E2/P90/lento",
+        "escopo": "E2",
+        "preco": "P90",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -2703.84,
+        "pSobrevivencia": 0.0125,
+        "vplMedio": -26247.89,
+        "paybackMedio": 28.5,
+        "precoSkid": 798.76
+      },
+      {
+        "candidato": "E4/P90/lento",
+        "escopo": "E4",
+        "preco": "P90",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -4770,
+        "pSobrevivencia": 0,
+        "vplMedio": -39710.42,
+        "paybackMedio": 0,
+        "precoSkid": 798.76
+      },
+      {
+        "candidato": "E4/P95/lento",
+        "escopo": "E4",
+        "preco": "P95",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -4770,
+        "pSobrevivencia": 0,
+        "vplMedio": -44259.7,
+        "paybackMedio": 0,
+        "precoSkid": 843.13
+      },
+      {
+        "candidato": "E4/P95/base",
+        "escopo": "E4",
+        "preco": "P95",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": -4770,
+        "pSobrevivencia": 0,
+        "vplMedio": -44735.17,
+        "paybackMedio": 0,
+        "precoSkid": 843.13
+      },
+      {
+        "candidato": "E4/P99/lento",
+        "escopo": "E4",
+        "preco": "P99",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -4770,
+        "pSobrevivencia": 0,
+        "vplMedio": -45888.55,
+        "paybackMedio": 0,
+        "precoSkid": 878.63
+      },
+      {
+        "candidato": "E4/P99/base",
+        "escopo": "E4",
+        "preco": "P99",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": -4770,
+        "pSobrevivencia": 0,
+        "vplMedio": -49091.87,
+        "paybackMedio": 0,
+        "precoSkid": 878.63
+      },
+      {
+        "candidato": "E3/P90/lento",
+        "escopo": "E3",
+        "preco": "P90",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -4860,
+        "pSobrevivencia": 0,
+        "vplMedio": -28864.23,
+        "paybackMedio": 0,
+        "precoSkid": 798.76
+      },
+      {
+        "candidato": "E3/P95/lento",
+        "escopo": "E3",
+        "preco": "P95",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -4860,
+        "pSobrevivencia": 0,
+        "vplMedio": -31991.13,
+        "paybackMedio": 0,
+        "precoSkid": 843.13
+      },
+      {
+        "candidato": "E3/P99/lento",
+        "escopo": "E3",
+        "preco": "P99",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -4860,
+        "pSobrevivencia": 0,
+        "vplMedio": -40491.95,
+        "paybackMedio": 0,
+        "precoSkid": 878.63
+      },
+      {
+        "candidato": "E3/P99/base",
+        "escopo": "E3",
+        "preco": "P99",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": -4860,
+        "pSobrevivencia": 0,
+        "vplMedio": -41076.83,
+        "paybackMedio": 0,
+        "precoSkid": 878.63
+      },
+      {
+        "candidato": "E2/P95/lento",
+        "escopo": "E2",
+        "preco": "P95",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -4905,
+        "pSobrevivencia": 0,
+        "vplMedio": -31461.38,
+        "paybackMedio": 0,
+        "precoSkid": 843.13
+      },
+      {
+        "candidato": "E2/P99/lento",
+        "escopo": "E2",
+        "preco": "P99",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -4905,
+        "pSobrevivencia": 0,
+        "vplMedio": -35659.69,
+        "paybackMedio": 0,
+        "precoSkid": 878.63
+      },
+      {
+        "candidato": "E2/P99/base",
+        "escopo": "E2",
+        "preco": "P99",
+        "ritmo": "base",
+        "avaliacoes": 1,
+        "valorEsperado": -4905,
+        "pSobrevivencia": 0,
+        "vplMedio": -35374.83,
+        "paybackMedio": 0,
+        "precoSkid": 878.63
+      },
+      {
+        "candidato": "E1/P99/lento",
+        "escopo": "E1",
+        "preco": "P99",
+        "ritmo": "lento",
+        "avaliacoes": 1,
+        "valorEsperado": -4950,
+        "pSobrevivencia": 0,
+        "vplMedio": -28519.54,
+        "paybackMedio": 0,
+        "precoSkid": 824.84
+      }
+    ],
+    "curvaPreco": [
+      {
+        "preco": "P20",
+        "precoSkid": 166.63,
+        "valorEsperado": 25861.56,
+        "pSobrevivencia": 0.9125
+      },
+      {
+        "preco": "P40",
+        "precoSkid": 333.27,
+        "valorEsperado": 54751.01,
+        "pSobrevivencia": 0.8375
+      },
+      {
+        "preco": "P60",
+        "precoSkid": 499.9,
+        "valorEsperado": 84603.64,
+        "pSobrevivencia": 0.8231
+      },
+      {
+        "preco": "P80",
+        "precoSkid": 666.54,
+        "valorEsperado": 60894.98,
+        "pSobrevivencia": 0.45
+      },
+      {
+        "preco": "P90",
+        "precoSkid": 749.85,
+        "valorEsperado": 17748.71,
+        "pSobrevivencia": 0.1375
+      },
+      {
+        "preco": "P95",
+        "precoSkid": 791.51,
+        "valorEsperado": 19038.42,
+        "pSobrevivencia": 0.1375
+      },
+      {
+        "preco": "P99",
+        "precoSkid": 824.84,
+        "valorEsperado": 8697.37,
+        "pSobrevivencia": 0.075
+      }
+    ],
+    "destaque": {
+      "porPreco": [
+        {
+          "preco": "P20",
+          "candidato": "E3/P20/lento",
+          "valorEsperado": 26826.45,
+          "pSobrevivencia": 0.875
+        },
+        {
+          "preco": "P40",
+          "candidato": "E2/P40/base",
+          "valorEsperado": 56038.03,
+          "pSobrevivencia": 0.8
+        },
+        {
+          "preco": "P60",
+          "candidato": "E1/P60/base",
+          "valorEsperado": 84603.64,
+          "pSobrevivencia": 0.8231
+        },
+        {
+          "preco": "P80",
+          "candidato": "E0/P80/rapido",
+          "valorEsperado": 72586.52,
+          "pSobrevivencia": 0.625
+        },
+        {
+          "preco": "P90",
+          "candidato": "E1/P90/rapido",
+          "valorEsperado": 40447.42,
+          "pSobrevivencia": 0.275
+        },
+        {
+          "preco": "P95",
+          "candidato": "E1/P95/rapido",
+          "valorEsperado": 36484.54,
+          "pSobrevivencia": 0.2375
+        },
+        {
+          "preco": "P99",
+          "candidato": "E0/P99/rapido",
+          "valorEsperado": 33789.74,
+          "pSobrevivencia": 0.25
+        }
+      ],
+      "porEscopo": [
+        {
+          "escopo": "E0",
+          "candidato": "E0/P60/base",
+          "valorEsperado": 83659.86,
+          "pSobrevivencia": 0.9625
+        },
+        {
+          "escopo": "E1",
+          "candidato": "E1/P60/base",
+          "valorEsperado": 84603.64,
+          "pSobrevivencia": 0.8231
+        },
+        {
+          "escopo": "E2",
+          "candidato": "E2/P60/rapido",
+          "valorEsperado": 84562.55,
+          "pSobrevivencia": 0.7703
+        },
+        {
+          "escopo": "E3",
+          "candidato": "E3/P60/rapido",
+          "valorEsperado": 77892.94,
+          "pSobrevivencia": 0.7125
+        },
+        {
+          "escopo": "E4",
+          "candidato": "E4/P60/rapido",
+          "valorEsperado": 64916.69,
+          "pSobrevivencia": 0.6
+        }
+      ],
+      "amplitudePreco": 57777.19,
+      "amplitudeEscopo": 19686.95,
+      "amplitudeTop5": 2510.85,
+      "separacaoTop5Pct": 0.0297,
+      "amplitudeTop3Escopo": 943.78
+    },
+    "trilha": [
+      {
+        "passo": 1,
+        "candidato": "E2/P60/lento",
+        "valorEsperado": 70588.91,
+        "pSobrevivencia": 0.65
+      },
+      {
+        "passo": 2,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 88893.01,
+        "pSobrevivencia": 0.8625
+      },
+      {
+        "passo": 3,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 79372.7,
+        "pSobrevivencia": 0.775
+      },
+      {
+        "passo": 4,
+        "candidato": "E2/P60/rapido",
+        "valorEsperado": 85106.97,
+        "pSobrevivencia": 0.775
+      },
+      {
+        "passo": 5,
+        "candidato": "E2/P60/rapido",
+        "valorEsperado": 88010.59,
+        "pSobrevivencia": 0.8
+      },
+      {
+        "passo": 6,
+        "candidato": "E2/P60/rapido",
+        "valorEsperado": 89462.39,
+        "pSobrevivencia": 0.8125
+      },
+      {
+        "passo": 7,
+        "candidato": "E2/P60/rapido",
+        "valorEsperado": 77847.94,
+        "pSobrevivencia": 0.7125
+      },
+      {
+        "passo": 8,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 84812.88,
+        "pSobrevivencia": 0.825
+      },
+      {
+        "passo": 9,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 82092.79,
+        "pSobrevivencia": 0.8
+      },
+      {
+        "passo": 10,
+        "candidato": "E2/P60/rapido",
+        "valorEsperado": 86558.78,
+        "pSobrevivencia": 0.7875
+      },
+      {
+        "passo": 11,
+        "candidato": "E2/P60/rapido",
+        "valorEsperado": 80751.56,
+        "pSobrevivencia": 0.7375
+      },
+      {
+        "passo": 12,
+        "candidato": "E2/P60/rapido",
+        "valorEsperado": 82203.36,
+        "pSobrevivencia": 0.75
+      },
+      {
+        "passo": 13,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 90253.05,
+        "pSobrevivencia": 0.875
+      },
+      {
+        "passo": 14,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 84812.88,
+        "pSobrevivencia": 0.825
+      },
+      {
+        "passo": 15,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 84812.88,
+        "pSobrevivencia": 0.825
+      },
+      {
+        "passo": 16,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 82092.79,
+        "pSobrevivencia": 0.8
+      },
+      {
+        "passo": 17,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 82092.79,
+        "pSobrevivencia": 0.8
+      },
+      {
+        "passo": 18,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 87532.96,
+        "pSobrevivencia": 0.85
+      },
+      {
+        "passo": 19,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 83452.83,
+        "pSobrevivencia": 0.8125
+      },
+      {
+        "passo": 20,
+        "candidato": "E1/P60/base",
+        "valorEsperado": 80732.75,
+        "pSobrevivencia": 0.7875
+      }
+    ]
+  },
   "sensibilidade": [
     {
       "premissa": "Volume (skids/mes)",

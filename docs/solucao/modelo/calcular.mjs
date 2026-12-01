@@ -22,6 +22,22 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+/* Os primitivos (arredondar, formatar, taxa, PRNG) vivem em nucleo.mjs para
+ * que o motor e o modulo de mercado produzam exactamente o mesmo numero —
+ * arredondar a um lado e a outro e' como um documento acaba com um numero que
+ * o portao nao reconhece. */
+import {
+  arred as arredNucleo,
+  br as brNucleo,
+  taxaMensal as taxaMensalNucleo,
+  prng as prngNucleo,
+  triangular as triangularNucleo,
+} from './nucleo.mjs'
+import { mercado, projecaoMercado, roadmapMercado } from './mercado.mjs'
+
+/* A API publica do motor nao muda: arred, br, taxaMensal, prng e triangular
+ * continuam exportadas daqui (as declaracoes locais delegam no nucleo). */
+
 const aqui = dirname(fileURLToPath(import.meta.url))
 
 /* ------------------------------------------------------------------ premissas */
@@ -52,8 +68,7 @@ const selo = (p, k) => p[k].selo
 /* ------------------------------------------------------------------ utilitarios */
 
 export function arred(n, casas = 2) {
-  const f = Math.pow(10, casas)
-  return Math.round((n + Number.EPSILON) * f) / f
+  return arredNucleo(n, casas)
 }
 
 /**
@@ -62,10 +77,7 @@ export function arred(n, casas = 2) {
  * com ponto decimal num relatorio em portugues le-se como erro.
  */
 export function br(n, casas = 2) {
-  const neg = n < 0
-  const partes = Math.abs(n).toFixed(casas).split('.')
-  const inteiro = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.')
-  return (neg ? '-' : '') + inteiro + (casas > 0 ? ',' + partes[1] : '')
+  return brNucleo(n, casas)
 }
 
 /**
@@ -77,27 +89,17 @@ export function br(n, casas = 2) {
  * desconta o fluxo a uma taxa implicita de ~545% a.a. e destroi o VPL.
  */
 export function taxaMensal(anual) {
-  return Math.pow(1 + anual, 1 / 12) - 1
+  return taxaMensalNucleo(anual)
 }
 
 /** PRNG determinista (mulberry32): a semente fixa torna o Monte Carlo reproduzivel. */
 export function prng(semente) {
-  let a = semente >>> 0
-  return function () {
-    a = (a + 0x6d2b79f5) >>> 0
-    let t = a
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
+  return prngNucleo(semente)
 }
 
 /** Amostra triangular: min, moda, max. Sorteio por transformacao inversa. */
 export function triangular(rng, min, mod, max) {
-  const u = rng()
-  const c = (mod - min) / (max - min)
-  if (u < c) return min + Math.sqrt(u * (max - min) * (mod - min))
-  return max - Math.sqrt((1 - u) * (max - min) * (max - mod))
+  return triangularNucleo(rng, min, mod, max)
 }
 
 /** Fator de custo da mao de obra no mes m: piso salarial 2027 (projecao), depois IPCA. */
@@ -967,7 +969,8 @@ export function beneficioEscopo(p, e, c, r) {
  * do mes 1 ao 60 entram os beneficios de cada escopo a partir do mes em que
  * entra em uso, menos os custos recorrentes.
  */
-export function fluxoEscopo(p, cenario, ateId) {
+export function fluxoEscopo(p, cenario, ateId, opcoes) {
+  const precoSkid = (opcoes && opcoes.precoSkid) || 0
   const c = parametrosCenario(p, cenario)
   const ordem = ['E0', 'E1', 'E2', 'E3', 'E4']
   const esc = escopos(p).filter((e) => ordem.indexOf(e.id) <= ordem.indexOf(ateId))
@@ -997,6 +1000,12 @@ export function fluxoEscopo(p, cenario, ateId) {
         beneficio += beneficioEscopo(p, e, c, r)
         custo += e.opexHorasMes * c.valorHora + e.infraMensal
       }
+    }
+    /* O preco que o dono cobra pela operacao do programa entra como custo
+     * recorrente do cliente: e' o que separa o estudo do metodo (o cliente faz
+     * tudo) do estudo do produto (o cliente paga por skid entregue). */
+    if (precoSkid > 0 && esc.length > 0 && mes >= esc[0].live) {
+      custo += precoSkid * c.volume * rampaDesde(p, mes - esc[0].live + 1)
     }
     const liquido = beneficio - custo - capex
     acumulado += liquido
@@ -1307,9 +1316,324 @@ export function cenarioCronometragem(p) {
   }
 }
 
+/* --------------------------------- o valor do programa, visto do mercado */
+
+/**
+ * Quanto o programa vale por skid entregue, num dado escopo e cenario.
+ *
+ * A poupanca nasce por skid produzido (13,3 h por skid no roteiro), nao por
+ * mes: por isso a unidade e' R$ por skid entregue e nao R$ por skid por ano.
+ * Multiplicar pelo volume mensal e por 12 da o valor anual por cliente.
+ *
+ * E' este numero que limita o preco: o preco baseado em valor e' uma fracao
+ * do valor criado, nunca um valor inventado.
+ */
+export function valorPorSkid(p, escopoId, cenario = 'realista') {
+  const c = parametrosCenario(p, cenario)
+  const ordem = ['E0', 'E1', 'E2', 'E3', 'E4']
+  const limite = ordem.indexOf(escopoId)
+  let mensal = 0
+  for (const e of escopos(p)) {
+    if (ordem.indexOf(e.id) > limite) break
+    mensal += beneficioEscopo(p, e, c, 1)
+  }
+  return c.volume > 0 ? arred(mensal / c.volume) : 0
+}
+
+/** O mesmo valor agregado por cliente e por ano — a base do TAM e do SOM. */
+export function valorClienteAno(p) {
+  const cenarios = ['pessimista', 'realista', 'optimista']
+  const out = {}
+  for (const cen of cenarios) {
+    const c = parametrosCenario(p, cen)
+    let mensal = 0
+    for (const e of escopos(p)) mensal += beneficioEscopo(p, e, c, 1)
+    out[cen] = arred(mensal * 12)
+  }
+  return out
+}
+
+/* --------------------------------------------- o mercado com o contexto do motor */
+
+/**
+ * O mercado, com o contexto que so o motor sabe calcular (o valor por cliente
+ * e por ano). E' o ponto de entrada para quem quer o mercado sem ter de saber
+ * como o contexto se monta.
+ */
+export function mercadoCompleto(p) {
+  return mercado(p, { valorClienteAno: valorClienteAno(p) })
+}
+
+export { mercado, projecaoMercado, roadmapMercado }
+
+/* -------------------------------- o ponto optimo: procura bayesiana no escopo */
+
+/** Hash estavel de uma chave, para semear o PRNG de cada candidato. */
+function hashChave(str) {
+  let h = 5381
+  for (let i = 0; i < str.length; i += 1) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0
+  return h
+}
+
+/** Uma copia das premissas com a rampa a zero: e' o caso de o escopo parar. */
+function semRampa(p) {
+  const q = { ...p }
+  for (const k of ['ramp_m1', 'ramp_m2', 'ramp_m3', 'ramp_m4', 'ramp_m5']) {
+    q[k] = { ...p[k], valor: 0 }
+  }
+  return q
+}
+
+/**
+ * Avalia um candidato (escopo, preco, ritmo) por Monte Carlo.
+ *
+ * O sorteio cobre o que ainda nao se sabe: o volume, o valor da hora, o
+ * retrabalho, o tempo-padrao medido (lacuna M1) e o ritmo real de adopcao.
+ * O resultado e' a probabilidade de o cliente pagar o programa em cinco anos
+ * e o valor que sobra para quem o vende.
+ */
+function simularCandidato(p, cand, seed, nSim, horizonte) {
+  const rng = prng(seed)
+  const e = escopos(p).find((x) => x.id === cand.escopo)
+  const valorSkid = valorPorSkid(p, cand.escopo, 'realista')
+  const precoSkid = cand.preco.frac * valorSkid
+
+  let sobrevividos = 0
+  let vplSoma = 0
+  let paybackSoma = 0
+  let comPayback = 0
+
+  for (let s = 0; s < nSim; s += 1) {
+    const volume = triangular(rng, v(p, 'volume_conserv'), v(p, 'volume_base'), v(p, 'volume_otim'))
+    const valorHora = triangular(rng, v(p, 'valor_hora_min'), v(p, 'valor_hora_base'), v(p, 'valor_hora_max'))
+    const pct = triangular(rng, v(p, 'retrabalho_pct_min'), v(p, 'retrabalho_pct_base'), v(p, 'retrabalho_pct_max'))
+    const corte = triangular(rng, v(p, 'retrabalho_corte_min'), v(p, 'retrabalho_corte_base'), v(p, 'retrabalho_corte_max'))
+    const hhAlvo = triangular(rng, v(p, 'bay_hh_alvo_min'), v(p, 'bay_hh_alvo_base'), v(p, 'bay_hh_alvo_max'))
+    const ritmo = Math.min(1.2, cand.ritmo.f * (0.85 + 0.3 * rng()))
+
+    const p2 = { ...p }
+    p2.volume_base = { ...p.volume_base, valor: volume }
+    p2.valor_hora_base = { ...p.valor_hora_base, valor: valorHora }
+    p2.retrabalho_pct_base = { ...p.retrabalho_pct_base, valor: pct }
+    p2.retrabalho_corte_base = { ...p.retrabalho_corte_base, valor: corte }
+    p2.hh_skid_alvo = { ...p.hh_skid_alvo, valor: hhAlvo }
+    for (const k of ['ramp_m1', 'ramp_m2', 'ramp_m3', 'ramp_m4', 'ramp_m5']) {
+      p2[k] = { ...p[k], valor: Math.min(1, v(p, k) * ritmo) }
+    }
+
+    /* O escopo pode nao entrar em uso: nesse caso o CAPEX fica gasto e o
+     * beneficio nao vem. E' o risco que o estudo de sistema ja media. */
+    const risco = Math.min(0.95, e.riscoBase)
+    const parou = rng() < risco
+    const p3 = parou ? semRampa(p2) : p2
+
+    const f = fluxoEscopo(p3, 'realista', cand.escopo, { precoSkid })
+    const vivo = f.paybackMeses !== null && f.paybackMeses <= horizonte && f.vpl > 0
+    if (vivo) {
+      sobrevividos += 1
+      paybackSoma += f.paybackMeses
+      comPayback += 1
+    }
+    vplSoma += f.vpl
+  }
+
+  const pSobrevivencia = sobrevividos / nSim
+
+  /* O valor para quem vende: a margem que o preco gera ao longo de cinco
+   * anos, ponderada pela probabilidade de o cliente sobreviver, menos o
+   * custo de produto (amortizado pelos clientes do plano) e de aquisicao. */
+  const volumeMedio = v(p, 'volume_base')
+  const receitaAno = precoSkid * volumeMedio * 12
+  const servirAno = v(p, 'mkt_custo_servir_ano')
+  const discount = v(p, 'hurdle_base')
+  const df = (mes) => Math.pow(1 + taxaMensal(discount), -mes)
+  let pv = 0
+  for (let a = 1; a <= 5; a += 1) pv += (receitaAno - servirAno) * df(a * 12)
+
+  const clientes = ['mkt_clientes_ano1', 'mkt_clientes_ano2', 'mkt_clientes_ano3', 'mkt_clientes_ano4', 'mkt_clientes_ano5']
+    .reduce((s, k) => s + v(p, k), 0)
+  const custoProduto = (v(p, 'fase0_horas') + e.horasBuild) * v(p, 'mkt_custo_hora_tw')
+  const valorEsperado = pSobrevivencia * pv - custoProduto / clientes - v(p, 'mkt_custo_aquisicao')
+
+  return {
+    precoSkid: arred(precoSkid),
+    valorPorSkid: arred(valorSkid),
+    valorEsperado: arred(valorEsperado),
+    pSobrevivencia: arred(pSobrevivencia, 4),
+    vplMedio: arred(vplSoma / nSim),
+    paybackMedio: comPayback > 0 ? arred(paybackSoma / comPayback, 1) : null,
+    pvMargem: arred(pv),
+    custoProdutoPorCliente: arred(custoProduto / clientes),
+  }
+}
+
+/**
+ * O ponto otimo do gradiente descendente bayesiano.
+ *
+ * A decisao: que escopo productizar, a que preco por skid e com que ritmo de
+ * adopcao o cliente espera. O objectivo: o programa paga-se no cliente dentro
+ * de cinco anos E sobra mais valor para quem o vende.
+ *
+ * A procura e' uma optimizacao bayesiana discreta: cada candidato e' avaliado
+ * por Monte Carlo (com a semente fixa, para ser reproduzivel) e a aquisicao
+ * UCB1 volta aos candidatos que a recompensa media sugere. A trilha de
+ * aquisicao fica no resultado — e' o caminho que o gradiente percorre.
+ */
+export function otimoBayesiano(p) {
+  const nSim = v(p, 'bay_simulacoes')
+  const iteracoes = v(p, 'bay_iteracoes')
+  const horizonte = v(p, 'horizonte_meses')
+
+  const precos = [
+    { id: 'P20', chave: 'bay_preco_frac_1', frac: v(p, 'bay_preco_frac_1') },
+    { id: 'P40', chave: 'bay_preco_frac_2', frac: v(p, 'bay_preco_frac_2') },
+    { id: 'P60', chave: 'bay_preco_frac_3', frac: v(p, 'bay_preco_frac_3') },
+    { id: 'P80', chave: 'bay_preco_frac_4', frac: v(p, 'bay_preco_frac_4') },
+    { id: 'P90', chave: 'bay_preco_frac_5', frac: v(p, 'bay_preco_frac_5') },
+    { id: 'P95', chave: 'bay_preco_frac_6', frac: v(p, 'bay_preco_frac_6') },
+    { id: 'P99', chave: 'bay_preco_frac_7', frac: v(p, 'bay_preco_frac_7') },
+  ]
+  const mapaPrecos = {}
+  for (const pr of precos) mapaPrecos[pr.id] = pr.chave
+  const ritmos = [
+    { id: 'lento', f: v(p, 'bay_ritmo_lento') },
+    { id: 'base', f: v(p, 'bay_ritmo_base') },
+    { id: 'rapido', f: v(p, 'bay_ritmo_rapido') },
+  ]
+
+  const candidatos = []
+  for (const e of escopos(p)) {
+    for (const pr of precos) {
+      for (const rt of ritmos) {
+        candidatos.push({ id: e.id + '/' + pr.id + '/' + rt.id, escopo: e.id, preco: pr, ritmo: rt })
+      }
+    }
+  }
+
+  const registro = new Map()
+  const avaliar = (cand) => {
+    const anterior = registro.get(cand.id)
+    const n = (anterior ? anterior.avaliacoes : 0) + 1
+    const r = simularCandidato(p, cand, hashChave(cand.id) + n * 7919, nSim, horizonte)
+    const reg = anterior || { id: cand.id, avaliacoes: 0, valorSoma: 0, pSoma: 0, vplSoma: 0, paybackSoma: 0 }
+    reg.avaliacoes += 1
+    reg.valorSoma += r.valorEsperado
+    reg.pSoma += r.pSobrevivencia
+    reg.vplSoma += r.vplMedio
+    reg.paybackSoma += r.paybackMedio === null ? 0 : r.paybackMedio
+    reg.ultimo = r
+    registro.set(cand.id, reg)
+    return reg
+  }
+
+  /* Fase 1 — varredura: cada candidato e' avaliado uma vez. */
+  for (const cand of candidatos) avaliar(cand)
+
+  /* Fase 2 — o gradiente: a aquisicao UCB1 volta aos candidatos que a
+   * recompensa media justifica explores melhor. */
+  const trilha = []
+  for (let i = 0; i < iteracoes; i += 1) {
+    const total = [...registro.values()].reduce((s, r) => s + r.avaliacoes, 0)
+    let escolhido = null
+    let melhorScore = -Infinity
+    for (const cand of candidatos) {
+      const reg = registro.get(cand.id)
+      const media = reg.valorSoma / reg.avaliacoes
+      const score = media + Math.sqrt((2 * Math.log(total + 1)) / reg.avaliacoes)
+      if (score > melhorScore) {
+        melhorScore = score
+        escolhido = cand
+      }
+    }
+    const reg = avaliar(escolhido)
+    trilha.push({
+      passo: i + 1,
+      candidato: escolhido.id,
+      valorEsperado: reg.ultimo.valorEsperado,
+      pSobrevivencia: reg.ultimo.pSobrevivencia,
+    })
+  }
+
+  const ranking = [...registro.values()]
+    .map((reg) => ({
+      candidato: reg.id,
+      escopo: reg.id.split('/')[0],
+      preco: reg.id.split('/')[1],
+      ritmo: reg.id.split('/')[2],
+      avaliacoes: reg.avaliacoes,
+      valorEsperado: arred(reg.valorSoma / reg.avaliacoes),
+      pSobrevivencia: arred(reg.pSoma / reg.avaliacoes, 4),
+      vplMedio: arred(reg.vplSoma / reg.avaliacoes),
+      paybackMedio: arred(reg.paybackSoma / reg.avaliacoes, 1),
+      precoSkid: reg.ultimo.precoSkid,
+    }))
+    .sort((a, b) => b.valorEsperado - a.valorEsperado)
+
+  /* A curva do preco no escopo e ritmo do.optimo: e' a resposta a pergunta
+   * "que preco posso cobrar sem matar o cliente". */
+  const optimo = ranking[0]
+  const curvaPreco = ranking
+    .filter((r) => r.escopo === optimo.escopo && r.ritmo === optimo.ritmo)
+    .sort((a, b) => a.preco.localeCompare(b.preco))
+    .map((r) => ({
+      preco: r.preco,
+      precoSkid: r.precoSkid,
+      valorEsperado: r.valorEsperado,
+      pSobrevivencia: r.pSobrevivencia,
+    }))
+
+  /* A discriminacao: o que o modelo decide e o que ainda nao decide. O preco
+   * separa as opcoes por uma distancia grande; o escopo, nao. E' a medicao do
+   * tempo-padrao (lacuna M1) que fecha essa ultima distorca. */
+  const porPreco = {}
+  for (const r of ranking) {
+    if (!porPreco[r.preco] || r.valorEsperado > porPreco[r.preco].valorEsperado) {
+      porPreco[r.preco] = { preco: r.preco, candidato: r.candidato, valorEsperado: r.valorEsperado, pSobrevivencia: r.pSobrevivencia }
+    }
+  }
+  const porEscopo = {}
+  for (const r of ranking) {
+    if (!porEscopo[r.escopo] || r.valorEsperado > porEscopo[r.escopo].valorEsperado) {
+      porEscopo[r.escopo] = { escopo: r.escopo, candidato: r.candidato, valorEsperado: r.valorEsperado, pSobrevivencia: r.pSobrevivencia }
+    }
+  }
+  const listaPreco = Object.values(porPreco).sort((a, b) => a.preco.localeCompare(b.preco))
+  const listaEscopo = Object.values(porEscopo).sort((a, b) => a.escopo.localeCompare(b.escopo))
+  const valoresPreco = listaPreco.map((x) => x.valorEsperado)
+  const valoresEscopo = listaEscopo.map((x) => x.valorEsperado)
+  const top5 = ranking.slice(0, 5)
+  const amplitudeTop5 = top5[0].valorEsperado - top5[top5.length - 1].valorEsperado
+
+  return {
+    candidatos: candidatos.length,
+    simulacoesPorCandidato: nSim,
+    iteracoesAquisicao: iteracoes,
+    mapaPrecos,
+    optimo,
+    ranking,
+    curvaPreco,
+    destaque: {
+      porPreco: listaPreco,
+      porEscopo: listaEscopo,
+      amplitudePreco: arred(Math.max(...valoresPreco) - Math.min(...valoresPreco)),
+      amplitudeEscopo: arred(Math.max(...valoresEscopo) - Math.min(...valoresEscopo)),
+      amplitudeTop5: arred(amplitudeTop5),
+      separacaoTop5Pct: arred(amplitudeTop5 / Math.abs(top5[0].valorEsperado), 4),
+      amplitudeTop3Escopo: arred((() => {
+        const tres = [...listaEscopo].sort((a, b) => b.valorEsperado - a.valorEsperado).slice(0, 3)
+        return tres[0].valorEsperado - tres[2].valorEsperado
+      })()),
+    },
+    trilha,
+  }
+}
+
 /* ------------------------------------------------------------- orquestracao */
 
 export function correrModelo(p) {
+  const mkt = mercadoCompleto(p)
+  const bayes = otimoBayesiano(p)
+  const fracaoOtima = v(p, bayes.mapaPrecos[bayes.optimo.preco])
   return {
     gerado_por: 'docs/solucao/modelo/calcular.mjs',
     fonte: 'docs/solucao/modelo/premissas.csv',
@@ -1340,6 +1664,11 @@ export function correrModelo(p) {
     infraSimulacao: infraSimulacao(p),
     tensao: tensao(p),
     pontosOptimizacao: pontosOptimizacao(),
+    mercado: mkt,
+    projecaoMercado: projecaoMercado(p, mkt),
+    projecaoMercadoOtimo: projecaoMercado(p, mkt, fracaoOtima),
+    roadmapMercado: roadmapMercado(p, mkt),
+    otimoBayesiano: bayes,
     sensibilidade: sensibilidade(p),
     monteCarlo: monteCarlo(p),
     portoes: portoes(p),
