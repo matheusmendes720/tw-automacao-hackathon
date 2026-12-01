@@ -1,0 +1,151 @@
+{
+  "gerado_em": "2026-12-01",
+  "via": "connector__matrix__generate_image (modelo de imagem do ambiente Matrix)",
+  "parametros": {
+    "aspect_ratio": "16:9",
+    "area": "2K",
+    "output_format": "jpeg",
+    "n": 1,
+    "reference_images": 0
+  },
+  "resultado": {
+    "pedidos": 21,
+    "imagens": 21,
+    "falhas_de_conteudo": 0,
+    "falhas_de_limite": 1
+  },
+  "dimensoes": "2720x1536",
+  "ficheiros": [
+    {
+      "ficheiro": "nano-A1-chao-azul.jpg",
+      "node_id": "469223662158062",
+      "pedido": "pedido-1.json",
+      "cenario": "A1"
+    },
+    {
+      "ficheiro": "nano-A2-sala-de-controlo-retrofit.jpg",
+      "node_id": "469224054599795",
+      "pedido": "pedido-1.json",
+      "cenario": "A2"
+    },
+    {
+      "ficheiro": "nano-A3-doca-skid-a-chegar.jpg",
+      "node_id": "469224054599797",
+      "pedido": "pedido-1.json",
+      "cenario": "A3"
+    },
+    {
+      "ficheiro": "nano-A4-manutencao-preventiva.jpg",
+      "node_id": "469224399548751",
+      "pedido": "pedido-1.json",
+      "cenario": "A4"
+    },
+    {
+      "ficheiro": "nano-B1-passagem-de-turno.jpg",
+      "node_id": "469224054599805",
+      "pedido": "pedido-1.json",
+      "cenario": "B1"
+    },
+    {
+      "ficheiro": "nano-B2-paragem-nao-planeada.jpg",
+      "node_id": "469224341008611",
+      "pedido": "pedido-1.json",
+      "cenario": "B2"
+    },
+    {
+      "ficheiro": "nano-B3-calibracao-cronometro.jpg",
+      "node_id": "469224626659589",
+      "pedido": "pedido-1.json",
+      "cenario": "B3"
+    },
+    {
+      "ficheiro": "nano-B4-a-peca-que-falta.jpg",
+      "node_id": "469224341008615",
+      "pedido": "pedido-1.json",
+      "cenario": "B4"
+    },
+    {
+      "ficheiro": "nano-B5-rececao-de-fornecedor.jpg",
+      "node_id": "469224399548763",
+      "pedido": "pedido-1.json",
+      "cenario": "B5"
+    },
+    {
+      "ficheiro": "nano-C1-skid-pr-fabricado.jpg",
+      "node_id": "469224621858886",
+      "pedido": "pedido-1.json",
+      "cenario": "C1"
+    },
+    {
+      "ficheiro": "nano-C2-retrofit-do-quadro.jpg",
+      "node_id": "469224621858929",
+      "pedido": "pedido-2.json",
+      "cenario": "C2"
+    },
+    {
+      "ficheiro": "nano-C3-comissionamento-em-obra.jpg",
+      "node_id": "469225110896899",
+      "pedido": "pedido-2.json",
+      "cenario": "C3"
+    },
+    {
+      "ficheiro": "nano-C4-kit-de-documentacao.jpg",
+      "node_id": "469224991826193",
+      "pedido": "pedido-2.json",
+      "cenario": "C4"
+    },
+    {
+      "ficheiro": "nano-D1-promessas-de-prazo.jpg",
+      "node_id": "469224626659616",
+      "pedido": "pedido-2.json",
+      "cenario": "D1"
+    },
+    {
+      "ficheiro": "nano-D2-custo-do-retrabalho.jpg",
+      "node_id": "469224399548783",
+      "pedido": "pedido-2.json",
+      "cenario": "D2"
+    },
+    {
+      "ficheiro": "nano-D3-auditoria-rastreabilidade.jpg",
+      "node_id": "469225110896903",
+      "pedido": "pedido-2.json",
+      "cenario": "D3"
+    },
+    {
+      "ficheiro": "nano-D4-antes-e-depois-do-metodo.jpg",
+      "node_id": "469224991826206",
+      "pedido": "pedido-2.json",
+      "cenario": "D4"
+    },
+    {
+      "ficheiro": "nano-E1-plano-do-dia.jpg",
+      "node_id": "469225110896907",
+      "pedido": "pedido-2.json",
+      "cenario": "E1"
+    },
+    {
+      "ficheiro": "nano-E2-metodo-escrito-a-mao.jpg",
+      "node_id": "469224621858938",
+      "pedido": "pedido-2.json",
+      "cenario": "E2"
+    },
+    {
+      "ficheiro": "nano-E3-a-previsao-vira-data.jpg",
+      "node_id": "469225637384260",
+      "pedido": "pedido-3b.json",
+      "cenario": "E3"
+    },
+    {
+      "ficheiro": "nano-E4-ponte-do-plano-a-obra.jpg",
+      "node_id": "469224991826215",
+      "pedido": "pedido-3.json",
+      "cenario": "E4"
+    }
+  ],
+  "notas": [
+    "O E3 foi recusado uma vez com err_code 429 (request limit reached); a repeticao em pedido-3b.json foi aceite.",
+    "Todas as imagens sao sinteticas, geradas por IA. Nao sao filmagens numa unidade do cliente.",
+    "Nenhum prompt leva imagem de referencia: a serie inteira e texto para imagem, a 16:9 e 2K."
+  ]
+}

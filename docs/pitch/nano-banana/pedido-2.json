@@ -1,0 +1,67 @@
+{
+  "requests": [
+    {
+      "prompt": "Close shot of an old steel electrical cabinet being modernized, neat new wiring looms and a new breaker block installed inside the open door, a technician's hands fitting a cable gland, warm work light, teal darkness around, sharp detail on the copper conductors. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-C2-retrofit-do-quadro"
+    },
+    {
+      "prompt": "Medium-wide shot of two engineers in yellow hi-vis vests and white hard hats standing beside a newly installed pump skid inside a plant room, one holding a rugged tablet with a dark blank screen, the other pointing at a component, warm overhead light mixing with cool daylight, cables and pipework around them. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-C3-comissionamento-em-obra"
+    },
+    {
+      "prompt": "Close-up of an open document folder on a steel workbench, a rolled technical drawing, a laminated card with a blank dark panel and a small drive on top, a technician's hands straightening the sheets, warm task lamp, blurred workshop behind. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-C4-kit-de-documentacao"
+    },
+    {
+      "prompt": "Medium shot of a serious meeting in a factory site office, a commercial manager in a shirt leaning over a table and a site manager in navy uniform and yellow hi-vis vest opposite, their hands on a large planning board covered with blank cards, cold window light behind them, warm desk lamp, dust and haze. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-D1-promessas-de-prazo"
+    },
+    {
+      "prompt": "Medium shot of a scrapped industrial part on a concrete floor in a workshop, a machinist in navy uniform and yellow hi-vis vest crouched beside it cutting away a damaged bracket, a pile of worn components behind, harsh overhead lamp with deep teal shadows, sparks and dust. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-D2-custo-do-retrabalho"
+    },
+    {
+      "prompt": "Close shot of a quality inspector in gloves lifting a metal component with blurred engraved markings, comparing it against a paper ledger on a steel table, warm desk lamp, cold window light raking from the side, deep shadows. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-D3-auditoria-rastreabilidade"
+    },
+    {
+      "prompt": "Locked-off wide shot of the same assembly bench at two moments of a shift, on the left a cluttered bench with scattered tools and parts in cold flat light, on the right the same bench orderly and lit by a warm focused lamp, a worker in navy uniform and yellow hi-vis vest standing at the right side. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-D4-antes-e-depois-do-metodo"
+    },
+    {
+      "prompt": "Shot of a large wall-mounted scheduling board in a factory office, rows of blank cards in neat columns, a hand pinning one card, warm desk lamp raking across the board, cold blue window light from the side, foreground out of focus. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-E1-plano-do-dia"
+    },
+    {
+      "prompt": "Extreme close-up of a hand writing a method on a clipboard with a pen, a mechanical stopwatch lying beside the sheet, warm task lamp, the rest of the desk falling into teal darkness, visible pen strokes and paper texture. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-E2-metodo-escrito-a-mao"
+    }
+  ]
+}
