@@ -9,6 +9,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync, mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
+import { tmpdir } from 'node:os'
 import { aplicarRegras, NEGADO, FICHEIROS, injetarSha, injetarMetas, SITE_NAME, construirSite, refsLocais, caminhoDoAsset, assetsDoArtefacto, semLigacoesInternas } from '../publicar-pauta.mjs'
 import { ficheirosVersionados } from '../manifesto.mjs'
 import { gerarHub } from '../hub.mjs'
@@ -95,7 +96,7 @@ test('sem head, o build-sha vai a frente e a pagina nao se perde', () => {
 })
 
 test('construirSite so copia o host pages e marca todos', () => {
-  const dir = mkdtempSync(join(process.env.TMPDIR || '.', 'site-teste-'))
+  const dir = mkdtempSync(join(tmpdir(), 'site-teste-'))
   const artefactos = [{ caminho: 'a.html', host: 'pages' }, { caminho: 'produto/index.html', host: 'netlify' }]
   const { escritos: feitos } = construirSite(artefactos, dir, 'shaX', () => '<html><head></head></html>')
   assert.deepEqual(feitos, ['a.html'])
@@ -193,7 +194,7 @@ test('gerarHub + injetarMetas produzem index.html com ambas as metas', () => {
 })
 
 test('construirSite gera varios arquivos e cada um leva build-sha', () => {
-  const dir = mkdtempSync(join(process.env.TMPDIR || '.', 'site-build-'))
+  const dir = mkdtempSync(join(tmpdir(), 'site-build-'))
   try {
     const artefactos = [
       { caminho: 'a.html', host: 'pages' },
@@ -214,7 +215,7 @@ test('construirSite gera varios arquivos e cada um leva build-sha', () => {
 })
 
 test('pipeline completo: gerarHub + injetarMetas para index + construirSite + post-proc para artefactos', () => {
-  const dir = mkdtempSync(join(process.env.TMPDIR || '.', 'site-full-'))
+  const dir = mkdtempSync(join(tmpdir(), 'site-full-'))
   try {
     const entradas = [
       { caminho: 'relatorio.html', host: 'pages', titulo: 'Relatório', descricao: 'Analise completa', ordem: 1 },
@@ -301,7 +302,7 @@ test('semLigacoesInternas tira a ligacao e deixa o texto', () => {
    ----------------------------------------------------------------------- */
 
 test('o endereco publico do artefacto e o link do manifesto, nao o caminho do repo', () => {
-  const dir = mkdtempSync(join(process.env.TMPDIR || '.', 'site-link-'))
+  const dir = mkdtempSync(join(tmpdir(), 'site-link-'))
   try {
     const artefactos = [
       { caminho: 'docs/panorama/mood-board.html', host: 'pages', link: '/direccao-visual.html' },
@@ -316,7 +317,7 @@ test('o endereco publico do artefacto e o link do manifesto, nao o caminho do re
 })
 
 test('uma ligacao interna para outro artefacto passa a usar o endereco publico', () => {
-  const dir = mkdtempSync(join(process.env.TMPDIR || '.', 'site-relink-'))
+  const dir = mkdtempSync(join(tmpdir(), 'site-relink-'))
   try {
     const artefactos = [
       { caminho: 'docs/panorama/panorama.html', host: 'pages', link: '/panorama.html' },
@@ -324,7 +325,7 @@ test('uma ligacao interna para outro artefacto passa a usar o endereco publico',
     ]
     construirSite(artefactos, dir, 'shaY', () => '<html><head></head><body><a href="./wireframe.html">w</a></body></html>')
     const texto = readFileSync(join(dir, 'panorama.html'), 'utf8')
-    assert.ok(texto.includes('href="/wireframe.html"'), 'a ligacao interna usa o endereco publico')
+    assert.ok(texto.includes('href="wireframe.html"'), 'a ligacao interna usa o endereco publico, relativo ao lugar do artefacto')
     assert.ok(!texto.includes('./wireframe.html'), 'a ligacao ao caminho do repo desapareceu')
   } finally {
     rmSync(dir, { recursive: true, force: true })
@@ -332,7 +333,7 @@ test('uma ligacao interna para outro artefacto passa a usar o endereco publico',
 })
 
 test('a media da pasta do artefacto e copiada e indexada', () => {
-  const dir = mkdtempSync(join(process.env.TMPDIR || '.', 'site-media-'))
+  const dir = mkdtempSync(join(tmpdir(), 'site-media-'))
   try {
     const artefactos = [
       { caminho: 'docs/artifacts/dossie.html', host: 'pages', link: '/artefactos/dossie.html' },
@@ -346,9 +347,9 @@ test('a media da pasta do artefacto e copiada e indexada', () => {
     })
     assert.ok(copiados.includes('docs/artifacts/foto.jpg'), 'a foto da pasta e copiada')
     assert.ok(copiados.includes('docs/artifacts/clip.mp4'), 'o video da pasta e copiado')
-    const itens = media['/artefactos/dossie.html'] || []
+    const itens = media['artefactos/dossie.html'] || []
     assert.equal(itens.length, 2, 'a media fica indexada por artefacto')
-    assert.ok(itens.some((m) => m.url === '/artefactos/foto.jpg'), 'a media indexada tem o endereco publico')
+    assert.ok(itens.some((m) => m.url === 'artefactos/foto.jpg'), 'a media indexada tem o endereco publico, relativo a raiz do site')
     assert.ok(existsSync(join(dir, 'artefactos', 'foto.jpg')), 'a media fica ao lado do artefacto')
   } finally {
     rmSync(dir, { recursive: true, force: true })

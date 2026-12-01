@@ -16,6 +16,8 @@
  * Uso normal via publicar-pauta; gerarHub e puro e nao toca no disco.
  */
 
+import { posix } from 'node:path'
+
 /** Escapa texto para entrada em HTML (conteudo e atributos entre aspas). */
 function esc(v) {
   return String(v == null ? '' : v)
@@ -59,8 +61,16 @@ function linhaNaoPublicado(item, prefixo) {
  * e o que garante que a ligacao e o ficheiro publicado sao o mesmo. */
 export function publicoDe(e) {
   const link = e && e.link ? String(e.link).trim() : ''
-  if (link.startsWith('/')) return link
-  return '/' + (e ? e.caminho : '')
+  const bruto = link.startsWith('/') ? link : '/' + (e ? e.caminho : '/')
+  return bruto.replace(/^\/+/, '')
+}
+
+/** O caminho de `de` (o ficheiro que liga) ate `para` (o alvo), relativo.
+ * O site vive num sub-caminho (github.io/<repo>/): um endereco absoluto
+ * resolveria para fora do site, e o 404 seria silencioso. */
+export function relativoDe(de, para) {
+  const rel = posix.relative(posix.dirname(de), para)
+  return rel === '' ? para : rel
 }
 
 /** Pre-visualizacao: iframe para pages, frase + link para netlify. */
