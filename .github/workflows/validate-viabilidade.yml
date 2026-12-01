@@ -5,6 +5,8 @@ on:
     paths:
       - 'docs/solucao/modelo/**'
       - 'docs/solucao/viabilidade-economica.md'
+      - 'docs/solucao/viabilidade-sistema.md'
+      - 'docs/solucao/observabilidade.md'
       - 'docs/solucao/lean-canvas-pauta.md'
       - 'docs/solucao/blueprint-cadeia.md'
       - '.github/workflows/validate-viabilidade.yml'
@@ -13,6 +15,8 @@ on:
     paths:
       - 'docs/solucao/modelo/**'
       - 'docs/solucao/viabilidade-economica.md'
+      - 'docs/solucao/viabilidade-sistema.md'
+      - 'docs/solucao/observabilidade.md'
       - 'docs/solucao/lean-canvas-pauta.md'
       - 'docs/solucao/blueprint-cadeia.md'
       - '.github/workflows/validate-viabilidade.yml'
@@ -35,7 +39,8 @@ jobs:
           for f in docs/solucao/modelo/premissas.csv docs/solucao/modelo/calcular.mjs \
                    docs/solucao/modelo/resultados.json docs/solucao/modelo/verificar-estudo.mjs \
                    docs/solucao/modelo/testes/modelo.test.mjs \
-                   docs/solucao/viabilidade-economica.md docs/solucao/lean-canvas-pauta.md \
+                   docs/solucao/viabilidade-economica.md docs/solucao/viabilidade-sistema.md \
+                   docs/solucao/observabilidade.md docs/solucao/lean-canvas-pauta.md \
                    docs/solucao/blueprint-cadeia.md; do
             test -f "$f" || { echo "FALTA: $f"; exit 1; }
           done

@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 57 nós, 45 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
+**Números de hoje:** 59 nós, 51 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -28,6 +28,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
 | defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `pitch/landing-3d` |
 | decidir se um investimento compensa | `solucao/viabilidade` | `solucao/blueprint` · `solucao/lean-canvas` · `solucao/modelo` |
+| decidir que stack de sistema compensa | `solucao/viabilidade-sistema` | `solucao/observabilidade` · `solucao/blueprint` |
+| saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | gerar as imagens e as cenas de vídeo | `pitch/cenarios` · `pitch/frames-nano` | `pitch/dreamina-video` |
 | saber o que é público e o que não sai | `processo/publicacao` | `contrato/agents` · `edital/regras` |
@@ -70,6 +72,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `solucao/requisitos-pcp` | solucao | `docs/solucao/requisitos-pcp.md` | Requisitos do módulo de PCP: as regras RN-01 a RN-06 que a UI espelha |
 | `solucao/lean-canvas` | solucao | `docs/solucao/lean-canvas-pauta.md` | Lean Canvas de negócio da PAUTA reconstruído, com os requisitos VC-xx de cada bloco |
 | `solucao/viabilidade` | solucao | `docs/solucao/viabilidade-economica.md` | Estudo de viabilidade económica a 60 meses: reconciliação, cenários, sensibilidade, Monte Carlo e portões de investimento |
+| `solucao/viabilidade-sistema` | solucao | `docs/solucao/viabilidade-sistema.md` | Viabilidade do sistema de apoio à decisão: cinco escopos de implantação, fase zero, risco × retorno por perfil, limiares de equilíbrio e simulação de infraestrutura dedicada |
+| `solucao/observabilidade` | solucao | `docs/solucao/observabilidade.md` | Plano de observabilidade, controlo e crescimento: dez pontos de tensão, seis pontos de optimização e o ciclo de melhoria contínua (CI-01 a CI-05) |
 | `solucao/blueprint` | solucao | `docs/solucao/blueprint-cadeia.md` | O dinheiro em cada elo da cadeia de valor: o que entra, o que sai, a alavanca e o portão |
 | `solucao/modelo` | solucao | `docs/solucao/modelo/` | O modelo de viabilidade: premissas com selo, motor de cálculo, resultados derivados e testes |
 | `pitch/deck` | pitch | `docs/pitch/deck.html` | Deck do pitch, 7 slides, um por critério — variante pública, com direitos reservados |
@@ -142,6 +146,12 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `solucao/viabilidade` | deriva-de | `solucao/lean-canvas` | o estudo assenta nos nove blocos e nos requisitos VC-xx do canvas |
 | `solucao/blueprint` | implementa | `solucao/viabilidade` | o blueprint é a materialização elo a elo do estudo de viabilidade |
 | `solucao/blueprint` | deriva-de | `artefato/diagramas` | a cadeia de seis elos vem do mapa de processo da engenharia reversa |
+| `solucao/modelo` | alimenta | `solucao/viabilidade-sistema` | os escopos, o risco × retorno e os limiares saem do mesmo motor, não de memória |
+| `solucao/viabilidade-sistema` | deriva-de | `solucao/viabilidade` | o estudo do sistema parte do estudo a 60 meses e reconcilia o payback com a fase zero |
+| `solucao/viabilidade-sistema` | deriva-de | `artefato/diagramas` | os escopos e os limiares de equilíbrio vêm dos modos de falha e das esperas do diagrama |
+| `solucao/observabilidade` | implementa | `solucao/viabilidade-sistema` | o plano é a instrumentação que cada escopo do estudo compra |
+| `solucao/observabilidade` | deriva-de | `artefato/diagramas` | os dez pontos de tensão e os seis pontos de optimização vêm do diagrama |
+| `solucao/observabilidade` | deriva-de | `solucao/viabilidade` | os KPIs K1 a K6 e a regra dos portões vêm do estudo a 60 meses |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -170,6 +180,7 @@ spec          design-system · product-ux · plano-product · prototipo-brief/st
                  │
 solucao       resumo · business-case · requisitos-pcp · viabilidade
                lean-canvas · blueprint · modelo
+               viabilidade-sistema · observabilidade
                  ▼
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
                  direcao-visual · wireframe-panorama · frames-pitch · nano-prompts
@@ -197,9 +208,10 @@ O que o grafo diz hoje, em três leituras:
 
 1. **A espinha é curta.** Edital → pesquisa → spec → solução → artefato → entrega. Tudo o que não se liga a
    esta cadeia é apoio (processo, contrato).
-2. **Isolados:** quatro, e o portão nomeia-os — `protegido/privado` por desenho (o conteúdo dele não se lê
+2. **Isolados:** três, e o portão nomeia-os — `protegido/privado` por desenho (o conteúdo dele não se lê
    daqui), `spec/design-system` (genérico, não documenta aquela peça em particular) e
-   `pesquisa/arquitetura-interop` e `processo/vsm` (dossiês de método sem citação mútua).
+   `pesquisa/arquitetura-interop` (dossiê de método sem citação mútua). O
+   `processo/vsm` deixou de ser isolado: o plano de observabilidade cita-o como método.
 3. **A árvore é menor do que era.** O material do cliente saiu da árvore pública — ficou no arquivo
    privado, fora do git. O que o grafo conta agora é o método e o produto: a spec, a solução, as peças
    e o pitch.
@@ -231,6 +243,7 @@ referenciar, não a definir.
 |---|---|
 | `RN-xx` | `solucao/requisitos-pcp` |
 | `VC-xx` | `solucao/lean-canvas` |
+| `CI-xx` | `solucao/observabilidade` |
 
 A classe `divergencia` do §6 não tem verificação automática: o portão transporta-a para o grafo e nada mais.
 
@@ -262,7 +275,7 @@ dela mesma: as menções aos ficheiros dentro dela resolvem por contenção.
 
 - Estrutura e regras do repo: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`.
 - Regulamento: `docs/edital/regras.md` (digest do `GJUR26006685`, 12 páginas).
-- Medição do grafo (35 documentos, 44 nós, 26 arestas declaradas, 66 citações, 4 isolados): feita em
+- Medição do grafo (46/46 documentos, 59 nós, 51 arestas declaradas, 125 citações, 3 isolados): feita em
   01/12/2026 sobre a árvore pública, com o próprio `scripts/validar-indice.mjs`.
 - Convenção de forma (TL;DR → secções numeradas → Sources) e de sigilo: o `AGENTS.md` deste
   repositório e a cláusula 5.1.f do edital.
