@@ -1,0 +1,47 @@
+name: validate-pitch-3d
+
+# As paginas 3D do pitch (a composicao e a landing) sao superficies publicadas:
+# tem de abrir sem rede e o codigo tem de fazer parse. Um portao por
+# superficie, como os outros do repo.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/pitch/**'
+      - 'scripts/testes/paginas-3d.test.mjs'
+      - '.github/workflows/validate-pitch-3d.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/pitch/**'
+      - 'scripts/testes/paginas-3d.test.mjs'
+      - '.github/workflows/validate-pitch-3d.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  pitch-3d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: As paginas 3D abrem sem rede
+        run: |
+          set -euo pipefail
+          if grep -nE 'https?://' docs/pitch/composicao-servicos-3d.html docs/pitch/landing-3d.html \
+             | grep -v 'www.w3.org'; then
+            echo 'FALHA: as paginas 3D referenciam recursos externos'; exit 1
+          fi
+          echo 'sem rede: OK'
+
+      - name: O JavaScript faz parse e o autoteste passa
+        run: |
+          set -euo pipefail
+          node --check docs/pitch/vendor/anim.js
+          node --test scripts/testes/paginas-3d.test.mjs
+          echo 'script: OK'
