@@ -1,0 +1,88 @@
+# Premissas do modelo de viabilidade economica (PAUTA).
+# Separador: ';'. Decimal: ponto. Selo: medido | benchmark | estimativa | premissa | decisao | lacuna.
+# Este ficheiro e a fonte; calcular.mjs e' so o formato consumido. Sem rede, sem dependencia.
+chave;valor;unidade;selo;fonte;nota
+
+# --- pessoas e capacidade ---
+montadores;2;pessoas;medido;modelo canonico de capacidade;capacidade nominal do modelo
+horas_por_dia;8;h;premissa;modelo canonico;jornada de referencia
+folga_setup;0.85;fator;medido;modelo canonico;folga de setup e espera de material
+dias_uteis_mes;21;dias;premissa;5 dias uteis por semana;extrapolacao para o mes
+horas_capacidade_extra;0;h-homem/mes;decisao;capacidade extra contratada;zero no cenario base
+
+# --- custo de mao de obra ---
+valor_hora_base;45;R$/h-homem;estimativa;banda SINAPI-BA 2026 (30,40 a 53,93);premissa interna dentro da banda de mercado
+valor_hora_min;30.40;R$/h-homem;benchmark;SINAPI/Caixa 2026-BA, comp. 100307;eletroeletronicos com encargos
+valor_hora_max;53.93;R$/h-homem;benchmark;SINAPI/Caixa 2026-BA, comp. 88279;eletromecanico com encargos
+ipca_2026;0.0517;fator;benchmark;Boletim Focus do Banco Central, 30/11/2026;projecao de inflacao 2026
+ipca_2027;0.0519;fator;benchmark;Boletim Focus do Banco Central, 30/11/2026;projecao de inflacao 2027
+custo_salario_2027;0.074;fator;benchmark;projecao do salario minimo 2027 (PLN 24/2026);inflacao do piso salarial
+custo_salario_depois;0.04;fator;benchmark;IPCA Focus 2028 do Banco Central, 30/11/2026;premissa para 2028 em diante
+
+# --- produto e processo ---
+hh_skid_atual;34.5;h-homem;estimativa;roteiro de 9 etapas;modelo de tempo-padrao, a cronometrar
+hh_skid_alvo;23.2;h-homem;estimativa;roteiro de 9 etapas;modelo de tempo-padrao, a cronometrar
+hh_quadro_atual;18.0;h-homem;estimativa;rota de quadro de comando;modelo de tempo-padrao, a cronometrar
+hh_quadro_alvo;12.0;h-homem;estimativa;rota de quadro de comando;modelo de tempo-padrao, a cronometrar
+quadros_por_skid;0.3333333;quadros/skid;estimativa;1 quadro a cada 3 skids;mix de produto
+retrabalho_pct_min;0.15;fator;benchmark;regra ASQ do custo da qualidade;15% a 20% das vendas
+retrabalho_pct_base;0.175;fator;estimativa;meio da faixa ASQ;usado no caso central
+retrabalho_pct_max;0.20;fator;benchmark;regra ASQ do custo da qualidade;15% a 20% das vendas
+retrabalho_corte_min;0.3333333;fator;estimativa;fatia de retrabalho recuperavel;o resto e' metodo, nao e' sistema
+retrabalho_corte_base;0.4;fator;estimativa;fatia de retrabalho recuperavel;interpolacao das tres bolsas
+retrabalho_corte_max;0.5;fator;estimativa;fatia de retrabalho recuperavel;o resto e' metodo, nao e' sistema
+
+# --- demanda ---
+volume_conserv;4;skids/mes;premissa;grid de volume do business case;volume por confirmar com a empresa
+volume_base;6;skids/mes;premissa;caso central do business case;volume por confirmar com a empresa
+volume_otim;8;skids/mes;premissa;grid de volume do business case;volume por confirmar com a empresa
+volume_segmento_ancora;6;skids/mes;premissa;proxy do segmento ancora;a identificacao do cliente nao e' versionada
+fracao_demanda_ancora;1.00;fator;premissa;proxy do segmento ancora;o modelo assume que a demanda modelada e' do segmento ancora
+
+# --- custo do programa ---
+capex_ergonomia_min;2000;R$;estimativa;pacote de ergonomia (7 itens);faixa baixa
+capex_ergonomia_base;2750;R$;estimativa;pacote de ergonomia (7 itens);meio da faixa
+capex_ergonomia_max;3500;R$;estimativa;pacote de ergonomia (7 itens);faixa alta
+implantacao_min;700;R$;estimativa;16 h de equipa + 6 h de acompanhamento;custo interno
+implantacao_base;900;R$;estimativa;16 h de equipa + 6 h de acompanhamento;custo interno
+implantacao_max;1100;R$;estimativa;16 h de equipa + 6 h de acompanhamento;custo interno
+consumiveis_skid_min;3;R$/skid;estimativa;custo marginal por skid;consumiveis e impressao
+consumiveis_skid_base;3;R$/skid;estimativa;custo marginal por skid;consumiveis e impressao
+consumiveis_skid_max;8;R$/skid;estimativa;custo marginal por skid;consumiveis e impressao
+registo_min_etapa;2;min;estimativa;preenchimento por etapa;mobildir, orcado em 30 s por etapa
+etapas_roteiro;9;etapas;estimativa;roteiro de montagem;numero de etapas do modelo
+sustentacao_horas_mes;4;h-homem/mes;estimativa;manutencao do metodo escrito;revisoes de fichas e treino de novos montadores
+sustentacao_revisao_horas;12;h-homem;estimativa;re-cronometragem do roteiro;duas revisoes por ano
+sustentacao_revisao_periodo;6;meses;premissa;calendario de manutencao;revisao nos meses 6, 12, 18 em diante
+
+# --- rampa de adocao (fracao da producao sob metodo escrito) ---
+ramp_m1;0.35;fator;premissa;ficha R0 ainda em cronometragem;modelo
+ramp_m2;0.60;fator;premissa;primeira revisao R1;modelo
+ramp_m3;0.80;fator;premissa;segunda revisao R1;modelo
+ramp_m4;0.90;fator;premissa;consolidacao;modelo
+ramp_m5;1.00;fator;premissa;metodo estabilizado;modelo
+
+# --- financeiro ---
+hurdle_min;0.1375;a.a.;benchmark;Selic projetada para o fim de 2026 (Focus, 30/11/2026);piso do custo de capital
+hurdle_base;0.18;a.a.;premissa;Selic + spread de microempresa;escolha do modelo, a confirmar
+hurdle_max;0.25;a.a.;premissa;teto de custo de capital de microempresa;escolha do modelo, a confirmar
+horizonte_meses;60;meses;decisao;horizonte escolhido pelo dono;5 anos
+
+# --- investimento futuro (portoes) ---
+fx_usdbrl;5.60;R$/USD;benchmark;projecao cambial Focus 2026 (Banco Central);cambio de referencia
+cobot_solda_usd_min;36000;USD;benchmark;faixa de celula de solda colaborativa (EVS/Lemaqui);baixa
+cobot_solda_usd_base;50000;USD;estimativa;faixa de celula de solda colaborativa (EVS/Lemaqui);meio
+cobot_solda_usd_max;73000;USD;benchmark;faixa de celula de solda colaborativa (EVS/Lemaqui);alta
+robo6eixos_sistema_usd_min;40000;USD;benchmark;braco + sistema implantado (EVS 2026);baixa
+robo6eixos_sistema_usd_max;150000;USD;benchmark;braco + sistema implantado (EVS 2026);alta
+erp_primeiro_ano_min;3000;R$;benchmark;faixa de implantacao de ERP para PME (Confirp);baixa
+erp_primeiro_ano_max;30000;R$;benchmark;faixa de implantacao de ERP para PME (Confirp);alta
+erp_assinatura_mes_min;60;R$/mes;benchmark;faixa de assinatura de ERP para PME (Confirp);baixa
+erp_assinatura_mes_max;1100;R$/mes;benchmark;faixa de assinatura de ERP para PME (Confirp);alta
+erp_amortizacao_meses;24;meses;premissa;amortizacao contavel;2 anos
+vps_mes_min;139;R$/mes;benchmark;plano de 1 vCPU / 2 GB (Digilink);baixa
+vps_mes_max;499;R$/mes;benchmark;plano de 4 vCPU / 8 GB (Digilink);alta
+alvo_payback_meses;24;meses;decisao;alvo de payback para investimento futuro;2 anos
+alvo_payback_alto;36;meses;decisao;faixa aceitavel de payback;3 anos
+mc_iteracoes;10000;iteracoes;decisao;Monte Carlo;10 mil cenarios
+mc_seed;20261201;semente;decisao;PRNG determinista;reprodutibilidade do gate
