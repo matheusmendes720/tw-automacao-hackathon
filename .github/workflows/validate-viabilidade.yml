@@ -7,6 +7,7 @@ on:
       - 'docs/solucao/viabilidade-economica.md'
       - 'docs/solucao/viabilidade-sistema.md'
       - 'docs/solucao/observabilidade.md'
+      - 'docs/solucao/mercado-e-crescimento.md'
       - 'docs/solucao/lean-canvas-pauta.md'
       - 'docs/solucao/blueprint-cadeia.md'
       - '.github/workflows/validate-viabilidade.yml'
@@ -17,6 +18,7 @@ on:
       - 'docs/solucao/viabilidade-economica.md'
       - 'docs/solucao/viabilidade-sistema.md'
       - 'docs/solucao/observabilidade.md'
+      - 'docs/solucao/mercado-e-crescimento.md'
       - 'docs/solucao/lean-canvas-pauta.md'
       - 'docs/solucao/blueprint-cadeia.md'
       - '.github/workflows/validate-viabilidade.yml'
@@ -37,10 +39,12 @@ jobs:
         run: |
           set -euo pipefail
           for f in docs/solucao/modelo/premissas.csv docs/solucao/modelo/calcular.mjs \
+                   docs/solucao/modelo/nucleo.mjs docs/solucao/modelo/mercado.mjs \
                    docs/solucao/modelo/resultados.json docs/solucao/modelo/verificar-estudo.mjs \
                    docs/solucao/modelo/testes/modelo.test.mjs \
                    docs/solucao/viabilidade-economica.md docs/solucao/viabilidade-sistema.md \
-                   docs/solucao/observabilidade.md docs/solucao/lean-canvas-pauta.md \
+                   docs/solucao/observabilidade.md docs/solucao/mercado-e-crescimento.md \
+                   docs/solucao/lean-canvas-pauta.md \
                    docs/solucao/blueprint-cadeia.md; do
             test -f "$f" || { echo "FALTA: $f"; exit 1; }
           done
@@ -50,6 +54,8 @@ jobs:
         run: |
           set -euo pipefail
           node --check docs/solucao/modelo/calcular.mjs
+          node --check docs/solucao/modelo/nucleo.mjs
+          node --check docs/solucao/modelo/mercado.mjs
           node --check docs/solucao/modelo/verificar-estudo.mjs
           echo 'motor: OK'
 
