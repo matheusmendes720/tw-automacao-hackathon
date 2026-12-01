@@ -69,6 +69,7 @@ jobs:
             git commit -m "publicado: variante publica do prototipo PAUTA (${ORIGEM:0:7})"
             git push
             echo 'publicado no repositorio publico'
+          fi
 
       - name: A URL publicada carrega este SHA
         run: |
@@ -90,4 +91,3 @@ jobs:
           done
           echo "::error::O site publico em $URL nao serve o SHA $SHA: o deploy nao chegou ao ar."
           exit 1
-          fi
