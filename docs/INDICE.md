@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 72 nós, 73 arestas declaradas, as derivadas contadas pelo portão; 8 pendências de
+**Números de hoje:** 73 nós, 77 arestas declaradas, as derivadas contadas pelo portão; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -32,6 +32,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | decidir que mercado e que caminho de crescimento | `solucao/mercado` | `solucao/viabilidade-sistema` · `solucao/observabilidade` |
 | decidir que arquitectura e que stack compensa | `solucao/design` | `solucao/viabilidade-sistema` · `solucao/requisitos-pcp` |
 | ver o modelo em quatro leituras | `artefato/vistas-modelo` | `solucao/mercado` · `solucao/design` |
+| ler o valor de cada camada, em linguagem simples | `artefato/leitura-financeira` | `solucao/viabilidade` · `solucao/viabilidade-sistema` |
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
@@ -63,6 +64,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/produto-pauta` | artefato | `docs/artifacts/produto-pauta.html` | Protótipo interativo do PAUTA: seis abas, poka-yoke do kit, medidor de capacidade e checklist de expedição (variante dark; ver §6) |
 | `artefato/diagramas` | artefato | `docs/knowledge-base/diagramas.html` | Quatro vistas da engenharia reversa: cadeia de valor, processo, causas, capacidade |
 | `artefato/vistas-modelo` | artefato | `docs/solucao/vistas-modelo.html` | As quatro vistas do modelo de viabilidade: mercado, risco × retorno, preço e arquitectura, geradas do motor |
+| `artefato/leitura-financeira` | artefato | `docs/solucao/leitura-financeira.html` | A leitura financeira da implantação: quanto vale cada camada, quando o valor chega, o que o corroi e o que decide o resto — gerada do motor |
 | `artefato/prototipo-baixa` | artefato | `prototipo.html` | Protótipo de baixa fidelidade do PAUTA, autossuficiente, na raiz |
 | `artefato/direcao-visual` | artefato | `docs/panorama/mood-board.html` | Mood board da peça de identidade visual: paleta, tipografia, luz, câmara, composição e frames de referência (cópia pública curada) |
 | `artefato/wireframe-panorama` | artefato | `docs/panorama/wireframe.html` | Wireframe estrutural do panorama: três direções de layout para a mesma informação (cópia pública curada) |
@@ -192,6 +194,10 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/storyboard-broll` | deriva-de | `artefato/roteiro-cinematico` | os 15 planos são a folha de planos do roteiro: os quatro atos, as oito cenas e os mesmos casos de uso (UC-01 a UC-08) |
 | `artefato/storyboard-broll` | deriva-de | `pitch/deck` | o card de sincronia marca o minuto 5 do deck como o ponto de corte e de retomada do insert; o conteúdo do slide diverge (ver §6) |
 | `artefato/frames-storyboard` | implementa | `artefato/storyboard-broll` | os 15 JPEG de 1280 px são as imagens que o storyboard carrega |
+| `artefato/leitura-financeira` | implementa | `solucao/modelo` | a leitura é gerada do `resultados.json`: nenhum número escrito à mão |
+| `artefato/leitura-financeira` | deriva-de | `solucao/viabilidade` | a reconciliação em três degraus (tecto do business case, estudo, E0 com fase zero) é a do estudo económico |
+| `artefato/leitura-financeira` | deriva-de | `solucao/viabilidade-sistema` | os cinco escopos, a fase zero e os portões de investimento são os do estudo de sistema |
+| `artefato/leitura-financeira` | deriva-de | `artefato/vistas-modelo` | as quatro vistas mostram o resultado; a leitura mostra a história que esse resultado conta |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -226,6 +232,7 @@ solucao       resumo · business-case · requisitos-pcp · viabilidade
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
                  direcao-visual · wireframe-panorama · frames-pitch · nano-prompts
                vistas-modelo · roteiro-cinematico · storyboard-broll
+               leitura-financeira
                  ▼
 entrega       pitch/deck · pitch/slide6 · b-roll-5min · pitch/landing-3d
                  pitch/composicao-servicos-3d · pitch/video-batches

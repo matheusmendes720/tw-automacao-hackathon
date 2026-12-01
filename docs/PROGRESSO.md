@@ -474,6 +474,30 @@ etlify para publico (o
   o skid ocupa agora quase meia altura de ecrã. Autoteste: 16/16 nas páginas 3D (1 caso
   novo: a distância de enquadramento tem de ser menor que o espaço entre estações) e 83/83 no
   conjunto do repo.
+## 2026-12-01 — A leitura financeira da implantação: o estudo em linguagem de equipa
+
+- **O problema**: havia um artefacto com muita evidência e pouca significância prática. `vistas-modelo.html` tinha as quatro vistas do motor — excellent para quem abre o ficheiro, muda para quem o apresenta. O
+  estudo tinha os números; faltava a leitura.
+- **O que muda**: `docs/solucao/leitura-financeira.html`, onze secções que contam a história do valor:
+  onde está o dinheiro, a régua, as cinco camadas, o valor no tempo, a depreciação, o reenquadramento,
+  as alavancas, a apreciação, a cadeia, o portão e os limites. Com gráficos SVG gerados do motor.
+- **A regra do número escrito à mão**: nenhuma. `scripts/gerar-leitura.mjs` gera o HTML a partir do
+  `resultados.json` e o portão do CI (`node scripts/gerar-leitura.mjs --check`) falha se o ficheiro
+  estiver desatualizado.
+- **A reconciliação em três degraus**: tecto do business case (R$ 190.414,37 · 0,9 m) → estudo
+  (R$ 168.315,17 · 2,0 m) → E0 com fase zero (R$ 144.152,05 · 4,1 m). O preço da honestidade
+  (R$ 22.099,20 · 1,1 m) e o custo da ignorância (R$ 24.163,12 · 2,1 m), lado a lado, como nos dois
+  estudos de que a leitura deriva.
+- **A depreciação, sem metáfora**: o valor presente de um mês em regime cai a 44% ao longo dos 60
+  meses; o que o segura é a sustentação (R$ 180/mês e 12 h de revisão a cada 6 meses), não o
+  hardware.
+- **O que foi corrigido pelo caminho**: três escalas Y invertidas (linhas, colunas e cascata), o regex
+  do separador de milhar, o documento sem `</script>`, a depreciação que misturava a rampa de adoção
+  com o desconto, e a grafia do motor (`operacao`, `mao de obra`, `revisao`, `composicao`). Os
+  números do modelo não mudaram — as frases sim.
+- **O custo**: entra no site público (ordem 88 no manifesto) e no pacote de entrega. É o sucessor
+  comunicável de `vistas-modelo.html`, que continua interno.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
