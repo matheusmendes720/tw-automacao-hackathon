@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 44 nós, 26 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
+**Números de hoje:** 46 nós, 29 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -27,6 +27,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ver o produto e as peças entregues | `artefato/produto-pauta` · `artefato/plano-6vistas` | `spec/product-ux` · `artefato/diagramas` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
 | defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `pitch/landing-3d` |
+| ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | saber o que é público e o que não sai | `processo/publicacao` | `contrato/agents` · `edital/regras` |
 | continuar de onde o trabalho parou | `processo/progresso` | `edital/backlog` · `contrato/readme` |
 
@@ -55,6 +56,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/prototipo-baixa` | artefato | `prototipo.html` | Protótipo de baixa fidelidade do PAUTA, autossuficiente, na raiz |
 | `artefato/plano-6vistas` | artefato | `prototypes/plano/index.html` | Protótipo do produto de dados em seis vistas, offline |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
+| `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
 | `dataset/catalogo` | dataset | `docs/datasets/dataset-catalog.md` | Catálogo dos seis CSV sintéticos DEMO e as suas convenções |
 | `dataset/csv` | dataset | `docs/datasets/` | Os seis CSV DEMO: ordens, capacidade, apontamentos, tempos-padrão, materiais, instalações |
 | `solucao/resumo` | solucao | `docs/solucao/resumo-solucao.md` | Documento canónico da solução: Lean Canvas, business case e pitch |
@@ -69,6 +71,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das seis linhas de serviço: skid, incêndio, dosagem, booster, painel e moto-bomba |
 | `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos |
 | `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
+| `pitch/video-story` | pitch | `docs/pitch/video-story.md` | O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento |
 | `processo/progresso` | processo | `docs/PROGRESSO.md` | Linha do tempo append-only, com evidência por commit ou PR |
 | `processo/vsm` | processo | `docs/guia-vsm.md` | Guia de mapeamento do fluxo de valor (método, estado atual e futuro) |
 | `processo/prototipo-validacao` | processo | `docs/prototipo/validation.md` | O que foi medido em browser e os defeitos fechados no artefacto |
@@ -101,6 +104,9 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `processo/publicacao` | deriva-de | `edital/regras` | a fronteira que o documento guarda é a do 5.1.f, que ele cita |
 | `pitch/b-roll-5min` | deriva-de | `solucao/resumo` | o mapa do insert deriva do pitch de 7 slides que está no resumo §5 |
 | `pitch/video-batches` | deriva-de | `pitch/b-roll-5min` | o plano dos batches de vídeo nasce do roteiro e do storyboard do b-roll |
+| `pitch/video-story` | deriva-de | `pitch/b-roll-5min` | o corte do animatic tira os beats, os quadros e os guardrails do roteiro do insert |
+| `pitch/video-story` | deriva-de | `pitch/video-batches` | os prompts I2VA por segmento vêm do plano de batches e das mesmas regras de prompt |
+| `artefato/video-story` | implementa | `pitch/video-story` | o pacote (MP4, legendas, falas, pipeline) é a materialização do guia do animatic |
 | `artefato/b-roll-5min` | implementa | `pitch/b-roll-5min` | o previz implementa o roteiro e a ficha técnica do insert |
 | `pitch/landing-3d` | deriva-de | `pitch/b-roll-5min` | a narrativa e a direção de arte da landing vêm do roteiro do insert |
 | `pitch/landing-3d` | deriva-de | `solucao/resumo` | o copy e o argumento comercial da landing vêm do resumo da solução |
@@ -139,7 +145,7 @@ artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · 
                  ▼
 entrega       pitch/deck · pitch/slide6 · b-roll-5min · pitch/landing-3d
                  pitch/composicao-servicos-3d · pitch/video-batches
-                 processo/pacote · processo/publicacao
+                 pitch/video-story · processo/pacote · processo/publicacao
 dataset/catalogo ──────────────────────────────────────────► artefacto
 ```
 
@@ -152,7 +158,7 @@ graph TD
   solucao["solução (resumo · business case · requisitos)"] --> artefato
   artefato["artefato (produto · 6 vistas · diagramas · b-roll)"] --> entrega
   dataset["dataset (catálogo DEMO)"] --> artefato
-  entrega["entrega (pitch · b-roll · pacote · publicação)"]
+  entrega["entrega (pitch · b-roll · animatic · pacote · publicação)"]
 ```
 
 O que o grafo diz hoje, em três leituras:
@@ -224,5 +230,5 @@ dela mesma: as menções aos ficheiros dentro dela resolvem por contenção.
 - Regulamento: `docs/edital/regras.md` (digest do `GJUR26006685`, 12 páginas).
 - Medição do grafo (35 documentos, 44 nós, 26 arestas declaradas, 66 citações, 4 isolados): feita em
   01/12/2026 sobre a árvore pública, com o próprio `scripts/validar-indice.mjs`.
-- Convenção de forma (TL;DR → secções numeradas → Sources) e de sigilo: `docs/AGENTS.md` do repo privado
-  e a cláusula 5.1.f do edital.
+- Convenção de forma (TL;DR → secções numeradas → Sources) e de sigilo: o `AGENTS.md` deste
+  repositório e a cláusula 5.1.f do edital.
