@@ -1,0 +1,33 @@
+{
+  "data": "2026-12-01",
+  "voz": "Portuguese_Narrator (Matrix TTS)",
+  "slot_s": 6,
+  "falas": [
+    {
+      "arquivo": "vo-DV1.mp3",
+      "node_id": "469299889217840",
+      "duracao_s": 5.155,
+      "beat": "DV-01 — o galpao inteiro (plano alto)",
+      "texto": "A fábrica inteira cabe num método: cada bancada tem a sua etapa."
+    },
+    {
+      "arquivo": "vo-DV2.mp3",
+      "node_id": "469300252995853",
+      "duracao_s": 5.41,
+      "beat": "DV-02 — a medicao (macro nas maos)",
+      "texto": "Cada etapa mede-se com instrumento: o método fica escrito na bancada."
+    },
+    {
+      "arquivo": "vo-DV3.mp3",
+      "node_id": "469299915743577",
+      "duracao_s": 5.759,
+      "beat": "DV-03 — a travessia (fecho dinamico)",
+      "texto": "Quando a linha para, o método escrito diz o que fazer a seguir."
+    }
+  ],
+  "notas": [
+    "as falas foram encurtadas duas vezes: a primeira versao dava 6,83 / 8,61 / 7,88 s e estouravam o slot de 6 s",
+    "a voz e sintetica e o pitch identifica-a como tal",
+    "nenhuma das falas contem 'tempo real', 'IoT' ou 'dashboard' (erro n.º 2 do pitch)"
+  ]
+}

@@ -986,6 +986,12 @@
     },
     {
       "de": "pitch/video-story",
+      "para": "artefato/video-story",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-story",
       "para": "edital/regras",
       "tipo": "cita",
       "mencoes": 1
@@ -995,6 +1001,12 @@
       "para": "pitch/b-roll-5min",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "pitch/video-story",
+      "para": "pitch/dreamina-video",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/video-story",
@@ -1066,7 +1078,7 @@
       "de": "processo/progresso",
       "para": "pitch/dreamina-video",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "processo/progresso",
@@ -1332,7 +1344,7 @@
   "resumo": {
     "nos": 57,
     "arestas_declaradas": 45,
-    "citacoes": 111,
+    "citacoes": 113,
     "isolados": [
       "pesquisa/arquitetura-interop",
       "processo/vsm",

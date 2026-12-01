@@ -165,6 +165,22 @@
   liberada em receita.
 
 
+## 2026-12-01 — O segundo filme do insert preparado: corte em JSON, locução e specs a 1080p (PR #83)
+
+- `docs/pitch/video-story/montar-film.ps1` passou a ler o **corte** de um ficheiro JSON, e há um corte
+  por filme: `corte-hailuo.json` (o que já está no `main`) e `corte-dreamina.json` (os 3 clipes
+  DV-01 a DV-03). Sem argumento monta o do Hailuo; com `-Corte` monta o outro.
+- **Prova de que o refactor não mexeu no filme existente:** com o corte do Hailuo, o script
+  reproduz o stream de vídeo, o film legendado e o SRT **byte a byte** face ao que está commitado
+  (`framemd5` do stream e comparação de bytes do `.srt`).
+- `docs/pitch/video-story/output/vo-DV1..03.mp3`: a locução dos 3 beats novos (Matrix TTS, voz
+  `Portuguese_Narrator`), 5,15 / 5,41 / 5,76 s — todas dentro do slot de 6 s (a primeira versão dava
+  6,83 / 8,61 / 7,88 s e foi encurtada duas vezes). `narracao-dv.json` guarda os `node_id`.
+- `docs/pitch/dreamina-video.md`: as 3 cenas passam a **1080p** (o filme é 1920×1080, como o outro) e
+  cada cena tem o URL público da imagem de referência, para a geração manual.
+- **Falta:** os 3 clipes. A Dreamina não tem via programática (sem connector, sem chave
+  Ark/Volcengine), por isso a geração é manual; quando os MP4s chegarem, um comando monta o filme.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

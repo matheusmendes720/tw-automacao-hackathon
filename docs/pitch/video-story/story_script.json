@@ -1,8 +1,8 @@
 {
-  "versao": 2,
+  "versao": 3,
   "data": "2026-12-01",
   "projeto": "PAUTA — insert do pitch de 5 minutos",
-  "tipo": "dois artefactos: um animatic (stills + Ken Burns) e um filme real (3 clipes Hailuo-2.3)",
+  "tipo": "tres artefactos: um animatic (stills + Ken Burns), um filme real (3 clipes Hailuo-2.3) e um segundo filme preparado (3 clipes Dreamina, por gerar)",
   "ficheiro_animatic": "docs/pitch/video-story/output/final_video.mp4",
   "ficheiro_filme": "docs/pitch/video-story/output/pauta-film.mp4",
   "ficheiro_legendado": "docs/pitch/video-story/output/pauta-film-legendado.mp4",
@@ -59,6 +59,28 @@
         "bytes": 3634892
       }
     ]
+  },
+  "filme_dreamina": {
+    "estado": "preparado; os 3 clipes estao por gerar (a Dreamina nao tem via programatica — geracao manual)",
+    "duracao_s": 18,
+    "fps": 25,
+    "resolucao": "1920x1080",
+    "modelo": "Dreamina Seedance 2.5 (I2V first frame)",
+    "resolucao_pedida": "1080p (o filme e 1080p, como o de 18 s)",
+    "corte": "docs/pitch/video-story/corte-dreamina.json",
+    "pipeline": "docs/pitch/video-story/montar-film.ps1 -Corte docs/pitch/video-story/corte-dreamina.json",
+    "saidas": [
+      "docs/pitch/video-story/output/pauta-film-dv.mp4",
+      "docs/pitch/video-story/output/pauta-film-dv-legendado.mp4",
+      "docs/pitch/video-story/output/pauta-film-dv.srt"
+    ],
+    "audio": "saida do modelo muda: locucao PT-BR (vo-DV1..03) + room tone sintetico por cima",
+    "referencias": [
+      { "id": "DV-01", "cena": "o galpao inteiro (plano alto de overview)", "frame": "nano-E4-ponte-do-plano-a-obra.jpg", "url": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-E4-ponte-do-plano-a-obra.jpg", "camara": "crane up + tilt down ate overhead" },
+      { "id": "DV-02", "cena": "a medicao (macro nas maos)", "frame": "nano-A4-manutencao-preventiva.jpg", "url": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-A4-manutencao-preventiva.jpg", "camara": "arc lento continuo + rack focus" },
+      { "id": "DV-03", "cena": "a travessia (fecho dinamico)", "frame": "nano-B2-paragem-nao-planeada.jpg", "url": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-B2-paragem-nao-planeada.jpg", "camara": "dolly rapido a cintura, handheld" }
+    ],
+    "prompt_e_specs": "docs/pitch/dreamina-video.md"
   },
   "voz": {
     "motor": "Matrix TTS",

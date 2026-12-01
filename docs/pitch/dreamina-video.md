@@ -382,6 +382,12 @@ só suporta controlo negativo para **legendas** (*"no subtitles"*) e **áudio** 
 `pedido-2.json` e `pedido-3.json`; as imagens renderizadas estão em
 `docs/pitch/frames/nano-*.jpg` (2720×1536, medido) [13].
 
+[observado] **As 3 cenas pedem 1080p, não 720p.** O filme é de 1920×1080, como o de 18 s
+que já está no repo; a 720p os clipes do filme seriam ampliados. O vendor manda reduzir a
+referência para não exceder a resolução de saída e avisa que uma referência mais alta produz
+texturas tipo impressão digital [3][9] — as referências nano têm 2720×1536, e a 1080p esse
+problema é mais raro.
+
 [inferência] **O que não entra:** um negative prompt. A regra do repo para a imagem é
 descrever o que se quer, não o que se proíbe, e por isso os 3 prompts abaixo descrevem as
 superfícies como *blank and unmarked* em vez de escrever "no text". Se um take vier com
@@ -394,9 +400,9 @@ legendas fantasma, o vendor documenta a ferramenta certa para isso — ver §6.
 | **ID** | DV-01 |
 | **Prova no pitch** | que a operação é um chão grande e organizado, e que o método se aplica à planta inteira — não a uma mesa |
 | **Duração alvo** | 6 s |
-| **Referência** | `nano-E4-ponte-do-plano-a-obra.jpg` (`pedido-3.json`) — a prancha de plano à entrada da fábrica, com o trabalhador a caminhar para a máquina |
+| **Referência** | `nano-E4-ponte-do-plano-a-obra.jpg` (`pedido-3.json`) — a prancha de plano à entrada da fábrica, com o trabalhador a caminhar para a máquina · URL público: `https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-E4-ponte-do-plano-a-obra.jpg` |
 | **Câmara** | *crane up* + *tilt down* até *overhead shot* |
-| **Modo API** | `content` com `role: first_frame`, `ratio: adaptive`, `duration: 6`, `resolution: 720p`, `generate_audio: false` [1] |
+| **Modo API** | `content` com `role: first_frame`, `ratio: adaptive`, `duration: 6`, `resolution: 1080p`, `generate_audio: false` [1] |
 
 ```
 Extreme wide shot of an industrial assembly hall. The camera cranes straight upward from beside the planning board at the factory entrance and tilts down into a high bird's-eye view of the whole floor, in one continuous movement. The board's card slots are blank and unmarked, and the frame resolves into long rows of steel workbenches, a crane rail, a half-assembled pumping skid on wheeled carts, and two small figures in navy coveralls and yellow hard hats walking between the benches. Cool daylight pours through tall windows on the left; warm pendant lamps run down the centre; dust hangs in the air so the light reads volumetric. Wet concrete reflects both sources. Teal and amber grade, 35 mm anamorphic rendering, fine film grain, blank unprinted surfaces throughout, pure photography.
@@ -409,7 +415,7 @@ Extreme wide shot of an industrial assembly hall. The camera cranes straight upw
 | **ID** | DV-02 |
 | **Prova no pitch** | que a medição é física, repetível e feita com instrumento — a peça que falta mede-se, não se chuta |
 | **Duração alvo** | 6 s |
-| **Referência** | `nano-A4-manutencao-preventiva.jpg` (`pedido-1.json`) — luvas de trabalho a segurar um comparador contra uma flange |
+| **Referência** | `nano-A4-manutencao-preventiva.jpg` (`pedido-1.json`) — luvas de trabalho a segurar um comparador contra uma flange · URL público: `https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-A4-manutencao-preventiva.jpg` |
 | **Câmara** | *arc* lento contínuo em torno das mãos, com *rack focus* da malha do pulso para a agulha do comparador |
 | **Modo API** | `content` com `role: first_frame`, `ratio: adaptive`, `duration: 6`, `resolution: 1080p`, `generate_audio: false` [1] |
 
@@ -424,9 +430,9 @@ Extreme close-up, macro. The camera makes one slow continuous arc around gloved 
 | **ID** | DV-03 |
 | **Prova no pitch** | que quando o chão para, o método escrito diz o que fazer a seguir — a paragem deixa de ser perda de tempo |
 | **Duração alvo** | 6 s |
-| **Referência** | `nano-B2-paragem-nao-planeada.jpg` (`pedido-1.json`) — corredor de fábrica à noite, máquina parada e apagada, técnico a caminhar com a bolsa de ferramentas |
+| **Referência** | `nano-B2-paragem-nao-planeada.jpg` (`pedido-1.json`) — corredor de fábrica à noite, máquina parada e apagada, técnico a caminhar com a bolsa de ferramentas · URL público: `https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-B2-paragem-nao-planeada.jpg` |
 | **Câmara** | *dolly* rápido à frente a nível de cintura, com sensação de *handheld* e *motion blur* nos bordes do quadro |
-| **Modo API** | `content` com `role: first_frame`, `ratio: adaptive`, `duration: 6`, `resolution: 720p`, `generate_audio: false` [1] |
+| **Modo API** | `content` com `role: first_frame`, `ratio: adaptive`, `duration: 6`, `resolution: 1080p`, `generate_audio: false` [1] |
 
 ```
 Low tracking shot at night. The camera dollies fast down the factory floor at waist height and follows the technician, handheld-feel with slight motion blur at the frame edges. A single overhead lamp throws a hard pool of warm light on the wet concrete and deep teal darkness swallows the rest of the corridor. On the right a large machine stands stopped and dark, its silhouette cutting the light; ahead, a technician in navy coveralls, yellow hard hat and gloves walks toward it with a tool bag swinging at his side. Footsteps and the hall hum fill the space. Shallow depth of field, teal and amber grade, 35 mm anamorphic rendering, fine film grain, high contrast, blank unprinted surfaces throughout, pure photography.
