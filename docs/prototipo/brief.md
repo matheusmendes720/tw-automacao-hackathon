@@ -21,8 +21,8 @@ tubulação e instrumentos. O vermelho do skid é a cor que vem do assunto — n
 escolhido de catálogo. O motivo dominante é a **linha de cota** do desenho técnico: é a régua
 que mede a obra, e na interface a linha de cota **é** o eixo de datas.
 
-Contraste com o panorama público (`o painel de operacao noturno (retirado do repositorio)` no repo público), que é um
-painel de operação noturno: este artefacto tem de ser **outra coisa**.
+Contraste com o panorama (`o painel de operacao noturno`), que não é público: é um painel de
+operação noturno, e este artefacto tem de ser **outra coisa**.
 
 ## 3. Tokens (`design-artifact/SKILL.md`)
 

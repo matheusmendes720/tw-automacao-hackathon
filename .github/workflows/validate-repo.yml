@@ -53,14 +53,24 @@ jobs:
                    docs/artifacts/analise-deep-cliente.html \
                    docs/pesquisa/tw-automacao-osint-v2.md \
                    docs/pesquisa/tw-automacao-patrocinadora.md \
-                   docs/panorama/panorama.html docs/panorama/mood-board.html \
-                   docs/panorama/wireframe.html; do
+                   docs/panorama/panorama.html; do
             test ! -e "$f" || { echo "VOLTOU A ARVORE: $f"; exit 1; }
           done
-          if [ -d docs/panorama ]; then
-            echo 'VOLTOU A ARVORE: docs/panorama/'; exit 1
-          fi
           echo 'material do cliente: fora da árvore'
+      - name: As peças de design públicas não levam identificadores do cliente
+        run: |
+          set -euo pipefail
+          # O mood board e o wireframe voltaram a ser publicados (decisão do dono),
+          # mas em versão curada: sem razão social, CNPJ, domínio, cidade, nem a
+          # infraestrutura da equipa. Este portão mantém a cópia pública limpa —
+          # a original continua em docs/privado/arquivo/, fora do git.
+          for f in docs/panorama/mood-board.html docs/panorama/wireframe.html; do
+            test -f "$f" || { echo "FALTA A PECA: $f"; exit 1; }
+            if grep -inE 'CNPJ|Manutenção e Automa|twautomacao|Lauro de Freitas|11\.609\.786|docs/privado|herdr|Hetzner|\bOMH\b|Bailian' "$f"; then
+              echo "FALHA: $f leva identificadores que não podem ser públicos"; exit 1
+            fi
+          done
+          echo 'peças de design: sem identificadores do cliente'
       - name: Nenhum segredo commitado (heurística)
         run: "! grep -rIE '(ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN PRIVATE KEY)' --exclude-dir=.git --exclude='validate-*.yml' ."
       - name: Texto sem caracteres corrompidos (CJK/cirílico)

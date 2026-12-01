@@ -1,5 +1,5 @@
 {
-  "versao": 2,
+  "versao": 3,
   "artefactos": {
     "docs/knowledge-base/diagramas.html": {
       "ordem": 10,
@@ -21,6 +21,20 @@
       "link": "/prototipo.html",
       "titulo": "Protótipo de baixa fidelidade",
       "descricao": "Os seis estados do artefato de entrega, navegáveis sem rede."
+    },
+    "docs/panorama/mood-board.html": {
+      "ordem": 60,
+      "host": "pages",
+      "link": "/direccao-visual.html",
+      "titulo": "Mood board",
+      "descricao": "As referências que fixaram o registo da apresentação: paleta, tipografia, luz, câmara, composição e frames."
+    },
+    "docs/panorama/wireframe.html": {
+      "ordem": 70,
+      "host": "pages",
+      "link": "/wireframe.html",
+      "titulo": "Wireframe do pitch",
+      "descricao": "O esqueleto estrutural do panorama: três direções de layout para a mesma informação."
     },
     "docs/pitch/b-roll-pauta-5min.html": {
       "ordem": 80,
@@ -66,8 +80,6 @@
     "docs/artifacts/roteiro-cinematico-pauta.html": "não versionado (trabalho de outra sessão): quarentena até alguém o classificar",
     "docs/artifacts/storyboard-broll-pauta.html": "não versionado (trabalho de outra sessão): quarentena até alguém o classificar",
     "docs/artifacts/analise-deep-cliente.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git",
-    "docs/panorama/panorama.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git",
-    "docs/panorama/mood-board.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git",
-    "docs/panorama/wireframe.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git"
+    "docs/panorama/panorama.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git"
   }
 }
