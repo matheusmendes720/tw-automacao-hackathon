@@ -789,6 +789,21 @@
       '<li>Não substitui a folha de ordem de serviço nem o ERP — é a camada de decisão à volta deles.</li></ul>';
     $('#limites').innerHTML = html;
 
+    var corpo = $('#dlg-limite-body');
+    if (corpo) {
+      corpo.innerHTML =
+        '<h3>O que é real</h3><p>O método: motor de previsao FIFO por capacidade acumulada, ' +
+        'roteiro por etapa com areas, materiais e passagens, e as regras RN-01 a RN-06. ' +
+        'Estes vivem no repositorio e podem ser lidos linha a linha.</p>' +
+        '<h3>O que nao e real</h3><p>Os numeros: horas de referencia, valor da hora, lead times, ' +
+        'estoque, prazos prometidos e valores de encomenda sao sinteticos. Nao tem lastro na operacao da TW: ' +
+        'existem para mostrar o raciocinio, nao para decidir preco. Substituem-se pela linha de base ' +
+        'medida na visita tecnica.</p>' +
+        '<h3>Quem continua</h3><p>A equipa do GP SENAI 2026 fecha as 12 perguntas de ' +
+        'docs/visita-tecnica/perguntas-cliente.md e converte a linha de base em dado. ' +
+        'O mentor da TW valida o processo real contra o roteiro R1/R2.</p>';
+    }
+
     var fontes = [
       ['apps/pcp/src/production.ts', 'forecastOrders — FIFO por capacidade acumulada; estados waiting-for-kit, scheduled, outside-window'],
       ['apps/pcp/src/mockRouting.ts', 'Roteiro R1/R2 do skid de incêndio (8 etapas, 24 h) e R1 do painel de comando (3 etapas, 12 h)'],
@@ -898,8 +913,29 @@
     var e = $(sel); if (e) e.addEventListener('input', function () { renderOrcamento(); });
   });
 
+  var btnLimite = $('#btn-limite');
+  if (btnLimite) btnLimite.addEventListener('click', function () {
+    var d = $('#dlg-limite');
+    if (d && typeof d.showModal === 'function') { d.showModal(); announce('Limite do protótipo aberto.'); }
+  });
+
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape') { var d = $('#dlg-limite'); if (d && d.open) d.close(); }
+  });
+
+  /* navegação entre vistas com as setas (padrão ARIA para tablist) */
+  $$('.tab').forEach(function (tab, i, lista) {
+    tab.addEventListener('keydown', function (ev) {
+      var alvo = null;
+      if (ev.key === 'ArrowRight') alvo = lista[(i + 1) % lista.length];
+      else if (ev.key === 'ArrowLeft') alvo = lista[(i - 1 + lista.length) % lista.length];
+      else if (ev.key === 'Home') alvo = lista[0];
+      else if (ev.key === 'End') alvo = lista[lista.length - 1];
+      if (!alvo) return;
+      ev.preventDefault();
+      alvo.focus();
+      irPara(alvo.dataset.view);
+    });
   });
 
   /* arranque */
