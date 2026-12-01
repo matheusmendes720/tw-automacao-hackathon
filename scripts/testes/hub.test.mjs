@@ -50,10 +50,10 @@ test('um link publico por entrada: caminho local para pages, host proprio para o
   const paginas = ENTRADAS.filter((e) => e.host === 'pages')
   assert.equal(contagem(h, /class="abrir"/g), paginas.length, 'exatamente um .abrir por artefacto servido no sitio')
   for (const e of paginas) {
-    assert.ok(h.includes(`href="/${e.caminho}"`), `link publico de ${e.caminho}`)
+    assert.ok(h.includes(`href="${e.caminho}"`), `link publico de ${e.caminho}`)
   }
   for (const e of ENTRADAS.filter((x) => x.host !== 'pages')) {
-    assert.ok(!h.includes(`href="/${e.caminho}"`), `sem ligação local para ${e.caminho}: o site não o serve`)
+    assert.ok(!h.includes(`href="${e.caminho}"`), `sem ligação local para ${e.caminho}: o site não o serve`)
     assert.ok(h.includes(`class="abrir-host"`), 'o artefacto de host próprio tem a sua própria ligação')
   }
 })
@@ -64,7 +64,7 @@ test('iframe so para host pages, com lazy, title e propocao fixa', () => {
   assert.equal(contagem(h, /<iframe\b/g), paginas, 'um iframe por artefacto pages')
   for (const e of ENTRADAS) {
     if (e.host === 'pages') {
-      assert.ok(h.includes(`<iframe src="/${e.caminho}" loading="lazy" title="${e.titulo}"`), `iframe de ${e.caminho}`)
+      assert.ok(h.includes(`<iframe src="${e.caminho}" loading="lazy" title="${e.titulo}"`), `iframe de ${e.caminho}`)
     } else {
       // o host netlify nao leva iframe, leva a frase de host proprio
       assert.ok(!h.includes(`iframe src="/${e.caminho}"`), `netlify nao deve iframear ${e.caminho}`)
@@ -158,9 +158,9 @@ test('lista vazia nao rebenta: header e seccoes na mesma presentes', () => {
 
 test('nenhuma ligacao interna aponta para um artefacto que o site nao serve', () => {
   const h = gerarHub(ENTRADAS, OPCOES)
-  const internos = [...h.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1])
+  const internos = [...h.matchAll(/href="(?!https?:)([^"/][^"]*)"/g)].map((m) => m[1])
   assert.ok(internos.length > 0, 'tem de haver ligacoes internas')
-  const servidos = new Set(ENTRADAS.filter((e) => e.host === 'pages').map((e) => '/' + e.caminho))
+  const servidos = new Set(ENTRADAS.filter((e) => e.host === 'pages').map((e) => e.caminho))
   for (const href of internos) {
     assert.ok(servidos.has(href), 'ligacao interna para ' + href + ' nao e servida pelo site (host != pages)')
   }
@@ -169,14 +169,14 @@ test('nenhuma ligacao interna aponta para um artefacto que o site nao serve', ()
 test('o artefacto de host proprio liga-se pelo host dele, nao por um caminho local', () => {
   const h = gerarHub(ENTRADAS, OPCOES)
   const produto = ENTRADAS.find((e) => e.host === 'netlify')
-  assert.ok(!h.includes('href="/' + produto.caminho + '"'), 'nao pode haver ligacao local para o produto')
+  assert.ok(!h.includes('href="' + produto.caminho + '"'), 'nao pode haver ligacao local para o produto')
   assert.ok(h.includes('href="' + URL_NETLIFY + '"'), 'tem de haver ligacao para o host do produto')
 })
 
 test('sem host configurado o produto nao ganha ligacao nenhuma', () => {
   const h = gerarHub(ENTRADAS, { nome: NOME, sha: 'abc', urlNetlify: '' })
   const produto = ENTRADAS.find((e) => e.host === 'netlify')
-  assert.ok(!h.includes('href="/' + produto.caminho + '"'), 'sem caminho local')
+  assert.ok(!h.includes('href="' + produto.caminho + '"'), 'sem caminho local')
   assert.ok(!h.includes('class="abrir-host"'), 'sem ligacao para host nenhum')
   const externas = (h.match(/https?:\/\/[^"'\s>]+/g) || [])
   assert.deepEqual(externas, [], 'sem URL absoluta: ' + externas.join(','))
