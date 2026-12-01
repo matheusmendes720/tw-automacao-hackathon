@@ -137,3 +137,45 @@ infra_3_vps;998;R$/mes;estimativa;3 ou mais unidades: 2 x 4 vCPU / 8 GB;dois ser
 
 # --- teste de resistencia: o que a cronometragem (lacuna M1) pode dizer ---
 cronometragem_poupanca_min;8;h-homem;premissa;pior caso plausivel da cronometragem da montagem;8 h em vez das 11,3 h do modelo de tempo-padrao
+# --- mercado: o universo e a sua dimensao ---
+mkt_unidades_5pessoas;213300;unidades locais;benchmark;IBGE — Pesquisa Industrial Anual 2024 (volume 43, numero 1 — Empresa);unidades locais industriais com 5 ou mais pessoas ocupadas
+mkt_empresas_industriais;358400;empresas;benchmark;IBGE — Pesquisa Industrial Anual 2024 (volume 43, numero 1 — Empresa);empresas industriais no Brasil em 2024
+mkt_fatia_segmento;0.20;fator;lacuna;sem fonte publica: a fatia que fabrica sob encomenda e' um dado que o dono tem de fixar;curva de 10% a 30% no documento de mercado
+mkt_cnia_um;0.69;fator;benchmark;CNI — Special Survey Industry 4.0 (edicao abril/2022);industrias brasileiras com pelo menos uma tecnologia digital em uso
+mkt_cnia_dez;0.07;fator;benchmark;CNI — Special Survey Industry 4.0 (edicao abril/2022);industrias brasileiras com 10 ou mais tecnologias digitais em uso
+mkt_lighthouse;0.50;fator;benchmark;WEF — Global Lighthouse Network 2025;melhoria media em custo de conversao, tempos de ciclo e taxas de defeito nos 189 farois
+mkt_automacao_br_usd;521.8;USD milhoes;benchmark;MarketsandMarkets — Brazil Industrial Control & Factory Automation 2025-2030;mercado brasileiro de automacao e controlo industrial em 2025
+mkt_automacao_br_cagr;0.079;fator;benchmark;MarketsandMarkets (2025-2030);CAGR do mercado brasileiro de automacao e controlo industrial
+mkt_mes_br_usd;393.85;USD milhoes;benchmark;Reed Intelligence — Brazil Manufacturing Execution Systems Market 2026-2034;mercado brasileiro de MES em 2025
+mkt_mes_br_cagr;0.1003;fator;benchmark;Reed Intelligence (2026-2034);CAGR do mercado brasileiro de MES
+mkt_aps_global_usd;2280;USD milhoes;benchmark;Valuemarketresearch — Advanced Planning & Scheduling Software Market 2026-2034;mercado global de APS em 2025
+mkt_aps_global_cagr;0.1049;fator;benchmark;Valuemarketresearch (2026-2034);CAGR global do APS
+
+# --- o plano comercial de cinco anos (o dono fixa) ---
+mkt_clientes_ano1;2;clientes;premissa;plano comercial do dono;clientes ganhos no primeiro ano
+mkt_clientes_ano2;3;clientes;premissa;plano comercial do dono;clientes ganhos no segundo ano
+mkt_clientes_ano3;4;clientes;premissa;plano comercial do dono;clientes ganhos no terceiro ano
+mkt_clientes_ano4;5;clientes;premissa;plano comercial do dono;clientes ganhos no quarto ano
+mkt_clientes_ano5;6;clientes;premissa;plano comercial do dono;clientes ganhos no quinto ano
+mkt_preco_captura;0.30;fator;premissa;preco baseado em valor: fracao do valor criado que o produto leva;a fixar pelo dono
+mkt_custo_servir_ano;1200;R$/cliente/ano;estimativa;suporte, revisoes e actualizacoes por cliente activo;custo de servir depois da implantacao
+mkt_custo_aquisicao;4500;R$/cliente;estimativa;viagem, diagnostico e formacao de quem vende;custo de aquisicao no primeiro ano
+mkt_custo_hora_tw;45;R$/h-homem;estimativa;valor-hora interno de quem constroi e vende o produto;mesma base do modelo
+
+# --- o ponto otimo: a procura bayesiana sobre escopo, preco e ritmo ---
+bay_hh_alvo_min;21;h/skid;premissa;melhor caso plausivel da cronometragem (13,5 h de poupanca);arotina do modelo de tempo-padrao
+bay_hh_alvo_base;23.2;h/skid;estimativa;modelo de tempo-padrao do roteiro de montagem (11,3 h de poupanca);modelo de tempo-padrao, a cronometrar
+bay_hh_alvo_max;26.5;h/skid;lacuna;lacuna M1: pior caso da cronometragem (8 h de poupanca);primeiro trabalho a fazer
+bay_preco_frac_1;0.20;fator;premissa;preco baseado em valor: 20% do valor criado por skid;a fixar pelo dono
+bay_preco_frac_2;0.40;fator;premissa;preco baseado em valor: 40% do valor criado por skid;a fixar pelo dono
+bay_preco_frac_3;0.60;fator;premissa;preco baseado em valor: 60% do valor criado por skid;a fixar pelo dono
+bay_preco_frac_4;0.80;fator;premissa;preco baseado em valor: 80% do valor criado por skid;a fixar pelo dono
+bay_preco_frac_5;0.90;fator;premissa;preco baseado em valor: 90% do valor criado por skid;a fixar pelo dono
+bay_preco_frac_6;0.95;fator;premissa;preco baseado em valor: 95% do valor criado por skid;a fixar pelo dono
+bay_preco_frac_7;0.99;fator;premissa;preco baseado em valor: 99% do valor criado por skid;o limite em que o cliente fica sem folga
+bay_ritmo_lento;0.70;fator;premissa;adopcao mais lenta que a rampa do modelo;o cliente demora a escrever o metodo
+bay_ritmo_base;1.00;fator;premissa;adopcao igual a rampa do modelo
+bay_ritmo_rapido;1.15;fator;premissa;adopcao mais rapida que a rampa do modelo
+bay_simulacoes;80;simulacoes;decisao;resolucao do Monte Carlo por candidato;semente fixa
+bay_iteracoes;20;iteracoes;decisao;passos da aquisicao UCB1 depois da varredura
+

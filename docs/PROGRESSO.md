@@ -236,6 +236,36 @@
   ainda não têm baseline; o factor 0,85 da ocupação útil continua por decompor; e o
   preço por skid (M2) continua aberto — quando se fechar, o veredicto de E3 pode mudar.
 
+## 2026-12-01 — O mercado, o crescimento e o ponto óptimo de cinco anos (PR #86)
+- **O que**: a extensão do método ao **mercado**. `docs/solucao/mercado-e-crescimento.md`
+  dimensiona o mercado com duas lentes independentes (de cima: o mercado brasileiro de
+  automação e de MES; de baixo: o valor por oficina que o motor já mede), projecta cinco
+  anos de plano comercial e procura o **ponto óptimo** — escopo, preço por skid e ritmo de
+  adopção — por optimização bayesiana sobre o mesmo motor.
+- **O resultado que decide**: o **preço** está fechado pelo modelo (a curva tem um pico
+  interior em 60% do valor criado, R$ 499,90 por skid entregue); o **escopo não** (os três
+  melhores escopos ficam a R$ 943,78 uns dos outros — dentro do ruído da simulação). O que
+  fecha o escopo é a cronometragem do tempo-padrão (lacuna M1), que a fase zero já existe
+  para fazer.
+- **As fontes externas** (todas com URL e data de acesso no documento): IBGE PIA 2024
+  (213,3 mil unidades locais com 5+ pessoas ocupadas; 358,4 mil empresas), MarketsandMarkets
+  (automação no Brasil, USD 521,8 M, CAGR 7,9%), Reed Intelligence (MES no Brasil,
+  USD 393,85 M), Valuemarketresearch (APS global, USD 2,28 B), CNI (69% usam pelo menos uma
+  tecnologia digital, 7% usam dez ou mais; as barreiras são o custo de implementação e a
+  falta de pessoal qualificado), WEF Global Lighthouse Network 2025 (189 faróis, mais de 50%
+  de melhoria) e McKinsey (inventário −36%, time-to-market −90%).
+- **As peças**: `docs/solucao/mercado-e-crescimento.md` · `docs/solucao/modelo/` (o módulo
+  `mercado.mjs` com TAM, SAM, SOM e a projecção; o `nucleo.mjs` com os primitivos
+  partilhados com o motor, para que os dois módulos arredondem igual).
+- **O portão**: o `validate-viabilidade.yml` passa a verificar **279 números** contra o
+  modelo (eram 191) e a exigir os novos ficheiros; **28 testes** (eram 20). Índice: 60 nós,
+  54 arestas declaradas, 47/47 documentos.
+- **Em aberto**: a fatia do universo que fabrica sob encomenda (sem fonte pública — fica
+  como curva de 10% a 30%); o tecto de aceitação do preço (o modelo trata o cliente como
+  agente racional, mas a CNI diz que a barreira é comportamental); o plano de 2-3-4-5-6
+  clientes por ano; e a receita e a margem do cliente âncora, que não são versionadas
+  (sigilo 5.1.f).
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

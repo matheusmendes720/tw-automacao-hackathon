@@ -31,6 +31,12 @@ import {
   infraSimulacao,
   tensao,
   pontosOptimizacao,
+  valorClienteAno,
+  valorPorSkid,
+  otimoBayesiano,
+  mercadoCompleto,
+  projecaoMercado,
+  roadmapMercado,
 } from '../calcular.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
@@ -231,4 +237,80 @@ test('sustentacao: manter o metodo custa e o modelo mostra-o', () => {
   const sem = fluxoMensal(p, { cenario: 'base', aplicarSustentacao: false })
   assert.ok(com.vpl < sem.vpl, 'sem custo de sustentacao o VPL tem de ser maior')
   assert.ok(com.totalSustentacao < 0)
+})
+
+test('mercado: o TAM vem do universo do IBGE e do valor por cliente', () => {
+  const m = mercadoCompleto(p)
+  assert.equal(m.universo.unidadesLocais, 213300)
+  assert.equal(m.universo.empresas, 358400)
+  assert.equal(m.tam.clientes, 213300)
+  assert.equal(m.sam.clientes, 42660)
+  assert.ok(m.sam.valorPorAno < m.tam.valorPorAno, 'o SAM tem de ser menor que o TAM')
+  assert.equal(m.curvaFatia.length, 3)
+  assert.equal(m.topDown.length, 3)
+  for (const t of m.topDown) assert.ok(t.fonte.length > 10, t.id + ': sem fonte de mercado')
+})
+
+test('mercado: o valor por cliente vem do motor, nao de uma suposicao', () => {
+  const va = valorClienteAno(p)
+  assert.equal(va.realista, 63900.9)
+  assert.ok(va.pessimista < va.realista && va.realista < va.optimista)
+  /* e' o mesmo valor que o beneficio dos escopos, por cliente e por ano */
+  const m = mercadoCompleto(p)
+  assert.equal(m.valorPorClienteAno.realista, va.realista)
+})
+
+test('projeccao: cinco anos de plano com os clientes do dono', () => {
+  const m = mercadoCompleto(p)
+  const pr = projecaoMercado(p, m)
+  assert.equal(pr.anos.length, 5)
+  assert.equal(pr.clientesPrevistos, 20)
+  assert.equal(pr.anos[4].clientesAtivos, 20)
+  assert.ok(pr.receitaNoAno5 > pr.anos[0].receitaPorAno, 'a receita tem de crescer')
+  assert.ok(pr.parteDoSamNoAno5 < 0.01, 'a escala do plano e' + ' pequena face ao SAM')
+})
+
+test('roadmap: cinco anos, cada um com escopo, medicao e portao', () => {
+  const m = mercadoCompleto(p)
+  const rm = roadmapMercado(p, m)
+  assert.equal(rm.length, 5)
+  for (const ano of rm) {
+    assert.ok(ano.escopo.length >= 2, 'ano ' + ano.ano + ': sem escopo')
+    assert.ok(ano.oQueMedir.length >= 2, 'ano ' + ano.ano + ': sem medicao')
+    assert.ok(ano.portao.length > 15, 'ano ' + ano.ano + ': sem portao')
+    assert.ok(ano.desbloqueia.length > 5, 'ano ' + ano.ano + ': sem desbloqueio')
+  }
+})
+
+test('preco: o preco por skid entra no fluxo do cliente', () => {
+  const sem = fluxoEscopo(p, 'realista', 'E1')
+  const com = fluxoEscopo(p, 'realista', 'E1', { precoSkid: 20 })
+  assert.ok(com.vpl < sem.vpl, 'o preco tem de custar ao cliente')
+  assert.ok(com.paybackMeses > sem.paybackMeses, 'o preco tem de atrasar o payback')
+  /* e sem preco, o fluxo tem de ser o mesmo de sempre */
+  assert.equal(fluxoEscopo(p, 'realista', 'E1').vpl, sem.vpl)
+})
+
+test('optimo bayesiano: a curva do preco tem um pico interior', () => {
+  const b = otimoBayesiano(p)
+  assert.equal(b.candidatos, 105)
+  assert.equal(b.curvaPreco.length, 7)
+  const max = Math.max(...b.curvaPreco.map((c) => c.valorEsperado))
+  assert.ok(b.curvaPreco.some((c) => c.valorEsperado === max), 'o maximo tem de estar na curva')
+  const i = b.curvaPreco.findIndex((c) => c.preco === b.optimo.preco)
+  assert.ok(i > 0 && i < b.curvaPreco.length - 1, 'o optimo esta no extremo da grelha: a curva nao fechou')
+  assert.ok(b.trilha.length === b.iteracoesAquisicao, 'a trilha da aquisicao tem de estar registada')
+})
+
+test('optimo bayesiano: a mesma semente da o mesmo resultado', () => {
+  const a = JSON.stringify(otimoBayesiano(p))
+  const b = JSON.stringify(otimoBayesiano(p))
+  assert.equal(a, b)
+})
+
+test('optimo bayesiano: o preco decide, o escopo ainda nao', () => {
+  const b = otimoBayesiano(p)
+  assert.ok(b.destaque.amplitudePreco > b.destaque.amplitudeEscopo, 'o eixo do preco tem de separar mais')
+  assert.ok(b.destaque.amplitudeTop3Escopo < b.destaque.amplitudePreco, 'os tres melhores escopos nao podem decidir')
+  assert.ok(b.destaque.separacaoTop5Pct < 0.05, 'o top-5 esta dentro do ruido')
 })
