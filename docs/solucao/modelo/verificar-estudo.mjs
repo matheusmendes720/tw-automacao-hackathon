@@ -29,6 +29,7 @@ const FICHEIROS = {
   canvas: 'docs/solucao/lean-canvas-pauta.md',
   sistema: 'docs/solucao/viabilidade-sistema.md',
   observabilidade: 'docs/solucao/observabilidade.md',
+  mercado: 'docs/solucao/mercado-e-crescimento.md',
 }
 
 const FORMATOS = {
@@ -38,6 +39,9 @@ const FORMATOS = {
   num2: (n) => br(Math.abs(n), 2),
   int: (n) => br(Math.abs(n), 0),
   pct1: (n) => br(Math.abs(n) * 100, 1),
+  pct0: (n) => br(Math.abs(n) * 100, 0),
+  pct2: (n) => br(Math.abs(n) * 100, 2),
+  pct4: (n) => br(Math.abs(n) * 100, 4),
   texto: (s) => s,
 }
 
@@ -122,6 +126,82 @@ export function listaExigidosSistema(r) {
   for (const o of r.pontosOptimizacao) {
     ex.push(exigido('KPI de ' + o.id, o.kpi, 'texto', '', 'observabilidade'))
     ex.push(exigido('esforco de ' + o.id, o.esforco, 'texto', '', 'observabilidade'))
+  }
+  return ex
+}
+
+
+/**
+ * Os numeros do estudo de mercado e crescimento (TAM, SAM, SOM, projecao de
+ * cinco anos e o optimo bayesiano). Mesma regra: se o modelo mudar e o
+ * documento nao mudar com ele, o portao falha.
+ */
+export function listaExigidosMercado(r) {
+  const ex = []
+  const m = r.mercado
+  const p = r.projecaoMercado
+  const po = r.projecaoMercadoOtimo
+  const b = r.otimoBayesiano
+  const d = b.destaque
+
+  ex.push(exigido('universo de unidades locais', m.universo.unidadesLocais, 'int', '', 'mercado'))
+  ex.push(exigido('universo de empresas', m.universo.empresas, 'int', '', 'mercado'))
+  ex.push(exigido('valor por cliente pessimista', m.valorPorClienteAno.pessimista, 'moeda', '', 'mercado'))
+  ex.push(exigido('valor por cliente realista', m.valorPorClienteAno.realista, 'moeda', '', 'mercado'))
+  ex.push(exigido('valor por cliente optimista', m.valorPorClienteAno.optimista, 'moeda', '', 'mercado'))
+  ex.push(exigido('TAM em clientes', m.tam.clientes, 'int', '', 'mercado'))
+  ex.push(exigido('TAM em valor', m.tam.valorPorAno, 'moeda0', '', 'mercado'))
+  ex.push(exigido('SAM em clientes', m.sam.clientes, 'int', '', 'mercado'))
+  ex.push(exigido('SAM em valor', m.sam.valorPorAno, 'moeda0', '', 'mercado'))
+
+  for (const c of m.curvaFatia) {
+    ex.push(exigido('curva do segmento em clientes', c.clientes, 'int', '', 'mercado'))
+    ex.push(exigido('curva do segmento em valor', c.valorPorAno, 'moeda0', '', 'mercado'))
+  }
+  for (const t of m.topDown) {
+    ex.push(exigido('mercado ' + t.id + ' em dolares', t.usdMilhoes, 'moeda', '', 'mercado'))
+    ex.push(exigido('mercado ' + t.id + ' em reais', t.brlMilhoes, 'moeda', '', 'mercado'))
+    ex.push(exigido('CAGR de ' + t.id, t.cagr, 'pct1', '%', 'mercado'))
+  }
+  ex.push(exigido('industrias com uma tecnologia digital', m.penetracaoDigital.peloMenosUma, 'pct0', '%', 'mercado'))
+  ex.push(exigido('industrias com dez tecnologias', m.penetracaoDigital.dezOuMais, 'pct0', '%', 'mercado'))
+  ex.push(exigido('melhoria media dos farois', m.referenciaOperacional.melhoriaLighthouse, 'pct0', '%', 'mercado'))
+
+  ex.push(exigido('clientes previstos no plano', p.clientesPrevistos, 'int', ' clientes', 'mercado'))
+  ex.push(exigido('valor criado no ano 5', p.valorCriadoNoAno5, 'moeda0', '', 'mercado'))
+  ex.push(exigido('receita no ano 5 com a captura do dono', p.receitaNoAno5, 'moeda', '', 'mercado'))
+  ex.push(exigido('valor presente da receita em cinco anos', p.pvReceitaCincoAnos, 'moeda', '', 'mercado'))
+  ex.push(exigido('parte do SAM no ano 5', p.parteDoSamNoAno5, 'pct4', '%', 'mercado'))
+  ex.push(exigido('receita no ano 5 com a captura do optimo', po.receitaNoAno5, 'moeda', '', 'mercado'))
+  ex.push(exigido('valor presente da receita com a captura do optimo', po.pvReceitaCincoAnos, 'moeda', '', 'mercado'))
+
+  ex.push(exigido('candidatos da procura', b.candidatos, 'int', ' candidatos', 'mercado'))
+  ex.push(exigido('simulacoes por candidato', b.simulacoesPorCandidato, 'int', ' simulacoes', 'mercado'))
+  ex.push(exigido('passos da aquisicao', b.iteracoesAquisicao, 'int', ' passos', 'mercado'))
+  ex.push(exigido('preco do optimo por skid', b.optimo.precoSkid, 'moeda', '', 'mercado'))
+  ex.push(exigido('valor esperado do optimo', b.optimo.valorEsperado, 'moeda', '', 'mercado'))
+  ex.push(exigido('probabilidade de sobrevivencia do optimo', b.optimo.pSobrevivencia, 'pct2', '%', 'mercado'))
+  ex.push(exigido('payback do cliente no optimo', b.optimo.paybackMedio, 'num1', ' meses', 'mercado'))
+  ex.push(exigido('VPL medio do cliente no optimo', b.optimo.vplMedio, 'moeda', '', 'mercado'))
+
+  for (const c of b.curvaPreco) {
+    ex.push(exigido('preco ' + c.preco + ' por skid', c.precoSkid, 'moeda', '', 'mercado'))
+    ex.push(exigido('valor esperado no preco ' + c.preco, c.valorEsperado, 'moeda', '', 'mercado'))
+    ex.push(exigido('probabilidade de sobrevivencia no preco ' + c.preco, c.pSobrevivencia, 'pct2', '%', 'mercado'))
+  }
+  for (const x of d.porEscopo) {
+    ex.push(exigido('valor esperado do escopo ' + x.escopo, x.valorEsperado, 'moeda', '', 'mercado'))
+    ex.push(exigido('probabilidade de sobrevivencia do escopo ' + x.escopo, x.pSobrevivencia, 'pct2', '%', 'mercado'))
+  }
+  ex.push(exigido('amplitude do eixo preco', d.amplitudePreco, 'moeda', '', 'mercado'))
+  ex.push(exigido('amplitude do eixo escopo', d.amplitudeEscopo, 'moeda', '', 'mercado'))
+  ex.push(exigido('amplitude do top-5', d.amplitudeTop5, 'moeda', '', 'mercado'))
+  ex.push(exigido('separacao do top-5', d.separacaoTop5Pct, 'pct2', '%', 'mercado'))
+  ex.push(exigido('amplitude dos tres melhores escopos', d.amplitudeTop3Escopo, 'moeda', '', 'mercado'))
+
+  for (const ano of r.roadmapMercado) {
+    ex.push(exigido('portao do ano ' + ano.ano, ano.portao, 'texto', '', 'mercado'))
+    ex.push(exigido('objetivo do ano ' + ano.ano, ano.objetivo, 'texto', '', 'mercado'))
   }
   return ex
 }
@@ -220,7 +300,7 @@ export function verificar(raiz, r) {
     textos[chave] = existsSync(p) ? readFileSync(p, 'utf8').replace(/[*\x60]/g, '') : null
   }
   const problemas = []
-  for (const e of listaExigidos(r).concat(listaExigidosSistema(r))) {
+  for (const e of listaExigidos(r).concat(listaExigidosSistema(r), listaExigidosMercado(r))) {
     if (textos[e.doc] === null) {
       problemas.push(`${e.rotulo}: o ficheiro ${FICHEIROS[e.doc]} não existe`)
       continue
@@ -241,7 +321,7 @@ function principal() {
   }
   const r = JSON.parse(readFileSync(resultados, 'utf8'))
   const problemas = verificar(raiz, r)
-  const total = listaExigidos(r).length + listaExigidosSistema(r).length
+  const total = listaExigidos(r).length + listaExigidosSistema(r).length + listaExigidosMercado(r).length
   if (problemas.length) {
     console.error(`ESTUDO: FALHA — ${problemas.length} de ${total} número(s) não batem com o modelo:`)
     for (const p of problemas) console.error('  · ' + p)
