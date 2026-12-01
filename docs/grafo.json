@@ -21,6 +21,12 @@
       "o_que_e": "Quatro vistas da engenharia reversa: cadeia de valor, processo, causas, capacidade"
     },
     {
+      "id": "artefato/direcao-visual",
+      "tipo": "artefato",
+      "caminho": "docs/panorama/mood-board.html",
+      "o_que_e": "Mood board da peça de identidade visual: paleta, tipografia, luz, câmara, composição e frames de referência (cópia pública curada)"
+    },
+    {
       "id": "artefato/plano-6vistas",
       "tipo": "artefato",
       "caminho": "prototypes/plano/index.html",
@@ -43,6 +49,12 @@
       "tipo": "artefato",
       "caminho": "docs/pitch/video-story/",
       "o_que_e": "Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta"
+    },
+    {
+      "id": "artefato/wireframe-panorama",
+      "tipo": "artefato",
+      "caminho": "docs/panorama/wireframe.html",
+      "o_que_e": "Wireframe estrutural do panorama: três direções de layout para a mesma informação (cópia pública curada)"
     },
     {
       "id": "contrato/agents",
@@ -435,6 +447,18 @@
       "tipo": "deriva-de",
       "para": "edital/regras",
       "porque": "a fronteira que o documento guarda é a do 5.1.f, que ele cita"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/direcao-visual",
+      "porque": "o registo da fronteira de publicação diz como o mood board volta à árvore em versão curada"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/wireframe-panorama",
+      "porque": "o registo da fronteira de publicação diz como o wireframe volta à árvore em versão curada"
     },
     {
       "de": "solucao/business-case",
@@ -927,6 +951,12 @@
       "porque": "registo do ficheiro **retirado** para `docs/privado/arquivo/` — é memória do que saiu, não uma referência viva"
     },
     {
+      "ficheiro": "docs/prototipo/publicacao.md",
+      "mencao": "docs/panorama/panorama.html",
+      "tipo": "caminho",
+      "porque": "registo do ficheiro **retirado** para `docs/privado/arquivo/` — a direção de arte continua fora; só o mood board e o wireframe voltaram"
+    },
+    {
       "ficheiro": "docs/knowledge-base/product-ux.md",
       "mencao": "RN-08",
       "tipo": "id",
@@ -940,8 +970,8 @@
     }
   ],
   "resumo": {
-    "nos": 46,
-    "arestas_declaradas": 29,
+    "nos": 48,
+    "arestas_declaradas": 31,
     "citacoes": 74,
     "isolados": [
       "pesquisa/arquitetura-interop",

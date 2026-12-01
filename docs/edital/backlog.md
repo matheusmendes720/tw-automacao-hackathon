@@ -26,10 +26,11 @@
 > **O que está versionado e o que não está.** A pesquisa normativa setorial
 > (`docs/pesquisa/`) não descreve a demanda de nenhuma empresa e é segura. O repositório
 > passou a **público** em 01/12/2026: o material derivado da demanda — `docs/desafio/`, o
-> diagnóstico do fluxo de montagem, `docs/panorama/`, os dossiês do cliente em `docs/pesquisa/`
-> e o dossiê de diagnóstico em `docs/artifacts/` — saiu da árvore e vive em
-> `docs/privado/arquivo/` (fora do git). O que fica versionado é o raciocínio: método,
-> premissas declaradas e fontes externas com URL e data.
+> diagnóstico do fluxo de montagem, a direção de arte do panorama, os dossiês do cliente
+> em `docs/pesquisa/` e o dossiê de diagnóstico em `docs/artifacts/` — saiu da árvore e vive
+> em `docs/privado/arquivo/` (fora do git). O mood board e o wireframe voltaram em versão
+> curada. O que fica versionado é o raciocínio: método, premissas declaradas e fontes
+> externas com URL e data.
 >
 > A escuderia tem nome — **CADEIA** —; a composição das áreas continua a confirmar com o dono.
 

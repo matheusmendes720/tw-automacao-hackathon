@@ -110,6 +110,16 @@
 - `montar-film.ps1` monta o filme: normaliza (1920×1080, 25 fps, 6 s exactos), concatena, mistura
   a locução + room tone e queima as legendas.
 
+## 2026-12-01 — Mood board e wireframe republicados, em versão curada
+- Decisão do dono: as duas peças de design voltam a ser públicas, nos seus endereços
+  próprios (`/direccao-visual.html` e `/wireframe.html`), indexadas no catálogo do site
+  com a respetiva linha de media.
+- **Cópia curada, não verbatim**: a original continua em `docs/privado/arquivo/` (fora do
+  git). A pública não leva razão social, CNPJ, domínio, cidade nem a infraestrutura da
+  equipa; um portão novo no CI falha se algum desses voltar a aparecer.
+- A direção de arte (`panorama.html`) **continua fora** — não foi republicada.
+- Os 6 frames de referência do mood board (8,8 MB) acompanham a peça pública.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

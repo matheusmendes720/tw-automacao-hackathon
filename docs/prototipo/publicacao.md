@@ -22,14 +22,16 @@ O que saiu da árvore do repositório, e onde está agora:
 | `docs/visita-tecnica/` | `docs/privado/arquivo/docs/visita-tecnica/` |
 | `docs/knowledge-base/` (anti-tese, diagnóstico, engenharia reversa, evidência, proposições) | `docs/privado/arquivo/docs/knowledge-base/` |
 | `docs/artifacts/analise-deep-cliente.html` | `docs/privado/arquivo/docs/artifacts/` |
-| `docs/panorama/` (mood board, panorama, wireframe, frames) | `docs/privado/arquivo/docs/panorama/` |
+| `docs/panorama/panorama.html` (direção de arte do panorama) | `docs/privado/arquivo/docs/panorama/` |
 | `docs/pesquisa/tw-automacao-*.md` (dossiês do cliente) | `docs/privado/arquivo/docs/pesquisa/` |
 | `docs/diagnostico-fluxo-montagem.md`, `docs/roadmap-lingbot.md` | `docs/privado/arquivo/docs/` |
 
 Dois portões impedem que isso volte:
 
 - `validate-repo.yml` — "o material do cliente não voltou à árvore": nenhum dos caminhos
-  acima pode reaparecer, e a pasta `docs/panorama/` não pode existir.
+  acima pode reaparecer. O mood board e o wireframe voltaram à árvore **em versão
+  curada** — sem razão social, CNPJ, domínio, cidade nem a infraestrutura da equipa — e
+  um portão próprio garante que a cópia pública continua limpa.
 - `scripts/manifesto-meta.json` — os ficheiros removidos estão declarados em
   `foraDoGit`, com a razão. O site diz o que ficou de fora e porquê.
 
@@ -120,5 +122,9 @@ pelo workflow `publicar-pauta.yml`, com o segredo `PAUTA_PUBLIC_TOKEN` (acesso f
   nomeação é do dono.
 - **Histórico**: o repositório é reescrito para retirar o material do cliente dos commits
   antigos, com uma tag de segurança antes do force-push.
-- **Panorama**: excluído da publicação (decisão do dono) — não sai no site nem no
-  repositório. As fotografias da fábrica nunca foram publicadas.
+- **Panorama**: a direção de arte (`panorama.html`) continua excluída da publicação —
+  não sai no site nem no repositório. As fotografias da fábrica nunca foram publicadas.
+- **Mood board e wireframe**: republicados por decisão do dono (01/12/2026), em versão
+  curada — a peça de identidade visual e o esqueleto estrutural. A original continua em
+  `docs/privado/arquivo/`, fora do git; a pública não leva razão social, CNPJ, domínio,
+  cidade nem a infraestrutura da equipa.

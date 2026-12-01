@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 46 nós, 29 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
+**Números de hoje:** 48 nós, 31 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -54,6 +54,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/produto-pauta` | artefato | `docs/artifacts/produto-pauta.html` | Protótipo interativo do PAUTA: seis abas, poka-yoke do kit, medidor de capacidade e checklist de expedição (variante dark; ver §6) |
 | `artefato/diagramas` | artefato | `docs/knowledge-base/diagramas.html` | Quatro vistas da engenharia reversa: cadeia de valor, processo, causas, capacidade |
 | `artefato/prototipo-baixa` | artefato | `prototipo.html` | Protótipo de baixa fidelidade do PAUTA, autossuficiente, na raiz |
+| `artefato/direcao-visual` | artefato | `docs/panorama/mood-board.html` | Mood board da peça de identidade visual: paleta, tipografia, luz, câmara, composição e frames de referência (cópia pública curada) |
+| `artefato/wireframe-panorama` | artefato | `docs/panorama/wireframe.html` | Wireframe estrutural do panorama: três direções de layout para a mesma informação (cópia pública curada) |
 | `artefato/plano-6vistas` | artefato | `prototypes/plano/index.html` | Protótipo do produto de dados em seis vistas, offline |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
 | `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
@@ -113,6 +115,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/composicao-servicos-3d` | implementa | `pitch/requisitos-simulacao-3d` | a cena 3D executa os cenários e comportamentos definidos nos requisitos |
 | `pitch/requisitos-simulacao-3d` | deriva-de | `pesquisa/casos-skids` | as specs dimensionais e os cenários vêm dos casos de instalação de skid no Brasil |
 | `pitch/requisitos-simulacao-3d` | deriva-de | `pitch/landing-3d` | a direção de arte, a paleta e o padrão scroll-driven são herdados da landing |
+| `processo/publicacao` | documenta | `artefato/direcao-visual` | o registo da fronteira de publicação diz como o mood board volta à árvore em versão curada |
+| `processo/publicacao` | documenta | `artefato/wireframe-panorama` | o registo da fronteira de publicação diz como o wireframe volta à árvore em versão curada |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -142,6 +146,7 @@ spec          design-system · product-ux · plano-product · prototipo-brief/st
 solucao       resumo · business-case · requisitos-pcp
                  ▼
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
+                 direcao-visual · wireframe-panorama
                  ▼
 entrega       pitch/deck · pitch/slide6 · b-roll-5min · pitch/landing-3d
                  pitch/composicao-servicos-3d · pitch/video-batches
@@ -186,6 +191,7 @@ referência para seguir.
 | `docs/prototipo/publicacao.md` | `docs/artifacts/analise-deep-cliente.html` | caminho | registo do ficheiro **retirado** para `docs/privado/arquivo/` — é memória do que saiu, não uma referência viva |
 | `docs/prototipo/publicacao.md` | `docs/diagnostico-fluxo-montagem.md` | caminho | registo do ficheiro **retirado** para `docs/privado/arquivo/` — é memória do que saiu, não uma referência viva |
 | `docs/prototipo/publicacao.md` | `docs/roadmap-lingbot.md` | caminho | registo do ficheiro **retirado** para `docs/privado/arquivo/` — é memória do que saiu, não uma referência viva |
+| `docs/prototipo/publicacao.md` | `docs/panorama/panorama.html` | caminho | registo do ficheiro **retirado** para `docs/privado/arquivo/` — a direção de arte continua fora; só o mood board e o wireframe voltaram |
 | `docs/knowledge-base/product-ux.md` | `RN-08` | id | a spec cita RN-08; o dono da numeração (`solucao/requisitos-pcp`) define RN-01 a RN-06 |
 | `docs/knowledge-base/product-ux.md` | tokens `--paper`/`--accent` e o toggle de tema | divergencia | a spec descreve a versão clara do protótipo; o artefacto em `main` (PR #47) passou a dark, com outro vocabulário (`--bg`, `--ink`, `--tw-*`) e sem toggle nem `localStorage` — decidir se volta o tema duplo ou se a spec acompanha o artefacto |
 
