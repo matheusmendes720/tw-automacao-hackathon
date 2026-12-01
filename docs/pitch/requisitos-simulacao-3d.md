@@ -166,13 +166,22 @@ o protótipo de PCP trata:
 ## 5. Requisitos não-funcionais
 
 - **Performance:** 60 fps em 1920×1080, sem GLBs pesados; modelagem procedimental com
-  primitivos Three.js.
+  primitivas Three.js. **Por verificar** — medido em 2026-12-01: 120 chamadas de desenho por
+  frame e 0,66 ms de submissão GL por frame a 1920×1080, mas o ambiente de teste estrangula o
+  `requestAnimationFrame` (7–15 fps até numa página vazia), pelo que o número de fps aqui
+  descreveria o ambiente e não a cena. Fecha-se com uma captura da cena a correr em 1080p com
+  contador de fps, no portátil do demoday.
 - **Autossuficiência:** sem rede — Three.js versionado no repositório (`docs/pitch/vendor/`) e motor de animação próprio; nenhum build.
 - **Estilo:** paleta do registo visual do pitch (`#0e1116`, `#6fb3d2`, `#e0a458`,
   `#c65f5f`, `#8a9b6a`, `#a8b2c1`).
 - **Integração com vídeo:** a cena deve poder ser gravada via ffmpeg ou screen-capture para
   compor o B-roll do pitch.
-- **Acessibilidade:** texto alternativo por cena, controles de play/pause e velocidade.
+- **Acessibilidade:** texto alternativo por cena, controles de play/pause e velocidade —
+  **implementado** em `docs/pitch/composicao-servicos-3d.html`: `aria-label` no contentor do
+  canvas (o canvas fica `aria-hidden`), zona viva `aria-live="polite"`, painel visível
+  «Descrição da cena», botões Pausar/Retomar e Velocidade (0,5× / 1× / 2×) e
+  `prefers-reduced-motion` respeitado (a cena começa parada e a câmara salta de cena em cena
+  em vez de deslizar).
 
 ## 6. Lacunas a confirmar com a empresa
 

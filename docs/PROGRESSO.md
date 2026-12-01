@@ -425,6 +425,33 @@ etlify para publico (o
   o que ele queria barrar, e preferir o script testado ao `grep` de uma linha.
 - **O que fica pendente**: o merge dispara o `publicar-site`; a confirmação ao vivo do SHA na URL
   pública é o passo "A URL publicada carrega este SHA" (o mesmo gate que reprova um site velho).
+
+## 2026-12-01 — A cena 3D ganha alternativa textual, pausa e velocidade
+
+- **O contrato**: o §5 dos requisitos de simulação 3D pedia «texto alternativo por cena,
+  controlos de play/pause e velocidade» — e a cena não tinha nada disso. É o degrau seguinte
+  depois de a cena deixar de depender da rede (PR #99) e de citar specs em vez de inventar
+  números (PR #100).
+- **O que muda**: cada uma das seis cenas passa a descrever o que está no ecrã. A alternativa
+  vive em três sítios — o `aria-label` do contentor do canvas, uma zona viva `aria-live` que
+  anuncia a mudança de cena, e um painel visível «Descrição da cena». Aparecem os botões
+  **Pausar/Retomar** e **Velocidade** (0,5×/1×/2×), o `prefers-reduced-motion` passa a ser
+  respeitado (a cena começa parada e a câmara salta em vez de deslizar) e o layout ganha
+  regra de ecrã estreito (≤ 760 px).
+- **A medição (browser, 2026-12-01)**: com a cena a andar, dois frames separados por 0,9 s
+  diferem em **452 bytes** numa amostra de 320×320 lida do canvas WebGL; em pausa a diferença
+  é de **0 bytes**; ao retomar, **536 bytes**. Num iframe de 390 px a media query aplica-se
+  sem overflow horizontal (0 px). Consola: 0 erros, 0 avisos.
+- **Dois defeitos que a medição apanhou**: o matiz dos LED lia a precedência errada
+  (`cor >> 16 & 255 / 255` dava sempre 1) e todas as luzes saíam vermelhas; e as partículas de
+  ambiente somavam a posição a cada frame, pelo que a cena continuava a andar mesmo em pausa.
+  Ambos corrigidos — e o texto alternativo tinha de os mencionar para ser verdade, por isso
+  ficam no mesmo commit.
+- **O que fica pendente**: os **60 fps a 1920×1080** que o contrato exige continuam **por
+  verificar**. O ambiente de teste estrangula o `requestAnimationFrame` (7–15 fps até numa
+  página vazia), logo o número mediria o ambiente e não a cena. O que é estável: **120 chamadas
+  de desenho por frame** e **0,66 ms de submissão GL por frame** a 1920×1080. Fecha-se com uma
+  captura com contador de fps no portátil do demoday.
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
