@@ -495,8 +495,9 @@ etlify para publico (o
   do separador de milhar, o documento sem `</script>`, a depreciação que misturava a rampa de adoção
   com o desconto, e a grafia do motor (`operacao`, `mao de obra`, `revisao`, `composicao`). Os
   números do modelo não mudaram — as frases sim.
-- **O custo**: entra no site público (ordem 88 no manifesto) e no pacote de entrega. É o sucessor
-  comunicável de `vistas-modelo.html`, que continua interno.
+- **O custo**: entra no site público (ordem 88 no manifesto). Não entra no pacote de entrega: a
+  lista do ZIP é escrita à mão e só leva o protótipo PAUTA. É o sucessor comunicável de
+  `vistas-modelo.html`, que também entra no site público (decisão na entrada do fim do ficheiro).
 
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
@@ -550,3 +551,29 @@ etlify para publico (o
 - **O que fica pendente**: as figuras da Fig 1 a Fig 3 continuam fora do site público (decisão do
   dono, uma linha no manifesto); e a cena 3D agora mostra geometria auditada e primitivas ao mesmo
   tempo — as outras cinco estações continuam a ser primitivas.
+
+## 2026-12-01 — As quatro vistas do modelo entram no site público (PR #108)
+
+- **A decisão**: o dono promove as quatro vistas do modelo ao site público. A exclusão sai do
+  `scripts/manifesto-meta.json` e o artefacto passa a artefacto com ordem 89, host `pages` e o
+  endereço `/vistas-modelo.html` — a mesma página que o catálogo publica, com o SHA do commit
+  injectado. É a inversão da decisão do PR #90, e continua a ser uma linha no manifesto:
+  publicar é uma mudança explícita, não um esquecimento.
+- **O que muda no ar**: as quatro leituras visuais do motor — mercado, risco × retorno, preço e
+  arquitectura — saem de «abre o ficheiro» para o catálogo, ao lado da leitura financeira
+  (ordem 88), que conta a história do mesmo número. As curvas completas (pessimista, realista,
+  optimista) e o quadro de arquitectura são o que o modelo tem a dizer.
+- **O que não muda**: o ficheiro, o gerador e o portão. `docs/solucao/vistas-modelo.html` sai de
+  `docs/solucao/modelo/resultados.json` e `node scripts/gerar-vistas.mjs --check` continua a
+  falhar se o HTML versionado divergir do motor. Nenhum número escrito à mão, nenhum recurso
+  externo, nenhuma data de geração.
+- **A prova**: `node scripts/manifesto.mjs` → 12 artefactos e 9 exclusões; a build do site
+  escreve `build/site/vistas-modelo.html`; o portão da rede passa porque a página não carrega
+  nada de fora (`verificar-rede.mjs`: sem rede: OK); o catálogo passa a listar a peça e o
+  endereço publicado responde 200 depois do merge.
+- **O pacote de entrega não muda**: a lista `ESPERADO` do `scripts/gerar-pacote.py` é escrita à
+  mão e tem 16 entradas — o protótipo PAUTA e nada da leitura nem das vistas. Promover as vistas
+  ao site não toca no ZIP.
+- **O que fica pendente**: as figuras da Fig 1 a Fig 3 continuam fora do site público (decisão do
+  dono, uma linha no manifesto); e a promoção não fecha a lacuna do preço por skid (M2) nem
+  as quatro esperas com baseline, que o estudo ainda precisa.

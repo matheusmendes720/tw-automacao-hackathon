@@ -137,3 +137,7 @@ o produto ao repositório público (decisão do dono, 01/12/2026).
   tem o seu próprio Pages. A variante publicada passa a levar o SHA do commit que a produziu,
   como o site do catálogo — um 200 sem marcador não prova que o que está no ar é o que
   acabou de sair.
+- **As quatro vistas do modelo entram no site** (decidido pelo dono, 01/12/2026): a exclusão sai
+  do manifesto e `docs/solucao/vistas-modelo.html` passa a artefacto com ordem 89 e host
+  `pages` — a inversão da decisão do PR #90, que as mantinha internas. O pacote de entrega não
+  muda: a lista do ZIP é escrita à mão e só leva o protótipo PAUTA.

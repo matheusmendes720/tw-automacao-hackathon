@@ -1456,7 +1456,7 @@
       "de": "processo/progresso",
       "para": "artefato/vistas-modelo",
       "tipo": "cita",
-      "mencoes": 2
+      "mencoes": 3
     },
     {
       "de": "processo/progresso",
@@ -1552,7 +1552,7 @@
       "de": "processo/progresso",
       "para": "solucao/modelo",
       "tipo": "cita",
-      "mencoes": 2
+      "mencoes": 3
     },
     {
       "de": "processo/progresso",
@@ -1569,6 +1569,12 @@
     {
       "de": "processo/progresso",
       "para": "solucao/viabilidade-sistema",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/publicacao",
+      "para": "artefato/vistas-modelo",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1896,7 +1902,7 @@
   "resumo": {
     "nos": 73,
     "arestas_declaradas": 77,
-    "citacoes": 154,
+    "citacoes": 155,
     "isolados": [
       "protegido/privado"
     ],
