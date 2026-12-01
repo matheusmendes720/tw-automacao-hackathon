@@ -120,6 +120,22 @@
 - A direção de arte (`panorama.html`) **continua fora** — não foi republicada.
 - Os 6 frames de referência do mood board (8,8 MB) acompanham a peça pública.
 
+## 2026-12-01 — A série de rotinas do cliente: 21 frames, o catálogo de cenários e as specs de vídeo (PR #81)
+
+- `docs/pitch/scenarios.md`: o catálogo de **21 cenários** em 5 séries — a fábrica e a linha, a rotina do
+  cliente, o produto e o serviço, a decisão de negócio e a promessa — com o momento visual de cada um,
+  os perfis de cliente e o que a TW entrega (skid, retrofit, comissionamento, PAUTA).
+- `docs/pitch/frames/`: **21 frames** de 2720×1536 gerados por IA, com a rotina a sério do turno (o briefing,
+  a paragem, a calibração, a peça que falta, a receção, o comissionamento, a auditoria, o retrabalho).
+  São **imagens sintéticas**: nunca filmagem numa unidade do cliente.
+- `docs/pitch/frames-nano-banana.md`: a biblioteca de prompts — a receita de estilo, os 21 prompts copiáveis
+  e os pedidos prontos a submeter. `docs/pitch/nano-banana/` guarda os pedidos e os **recibos** (o `node_id`
+  de cada imagem). Medido: 21 pedidos, 21 imagens, 0 falhas de conteúdo, 1 falha de limite (429) repetida.
+- `docs/pitch/dreamina-video.md`: as specs da via **Dreamina** (Seedance) com few-shot prompting — modelos,
+  durações, custo publicado, controlo de câmara — e as **3 cenas de vídeo** novas, prontas a colar, fora do
+  storyboard dos slides e fora dos 3 beats do filme de 18 s.
+- Índice: 5 nós novos e 8 arestas declaradas; grafo reemitido (53 nós, 39 arestas, 41/41 documentos).
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

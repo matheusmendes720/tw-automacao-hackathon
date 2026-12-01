@@ -1,0 +1,74 @@
+{
+  "requests": [
+    {
+      "prompt": "Low-angle wide shot of a freshly assembled industrial pump skid on wheeled carts in a large factory hall, deep blue hour light pouring through tall industrial windows, the red cast-iron pump casing catching a warm overhead pendant lamp, two workers in navy uniforms and yellow hi-vis vests walking away into the depth of the hall, wet polished concrete floor reflecting the amber lamp. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-A1-chao-azul"
+    },
+    {
+      "prompt": "Medium shot inside an aged industrial control room, a row of grey steel electrical cabinets with open doors revealing wiring and relays, a technician in navy coveralls and yellow hi-vis vest kneeling to work on one cabinet, cold daylight from a dusty window mixing with a single warm ceiling lamp, dust motes in the beam, deep teal shadows and amber highlights. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-A2-sala-de-controlo-retrofit"
+    },
+    {
+      "prompt": "Wide shot at a factory loading dock at dusk, a large industrial skid mounted on a low trailer being positioned by a forklift, cold blue exterior light spilling in through the open dock door, warm sodium lamps inside the warehouse, silhouettes of two workers in yellow hi-vis vests guiding the load, dust hanging in the light beams. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-A3-doca-skid-a-chegar"
+    },
+    {
+      "prompt": "Close-up of a technician's gloved hands holding a dial indicator against a metal flange on a pump, his face lit from the side by a warm handheld work light, the background of a dim machine hall falling into teal shadow, blurred bokeh behind, fine dust on the steel surfaces. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-A4-manutencao-preventiva"
+    },
+    {
+      "prompt": "Medium-wide shot of a shift handover briefing in a factory aisle at seven in the morning, a supervisor in navy uniform and yellow hi-vis vest holding a clipboard speaking to three workers, cold morning daylight from high windows, warm pendant lamps still burning overhead, light haze in the air, blurred machinery in the foreground. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-B1-passagem-de-turno"
+    },
+    {
+      "prompt": "Handheld-feel shot down a factory corridor at night, a large machine stopped and dark at the right of frame, a technician in navy coveralls and yellow hi-vis vest walking toward it with a tool bag, a single overhead lamp casting a hard pool of warm light, deep teal darkness beyond, slight motion blur on the walk. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-B2-paragem-nao-planeada"
+    },
+    {
+      "prompt": "Over-the-shoulder close shot of a workbench where a technician holds a stopwatch in one hand over a printed checklist and a handwritten log sheet, a caliper and a steel rule on the bench, warm task lamp from the left, cold window light behind, hands in sharp focus and everything else falling into teal shadow. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-B3-calibracao-cronometro"
+    },
+    {
+      "prompt": "Medium shot of a mechanic searching through a steel parts rack in a dim workshop, hands lifting a small metal component to check it against the light, a yellow hi-vis vest hanging on a hook in the background, cold overhead fluorescent light mixed with a warm shaft of window light, dust in the air. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-B4-a-peca-que-falta"
+    },
+    {
+      "prompt": "Medium-wide shot of goods-in inspection in a factory receiving bay, a quality inspector in navy uniform, yellow hi-vis vest and gloves examining metal parts on a pallet with a caliper, a forklift parked in the background, warm overhead industrial lamps, cold daylight from the roller shutter door, haze softening the background. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-B5-rececao-de-fornecedor"
+    },
+    {
+      "prompt": "Three-quarter wide shot of a completed industrial skid on a pallet in a workshop, painted machinery, flanged pipework and a control panel, partly wrapped in protective film, a worker in navy uniform and yellow hi-vis vest checking a clipboard in the background, warm rim light from a window behind, teal shadows. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-C1-skid-pr-fabricado"
+    }
+  ]
+}

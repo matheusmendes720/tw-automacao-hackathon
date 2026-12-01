@@ -1,0 +1,18 @@
+{
+  "requests": [
+    {
+      "prompt": "Medium shot of two planners' hands on a desk, one placing a wooden marker on a paper timeline, a wall clock blurred in the background, warm lamp from the side, teal shadows, soft haze. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-E3-a-previsao-vira-data"
+    },
+    {
+      "prompt": "Low-angle wide shot looking up from the shop floor at a tall planning board near the factory entrance, the board holding blank plan cards, a worker in navy uniform and yellow hi-vis vest walking toward the machinery behind it, warm overhead pendant lamp, cold daylight from the far end of the hall, volumetric haze. cinematic hyperreal photograph, shot on 35mm full-frame, shallow depth of field, fine film grain, high-contrast teal and amber color grade, volumetric haze in the air, no text, no logos, no readable signage.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "output_file": "nano-E4-ponte-do-plano-a-obra"
+    }
+  ]
+}

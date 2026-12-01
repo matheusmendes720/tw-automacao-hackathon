@@ -27,6 +27,18 @@
       "o_que_e": "Mood board da peça de identidade visual: paleta, tipografia, luz, câmara, composição e frames de referência (cópia pública curada)"
     },
     {
+      "id": "artefato/frames-pitch",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/frames/",
+      "o_que_e": "Os frames em imagem do pitch: o storyboard de 10 dos slides e a série nova de 21 rotinas de cliente"
+    },
+    {
+      "id": "artefato/nano-prompts",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/nano-banana/",
+      "o_que_e": "As submissões que geraram a série nova: os pedidos JSON, os recibos com o id de cada imagem e o registo do que correu mal"
+    },
+    {
       "id": "artefato/plano-6vistas",
       "tipo": "artefato",
       "caminho": "prototypes/plano/index.html",
@@ -159,6 +171,12 @@
       "o_que_e": "Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts"
     },
     {
+      "id": "pitch/cenarios",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/scenarios.md",
+      "o_que_e": "Catálogo de cenários do pitch: fábricas, rotinas de cliente, produtos e serviços, e o momento visual de cada um"
+    },
+    {
       "id": "pitch/composicao-servicos-3d",
       "tipo": "pitch",
       "caminho": "docs/pitch/composicao-servicos-3d.html",
@@ -169,6 +187,18 @@
       "tipo": "pitch",
       "caminho": "docs/pitch/deck.html",
       "o_que_e": "Deck do pitch, 7 slides, um por critério — variante pública, com direitos reservados"
+    },
+    {
+      "id": "pitch/dreamina-video",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/dreamina-video.md",
+      "o_que_e": "Specs da via de vídeo Dreamina com few-shot prompting e as 3 cenas novas prontas a colar"
+    },
+    {
+      "id": "pitch/frames-nano",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/frames-nano-banana.md",
+      "o_que_e": "A biblioteca de prompts da série de imagens: a receita de estilo, os 21 prompts copiáveis e os pedidos prontos a submeter"
     },
     {
       "id": "pitch/guia",
@@ -305,6 +335,18 @@
       "porque": "o mapa de processo e a curva de capacidade são a base do modelo do protótipo"
     },
     {
+      "de": "artefato/frames-pitch",
+      "tipo": "implementa",
+      "para": "pitch/frames-nano",
+      "porque": "os frames são a materialização da biblioteca de prompts"
+    },
+    {
+      "de": "artefato/nano-prompts",
+      "tipo": "implementa",
+      "para": "pitch/frames-nano",
+      "porque": "os pedidos e os recibos são a submissão que produziu os frames"
+    },
+    {
       "de": "artefato/plano-6vistas",
       "tipo": "implementa",
       "para": "solucao/requisitos-pcp",
@@ -359,6 +401,12 @@
       "porque": "o mapa do insert deriva do pitch de 7 slides que está no resumo §5"
     },
     {
+      "de": "pitch/cenarios",
+      "tipo": "deriva-de",
+      "para": "pitch/b-roll-5min",
+      "porque": "os cenários saem do roteiro do insert, das suas âncoras e dos seus guardrails"
+    },
+    {
       "de": "pitch/composicao-servicos-3d",
       "tipo": "implementa",
       "para": "pitch/requisitos-simulacao-3d",
@@ -369,6 +417,36 @@
       "tipo": "deriva-de",
       "para": "solucao/business-case",
       "porque": "os números do slide 6 vêm do business case, com premissa declarada"
+    },
+    {
+      "de": "pitch/dreamina-video",
+      "tipo": "deriva-de",
+      "para": "artefato/frames-pitch",
+      "porque": "as 3 cenas de vídeo usam as imagens da série como referência de few-shot"
+    },
+    {
+      "de": "pitch/dreamina-video",
+      "tipo": "deriva-de",
+      "para": "pitch/video-batches",
+      "porque": "as specs da via de vídeo partem do plano de batches e das mesmas regras de prompt"
+    },
+    {
+      "de": "pitch/dreamina-video",
+      "tipo": "deriva-de",
+      "para": "pitch/video-story",
+      "porque": "o corte medido e os 3 beats já films alimentam as 3 cenas novas"
+    },
+    {
+      "de": "pitch/frames-nano",
+      "tipo": "deriva-de",
+      "para": "pitch/b-roll-5min",
+      "porque": "o guardrail do pitch e a direcção de arte do insert são herdados na íntegra"
+    },
+    {
+      "de": "pitch/frames-nano",
+      "tipo": "deriva-de",
+      "para": "pitch/cenarios",
+      "porque": "cada prompt é a imagem de um cenário do catálogo"
     },
     {
       "de": "pitch/guia",
@@ -691,6 +769,102 @@
       "mencoes": 4
     },
     {
+      "de": "pitch/cenarios",
+      "para": "pesquisa/casos-skids",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/cenarios",
+      "para": "pitch/aviso",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/cenarios",
+      "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/cenarios",
+      "para": "pitch/frames-nano",
+      "tipo": "cita",
+      "mencoes": 5
+    },
+    {
+      "de": "pitch/cenarios",
+      "para": "pitch/slide6",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/cenarios",
+      "para": "pitch/video-batches",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/cenarios",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/cenarios",
+      "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/dreamina-video",
+      "para": "artefato/nano-prompts",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/dreamina-video",
+      "para": "artefato/video-story",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/dreamina-video",
+      "para": "pitch/video-batches",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/dreamina-video",
+      "para": "pitch/video-story",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/frames-nano",
+      "para": "artefato/direcao-visual",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/frames-nano",
+      "para": "pitch/aviso",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/frames-nano",
+      "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/frames-nano",
+      "para": "pitch/cenarios",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "pitch/guia",
       "para": "solucao/business-case",
       "tipo": "cita",
@@ -819,6 +993,24 @@
     {
       "de": "processo/progresso",
       "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "pitch/cenarios",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "pitch/dreamina-video",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "pitch/frames-nano",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -970,9 +1162,9 @@
     }
   ],
   "resumo": {
-    "nos": 48,
-    "arestas_declaradas": 31,
-    "citacoes": 74,
+    "nos": 53,
+    "arestas_declaradas": 39,
+    "citacoes": 93,
     "isolados": [
       "pesquisa/arquitetura-interop",
       "processo/vsm",

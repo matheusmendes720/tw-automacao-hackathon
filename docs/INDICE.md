@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 48 nós, 31 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
+**Números de hoje:** 53 nós, 39 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -28,6 +28,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
 | defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `pitch/landing-3d` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
+| gerar as imagens e as cenas de vídeo | `pitch/cenarios` · `pitch/frames-nano` | `pitch/dreamina-video` |
 | saber o que é público e o que não sai | `processo/publicacao` | `contrato/agents` · `edital/regras` |
 | continuar de onde o trabalho parou | `processo/progresso` | `edital/backlog` · `contrato/readme` |
 
@@ -59,6 +60,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/plano-6vistas` | artefato | `prototypes/plano/index.html` | Protótipo do produto de dados em seis vistas, offline |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
 | `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
+| `artefato/frames-pitch` | artefato | `docs/pitch/frames/` | Os frames em imagem do pitch: o storyboard de 10 dos slides e a série nova de 21 rotinas de cliente |
+| `artefato/nano-prompts` | artefato | `docs/pitch/nano-banana/` | As submissões que geraram a série nova: os pedidos JSON, os recibos com o id de cada imagem e o registo do que correu mal |
 | `dataset/catalogo` | dataset | `docs/datasets/dataset-catalog.md` | Catálogo dos seis CSV sintéticos DEMO e as suas convenções |
 | `dataset/csv` | dataset | `docs/datasets/` | Os seis CSV DEMO: ordens, capacidade, apontamentos, tempos-padrão, materiais, instalações |
 | `solucao/resumo` | solucao | `docs/solucao/resumo-solucao.md` | Documento canónico da solução: Lean Canvas, business case e pitch |
@@ -74,6 +77,9 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos |
 | `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
 | `pitch/video-story` | pitch | `docs/pitch/video-story.md` | O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento |
+| `pitch/cenarios` | pitch | `docs/pitch/scenarios.md` | Catálogo de cenários do pitch: fábricas, rotinas de cliente, produtos e serviços, e o momento visual de cada um |
+| `pitch/frames-nano` | pitch | `docs/pitch/frames-nano-banana.md` | A biblioteca de prompts da série de imagens: a receita de estilo, os 21 prompts copiáveis e os pedidos prontos a submeter |
+| `pitch/dreamina-video` | pitch | `docs/pitch/dreamina-video.md` | Specs da via de vídeo Dreamina com few-shot prompting e as 3 cenas novas prontas a colar |
 | `processo/progresso` | processo | `docs/PROGRESSO.md` | Linha do tempo append-only, com evidência por commit ou PR |
 | `processo/vsm` | processo | `docs/guia-vsm.md` | Guia de mapeamento do fluxo de valor (método, estado atual e futuro) |
 | `processo/prototipo-validacao` | processo | `docs/prototipo/validation.md` | O que foi medido em browser e os defeitos fechados no artefacto |
@@ -117,6 +123,14 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/requisitos-simulacao-3d` | deriva-de | `pitch/landing-3d` | a direção de arte, a paleta e o padrão scroll-driven são herdados da landing |
 | `processo/publicacao` | documenta | `artefato/direcao-visual` | o registo da fronteira de publicação diz como o mood board volta à árvore em versão curada |
 | `processo/publicacao` | documenta | `artefato/wireframe-panorama` | o registo da fronteira de publicação diz como o wireframe volta à árvore em versão curada |
+| `pitch/cenarios` | deriva-de | `pitch/b-roll-5min` | os cenários saem do roteiro do insert, das suas âncoras e dos seus guardrails |
+| `pitch/frames-nano` | deriva-de | `pitch/cenarios` | cada prompt é a imagem de um cenário do catálogo |
+| `pitch/frames-nano` | deriva-de | `pitch/b-roll-5min` | o guardrail do pitch e a direcção de arte do insert são herdados na íntegra |
+| `pitch/dreamina-video` | deriva-de | `pitch/video-batches` | as specs da via de vídeo partem do plano de batches e das mesmas regras de prompt |
+| `pitch/dreamina-video` | deriva-de | `pitch/video-story` | o corte medido e os 3 beats já films alimentam as 3 cenas novas |
+| `pitch/dreamina-video` | deriva-de | `artefato/frames-pitch` | as 3 cenas de vídeo usam as imagens da série como referência de few-shot |
+| `artefato/frames-pitch` | implementa | `pitch/frames-nano` | os frames são a materialização da biblioteca de prompts |
+| `artefato/nano-prompts` | implementa | `pitch/frames-nano` | os pedidos e os recibos são a submissão que produziu os frames |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -146,11 +160,12 @@ spec          design-system · product-ux · plano-product · prototipo-brief/st
 solucao       resumo · business-case · requisitos-pcp
                  ▼
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
-                 direcao-visual · wireframe-panorama
+                 direcao-visual · wireframe-panorama · frames-pitch · nano-prompts
                  ▼
 entrega       pitch/deck · pitch/slide6 · b-roll-5min · pitch/landing-3d
                  pitch/composicao-servicos-3d · pitch/video-batches
-                 pitch/video-story · processo/pacote · processo/publicacao
+                 pitch/video-story · pitch/cenarios · pitch/frames-nano
+                 pitch/dreamina-video · processo/pacote · processo/publicacao
 dataset/catalogo ──────────────────────────────────────────► artefacto
 ```
 
@@ -161,9 +176,9 @@ graph TD
   pesquisa["pesquisa (normas · casos · arquitetura · lingbot)"] --> spec
   spec["spec (design system · UX · estados · spec do plano)"] --> solucao
   solucao["solução (resumo · business case · requisitos)"] --> artefato
-  artefato["artefato (produto · 6 vistas · diagramas · b-roll)"] --> entrega
+  artefato["artefato (produto · 6 vistas · diagramas · b-roll · frames)"] --> entrega
   dataset["dataset (catálogo DEMO)"] --> artefato
-  entrega["entrega (pitch · b-roll · animatic · pacote · publicação)"]
+  entrega["entrega (pitch · b-roll · animatic · cenários · prompts · pacote · publicação)"]
 ```
 
 O que o grafo diz hoje, em três leituras:
