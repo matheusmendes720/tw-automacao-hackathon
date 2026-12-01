@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:04,876
+Cada skid começa do zero: nenhum roteiro, nenhuma data.
+
+2
+00:00:06,000 --> 00:00:11,120
+O PAUTA escreve o método e mede o tempo de cada etapa, sem internet.
+
+3
+00:00:12,000 --> 00:00:17,410
+E o prazo deixa de ser chute: passa a ser uma data que a TW pode prometer.
+

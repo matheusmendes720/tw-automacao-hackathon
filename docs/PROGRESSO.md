@@ -97,6 +97,19 @@
   para «mede o tempo de cada etapa».
 - 4 prompts I2VA por segmento prontos para quando a cota repor; índice com 2 nós novos e o grafo reemitido.
 
+## 2026-12-01 — Filme real do insert: 3 clipes Hailuo-2.3, 18 s
+- `docs/pitch/video-story/`: o insert em **vídeo gerado por IA** — 3 clipes de 6 s com movimento de
+  câmara real, ancorados em BN-01 (chão), BN-06 (dado vivo) e BN-10 (skid herói), montados num filme
+  de **18,000 s** (1920×1080, 25 fps, H.264, AAC estéreo 48 kHz, −16,5 LUFS) com a locução PT-BR e
+  legendas com tempos medidos.
+- **Via:** MiniMax-Hailuo-2.3 (first-frame, 1080P, 6 s) — a única que o Token Plan legado paga.
+  Medido: o H3 custa 1950 créd. (2K/15 s), 1200 (768P/15 s) e 480 (768P/6 s), todos recusados com 402
+  (o limite restante está abaixo de 480); o Bailian devolve 429 até 23/12.
+- O animatic de 24 s (4 beats, stills + Ken Burns) fica como fallback e como registo do corte
+  completo — inclui o beat «a peça que falta» (BN-03), que o filme de 3 beats deixa de fora.
+- `montar-film.ps1` monta o filme: normaliza (1920×1080, 25 fps, 6 s exactos), concatena, mistura
+  a locução + room tone e queima as legendas.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
@@ -108,5 +121,6 @@
 | Demoday: pitch 5+3 min | equipe | 03/12, 14h |
 | Batch 1 do b-roll em vídeo (3 clips MiniMax-H3 · 2K · 15 s) | dono | quando a cota de vídeo repor |
 | Clips reais no lugar dos stills do animatic (4 × 6 s) | dono | quando a cota de vídeo repor |
+| Chave Pay-as-you-go para o H3 (o Token Plan não paga H3) | dono | quando quiser 2K + som ambiente nativo |
 | Locução gravada pelo apresentador no lugar da voz sintética | dono | antes do demoday (03/12) |
 | LICENSE + política de publicação do repo | dono | antes de tornar público |
