@@ -56,6 +56,18 @@ export function arred(n, casas = 2) {
   return Math.round((n + Number.EPSILON) * f) / f
 }
 
+/**
+ * Numero no formato pt-BR: separador de milhares com ponto, decimal com virgula.
+ * As strings que o modelo mostra a uma pessoa sao escritas em pt-BR — um numero
+ * com ponto decimal num relatorio em portugues le-se como erro.
+ */
+export function br(n, casas = 2) {
+  const neg = n < 0
+  const partes = Math.abs(n).toFixed(casas).split('.')
+  const inteiro = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  return (neg ? '-' : '') + inteiro + (casas > 0 ? ',' + partes[1] : '')
+}
+
 /** PRNG determinista (mulberry32): a semente fixa torna o Monte Carlo reproduzivel. */
 export function prng(semente) {
   let a = semente >>> 0
@@ -674,7 +686,7 @@ export function cadeia(p) {
         dinheiro: arred(custoMaoObraSkid),
         dinheiroNota: 'custo de mao de obra que atravessa este elo, por skid, ao valor-hora base',
         custo: arred(custoMaoObraSkid * volume),
-        alavanca: 'a PAUTA retira ' + arred(poupancaSkid, 2) + ' h por skid (' + arred((poupancaSkid / (horasSkid + horasQuadro)) * 100, 1) + '% do custo de mao de obra do elo): ' + arred(valorPoupancaSkid) + ' R$ por skid',
+        alavanca: 'a PAUTA retira ' + br(poupancaSkid, 2) + ' h por skid (' + br((poupancaSkid / (horasSkid + horasQuadro)) * 100, 1) + '% do custo de mao de obra do elo): ' + br(valorPoupancaSkid) + ' R$ por skid',
         kpi: 'horas-homem por skid, cronometradas e actualizadas a cada revisao',
         portao: 'e' + ' este elo que abre o portao da robotizacao: o HH medido diz o que uma celula robotizada teria de substituir',
       },
@@ -684,9 +696,9 @@ export function cadeia(p) {
         entra: 'skid montado',
         sai: 'skid instalado e aceite pelo cliente',
         dinheiro: arred(valorCopqSkid),
-        dinheiroNota: 'custo de nao conformidade que chega a este elo, por skid, com ' + arred(v(p, 'retrabalho_pct_base') * 100, 1) + '% de retrabalho sobre as horas de montagem',
+        dinheiroNota: 'custo de nao conformidade que chega a este elo, por skid, com ' + br(v(p, 'retrabalho_pct_base') * 100, 1) + '% de retrabalho sobre as horas de montagem',
         custo: arred(valorCopqSkid * volume),
-        alavanca: 'a fatia recuperavel (' + arred(v(p, 'retrabalho_corte_base') * 100, 1) + '% do retrabalho) e' + ' o que o checklist de expedicao recupera: ' + arred(valorCopqRecuperavelSkid) + ' R$ por skid',
+        alavanca: 'a fatia recuperavel (' + br(v(p, 'retrabalho_corte_base') * 100, 1) + '% do retrabalho) e' + ' o que o checklist de expedicao recupera: ' + br(valorCopqRecuperavelSkid) + ' R$ por skid',
         kpi: '% de skids expedidos sem pendencia, e horas de retrabalho registadas na expedicao',
         portao: 'expedicao sem pendencia e' + ' pre-requisito do upgrade do contrato de manutencao',
       },

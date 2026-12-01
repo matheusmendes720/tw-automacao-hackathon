@@ -276,7 +276,7 @@
         "dinheiro": 1822.5,
         "dinheiroNota": "custo de mao de obra que atravessa este elo, por skid, ao valor-hora base",
         "custo": 10935,
-        "alavanca": "a PAUTA retira 13.3 h por skid (32.8% do custo de mao de obra do elo): 598.5 R$ por skid",
+        "alavanca": "a PAUTA retira 13,30 h por skid (32,8% do custo de mao de obra do elo): 598,50 R$ por skid",
         "kpi": "horas-homem por skid, cronometradas e actualizadas a cada revisao",
         "portao": "e este elo que abre o portao da robotizacao: o HH medido diz o que uma celula robotizada teria de substituir"
       },
@@ -286,9 +286,9 @@
         "entra": "skid montado",
         "sai": "skid instalado e aceite pelo cliente",
         "dinheiro": 271.69,
-        "dinheiroNota": "custo de nao conformidade que chega a este elo, por skid, com 17.5% de retrabalho sobre as horas de montagem",
+        "dinheiroNota": "custo de nao conformidade que chega a este elo, por skid, com 17,5% de retrabalho sobre as horas de montagem",
         "custo": 1630.13,
-        "alavanca": "a fatia recuperavel (40% do retrabalho) e o que o checklist de expedicao recupera: 108.68 R$ por skid",
+        "alavanca": "a fatia recuperavel (40,0% do retrabalho) e o que o checklist de expedicao recupera: 108,67 R$ por skid",
         "kpi": "% de skids expedidos sem pendencia, e horas de retrabalho registadas na expedicao",
         "portao": "expedicao sem pendencia e pre-requisito do upgrade do contrato de manutencao"
       },
