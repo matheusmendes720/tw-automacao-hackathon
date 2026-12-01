@@ -6,6 +6,8 @@ COMO ABRIR
   2. Abra "index.html" com duplo clique. Nao precisa de internet, nem de servidor,
      nem de instalar nada: e HTML + CSS + JavaScript local.
   3. "diagramas.html" tambem se abre sozinho, com duplo clique.
+  4. "analise-deep-cliente.html" e "produto-pauta.html" sao as duas pecas
+     navegaveis novas: abrem do mesmo modo, sem rede.
 
 O QUE ESTA AQUI
   index.html    Prototipo do produto de dados PAUTA (peca 2). Seis vistas:
@@ -22,6 +24,16 @@ O QUE ESTA AQUI
                 acessibilidade, limites e riscos).
   diagramas.html  Diagrama da cadeia de valor, mapa de processo por area,
                 arvore de causas e curva de capacidade/gap (peca 1).
+  analise-deep-cliente.html
+                Dossie de diagnostico (peca 3): anamnese OSINT, engenharia
+                reversa do negocio, knowledge graph causa -> efeito, datasets
+                sinteticos DEMO e estudos de caso por tipo de instalacao.
+  produto-pauta.html
+                Cockpit do PAUTA (peca 4): seis abas (visao geral, ordens,
+                capacidade, estoque, instalacao, a jornada), poka-yoke do kit
+                (RN-01), medidor de capacidade e checklist de expedicao.
+  product-ux.md Especificacao de UX e tokens do cockpit: abas, widgets, as
+                regras que a UI espelha e a divergencia de tokens registada.
   LEIA-ME.txt   Este ficheiro.
 
 AVISO DE SIGILO
