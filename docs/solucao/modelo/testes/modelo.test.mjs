@@ -22,6 +22,8 @@ import {
   reconciliar,
   curvaVolume,
   cadeia,
+  taxaMensal,
+  cenarioCronometragem,
 } from '../calcular.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
@@ -73,12 +75,12 @@ test('cenario base: o investimento paga-se nos primeiros meses', () => {
   assert.ok(c.base.paybackMeses >= 1 && c.base.paybackMeses <= 6)
   assert.ok(c.conservador.vpl > 0)
   assert.ok(c.conservador.vpl < c.base.vpl)
-  assert.ok(c.base.vpl < c.otimista.vpl)
+  assert.ok(c.base.vpl < c.optimista.vpl)
 })
 
 test('fases: as tres fases somam o VPL do cenario', () => {
   const c = cenarios(p)
-  for (const nome of ['conservador', 'base', 'otimista']) {
+  for (const nome of ['conservador', 'base', 'optimista']) {
     const f = c[nome].fases
     const soma = f.curto.vpl + f.medio.vpl + f.longo.vpl
     assert.ok(Math.abs(soma - c[nome].vpl) < 0.02, nome + ': as fases nao somam o VPL')
@@ -110,6 +112,36 @@ test('monte carlo: a mesma semente da' + ' o mesmo resultado', () => {
   const a = JSON.stringify(cenarios(p))
   const b = JSON.stringify(cenarios(p))
   assert.equal(a, b)
+})
+
+test('desconto: a taxa anual vira taxa mensal antes de applied ao fluxo', () => {
+  /* A premissa e' anual (18% a.a.). Se o motor a aplicar como mensal, o
+   * programa e' descontado a ~545% a.a. e o VPL desaparece. */
+  const mensal = taxaMensal(0.18)
+  assert.ok(Math.abs(mensal - 0.0138884) < 1e-6, '18% a.a. nao deu 1,3888% a.m.')
+  assert.ok(Math.abs(Math.pow(1 + mensal, 12) - 1.18) < 1e-9, 'a volta a 18% a.a. falhou')
+})
+
+test('desconto: o VPL do caso base e' + ' o que a premissa anual manda', () => {
+  const c = cenarios(p)
+  const perto = (a, b) => Math.abs(a - b) < 0.01
+  assert.ok(perto(c.base.vpl, 168315.17), 'VPL base: ' + c.base.vpl)
+  assert.equal(c.base.paybackMeses, 2)
+  assert.equal(c.base.paybackDescontado, 2.1)
+  assert.ok(perto(c.conservador.vpl, 68119.15), 'VPL conservador: ' + c.conservador.vpl)
+  assert.ok(perto(c.optimista.vpl, 295086.81), 'VPL optimista: ' + c.optimista.vpl)
+})
+
+test('cronometragem: com 8 h por skid o VPL cai mas o payback cabe no ano', () => {
+  const c = cenarioCronometragem(p)
+  assert.equal(c.horasPoupancaMontagem, 8)
+  assert.equal(c.poupancaHorasPorSkid, 10)
+  assert.equal(c.tectoSkids, 10)
+  assert.ok(Math.abs(c.vpl - 128736.67) < 0.01, 'VPL da cronometragem: ' + c.vpl)
+  assert.equal(c.paybackMeses, 2.4)
+  const base = cenarios(p).base
+  assert.ok(c.vpl < base.vpl, 'poupar menos tem de dar um VPL menor')
+  assert.ok(c.paybackMeses <= 12, 'o payback continua a caber no ano')
 })
 
 test('sustentacao: manter o metodo custa e o modelo mostra-o', () => {

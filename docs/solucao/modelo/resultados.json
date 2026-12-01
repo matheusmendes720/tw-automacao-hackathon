@@ -11,11 +11,11 @@
         "capexErgonomia": 2000,
         "total": 2700
       },
-      "vpl": 4645.45,
+      "vpl": 68119.15,
       "tirMensal": 0.403549,
       "tirAnual": 57.442937,
       "paybackMeses": 3,
-      "paybackDescontado": 4.1,
+      "paybackDescontado": 3,
       "totalBeneficio": 123448.66,
       "totalCustoOperacional": -15739.29,
       "totalSustentacao": -12570.62,
@@ -26,7 +26,7 @@
         "curto": {
           "de": 0,
           "ate": 12,
-          "vpl": 3258.11,
+          "vpl": 12512.2,
           "beneficio": 19457.98,
           "custo": -2705.11,
           "liquido": 14052.87,
@@ -35,7 +35,7 @@
         "medio": {
           "de": 13,
           "ate": 36,
-          "vpl": 1359.63,
+          "vpl": 31289.54,
           "beneficio": 49957.08,
           "custo": -6272.98,
           "liquido": 43684.2,
@@ -44,7 +44,7 @@
         "longo": {
           "de": 37,
           "ate": 60,
-          "vpl": 27.71,
+          "vpl": 24317.41,
           "beneficio": 54033.6,
           "custo": -6761.2,
           "liquido": 47272.38,
@@ -52,7 +52,7 @@
         }
       },
       "semBlocoB": {
-        "vpl": 3672.5,
+        "vpl": 58801.58,
         "paybackMeses": 3.2
       }
     },
@@ -64,11 +64,11 @@
         "capexErgonomia": 2750,
         "total": 3650
       },
-      "vpl": 14233.31,
+      "vpl": 168315.17,
       "tirMensal": 0.641712,
       "tirAnual": 382.321124,
       "paybackMeses": 2,
-      "paybackDescontado": 2.5,
+      "paybackDescontado": 2.1,
       "totalBeneficio": 286692.33,
       "totalCustoOperacional": -25136.33,
       "totalSustentacao": -18607.7,
@@ -79,7 +79,7 @@
         "curto": {
           "de": 0,
           "ate": 12,
-          "vpl": 10885.05,
+          "vpl": 33477.44,
           "beneficio": 45188.49,
           "custo": -4294.35,
           "liquido": 37244.13,
@@ -88,7 +88,7 @@
         "medio": {
           "de": 13,
           "ate": 36,
-          "vpl": 3281.4,
+          "vpl": 75878.24,
           "beneficio": 116018.4,
           "custo": -10029.3,
           "liquido": 105989,
@@ -97,7 +97,7 @@
         "longo": {
           "de": 37,
           "ate": 60,
-          "vpl": 66.86,
+          "vpl": 58959.49,
           "beneficio": 125485.44,
           "custo": -10812.68,
           "liquido": 114672.98,
@@ -105,11 +105,11 @@
         }
       },
       "semBlocoB": {
-        "vpl": 11208.88,
+        "vpl": 139350.96,
         "paybackMeses": 2.3
       }
     },
-    "otimista": {
+    "optimista": {
       "volumeSkidsMes": 8,
       "valorHora": 53.93,
       "investimento": {
@@ -117,11 +117,11 @@
         "capexErgonomia": 3500,
         "total": 4600
       },
-      "vpl": 26604.44,
+      "vpl": 295086.81,
       "tirMensal": 0.829144,
       "tirAnual": 1401.731693,
       "paybackMeses": 1.6,
-      "paybackDescontado": 1.9,
+      "paybackDescontado": 1.6,
       "totalBeneficio": 488285.09,
       "totalCustoOperacional": -32453.32,
       "totalSustentacao": -22300.36,
@@ -132,7 +132,7 @@
         "curto": {
           "de": 0,
           "ate": 12,
-          "vpl": 20786.85,
+          "vpl": 60260.68,
           "beneficio": 76963.49,
           "custo": -5517,
           "liquido": 66846.51,
@@ -141,7 +141,7 @@
         "medio": {
           "de": 13,
           "ate": 36,
-          "vpl": 5701.44,
+          "vpl": 132149.62,
           "beneficio": 197598.84,
           "custo": -12962.74,
           "liquido": 184635.96,
@@ -150,7 +150,7 @@
         "longo": {
           "de": 37,
           "ate": 60,
-          "vpl": 116.15,
+          "vpl": 102676.51,
           "beneficio": 213722.76,
           "custo": -13973.58,
           "liquido": 199749.3,
@@ -158,7 +158,7 @@
         }
       },
       "semBlocoB": {
-        "vpl": 19700.36,
+        "vpl": 228968.64,
         "paybackMeses": 1.9
       }
     }
@@ -192,14 +192,14 @@
       }
     },
     "businessCase": {
-      "vpl": 20322.42,
+      "vpl": 190414.37,
       "paybackMeses": 0.9,
       "nota": "adocao plena, sem custo marginal e sem sustentacao — o que o business case promete"
     },
     "estudo": {
-      "vpl": 14233.31,
+      "vpl": 168315.17,
       "paybackMeses": 2,
-      "paybackDescontado": 2.5,
+      "paybackDescontado": 2.1,
       "nota": "com rampa de adopcao, custo marginal e sustentacao — o que se pode prometer"
     },
     "custoMensalSustentacao": 180
@@ -207,37 +207,37 @@
   "curvaVolume": [
     {
       "volume": 0,
-      "vpl": -4990.12,
+      "vpl": -15858.34,
       "paybackMeses": null,
       "utilizacaoCapacidadePct": 0
     },
     {
       "volume": 2,
-      "vpl": 1417.69,
+      "vpl": 45532.77,
       "paybackMeses": 4.6,
       "utilizacaoCapacidadePct": 16.7
     },
     {
       "volume": 4,
-      "vpl": 7825.54,
+      "vpl": 106923.99,
       "paybackMeses": 2.7,
       "utilizacaoCapacidadePct": 33.3
     },
     {
       "volume": 6,
-      "vpl": 14233.31,
+      "vpl": 168315.17,
       "paybackMeses": 2,
       "utilizacaoCapacidadePct": 50
     },
     {
       "volume": 8,
-      "vpl": 20641.07,
+      "vpl": 229706.29,
       "paybackMeses": 1.6,
       "utilizacaoCapacidadePct": 66.7
     },
     {
       "volume": 12,
-      "vpl": 33456.76,
+      "vpl": 352488.64,
       "paybackMeses": 1.2,
       "utilizacaoCapacidadePct": 100
     }
@@ -388,56 +388,64 @@
       "portaoQueAbre": "ERP: a licenca por utilizador so se justifica quando o registo sai da officina"
     }
   ],
+  "cronometragem": {
+    "horasPoupancaMontagem": 8,
+    "poupancaHorasPorSkid": 10,
+    "tectoSkids": 10,
+    "vpl": 128736.67,
+    "paybackMeses": 2.4,
+    "paybackDescontado": 2.4
+  },
   "sensibilidade": [
     {
       "premissa": "Volume (skids/mes)",
-      "vplMin": 7825.54,
-      "vplMax": 20641.07,
-      "amplitude": 12815.53,
-      "vplBase": 14233.31
-    },
-    {
-      "premissa": "Taxa de desconto (a.a.)",
-      "vplMin": 21024.73,
-      "vplMax": 8334.52,
-      "amplitude": 12690.21,
-      "vplBase": 14233.31
+      "vplMin": 106923.99,
+      "vplMax": 229706.29,
+      "amplitude": 122782.3,
+      "vplBase": 168315.17
     },
     {
       "premissa": "Valor-hora (R$/h)",
-      "vplMin": 8404.64,
-      "vplMax": 17798.36,
-      "amplitude": 9393.72,
-      "vplBase": 14233.31
+      "vplMin": 112293.04,
+      "vplMax": 202580.73,
+      "amplitude": 90287.69,
+      "vplBase": 168315.17
     },
     {
-      "premissa": "Investimento inicial (R$)",
-      "vplMin": 15183.31,
-      "vplMax": 13283.31,
-      "amplitude": 1900,
-      "vplBase": 14233.31
+      "premissa": "Taxa de desconto (a.a.)",
+      "vplMin": 184194.24,
+      "vplMax": 146821.45,
+      "amplitude": 37372.79,
+      "vplBase": 168315.17
     },
     {
       "premissa": "Fatia de retrabalho recuperavel",
-      "vplMin": 13729.25,
-      "vplMax": 14989.46,
-      "amplitude": 1260.21,
-      "vplBase": 14233.31
+      "vplMin": 163487.76,
+      "vplMax": 175556.23,
+      "amplitude": 12068.47,
+      "vplBase": 168315.17
     },
     {
       "premissa": "Retrabalho (% do HH)",
-      "vplMin": 13801.28,
-      "vplMax": 14665.38,
-      "amplitude": 864.1,
-      "vplBase": 14233.31
+      "vplMin": 164177.42,
+      "vplMax": 172452.85,
+      "amplitude": 8275.43,
+      "vplBase": 168315.17
+    },
+    {
+      "premissa": "Investimento inicial (R$)",
+      "vplMin": 169265.17,
+      "vplMax": 167365.17,
+      "amplitude": 1900,
+      "vplBase": 168315.17
     }
   ],
   "monteCarlo": {
     "iteracoes": 10000,
     "semente": 20261201,
-    "vplP5": 8443.53,
-    "vplMediana": 13420.07,
-    "vplP95": 19125.47,
+    "vplP5": 112797.92,
+    "vplMediana": 160467.07,
+    "vplP95": 215220.5,
     "probabilidadeVplPositivo": 1,
     "probabilidadePaybackAte12Meses": 1,
     "paybackMedianoMeses": 2.1
