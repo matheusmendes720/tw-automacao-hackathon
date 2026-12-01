@@ -175,7 +175,7 @@ propósito. Figurantes, não staff da TW — até a visita técnica.
 
 **Honestidade do pitch.** O filme mostra **método**, não *software*: não aparece «tempo real», «IoT»
 nem «dashboard» (é o erro n.º 2 da lista em `docs/solucao/resumo-solucao.md` §5). O operário é que
-marca, não o gerente (`docs/knowledge-base/antitese.md` §2). O poka-yoke **trava** a entrada da
+marca, não o gerente (`a anti-tese (retirada do repositorio)` §2). O poka-yoke **trava** a entrada da
 encomenda: o valor está no que *não* entra na fila (RN-01).
 
 **Números.** Nenhum número aparece escrito no ecrã. Os únicos números do pitch são os do slide 6, com
@@ -189,7 +189,7 @@ licença, IoT. Mostra: roteiro escrito, tempo medido, fila com data, kit conferi
 | | |
 |---|---|
 | Som | Sem música nos primeiros 45 s do pitch. Som de oficina (metal, apito, compressor) + voz. Cada corte casa com um impacto real. Um único baixo no fecho do slide 7. Mix sugerido: −14 LUFS para o insert (valor de referência, não medido). |
-| Cor | Azul-petróleo nas sombras, âmbar nas fontes práticas, névoa volumétrica, grão fino — a mesma paleta da direção de arte em `docs/panorama/panorama.html`. |
+| Cor | Azul-petróleo nas sombras, âmbar nas fontes práticas, névoa volumétrica, grão fino — a mesma paleta da direção de arte em `o painel de operacao noturno (retirado do repositorio)`. |
 | Câmara | 35 mm anamórfico, profundidade de campo curta, sem movimento de câmara nos planos de problema (estáticos, para o olhar parar) e movimento lento no clímax (BN-09, BN-10). |
 | Entrega | 4K, 16:9, 25 fps, ProRes 422 HQ ou DNxHR HQX. Se o projetor for 4:3, recortar o master para 1,85:1 no editor — nunca no deck. |
 | Pacote | 1 ficheiro `.mov` + este storyboard + o previz `.html` como anexo do pacote de pitch. |
@@ -242,10 +242,10 @@ for refinada, regerar os dez no mesmo motor — os prompts acima bastam para iss
 - Regras de negócio citadas por quadro (RN-01 a RN-06): `docs/solucao/requisitos-pcp.md`.
 - Números com selo de evidência e o que **não** dizer: `docs/solucao/slide6-roteiro.md`.
 - Comportamento pedido pela TW e não-objetivos (sem ERP, sem SCADA, sem promessa sem medição):
-  `docs/desafio/brief.md` §6–§7.
+  `o brief do desafio (retirado do repositorio)` §6–§7.
 - Contra-argumentos que o filme tem de respeitar (o montador marcar sozinho; R$ 0):
-  `docs/knowledge-base/antitese.md`.
-- Raiz do problema e lacunas L1–L7: `docs/knowledge-base/diagnostico-sintese.md`.
-- Paleta e direção de arte do pitch: `docs/panorama/panorama.html`.
+  `a anti-tese (retirada do repositorio)`.
+- Raiz do problema e lacunas L1–L7: `o diagnostico sintetizado (retirado do repositorio)`.
+- Paleta e direção de arte do pitch: `o painel de operacao noturno (retirado do repositorio)`.
 - Ecrãs e regras espelhadas na demonstração: `docs/artifacts/produto-pauta.html`.
 - Dados de demonstração (sintéticos, rotulados DEMO): `docs/datasets/dataset-catalog.md`.

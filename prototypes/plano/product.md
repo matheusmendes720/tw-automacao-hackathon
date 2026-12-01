@@ -2,7 +2,7 @@
 
 > Especificação de UX e de produto do **protótipo do produto de dados** da PAUTA — a peça 2 de 2
 > pedidas para a visita técnica. A peça 1 é a engenharia reversa do negócio
-> (`docs/knowledge-base/engenharia-reversa-negocio.md`).
+> (`o dossie de engenharia reversa (retirado do repositorio)`).
 >
 > Esta especificação descreve o que **existe** no código em `prototypes/plano/` (`index.html`,
 > `app.css`, `app.js`, `data.js`). Onde o texto e o código divergem, o código manda. Não se
@@ -20,7 +20,7 @@
   demonstração**, rotuladas como tal na interface (RNF-01).
 - **A interface encena 6 passos** — Caos → Investigação → Planeamento → Especificação →
   Orçamento → Decisão — e cada passo é um botão que leva à vista onde a pergunta é respondida.
-- **Tema único, dark mode.** A identidade é a do mood board da TW (`docs/panorama/mood-board.html`):
+- **Tema único, dark mode.** A identidade é a do mood board da TW (`a direcao visual (retirada do repositorio)`):
   grafite, aço e marfim, com um único acento — o laranja da marca — sobre a grelha técnica do
   fundo. Não há tema claro nem alternância de tema.
 - **6 vistas, 35 widgets:** 12 KPI, 6 gráficos SVG, 7 tabelas (uma é a matriz de cadeia,
@@ -178,7 +178,7 @@ nomes reais de classe e os rótulos literais do código.
 
 Todos os tokens vivem em `app.css`, num único bloco `:root`. **O artefacto tem um tema
 só: o escuro.** Não há tema claro nem alternância de tema — a identidade é a do mood board da TW
-(`docs/panorama/mood-board.html`), que é uma peça de noite. O inventário abaixo é o que o
+(`a direcao visual (retirada do repositorio)`), que é uma peça de noite. O inventário abaixo é o que o
 código tem hoje.
 
 ### 5.1 Inventário
@@ -466,5 +466,5 @@ Todas as caminhos são relativos à raiz do repositório.
 | `docs/prototipo/states.md` | linguagem de estados já usada pela equipa, os estados que não existem e porquê (§7) |
 | `docs/prototipo/brief.md` | registo do artefacto, o modelo de cálculo e a regra "tokens sem hex solto" (§5, §8) |
 | `docs/datasets/dataset-catalog.md` | dicionário dos conjuntos sintéticos, convenções de data e de booleano (§9) |
-| `docs/knowledge-base/engenharia-reversa-negocio.md` | peça 1 de 2, a cadeia de valor, os modos de falha, as seis decisões gerenciais e as 12 perguntas da visita técnica (§1, §2, §11) |
-| `docs/diagnostico-fluxo-montagem.md` | VSM do estado atual e o que observar na visita técnica (§2, §10) |
+| `o dossie de engenharia reversa (retirado do repositorio)` | peça 1 de 2, a cadeia de valor, os modos de falha, as seis decisões gerenciais e as 12 perguntas da visita técnica (§1, §2, §11) |
+| `o diagnostico do fluxo de montagem (retirado do repositorio)` | VSM do estado atual e o que observar na visita técnica (§2, §10) |

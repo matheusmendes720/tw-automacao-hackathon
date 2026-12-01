@@ -67,7 +67,7 @@
 | C — slides/demoday | ⏳ 03/12 | ordem/horário de apresentação só no dia; roteiro do slide 6 pronto: `docs/solucao/slide6-roteiro.md` |
 | D — exige/não exige | ✅ | leitura fechada no digest validado (regras §3–4); aposta repo+README mantém-se apoio, não nota |
 | E — README + cessão de PI | 🔴 pré-publicação | README **não declara** a cessão (item 10) ainda — obrigatório só quando o repo voltar a público; adicionar à lista do AGENTS.md |
-| E — segredos no repo | ✅ | gate `validate-repo.yml` verde em todos os merges (PRs #1–#34); inspeção manual 30/11: 0 valores de credencial; nota operacional em `docs/panorama/panorama.html:303` menciona "token" sem valor — arquivo sai na pré-publicação |
+| E — segredos no repo | ✅ | gate `validate-repo.yml` verde em todos os merges (PRs #1–#34); inspeção manual 30/11: 0 valores de credencial; nota operacional em `o painel de operacao noturno (retirado do repositorio)` menciona "token" sem valor — arquivo sai na pré-publicação |
 | F — cronograma | ⏳ 03/12 manhã | reconfirmar horários com Coordenação antes da pré-banca |
 
 **Ação nova descoberta pela pré-rodada (a):** se o repo voltar a público, o deploy do Pages

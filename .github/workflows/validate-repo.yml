@@ -16,6 +16,28 @@ jobs:
         run: node scripts/validar-indice.mjs
       - name: O portão do índice não é vazio (autoteste)
         run: node scripts/autoteste-indice.mjs
+      - name: O material do cliente não voltou à árvore
+        run: |
+          set -euo pipefail
+          # O repositorio é publico. O material do cliente foi retirado para
+          # docs/privado/ (fora do git). Este portão impede que volte.
+          for f in docs/desafio/brief.md docs/desafio/design.md \
+                   docs/visita-tecnica/perguntas-cliente.md docs/diagnostico-fluxo-montagem.md \
+                   docs/roadmap-lingbot.md docs/knowledge-base/antitese.md \
+                   docs/knowledge-base/diagnostico-sintese.md \
+                   docs/knowledge-base/engenharia-reversa-negocio.md \
+                   docs/knowledge-base/evidencia-base.md docs/knowledge-base/proposicoes.md \
+                   docs/artifacts/analise-deep-cliente.html \
+                   docs/pesquisa/tw-automacao-osint-v2.md \
+                   docs/pesquisa/tw-automacao-patrocinadora.md \
+                   docs/panorama/panorama.html docs/panorama/mood-board.html \
+                   docs/panorama/wireframe.html; do
+            test ! -e "$f" || { echo "VOLTOU A ARVORE: $f"; exit 1; }
+          done
+          if [ -d docs/panorama ]; then
+            echo 'VOLTOU A ARVORE: docs/panorama/'; exit 1
+          fi
+          echo 'material do cliente: fora da árvore'
       - name: Nenhum segredo commitado (heurística)
         run: "! grep -rIE '(ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN PRIVATE KEY)' --exclude-dir=.git --exclude='validate-*.yml' ."
       - name: Texto sem caracteres corrompidos (CJK/cirílico)

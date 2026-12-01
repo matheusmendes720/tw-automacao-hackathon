@@ -8,10 +8,11 @@ experts de campos diferentes. Regulamento e critérios: `docs/edital/regras.md` 
 `docs/edital/avaliacao.md` (Grand Prix SENAI de Inovação — SENAI Dendezeiros × TW Automação,
 processo `GJUR26006685`).
 
-> **Repo privado — material confidencial.** O brief apresentado pela TW Automação em 30/11/2026
-> está coberto pela cláusula 5.1.f do Regulamento. Se este repositório voltar a ser público,
-> `docs/desafio/`, `docs/prototipo/`, `docs/panorama/`, `docs/solucao/` e `prototipo.html`
-> têm de sair antes.
+> **Este repositório é público — e o material do cliente não está nele.** O brief apresentado
+> pela TW Automação em 30/11/2026 está coberto pela cláusula 5.1.f do Regulamento: a demanda,
+> a análise da operação e as fotografias da fábrica foram **retiradas da árvore** e vivem em
+> `docs/privado/`, fora do git. O portão `validate-repo.yml` impede que voltem. O que fica
+> aqui é o **método** e o **produto**.
 
 ## Estrutura
 
@@ -23,13 +24,13 @@ mapa minta. Comece por lá; o resto desta secção é a mesma informação em fo
 docs/
   INDICE.md    -> índice central: nós, arestas, camadas e por onde começar
   edital/      -> análise do edital (originais ficam fora do git)
-  pesquisa/    -> dossiês com fontes (patrocinadora, padrões técnicos)
-  desafio/     -> brief do desafio + plano de design
-  prototipo/   -> brief do artefacto, estados e validação (ao lado do prototipo.html)
+  pesquisa/    -> dossiês com fontes (padrões técnicos, casos, interoperabilidade)
+  prototipo/   -> brief do artefacto, estados, validação e o contrato da publicação
   solucao/     -> resumo da solução: Lean Canvas, business case, pitch
-  panorama/    -> direção de arte do pitch (mood board, panorama, wireframe, frames)
-  privado/     -> notas fora do git
-  roadmap-lingbot.md -> roadmap da solução (visita técnica, gémeo digital, demo)
+  pitch/       -> o pitch: b-roll do insert e o deck público de 7 slides
+  knowledge-base/ -> design system, UX do protótipo e diagramas
+  datasets/    -> conjuntos sintéticos DEMO + dicionário de dados
+  privado/     -> material sigiloso e arquivo do material retirado (fora do git)
 prototipo.html -> protótipo autossuficiente (abre com duplo clique, sem rede)
 apps/          -> serviços da aplicação (surgem quando a arquitetura for decidida)
 infra/         -> Dockerfile, compose, manifests k8s (cloud native)
@@ -46,10 +47,16 @@ encomenda + registo de tempos ao fim do turno. Detalhe em `docs/solucao/resumo-s
 - Cada tarefa de agente = 1 git worktree + 1 workspace herdr (`repo--task`); ninguém trabalha
   direto no checkout principal em `main`.
 - Branch → PR (rastreabilidade + gate) → merge em `main` com o CI verde.
-- **Sigilo (5.1.f):** o brief e as informações técnicas da TW não saem deste repositório —
-  nem para PR público, nem para material de pitch partilhado fora do evento.
-- Licença: o edital não exige licença específica — o regime é a cessão de PI à TW/SENAI
-  (`docs/edital/regras.md` §5). Fica por decidir com o dono.
+- **Sigilo (5.1.f):** a demanda e as informações técnicas da TW não são versionadas — nem
+  neste repositório, nem num PR, nem em material de pitch que saia do evento. Vivem em
+  `docs/privado/`, fora do git.
+- **Direitos reservados**: sem licença open-source. Leitura, execução e prototipagem
+  permitidas; republicação e uso comercial, não (`docs/pitch/NOTICE.md`).
+- **Cessão de propriedade intelectual (item 10 do Regulamento):** ao abrigo do item 10, os
+  participantes cedeem à entidade organizadora e à entidade patrocinadora os direitos de
+  propriedade intelectual das soluções apresentadas. É exigida pelo regulamento e é
+  **independente** do regime de licença acima — não o substitui nem o limita. Detalhe em
+  `docs/edital/regras.md` §5.
 
 ## Status
 
@@ -57,8 +64,10 @@ encomenda + registo de tempos ao fim do turno. Detalhe em `docs/solucao/resumo-s
 - [x] Edital recebido e digerido (`docs/edital/`) — regras, avaliação, backlog, submissão
 - [x] Digest validado contra o PDF canónico do regulamento (30/11; sha256 `75c53ec1…`)
       — linha do tempo com evidências em `docs/PROGRESSO.md`
-- [x] Desafio assimilado (apresentação da TW: 30/11, 14h) — `docs/desafio/brief.md`
+- [x] Desafio assimilado (apresentação da TW: 30/11, 14h) — registo vivo em `docs/privado/`
 - [x] Protótipo de baixa fidelidade construído e validado em browser — `prototipo.html`,
       `docs/prototipo/validation.md`
 - [x] Resumo da solução e plano do pitch — `docs/solucao/resumo-solucao.md`
+- [x] Publicação activa de todos os artefactos, com o material do cliente fora da árvore
+      — catálogo gerado a partir de `scripts/manifesto-meta.json`
 - [ ] Arquitetura da solução decidida **após** a pré-banca — o edital não exige cloud

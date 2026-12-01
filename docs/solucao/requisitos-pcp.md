@@ -33,7 +33,7 @@ O **primeiro incremento** usa ordens, kits, horas e datas fictícios. Ele demons
 **Capacidade de referência (mock).** A janela simulada tem **5 dias úteis × 13,6 h/dia =
 68,0 h-homem** — a fórmula do modelo canónico: `montadores × 8 h × 0,85` (2 montadores
 = 13,6 h/dia), a mesma que o protótipo e o design (`docs/prototipo/states.md`,
-`docs/desafio/design.md`, `docs/solucao/resumo-solucao.md` §2.2). O mock usava 3 × 16 h,
+`o plano de design do desafio (retirado do repositorio)`, `docs/solucao/resumo-solucao.md` §2.2). O mock usava 3 × 16 h,
 o que dispensava o factor de folga e divergia do modelo; as datas previstas da demonstração
 não mudam com esta correcção.
 
