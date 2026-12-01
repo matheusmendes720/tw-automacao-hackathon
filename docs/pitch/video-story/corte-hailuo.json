@@ -1,0 +1,26 @@
+{
+  "id": "hailuo",
+  "filme": "pauta-film",
+  "fps": 25,
+  "seg": 6,
+  "largura": 1920,
+  "altura": 1080,
+  "fade": 0.6,
+  "cortes": [
+    {
+      "clip": "pauta-chao-azul.mp4",
+      "vo": "vo-01.mp3",
+      "fala": "Cada skid começa do zero: nenhum roteiro, nenhuma data."
+    },
+    {
+      "clip": "pauta-dado-vivo-no-montador.mp4",
+      "vo": "vo-03.mp3",
+      "fala": "O PAUTA escreve o método e mede o tempo de cada etapa, sem internet."
+    },
+    {
+      "clip": "pauta-skid-pronto.mp4",
+      "vo": "vo-04.mp3",
+      "fala": "E o prazo deixa de ser chute: passa a ser uma data que a TW pode prometer."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "dreamina",
+  "filme": "pauta-film-dv",
+  "fps": 25,
+  "seg": 6,
+  "largura": 1920,
+  "altura": 1080,
+  "fade": 0.6,
+  "cortes": [
+    {
+      "clip": "pauta-DV1-galpao-alto.mp4",
+      "vo": "vo-DV1.mp3",
+      "fala": "A fábrica inteira cabe num método: cada bancada tem a sua etapa."
+    },
+    {
+      "clip": "pauta-DV2-medicao-macro.mp4",
+      "vo": "vo-DV2.mp3",
+      "fala": "Cada etapa mede-se com instrumento: o método fica escrito na bancada."
+    },
+    {
+      "clip": "pauta-DV3-travessia.mp4",
+      "vo": "vo-DV3.mp3",
+      "fala": "Quando a linha para, o método escrito diz o que fazer a seguir."
+    }
+  ]
+}
