@@ -27,6 +27,8 @@ const FICHEIROS = {
   estudo: 'docs/solucao/viabilidade-economica.md',
   blueprint: 'docs/solucao/blueprint-cadeia.md',
   canvas: 'docs/solucao/lean-canvas-pauta.md',
+  sistema: 'docs/solucao/viabilidade-sistema.md',
+  observabilidade: 'docs/solucao/observabilidade.md',
 }
 
 const FORMATOS = {
@@ -36,6 +38,7 @@ const FORMATOS = {
   num2: (n) => br(Math.abs(n), 2),
   int: (n) => br(Math.abs(n), 0),
   pct1: (n) => br(Math.abs(n) * 100, 1),
+  texto: (s) => s,
 }
 
 /* A sensibilidade e' ordenada por amplitude, e a ordem muda quando as premissas
@@ -51,6 +54,76 @@ function linhaSensibilidade(sen, nome) {
  * que o acompanha, para que "280.000" não passe por estar noutro sítio. */
 function exigido(rotulo, valor, fmt, ctx, doc) {
   return { rotulo, texto: FORMATOS[fmt](valor) + (ctx || ''), doc }
+}
+
+
+/* ------------------------------------------- o estudo do sistema e o plano */
+
+/**
+ * Os numeros do estudo do sistema (escopos, fase zero, risco x retorno,
+ * limiares de equilibrio e infraestrutura) e do plano de observabilidade
+ * (pontos de tensao e pontos de optimizacao). Vemem do mesmo motor, portanto
+ * a mesma regra se aplica: se o modelo mudar e o documento nao mudar com ele,
+ * o portao falha.
+ */
+export function listaExigidosSistema(r) {
+  const ex = []
+  const esc = r.escopos
+  const fz = r.faseZero
+  const fe = r.fluxosEscopo
+  const rr = r.riscoRetorno
+  const qe = r.quebraEven
+  const infra = r.infraSimulacao
+  const cen = ['pessimista', 'realista', 'optimista']
+
+  ex.push(exigido('horas da fase zero', fz.horas, 'int', ' h', 'sistema'))
+  ex.push(exigido('meses da fase zero', fz.meses, 'int', ' meses', 'sistema'))
+  ex.push(exigido('custo da fase zero', fz.custo, 'moeda0', '', 'sistema'))
+  ex.push(exigido('custo mensal da fase zero', fz.custoMensal, 'moeda0', '', 'sistema'))
+
+  for (const e of esc) {
+    const f = fe[e.id].realista
+    ex.push(exigido('VPL realista de ' + e.id, f.vpl, 'moeda', '', 'sistema'))
+    ex.push(exigido('payback realista de ' + e.id, f.paybackMeses, 'num1', ' meses', 'sistema'))
+    for (const c of cen) {
+      ex.push(exigido('VPL ' + c + ' de ' + e.id, fe[e.id][c].vpl, 'moeda', '', 'sistema'))
+    }
+    ex.push(exigido('horas de build de ' + e.id, e.horasBuild, 'int', ' h', 'sistema'))
+    ex.push(exigido('mes em que ' + e.id + ' entra em uso', e.live, 'int', '', 'sistema'))
+  }
+
+  for (const p of rr.perfis) {
+    for (const e of esc) {
+      ex.push(exigido('valor esperado de ' + e.id + ' no perfil ' + p.perfil, p.escopos[e.id], 'moeda', '', 'sistema'))
+    }
+  }
+
+  for (const q of qe) {
+    if (q.precoEquilibrio !== null) {
+      ex.push(exigido('preco de equilibrio de ' + q.escopo, q.precoEquilibrio, 'moeda', '', 'sistema'))
+      ex.push(exigido('capacidade liberada de ' + q.escopo, q.capacidadeDescontada, 'num2', ' skids', 'sistema'))
+    }
+    ex.push(exigido('custo descontado de ' + q.escopo, q.custoDescontado, 'moeda', '', 'sistema'))
+  }
+
+  for (const i of infra) {
+    ex.push(exigido('preco mensal de ' + i.id, i.vpsMensal, 'moeda', '', 'sistema'))
+    ex.push(exigido('custo anual de ' + i.id, i.custoAno, 'moeda0', '', 'sistema'))
+    ex.push(exigido('custo em 60 meses de ' + i.id, i.custo60Meses, 'moeda0', '', 'sistema'))
+    ex.push(exigido('custo descontado de ' + i.id, i.custoDescontado60Meses, 'moeda', '', 'sistema'))
+    ex.push(exigido('horas-equipa por ano de ' + i.id, i.horasEquipaPorAno, 'num2', ' h/ano', 'sistema'))
+  }
+
+  for (const t of r.tensao) {
+    ex.push(exigido('KPI de ' + t.id, t.kpi, 'texto', '', 'observabilidade'))
+    ex.push(exigido('limiar de ' + t.id, t.limiar, 'texto', '', 'observabilidade'))
+    ex.push(exigido('cadencia de ' + t.id, t.cadencia, 'texto', '', 'observabilidade'))
+  }
+  for (const o of r.pontosOptimizacao) {
+    ex.push(exigido('KPI de ' + o.id, o.kpi, 'texto', '', 'observabilidade'))
+    ex.push(exigido('esforco de ' + o.id, o.esforco, 'texto', '', 'observabilidade'))
+  }
+  return ex
 }
 
 export function listaExigidos(r) {
@@ -147,7 +220,7 @@ export function verificar(raiz, r) {
     textos[chave] = existsSync(p) ? readFileSync(p, 'utf8').replace(/[*\x60]/g, '') : null
   }
   const problemas = []
-  for (const e of listaExigidos(r)) {
+  for (const e of listaExigidos(r).concat(listaExigidosSistema(r))) {
     if (textos[e.doc] === null) {
       problemas.push(`${e.rotulo}: o ficheiro ${FICHEIROS[e.doc]} não existe`)
       continue
@@ -168,7 +241,7 @@ function principal() {
   }
   const r = JSON.parse(readFileSync(resultados, 'utf8'))
   const problemas = verificar(raiz, r)
-  const total = listaExigidos(r).length
+  const total = listaExigidos(r).length + listaExigidosSistema(r).length
   if (problemas.length) {
     console.error(`ESTUDO: FALHA — ${problemas.length} de ${total} número(s) não batem com o modelo:`)
     for (const p of problemas) console.error('  · ' + p)

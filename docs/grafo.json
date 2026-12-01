@@ -297,6 +297,12 @@
       "o_que_e": "O modelo de viabilidade: premissas com selo, motor de cálculo, resultados derivados e testes"
     },
     {
+      "id": "solucao/observabilidade",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/observabilidade.md",
+      "o_que_e": "Plano de observabilidade, controlo e crescimento: dez pontos de tensão, seis pontos de optimização e o ciclo de melhoria contínua (CI-01 a CI-05)"
+    },
+    {
       "id": "solucao/requisitos-pcp",
       "tipo": "solucao",
       "caminho": "docs/solucao/requisitos-pcp.md",
@@ -313,6 +319,12 @@
       "tipo": "solucao",
       "caminho": "docs/solucao/viabilidade-economica.md",
       "o_que_e": "Estudo de viabilidade económica a 60 meses: reconciliação, cenários, sensibilidade, Monte Carlo e portões de investimento"
+    },
+    {
+      "id": "solucao/viabilidade-sistema",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/viabilidade-sistema.md",
+      "o_que_e": "Viabilidade do sistema de apoio à decisão: cinco escopos de implantação, fase zero, risco × retorno por perfil, limiares de equilíbrio e simulação de infraestrutura dedicada"
     },
     {
       "id": "spec/design-system",
@@ -591,6 +603,42 @@
       "tipo": "alimenta",
       "para": "solucao/viabilidade",
       "porque": "os números do estudo saem do modelo, não de memória"
+    },
+    {
+      "de": "solucao/modelo",
+      "tipo": "alimenta",
+      "para": "solucao/viabilidade-sistema",
+      "porque": "os escopos, o risco × retorno e os limiares saem do mesmo motor, não de memória"
+    },
+    {
+      "de": "solucao/observabilidade",
+      "tipo": "deriva-de",
+      "para": "artefato/diagramas",
+      "porque": "os dez pontos de tensão e os seis pontos de optimização vêm do diagrama"
+    },
+    {
+      "de": "solucao/observabilidade",
+      "tipo": "deriva-de",
+      "para": "solucao/viabilidade",
+      "porque": "os KPIs K1 a K6 e a regra dos portões vêm do estudo a 60 meses"
+    },
+    {
+      "de": "solucao/observabilidade",
+      "tipo": "implementa",
+      "para": "solucao/viabilidade-sistema",
+      "porque": "o plano é a instrumentação que cada escopo do estudo compra"
+    },
+    {
+      "de": "solucao/viabilidade-sistema",
+      "tipo": "deriva-de",
+      "para": "artefato/diagramas",
+      "porque": "os escopos e os limiares de equilíbrio vêm dos modos de falha e das esperas do diagrama"
+    },
+    {
+      "de": "solucao/viabilidade-sistema",
+      "tipo": "deriva-de",
+      "para": "solucao/viabilidade",
+      "porque": "o estudo do sistema parte do estudo a 60 meses e reconcilia o payback com a fase zero"
     },
     {
       "de": "solucao/viabilidade",
@@ -1130,7 +1178,19 @@
     },
     {
       "de": "processo/progresso",
+      "para": "solucao/observabilidade",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "solucao/viabilidade",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "solucao/viabilidade-sistema",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1213,6 +1273,42 @@
       "mencoes": 1
     },
     {
+      "de": "solucao/observabilidade",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/observabilidade",
+      "para": "processo/vsm",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/observabilidade",
+      "para": "solucao/blueprint",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/observabilidade",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "solucao/observabilidade",
+      "para": "solucao/viabilidade",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/observabilidade",
+      "para": "solucao/viabilidade-sistema",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "solucao/requisitos-pcp",
       "para": "solucao/resumo",
       "tipo": "cita",
@@ -1227,6 +1323,42 @@
     {
       "de": "solucao/resumo",
       "para": "processo/prototipo-validacao",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/viabilidade-sistema",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/viabilidade-sistema",
+      "para": "processo/vsm",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/viabilidade-sistema",
+      "para": "solucao/blueprint",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/viabilidade-sistema",
+      "para": "solucao/modelo",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "solucao/viabilidade-sistema",
+      "para": "solucao/observabilidade",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/viabilidade-sistema",
+      "para": "solucao/viabilidade",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1342,12 +1474,11 @@
     }
   ],
   "resumo": {
-    "nos": 57,
-    "arestas_declaradas": 45,
-    "citacoes": 113,
+    "nos": 59,
+    "arestas_declaradas": 51,
+    "citacoes": 127,
     "isolados": [
       "pesquisa/arquitetura-interop",
-      "processo/vsm",
       "protegido/privado",
       "spec/design-system"
     ],
