@@ -9327,6 +9327,117 @@
       "escopo": "E3"
     }
   ],
+  "arquitetura": {
+    "cenarios": [
+      {
+        "id": "A1",
+        "nome": "Oficina offline: metodo escrito e registo na bancada",
+        "escopos": [
+          "E0"
+        ],
+        "stack": [
+          "fichas e checklists reutilizaveis",
+          "registo local por ordem",
+          "exportacao CSV para analise",
+          "sem servidor"
+        ],
+        "compra": "o tempo-padrao medido e o registo do que se faz (E0)",
+        "resolve": "M01 lista de insumos, M02 retrabalho por falta de material",
+        "decisao": "quanto tempo leva um skid — medido, não estimado",
+        "extraHoras": 40,
+        "extraCusto": 1800,
+        "extraMes": 1,
+        "infraMensal": 0,
+        "infra60Meses": 0,
+        "vpl": 142376.7,
+        "paybackMeses": 4.6,
+        "paybackDescontado": 4.7,
+        "capacidadeDescontada": 154.28,
+        "custoDescontado": 15844.38,
+        "beneficioTotal": 240368.78
+      },
+      {
+        "id": "A2",
+        "nome": "Produto de dados: painel de oficina com fila, capacidade e promessa",
+        "escopos": [
+          "E0",
+          "E1"
+        ],
+        "stack": [
+          "registo offline-first",
+          "fila por capacidade (RN-01 a RN-06)",
+          "calendario de capacidade",
+          "data prometida com causa",
+          "servidor so quando K6 > 1"
+        ],
+        "compra": "a promessa de data com base em capacidade, e a alocacao visivel (E0 + E1)",
+        "resolve": "M03 alocacao externa, M06 promessa sem base de capacidade",
+        "decisao": "que data prometer, a que cliente, e com que risco",
+        "extraHoras": 120,
+        "extraCusto": 5400,
+        "extraMes": 2,
+        "infraMensal": 0,
+        "infra60Meses": 0,
+        "vpl": 157335.43,
+        "paybackMeses": 6.5,
+        "paybackDescontado": 6.7,
+        "capacidadeDescontada": 190.95,
+        "custoDescontado": 27662.07,
+        "beneficioTotal": 281684.18
+      },
+      {
+        "id": "A3",
+        "nome": "Multiplas unidades: qualidade, fluxo fisico, servidor e interoperabilidade",
+        "escopos": [
+          "E0",
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "stack": [
+          "base relacional por unidade",
+          "aceite por etapa e NCR",
+          "medicao das quatro esperas",
+          "servidor com backup e telemetria",
+          "OPC UA na borda e MQTT/Sparkplug B como namespace unificado",
+          "pontes para ERP (nivel L4 da ISA-95)"
+        ],
+        "compra": "o historico que sustenta a garantia, o fluxo fisico e a ponte com o ERP (E0 a E4)",
+        "resolve": "M04 nao conformidade com causa, M05 expedicao sem historico, E1 a E4 esperas",
+        "decisao": "onde re-layout e onde automatizar, com o custo do registo",
+        "extraHoras": 240,
+        "extraCusto": 10800,
+        "extraMes": 3,
+        "infraMensal": 998,
+        "infra60Meses": 59880,
+        "vpl": 115978.8,
+        "paybackMeses": 10.3,
+        "paybackDescontado": 10.8,
+        "capacidadeDescontada": 224.85,
+        "custoDescontado": 79972.65,
+        "beneficioTotal": 298849.4
+      }
+    ],
+    "incremental": [
+      {
+        "de": "A1",
+        "para": "A2",
+        "vplIncremental": 14958.73,
+        "custoIncremental": 11817.69,
+        "roiIncremental": 1.266,
+        "capacidadeIncremental": 36.67
+      },
+      {
+        "de": "A2",
+        "para": "A3",
+        "vplIncremental": -41356.63,
+        "custoIncremental": 52310.58,
+        "roiIncremental": null,
+        "capacidadeIncremental": 33.9
+      }
+    ]
+  },
   "mercado": {
     "universo": {
       "unidadesLocais": 213300,
