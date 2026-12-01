@@ -251,8 +251,13 @@
   function resumo() {
     var prev = previsoes();
     var capTotal = capacidadeEfetiva().reduce(function (a, d) { return a + d.disponivel; }, 0);
-    var carga = 0;
-    prev.forEach(function (f) { if (f.status === 'scheduled') carga += f.order.horas; });
+    /* demanda = horas de todas as encomendas elegiveis (nao muda com a capacidade);
+       agendado = a parte que cabe na janela. Sao coisas differentes. */
+    var demanda = 0, agendado = 0;
+    prev.forEach(function (f) {
+      if (f.status !== 'waiting-for-kit') demanda += f.order.horas;
+      if (f.status === 'scheduled') agendado += f.order.horas;
+    });
     var foraJanela = prev.filter(function (f) { return f.status === 'outside-window'; });
     var semKit = prev.filter(function (f) { return f.status === 'waiting-for-kit'; });
     var risco = prev.filter(function (f) {
@@ -264,10 +269,11 @@
     prev.forEach(function (f) { if (f.status === 'scheduled') custo += f.order.horas * RATE; });
     var custoRisco = risco.reduce(function (a, f) { return a + f.order.horas * RATE; }, 0);
     return {
-      prev: prev, capTotal: capTotal, carga: carga, folga: capTotal - carga,
+      prev: prev, capTotal: capTotal, demanda: demanda, agendado: agendado,
+      folga: capTotal - agendado,
       foraJanela: foraJanela, semKit: semKit, risco: risco,
       esperaMin: esperaMin, custo: custo, custoRisco: custoRisco,
-      utilizacao: capTotal > 0 ? carga / capTotal : 0
+      utilizacao: capTotal > 0 ? demanda / capTotal : 0
     };
   }
 
@@ -301,7 +307,7 @@
     var u = Math.round(r.utilizacao * 100);
     var uCls = u > 100 ? 'risk' : (u > 85 ? 'warn' : 'ok');
     var cards = [
-      { label: 'Carga contra capacidade', value: dec(r.carga, 1), unit: ' h-h', delta: dec(u) + '% da janela', cls: uCls },
+      { label: 'Carga contra capacidade', value: dec(r.demanda, 1), unit: ' h-h', delta: dec(u) + '% da janela · cabem ' + dec(r.agendado, 1) + ' h', cls: uCls },
       { label: 'Ordens sem data', value: String(r.foraJanela.length + r.semKit.length), unit: '', delta: r.semKit.length + ' sem kit · ' + r.foraJanela.length + ' fora da janela', cls: (r.foraJanela.length ? 'risk' : 'warn') },
       { label: 'Ordens em risco', value: String(r.risco.length), unit: '', delta: r.risco.length ? 'Data estimada passa o prazo prometido' : 'Nenhuma fora do prazo prometido', cls: r.risco.length ? 'risk' : 'ok' },
       { label: 'Custo em jogo', value: brl(r.custoRisco), unit: '', delta: 'mão de obra das ordens em risco', cls: r.custoRisco ? 'warn' : 'ok' }
@@ -324,13 +330,30 @@
     if (!cap.length) { host.innerHTML = '<p class="note">Sem capacidade no cenário.</p>'; return; }
 
     var dias = cap.map(function (d) { return d.date; });
-    var acumCap = [], acumCarga = [], t = 0;
+    var acumCap = [], t = 0;
     cap.forEach(function (d) { t += d.disponivel; acumCap.push(t); });
-    var fila = 0;
-    prev.forEach(function (f) { if (f.status === 'scheduled') { fila += f.order.horas; acumCarga.push(fila); } else acumCarga.push(fila); });
 
-    var maxY = Math.max(acumCap[acumCap.length - 1] || 1, fila || 1) * 1.1;
-    var x = function (i) { return ML + (dias.length === 1 ? iw / 2 : (i / (dias.length - 1)) * iw); };
+    /* Carga da fila por DIA, com a mesma logica do motor: a soma das horas das
+       encomendas elegiveis que o motor consegue concluir ate cada dia. A carga
+       que nao cabe na janela transborda — e esse o gap. */
+    var fila = 0, demanda = 0;
+    var porDia = cap.map(function () { return 0; });
+    prev.forEach(function (f) {
+      if (f.status === 'waiting-for-kit') return;
+      demanda += f.order.horas;
+      fila += f.order.horas;
+      for (var i = 0; i < acumCap.length; i++) {
+        if (acumCap[i] >= fila) { porDia[i] = fila; break; }
+      }
+    });
+    var acc = 0;
+    var acumCarga = porDia.map(function (v) { acc = Math.max(acc, v); return acc; });
+    var excesso = Math.max(0, demanda - (acumCap[acumCap.length - 1] || 0));
+
+    var nDias = dias.length;
+    var total = nDias + (excesso > 0 ? 1 : 0);
+    var maxY = Math.max(acumCap[acumCap.length - 1] || 1, demanda || 1) * 1.08;
+    var x = function (i) { return ML + (total === 1 ? iw / 2 : (i / (total - 1)) * iw); };
     var y = function (v) { return MT + ih - (v / maxY) * ih; };
 
     var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Capacidade acumulada contra carga acumulada">';
@@ -340,22 +363,21 @@
       s += '<text x="' + (ML - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + dec(v) + '</text>';
     }
     var ptsC = acumCap.map(function (v, i) { return x(i) + ',' + y(v); }).join(' ');
-    s += '<polygon points="' + x(0) + ',' + (MT + ih) + ' ' + ptsC + ' ' + x(dias.length - 1) + ',' + (MT + ih) + '" fill="var(--info-soft)" opacity="0.9"/>';
+    s += '<polygon points="' + x(0) + ',' + (MT + ih) + ' ' + ptsC + ' ' + x(nDias - 1) + ',' + (MT + ih) + '" fill="var(--info-soft)" opacity="0.9"/>';
     var ptsL = acumCarga.map(function (v, i) { return x(i) + ',' + y(v); }).join(' ');
     s += '<polyline points="' + ptsL + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>';
     acumCarga.forEach(function (v, i) {
-      s += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="3.5" fill="var(--accent)"/>';
+      if (v > 0) s += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="3.5" fill="var(--accent)"/>';
     });
-    /* zona de gap: carga acima da capacidade */
-    var gap = '';
-    for (var i2 = 1; i2 < dias.length; i2++) {
-      if (acumCarga[i2] > acumCap[i2]) {
-        gap += '<polygon points="' + x(i2 - 1) + ',' + y(acumCap[i2 - 1]) + ' ' + x(i2) + ',' + y(acumCap[i2]) +
-               ' ' + x(i2) + ',' + y(acumCarga[i2]) + ' ' + x(i2 - 1) + ',' + y(acumCarga[i2 - 1]) +
-               '" fill="var(--risk)" opacity="0.22"/>';
-      }
+    /* gap: a carga que transborda da janela */
+    if (excesso > 0) {
+      var xf = x(nDias - 1), yf = y(acumCap[nDias - 1]);
+      var xe = x(total - 1), ye = y(demanda);
+      s += '<polygon points="' + xf + ',' + yf + ' ' + xf + ',' + (MT + ih) + ' ' + xe + ',' + (MT + ih) + ' ' + xe + ',' + ye +
+           '" fill="var(--risk)" opacity="0.22"/>';
+      s += '<line x1="' + xf + '" y1="' + yf + '" x2="' + xe + '" y2="' + ye + '" stroke="var(--risk)" stroke-width="2.5" stroke-dasharray="5 3"/>';
+      s += '<text x="' + (xe - 6) + '" y="' + (ye - 8) + '" text-anchor="end" class="label-strong">' + dec(excesso, 1) + ' h-h sem capacidade</text>';
     }
-    s += gap;
     s += '<line class="axis" x1="' + ML + '" y1="' + (MT + ih) + '" x2="' + (W - MR) + '" y2="' + (MT + ih) + '"/>';
     dias.forEach(function (d, i) {
       if (dias.length > 14 && i % 3 !== 0) return;
@@ -365,8 +387,8 @@
     s += '</svg>';
     s += '<div class="legend" style="margin-top:var(--s-3)">' +
       '<span class="legend__item"><span class="legend__swatch" style="background:var(--info-soft);border:1px solid var(--info)"></span>capacidade acumulada</span>' +
-      '<span class="legend__item"><span class="legend__swatch" style="background:var(--accent)"></span>carga das ordens elegíveis</span>' +
-      '<span class="legend__item"><span class="legend__swatch" style="background:var(--risk);opacity:.5"></span>gap</span></div>';
+      '<span class="legend__item"><span class="legend__swatch" style="background:var(--accent)"></span>carga da fila (acumulada por dia)</span>' +
+      '<span class="legend__item"><span class="legend__swatch" style="background:var(--risk);opacity:.5"></span>carga sem capacidade na janela</span></div>';
     host.innerHTML = s;
   }
 
@@ -479,6 +501,7 @@
         '<td class="mono">' + (f.date ? iso2br(f.date) : '—') + '</td>' +
         '<td><span class="badge badge--' + st.cls + '">' + esc(st.txt) + '</span></td>' +
         '<td class="num">' + brl(f.order.horas * RATE) + '</td>' +
+        '<td>' + (btn || '<span class="src">—</span>') + '</td>' +
         '</tr>';
     }).join('');
     var elegiveis = prev.filter(function (f) { return f.status === 'scheduled'; }).length;
@@ -944,8 +967,12 @@
 
   /* deep-link: prototypes/plano/index.html#materiais abre essa vista */
   (function () {
-    var h = (window.location.hash || '').replace('#', '');
     var validas = ['painel', 'fila', 'materiais', 'instalacoes', 'custo', 'limites'];
-    if (h && validas.indexOf(h) >= 0) irPara(h);
+    function daHash() {
+      var h = (window.location.hash || '').replace('#', '');
+      if (h && validas.indexOf(h) >= 0 && h !== state.vista) irPara(h);
+    }
+    window.addEventListener('hashchange', daHash);
+    daHash();
   })();
 })();
