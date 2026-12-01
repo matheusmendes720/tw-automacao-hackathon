@@ -1,0 +1,80 @@
+name: publicar-netlify
+
+# Publica o produto de dados no Netlify. Este job NAO corre a cada push:
+#
+# O plano Free do Netlify da 300 creditos por mes e um deploy de producao
+# consome 15. Sao 20 deploys por mes no melhor caso — menos do que os merges
+# que esta branch recebe. Por isso o gatilho e a release (uma tag), nunca o
+# merge: workflow_dispatch + release.published.
+#
+# O sitio existe so para o produto de dados: e o unico artefacto que nao pode
+# viver no GitHub Pages (o Pages serve a variante publica, este serve o
+# produto completo para a banca ver no telemovel, sem login no GitHub).
+#
+# Credenciais: NETLIFY_AUTH_TOKEN e NETLIFY_SITE_ID sao secrets do repo;
+# NETLIFY_URL e uma variable do repo (opcional, e o alvo da verificacao final).
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-netlify
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      NETLIFY_URL: ${{ vars.NETLIFY_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Construir o produto de dados
+        run: node scripts/publicar-pauta.mjs build --sha "${{ github.sha }}"
+
+      - name: Verificar as credenciais do Netlify antes de qualquer coisa
+        run: |
+          set -euo pipefail
+          faltam=''
+          if [ -z "${NETLIFY_AUTH_TOKEN}" ]; then faltam="${faltam} NETLIFY_AUTH_TOKEN"; fi
+          if [ -z "${NETLIFY_SITE_ID}" ]; then faltam="${faltam} NETLIFY_SITE_ID"; fi
+          if [ -n "${faltam}" ]; then
+            echo "::error::Faltam as variaveis${faltam}: nada foi publicado no Netlify e o sitio continua na versao anterior."
+            echo "Um run verde sem deploy e pior do que um run vermelho: o verde esconde a espera. Para activar:"
+            echo "  gh secret set NETLIFY_AUTH_TOKEN --repo matheusmendes720/tw-automacao-hackathon < token.txt"
+            echo "  gh secret set NETLIFY_SITE_ID --repo matheusmendes720/tw-automacao-hackathon <<< \"\$SITE_ID\""
+            echo "  gh variable set NETLIFY_URL --repo matheusmendes720/tw-automacao-hackathon --body \"https://<site>.netlify.app\""
+            exit 1
+          fi
+          echo 'credenciais do Netlify presentes: OK'
+
+      - name: Publicar no Netlify
+        run: |
+          set -euo pipefail
+          npx --yes netlify-cli@latest deploy --prod --dir build/produto \
+            --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
+
+      - name: Conferir que o SHA publicado esta no sitio
+        run: |
+          set -euo pipefail
+          if [ -z "${NETLIFY_URL}" ]; then
+            echo 'NETLIFY_URL nao esta definida como variable do repo: verificacao pulada.'
+            echo 'Para ligar: gh variable set NETLIFY_URL --repo matheusmendes720/tw-automacao-hackathon --body "https://<site>.netlify.app"'
+            exit 0
+          fi
+          corpo=$(curl -fsSL --retry 3 --retry-delay 5 "${NETLIFY_URL}")
+          if ! printf '%s' "${corpo}" | grep -q "${{ github.sha }}"; then
+            echo "::error::O sitio em ${NETLIFY_URL} nao contem o SHA ${{ github.sha }}: o deploy nao chegou ao ar."
+            exit 1
+          fi
+          echo "confirmado: ${{ github.sha }} esta servido em ${NETLIFY_URL}"
