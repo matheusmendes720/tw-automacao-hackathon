@@ -14,3 +14,12 @@ jobs:
           test -f docs/edital/avaliacao.md
       - name: Nenhum segredo commitado (heurística)
         run: "! grep -rIE '(ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN PRIVATE KEY)' --exclude-dir=.git --exclude='validate-*.yml' ."
+      - name: Texto sem caracteres corrompidos (CJK/cirílico)
+        run: |
+          set -euo pipefail
+          if grep -rInP '[\x{4e00}-\x{9fff}\x{3040}-\x{30ff}\x{0400}-\x{04ff}]' \
+               --include='*.md' --include='*.html' --include='*.js' --include='*.css' \
+               --include='*.yml' --include='*.csv' --include='*.mjs' --exclude-dir=.git .; then
+            echo 'FALHA: caracteres CJK/cirílico encontrados — texto corrompido'; exit 1
+          fi
+          echo 'texto: OK'
