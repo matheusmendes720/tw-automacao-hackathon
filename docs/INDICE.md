@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 61 nós, 58 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
+**Números de hoje:** 62 nós, 61 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -31,6 +31,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | decidir que stack de sistema compensa | `solucao/viabilidade-sistema` | `solucao/observabilidade` · `solucao/blueprint` |
 | decidir que mercado e que caminho de crescimento | `solucao/mercado` | `solucao/viabilidade-sistema` · `solucao/observabilidade` |
 | decidir que arquitectura e que stack compensa | `solucao/design` | `solucao/viabilidade-sistema` · `solucao/requisitos-pcp` |
+| ver o modelo em quatro leituras | `artefato/vistas-modelo` | `solucao/mercado` · `solucao/design` |
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | gerar as imagens e as cenas de vídeo | `pitch/cenarios` · `pitch/frames-nano` | `pitch/dreamina-video` |
@@ -59,6 +60,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `spec/plano-product` | spec | `prototypes/plano/product.md` | Spec do protótipo do produto de dados em seis vistas |
 | `artefato/produto-pauta` | artefato | `docs/artifacts/produto-pauta.html` | Protótipo interativo do PAUTA: seis abas, poka-yoke do kit, medidor de capacidade e checklist de expedição (variante dark; ver §6) |
 | `artefato/diagramas` | artefato | `docs/knowledge-base/diagramas.html` | Quatro vistas da engenharia reversa: cadeia de valor, processo, causas, capacidade |
+| `artefato/vistas-modelo` | artefato | `docs/solucao/vistas-modelo.html` | As quatro vistas do modelo de viabilidade: mercado, risco × retorno, preço e arquitectura, geradas do motor |
 | `artefato/prototipo-baixa` | artefato | `prototipo.html` | Protótipo de baixa fidelidade do PAUTA, autossuficiente, na raiz |
 | `artefato/direcao-visual` | artefato | `docs/panorama/mood-board.html` | Mood board da peça de identidade visual: paleta, tipografia, luz, câmara, composição e frames de referência (cópia pública curada) |
 | `artefato/wireframe-panorama` | artefato | `docs/panorama/wireframe.html` | Wireframe estrutural do panorama: três direções de layout para a mesma informação (cópia pública curada) |
@@ -163,6 +165,9 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `solucao/design` | deriva-de | `solucao/requisitos-pcp` | as seis regras RN-01 a RN-06 são a norma que o desenho não pode violar |
 | `solucao/design` | implementa | `solucao/observabilidade` | o desenho do registo é o que torna medíveis os pontos de tensão do plano |
 | `solucao/modelo` | alimenta | `solucao/design` | o orçamento e o retorno de cada arquitectura saem do mesmo motor, não de memória |
+| `solucao/modelo` | alimenta | `artefato/vistas-modelo` | o ficheiro é gerado do `resultados.json`: nenhum número escrito à mão |
+| `artefato/vistas-modelo` | deriva-de | `solucao/mercado` | a vista do mercado é a leitura visual do estudo de mercado e crescimento |
+| `artefato/vistas-modelo` | deriva-de | `solucao/design` | a vista da arquitectura é a leitura visual do estudo do design system |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -196,6 +201,7 @@ solucao       resumo · business-case · requisitos-pcp · viabilidade
                  ▼
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
                  direcao-visual · wireframe-panorama · frames-pitch · nano-prompts
+               vistas-modelo
                  ▼
 entrega       pitch/deck · pitch/slide6 · b-roll-5min · pitch/landing-3d
                  pitch/composicao-servicos-3d · pitch/video-batches
@@ -287,7 +293,7 @@ dela mesma: as menções aos ficheiros dentro dela resolvem por contenção.
 
 - Estrutura e regras do repo: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`.
 - Regulamento: `docs/edital/regras.md` (digest do `GJUR26006685`, 12 páginas).
-- Medição do grafo (48/48 documentos, 61 nós, 58 arestas declaradas, 134 citações, 1 isolado): feita em
+- Medição do grafo (49/49 documentos, 62 nós, 61 arestas declaradas, 136 citações, 1 isolado): feita em
   01/12/2026 sobre a árvore pública, com o próprio `scripts/validar-indice.mjs`.
 - Convenção de forma (TL;DR → secções numeradas → Sources) e de sigilo: o `AGENTS.md` deste
   repositório e a cláusula 5.1.f do edital.

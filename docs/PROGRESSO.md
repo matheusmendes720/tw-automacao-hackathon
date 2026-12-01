@@ -309,6 +309,21 @@
 - **Em aberto**: o preço por skid (M2), as quatro esperas sem baseline e o custo real
   de servir um segundo cliente continuam abertos.
 
+## 2026-12-01 — As quatro vistas do modelo (PR #89)
+- **O que**: o passo que o estudo do design system deixou em aberto — as **views**, as quatro
+  leituras visuais do mesmo motor: **mercado**, **risco × retorno**, **preço** e
+  **arquitectura**. `docs/solucao/vistas-modelo.html`, gerado por `scripts/gerar-vistas.mjs`.
+- **O principio**: o ficheiro é **derivado**. Sai de `docs/solucao/modelo/resultados.json` e o
+  portão re-gera e compara (`node scripts/gerar-vistas.mjs --check`), como o motor faz com o
+  `--check`. **Nenhum número escrito à mão**, nenhuma fonte nova, nenhuma data de geração
+  (a saída é determinística). Offline, sem dependências, dark, móvel-first.
+- **A fronteira de publicação**: o artefacto fica **de fora do site público e do pacote de
+  entrega** — as curvas completas (pessimista, realista, optimista) e o quadro de
+  arquitectura não entram sem decisão do dono sobre o que é público. Classificar é uma linha
+  no `scripts/manifesto-meta.json`; a exclusão está escrita com a razão.
+- **O que fica pendente**: o utilizador não escolheu ainda se estas vistas entram no site, e o
+  estudo continua a precisar do preço por skid (M2) e das quatro esperas com baseline.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

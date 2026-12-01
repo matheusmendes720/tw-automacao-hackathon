@@ -72,7 +72,8 @@
     }
   },
   "exclusoes": {
-    "apps/pcp/index.html": "shell do Vite: sem build e sem base os assets dão 404 — entra só depois do build do PCP (T6)"
+    "apps/pcp/index.html": "shell do Vite: sem build e sem base os assets dão 404 — entra só depois do build do PCP (T6)",
+    "docs/solucao/vistas-modelo.html": "leitura interna do modelo: mostra as curvas completas (pessimista, realista, optimista) e o quadro de arquitectura — nao entra no site publico nem no pacote de entrega sem decisao do dono sobre a fronteira de publicacao"
   },
   "foraDoGit": {
     "docs/privado/pitch/deck/deck.html": "material reservado: fora do git (sigilo), nenhum job de Actions o vê — decisão G2 do plano",
