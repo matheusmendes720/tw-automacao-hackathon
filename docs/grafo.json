@@ -1142,13 +1142,31 @@
     },
     {
       "de": "processo/progresso",
+      "para": "artefato/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "edital/backlog",
       "tipo": "cita",
       "mencoes": 2
     },
     {
       "de": "processo/progresso",
+      "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "pitch/slide6",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "pitch/video-batches",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1332,7 +1350,7 @@
   "resumo": {
     "nos": 57,
     "arestas_declaradas": 27,
-    "citacoes": 130,
+    "citacoes": 133,
     "isolados": [
       "protegido/privado",
       "spec/design-system"
