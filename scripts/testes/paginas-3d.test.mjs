@@ -16,10 +16,12 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { tmpdir } from 'node:os'
+import { verificar } from '../verificar-rede.mjs'
 import { fileURLToPath } from 'node:url'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, resolve, relative } from 'node:path'
 import vm from 'node:vm'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
@@ -125,4 +127,47 @@ test('o motor local expoe a API que as paginas usam', () => {
   for (const api of apis) {
     assert.match(motor, new RegExp(api), 'o motor nao expoe ' + api)
   }
+})
+
+test('o verificador barra o recurso externo e deixa passar a ligacao', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'tw-rede-'))
+  try {
+    /* O catalogo liga ao produto, que vive noutro Pages: uma ligacao nao e
+     * uma dependencia - o site inteiro ja esta desenhado quando clica. */
+    writeFileSync(join(tmp, 'ligacao.html'), '<a class="abrir-host" href="https://exemplo.pt/produto/">produto</a>\n')
+    /* Um script de CDN e uma dependencia: sem rede a pagina abre preta. */
+    writeFileSync(join(tmp, 'recurso.html'), '<script src="https://cdn.exemplo.pt/three.min.js"></script>\n')
+    const maus = verificar(tmp)
+    assert.equal(maus.length, 1, 'o verificador tinha de apanhar so o recurso externo')
+    assert.match(maus[0], /recurso\.html$/)
+  } finally {
+    rmSync(tmp, { recursive: true, force: true })
+  }
+})
+
+test('o verificador sai com codigo 1 quando ha recurso externo', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'tw-rede-cli-'))
+  const script = join(raiz, 'scripts', 'verificar-rede.mjs')
+  try {
+    writeFileSync(join(tmp, 'bom.html'), '<a href="https://exemplo.pt/">ok</a>\n')
+    const limpo = execFileSync('node', [script, tmp], { encoding: 'utf8' })
+    assert.match(limpo, /sem rede: OK/, 'uma pasta sem recurso externo tem de passar')
+
+    writeFileSync(join(tmp, 'ruim.html'), '<script src="https://cdn.exemplo.pt/x.js"></script>\n')
+    let codigo = 0
+    try {
+      execFileSync('node', [script, tmp], { encoding: 'utf8', stdio: 'pipe' })
+    } catch (e) {
+      codigo = e.status
+      assert.match(String(e.stderr || ''), /FALHA/, 'a falha tem de dizer o que houve')
+    }
+    assert.equal(codigo, 1, 'o verificador tinha de sair com codigo 1')
+  } finally {
+    rmSync(tmp, { recursive: true, force: true })
+  }
+})
+
+test('o pitch inteiro nao carrega nada externo', () => {
+  const maus = verificar(join(raiz, 'docs', 'pitch'))
+  assert.deepEqual(maus.map((m) => relative(raiz, m)), [], 'o pitch carrega recurso externo')
 })

@@ -50,17 +50,17 @@ jobs:
         with:
           enablement: true
 
+      # As paginas 3D eram as unicas que carregavam CDN. Um site que depende
+      # da rede abre preto numa sala sem wifi: este passo fecha essa porta
+      # antes de o deploy correr.
+      #
+      # O verificador distingue RECURSO (script, folha, imagem, fonte, import,
+      # fetch) de HYPERLINK (o catalogo liga ao produto, que vive noutro
+      # Pages). A versao anterior barrava qualquer URL e parava o deploy por
+      # causa da ligacao interna do catalogo: um portao que falha por demais
+      # para o repo inteiro.
       - name: O site publicado nao depende da rede
-        run: |
-          set -euo pipefail
-          # As paginas 3D eram as unicas que carregavam CDN. Um site que
-          # depende da rede abre preto numa sala sem wifi: este passo fecha
-          # essa porta antes de o deploy correr.
-          if grep -rnE 'https?://' build/site --include='*.html' --include='*.css' --include='*.js' \
-             | grep -v 'www.w3.org'; then
-            echo 'FALHA: o site publicado referencia recursos externos'; exit 1
-          fi
-          echo 'sem rede: OK'
+        run: node scripts/verificar-rede.mjs build/site
       - name: Enviar o artefacto do Pages
         uses: actions/upload-pages-artifact@v3
         with:

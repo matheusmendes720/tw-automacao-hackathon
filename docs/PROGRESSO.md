@@ -408,6 +408,23 @@ etlify para publico (o
 - **O que fica pendente**: a geometria continua a ser um blockout de primitivas - a geometria
   auditada do kit Anatomy ainda nao entra na cena; e a cronometragem de campo (B6, 02-03/12) e o que
   converte a estimativa em medicao.
+## 2026-12-01 — O portão do site deixa de falhar por demais
+
+- **O problema**: o passo "O site publicado não depende da rede" barrava **qualquer** URL no
+  site publicado — incluindo a **ligação** do catálogo ao produto (`<a href="https://…/pauta/">`),
+  que vive noutro Pages. O run do `publicar-site` ficou vermelho depois do PR #99 e o site
+  público ficou a servir um commit anterior: o portão travou a publicação do trabalho certo.
+- **O que muda**: o portão passa a ser um script próprio (`scripts/verificar-rede.mjs`) que
+  distingue **recurso** (script, folha, imagem, fonte, `import`, `fetch`) de **hyperlink** (o
+  utilizador navega). O `publicar-site.yml` chama-o sobre `build/site` e o script sai com código 1
+  dizendo **qual** ficheiro carrega o quê.
+- **A prova**: o autoteste das páginas 3D ganha três casos — uma ligação passa, um
+  `<script src="https://…">` falha, e uma passagem sobre o pitch inteiro, que é a origem do que é
+  publicado. O verificador corre limpo sobre `docs/pitch`, `docs` e o site construído.
+- **A lição**: um portão que falha por demais pára o repo. Vale medir o que o portão barra contra
+  o que ele queria barrar, e preferir o script testado ao `grep` de uma linha.
+- **O que fica pendente**: o merge dispara o `publicar-site`; a confirmação ao vivo do SHA na URL
+  pública é o passo "A URL publicada carrega este SHA" (o mesmo gate que reprova um site velho).
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
