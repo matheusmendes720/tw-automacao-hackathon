@@ -68,9 +68,9 @@ pública), que ancora o mapeamento camada → linha de serviço.
 | 1 | **Conjunto motobomba acoplado** (base, motor, acoplamento, bomba) | Manutenção de Bombas · Energy Check · Garantia | 4 | BOM PNCP SAAE Amparo: bomba 150 cv, 360 m³/h, 70 mca, GGG40, flanges DN250/DN200 PN40, motor 125 cv IEC 280, acoplamento AX50, eixo 32 mm | **Sim** (Fig 1) |
 | 2 | **Painel de comando** (rack DIN: CLP, I/O, inversor, disjuntores, bornes, IHM, porta) | Quadros de Comando · Partidas de Equipamentos | 4 | Descritivo técnico do painel do SAMAE Jaraguá do Sul: 1900×1620×600 mm, RAL 7035, IP-55, NR-10 / NBR IEC 60439 / NBR 5410, CLP CodeSys, 2 inversores ≥24 A + 1 ≥16 A, IHM 7" | **Sim** (Fig 2) |
 | 3 | **Conjunto de incêndio** (bomba principal, jockey, painel, sinos, chave de pressão, retenção) | Governo · Industrialização · Combate a incêndio | 4 | FB Bombas FBFS: NFPA 20 e NBR 16704, conjunto com bomba principal (elétrica/diesel), jockey e painel; CNAE 4322-3/03 | **Sim** (Fig 3) |
-| 4 | Skid de dosagem química (tanque, agitador, bomba injetora, linha de dose) | Tratamento de água | 3 | ETA compacta do PNCP (SAAE Amparo), 4 módulos | Não (2.ª vague) |
-| 5 | Booster / pressurização (3 conjuntos verticais, inversor, manifold) | Sistemas de pressurização | 3 | Grundfos Hydro MPC sixplex 3,2×1,9×1,6 m | Não (2.ª vague) |
-| 6 | Base soldada / jig de montagem (matriz, apoios, pinos) | Industrialização | 3 | Referência setorial: solda automática, hidrojateamento, pintura em costado | Não (2.ª vague) |
+| 4 | Skid de dosagem química (tanque, agitador, bomba injetora, linha de dose) | Tratamento de água | 3 | ETA compacta do PNCP (SAAE Amparo), 4 módulos | Não (2.ª vaga) |
+| 5 | Booster / pressurização (3 conjuntos verticais, inversor, manifold) | Sistemas de pressurização | 3 | Grundfos Hydro MPC sixplex 3,2×1,9×1,6 m | Não (2.ª vaga) |
+| 6 | Base soldada / jig de montagem (matriz, apoios, pinos) | Industrialização | 3 | Referência setorial: solda automática, hidrojateamento, pintura em costado | Não (2.ª vaga) |
 | 7 | **Bancada de testes da TW** (reservatório, grupo de ensaio, instrumentos) | Consultoria e Análise · Visitas Técnicas | 4 | Site da TW: bancada para bombas centrífugas e de deslocamento positivo, 150 m³/h e 30 bar, com tratamento automático de água | Não (2.ª vaga) |
 
 **[inferência]** Os critérios de escolha foram, por esta ordem: (1) **volume da linha de serviço** —
@@ -130,12 +130,12 @@ a ser a estrutura de receita.
 | Retenção e medição | retenção na descarga e manômetro | FB Bombas FBFS; NBR 16704 |
 | Jockey (regra de dimensionamento) | 3% da vazão nominal da bomba principal (mínimo 1 GPM) e 110% da pressão nominal, para repor a pressão da rede em 10 minutos depois de detectar a fuga | STANDART, catálogo NFPA 20 [9] |
 
-## 5.1 A 2.ª vague: o que está especificado e o que rende em camadas
+### 5.1 A 2.ª vaga: o que está especificado e o que rende em camadas
 
 A pesquisa continua sobre artefactos que a TW industrializa, com a mesma regra: **sem planta
 pública com medidas, a figura vira ficção.** As duas candidatos abaixo já a têm.
 
-### Candidato 4 — ETA compacta com 4 módulos de dosagem (SAAE Amparo)
+#### Candidato 4 — ETA compacta com 4 módulos de dosagem (SAAE Amparo)
 
 **[observado]** A especificação pública [2] descreve uma ETA compacta pré-fabricada em PRFV com
 capacidade nominal de 100 L/s em **4 módulos de 25 L/s cada**, para água bruta com turbidez até
@@ -174,7 +174,7 @@ repetidos dão um ritmo de desmontagem que as outras não têm, e a L3 é a bomb
 peça que a TW calibra e factura. A figura é também a que melhor prova a competência do
 comissionamento (Portaria 888/2021, G de 700 a 1000 s⁻¹ na mistura rápida [4]).
 
-### Candidato 5 — conjunto de pressurização Grundfos Hydro MPC
+#### Candidato 5 — conjunto de pressurização Grundfos Hydro MPC
 
 **[observado]** A folha técnica do Hydro MPC [5] dá: **2 a 6 bombas** CR/CRI/CRE em paralelo
 sobre base comum, **0 a 1080 m³/h**, altura máxima **155 m**, pressão de workings **16 bar**,
@@ -200,7 +200,7 @@ completo: **270 m³/h** nominais (348 m³/h máx.), **79,6 m** de altura nominal
 prova de que a TW industrializa conjuntos com **6 bombas** — o que o portfolio anterior (skids
 unitários) não mostrava.
 
-### Candidato 6 — a bancada de testes da TW (o activo que fecha o ciclo)
+#### Candidato 6 — a bancada de testes da TW (o activo que fecha o ciclo)
 
 **[observado]** O site institucional da TW anuncia, na secção "Central de Serviços", a bancada
 de testes para bombas centrífugas e de deslocamento positivo: **vazão máxima de 150 m³/h**,
@@ -220,7 +220,7 @@ sabem que isto funciona?" — com um activo que a TW já tem e já custa. Uma ba
 30 bar é o que permite facturar comissionamento com evidência em vez de promessa. Em camadas é
 a única cuja L3 é um **instrumento** e não uma peça mecânica: o que se calibra.
 
-### O que fica em aberto sobre a 2.ª vaga
+#### O que fica em aberto sobre a 2.ª vaga
 
 | Lacuna | Porque bloqueia |
 |---|---|
