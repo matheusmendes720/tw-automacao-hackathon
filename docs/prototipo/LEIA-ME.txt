@@ -1,0 +1,37 @@
+PAUTA — Plano de Producao e Prazos
+Pacote de entrega dos artefactos (GP SENAI de Inovacao 2026 — TW Automacao)
+
+COMO ABRIR
+  1. Descompacte este ZIP numa pasta (a pasta de origem basta).
+  2. Abra "index.html" com duplo clique. Nao precisa de internet, nem de servidor,
+     nem de instalar nada: e HTML + CSS + JavaScript local.
+  3. "diagramas.html" tambem se abre sozinho, com duplo clique.
+
+O QUE ESTA AQUI
+  index.html    Prototipo do produto de dados PAUTA (peca 2). Seis vistas:
+                Painel, Fila & Prazos, Materiais, Instalacoes, Custo & Orcamento,
+                Limites. Deep-link por vista: index.html#materiais abre essa vista.
+  app.css       Tokens de design (tema claro/escuro, escalas de espaco e tipo).
+  app.js        Logica: motor de previsao FIFO, regra do kit, custo, simulacoes.
+  data.js       Dados sinteticos gerados a partir de docs/datasets/*.csv.
+                Nao editar a mao — regenerar com: node gerar-data.mjs
+  product.md    Especificacao de UX e de produto (34 widgets, tokens, estados,
+                acessibilidade, limites e riscos).
+  diagramas.html  Diagrama da cadeia de valor, mapa de processo por area,
+                arvore de causas e curva de capacidade/gap (peca 1).
+  LEIA-ME.txt   Este ficheiro.
+
+AVISO DE SIGILO
+  Este material e do desafio da TW Automacao e esta coberto pela clausula 5.1.f
+  do Regulamento do Grand Prix SENAI de Inovacao. Nao sair do evento, nao ir
+  para repositorio publico e nao ir para material de pitch partilhado fora da
+  visita tecnica.
+
+O QUE E REAL E O QUE NAO E
+  Metodo (verificavel no repositorio): motor de previsao FIFO por capacidade
+  acumulada, roteiro por etapa com areas, materiais e passagens, regras RN-01 a
+  RN-06.
+  Premissa (numero sintetico): horas de referencia, valor da hora, lead times,
+  estoque, prazos prometidos e valores de encomenda. Substituem-se pela linha
+  de base medida na visita tecnica. A vista "Limites" do prototipo diz o mesmo
+  dentro do artefacto.
