@@ -45,11 +45,16 @@ test('gera um documento HTML completo com doctype, head e body', () => {
   assert.match(h, /<\/html>\s*$/, 'deve terminar com </html>')
 })
 
-test('um link publico por entrada, apontando para / + caminho', () => {
+test('um link publico por entrada: caminho local para pages, host proprio para o resto', () => {
   const h = gerarHub(ENTRADAS, OPCOES)
-  assert.equal(contagem(h, /class="abrir"/g), ENTRADAS.length, 'exactamente um .abrir por entrada')
-  for (const e of ENTRADAS) {
+  const paginas = ENTRADAS.filter((e) => e.host === 'pages')
+  assert.equal(contagem(h, /class="abrir"/g), paginas.length, 'exatamente um .abrir por artefacto servido no sitio')
+  for (const e of paginas) {
     assert.ok(h.includes(`href="/${e.caminho}"`), `link publico de ${e.caminho}`)
+  }
+  for (const e of ENTRADAS.filter((x) => x.host !== 'pages')) {
+    assert.ok(!h.includes(`href="/${e.caminho}"`), `sem ligação local para ${e.caminho}: o site não o serve`)
+    assert.ok(h.includes(`class="abrir-host"`), 'o artefacto de host próprio tem a sua própria ligação')
   }
 })
 
@@ -149,4 +154,21 @@ test('lista vazia nao rebenta: header e seccoes na mesma presentes', () => {
   assert.ok(h.includes('<h1 class="nome">Vazio</h1>'), 'cabecalho presente')
   assert.match(h, /Sem artefactos|nao-publicados/)
   assert.ok(!/undefined|NaN|\[object/.test(h), 'sem lixo de interpolacao')
+})
+
+test('nenhuma ligacao interna aponta para um artefacto que o site nao serve', () => {
+  const h = gerarHub(ENTRADAS, OPCOES)
+  const internos = [...h.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1])
+  assert.ok(internos.length > 0, 'tem de haver ligacoes internas')
+  const servidos = new Set(ENTRADAS.filter((e) => e.host === 'pages').map((e) => '/' + e.caminho))
+  for (const href of internos) {
+    assert.ok(servidos.has(href), 'ligacao interna para ' + href + ' nao e servida pelo site (host != pages)')
+  }
+})
+
+test('o artefacto de host proprio liga-se pelo host dele, nao por um caminho local', () => {
+  const h = gerarHub(ENTRADAS, OPCOES)
+  const produto = ENTRADAS.find((e) => e.host === 'netlify')
+  assert.ok(!h.includes('href="/' + produto.caminho + '"'), 'nao pode haver ligacao local para o produto')
+  assert.ok(h.includes('href="' + URL_NETLIFY + '"'), 'tem de haver ligacao para o host do produto')
 })
