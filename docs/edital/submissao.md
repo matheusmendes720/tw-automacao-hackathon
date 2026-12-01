@@ -60,19 +60,21 @@
 | A — equipe de 5 + líder | 🔴 dono | composição das áreas ainda "a confirmar" (backlog #32); nome do líder não registrado no repo |
 | A — presença integral 30/11–03/12 | ⏳ equipe | agendamento físico; divergência L1 (04/12?) reconfirmar com Coordenação |
 | A — kit próprio | ⏳ véspera | notebook carregado + `prototipo.html` em 2 mídias offline (sem rede garantida, 3.1.III) |
-| B — sigilo 5.1.f | ✅ | repo **PRIVATE** (verificado via API em 30/11); site Pages devolve **404 anônimo** (medido); `gh-pages` antigo só continha edital+pesquisa de fontes abertas (ls-tree ok); material derivado tem lista de remoção pré-publicação no `AGENTS.md` |
+| B — sigilo 5.1.f | ✅ | repo **público desde 01/12** (decisão do dono) e o material do cliente **retirado da árvore**: brief, visita, dossiers de operação, direção de arte e fotografias vão para `docs/privado/arquivo/` (fora do git). Portão novo em `validate-repo.yml`: "o material do cliente não voltou à árvore". O site publica só o que o manifesto declara, e o manifesto declara os ficheiros removidos como fora do git, com a razão |
 | B — resumo da solução | ✅ rascunho canónico | `docs/solucao/resumo-solucao.md` + `business-case.md`; ⏳ confirmar **formato de entrega** com mentor/pre-banca |
 | B — protótipo | ✅ medido | `prototipo.html` validado (0 refs externas, console limpo) — `docs/prototipo/validation.md` |
 | B — pitch ensaiado | 🔴 B6 | 3× cronometradas + 1 Q&A — só com a equipe junta (02–03/12) |
 | C — slides/demoday | ⏳ 03/12 | ordem/horário de apresentação só no dia; roteiro do slide 6 pronto: `docs/solucao/slide6-roteiro.md` |
 | D — exige/não exige | ✅ | leitura fechada no digest validado (regras §3–4); aposta repo+README mantém-se apoio, não nota |
-| E — README + cessão de PI | 🔴 pré-publicação | README **não declara** a cessão (item 10) ainda — obrigatório só quando o repo voltar a público; adicionar à lista do AGENTS.md |
+| E — README + cessão de PI | ✅ | o README **declara** a cessão de propriedade intelectual nos termos do item 10 e o regime de direitos reservados (sem licença open-source) |
 | E — segredos no repo | ✅ | gate `validate-repo.yml` verde em todos os merges (PRs #1–#34); inspeção manual 30/11: 0 valores de credencial; nota operacional em `o painel de operacao noturno (retirado do repositorio)` menciona "token" sem valor — arquivo sai na pré-publicação |
 | F — cronograma | ⏳ 03/12 manhã | reconfirmar horários com Coordenação antes da pré-banca |
 
-**Ação nova descoberta pela pré-rodada (a):** se o repo voltar a público, o deploy do Pages
-reativa o conteúdo antigo do `gh-pages` — a lista de remoção pré-publicação do `AGENTS.md`
-deve incluir **limpar/reatualizar o branch `gh-pages` e o site**, não só o `main`.
+**Ação (a) da pré-rodada — feita:** a passagem a público limpou a árvore do repositório e o
+catálogo publicado: o manifesto declara os ficheiros do cliente como fora do git, com a razão,
+e o portão do manifesto falha se algum deles voltar a ser versionado. O contrato da fronteira
+está em `docs/prototipo/publicacao.md`. **Falta o histórico:** os commits antigos ainda contêm o
+material do cliente — a reescrita com tag de segurança vem depois deste merge.
 
 **Três itens fecháveis antes das 8h de 03/12** (ordem): (1) líder + composição registrados
 aqui; (2) Termo Anexo I confirmado; (3) ensaio B6 feito. Todo o resto do C/D/E-README é da
