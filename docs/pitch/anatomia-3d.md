@@ -306,6 +306,13 @@ moto-bomba.
 manifesto com a figura já versionada (`docs/pitch/anatomia/motobomba.html`) e falha se uma peça,
 um grupo ou um vetor divergirem. Para mudar a geometria, muda-se a figura e corre-se o gerador
 de novo.
+
+**O que a cena não leva.** O 3D desenha a *forma* registada de cada peça — o volume que o
+audit mediu. Os detalhes que na figura são traço (as nervuras do motor, os raios da ventoinha,
+os parafusos da tampa, o texto da placa) são desenho 2D e não passam para a malha: são
+superfície, não volume. O rotor da bomba continua por modelar, pela mesma razão de sempre:
+está dentro da carcaça fechada.
+
 ## 7. Lacunas — o que a visita técnica tem de fechar
 
 | # | Pergunta | Para que serve na figura |
