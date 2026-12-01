@@ -1238,6 +1238,12 @@
     },
     {
       "de": "processo/progresso",
+      "para": "pitch/video-story",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "solucao/business-case",
       "tipo": "cita",
       "mencoes": 1
@@ -1416,7 +1422,7 @@
   "resumo": {
     "nos": 59,
     "arestas_declaradas": 30,
-    "citacoes": 139,
+    "citacoes": 140,
     "isolados": [
       "protegido/privado",
       "spec/design-system"
