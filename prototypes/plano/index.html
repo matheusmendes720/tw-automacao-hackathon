@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PAUTA · Plano de Produção e Prazos</title>
+<meta name="description" content="Protótipo do produto de dados da PAUTA: planeamento de recursos, apoio à decisão gerencial e material logístico entre estoque, SLA de entrega e instalação no site." />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+
+<div class="app">
+
+  <!-- ============================ BARRA SUPERIOR ============================ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__name">PAUTA</span>
+      <span class="brand__sub">Plano de Produção e Prazos</span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Áreas do produto">
+      <button class="tab" role="tab" id="tab-painel"   aria-controls="view-painel"   aria-selected="true"  data-view="painel">Painel</button>
+      <button class="tab" role="tab" id="tab-fila"     aria-controls="view-fila"     aria-selected="false" data-view="fila">Fila &amp; Prazos</button>
+      <button class="tab" role="tab" id="tab-materiais" aria-controls="view-materiais" aria-selected="false" data-view="materiais">Materiais</button>
+      <button class="tab" role="tab" id="tab-instalacoes" aria-controls="view-instalacoes" aria-selected="false" data-view="instalacoes">Instalações</button>
+      <button class="tab" role="tab" id="tab-custo"    aria-controls="view-custo"    aria-selected="false" data-view="custo">Custo &amp; Orçamento</button>
+      <button class="tab" role="tab" id="tab-limites"  aria-controls="view-limites"  aria-selected="false" data-view="limites">Limites</button>
+    </nav>
+
+    <button class="btn btn--sm" id="btn-tema" title="Alternar tema claro/escuro">◐ Tema</button>
+  </header>
+
+  <main class="main" id="conteudo">
+
+    <!-- ============================== PAINEL ============================== -->
+    <section class="view" id="view-painel" role="tabpanel" aria-labelledby="tab-painel" tabindex="-1">
+      <div class="stack">
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">A transformação, em seis passos</h2>
+              <p class="card__hint">Do caos gerencial ao serviço orçamento. Cada passo responde a uma pergunta que hoje é respondida a adivinhação.</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="narrativa" id="narrativa"></div>
+          </div>
+        </div>
+
+        <div class="grid grid--kpi" id="kpis"></div>
+
+        <div class="grid grid--split">
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title">Carga contra capacidade</h2>
+                <p class="card__hint">Capacidade acumulada da janela (área) e carga acumulada das ordens elegíveis (linha). A faixa a vermelho é o gap.</p>
+              </div>
+            </div>
+            <div class="card__body">
+              <div id="chart-capacidade"></div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card__head"><h2 class="card__title">Bloqueadores de agora</h2></div>
+              <div class="card__body stack" id="bloqueadores"></div>
+            </div>
+            <div class="card">
+              <div class="card__head"><h2 class="card__title">Decisões que dependem de ti</h2></div>
+              <div class="card__body stack" id="decisoes"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">A fila, em uma linha</h2>
+              <p class="card__hint">Cada encomenda, da entrada na fila até à data estimada. A marca vertical é o prazo já prometido ao cliente.</p>
+            </div>
+            <span class="badge badge--accent">dados sintéticos</span>
+          </div>
+          <div class="card__body"><div id="chart-fila"></div></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================ FILA & PRAZOS ========================== -->
+    <section class="view" id="view-fila" role="tabpanel" aria-labelledby="tab-fila" tabindex="-1" hidden>
+      <div class="stack">
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Simulação de decisão</h2>
+              <p class="card__hint">O motor é o mesmo do protótipo de PCP: FIFO por sequência de entrada, consumindo capacidade acumulada dia a dia. Nada aqui altera os ficheiros de origem — é uma recálculo.</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="row">
+              <button class="btn" id="btn-confirmar-kit">Confirmar o kit pendente</button>
+              <button class="btn" id="btn-desviar">Desviar 1 montador para serviço externo</button>
+              <button class="btn" id="btn-repor">Repor a equipa</button>
+              <button class="btn btn--ghost" id="btn-reset">Repor cenário inicial</button>
+              <span class="spacer"></span>
+              <span class="note" id="estado-simulacao"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">Fila de produção</h2>
+            <span class="badge badge--neutral" id="badge-fila"></span>
+          </div>
+          <div class="card__body card__body--flush">
+            <div class="table-wrap">
+              <table id="tabela-fila">
+                <caption class="sr-only">Ordens de serviço com kit, horas restantes, data prometida, data estimada e custo</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">OS</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Equipamento</th>
+                    <th scope="col" class="num">H rest.</th>
+                    <th scope="col">Kit</th>
+                    <th scope="col">Prometida</th>
+                    <th scope="col">Estimada</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col" class="num">Custo</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Do modelo ao prazo: o roteiro R1</h2>
+              <p class="card__hint">Horas de referência por etapa, com as passagens que travam a fila. Seleciona uma encomenda para ver o seu roteiro.</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="row" style="margin-bottom:var(--s-4)">
+              <label class="note" for="sel-ordem">Encomenda</label>
+              <select class="btn" id="sel-ordem"></select>
+            </div>
+            <div id="roteiro"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================= MATERIAIS ============================ -->
+    <section class="view" id="view-materiais" role="tabpanel" aria-labelledby="tab-materiais" tabindex="-1" hidden>
+      <div class="stack">
+
+        <div class="grid grid--kpi" id="kpis-materiais"></div>
+
+        <div class="grid grid--split">
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title">Lead time dos insumos críticos</h2>
+                <p class="card__hint">Dias entre o pedido e a chegada à bancada. É este número que decide se a data prometida é honesta.</p>
+              </div>
+            </div>
+            <div class="card__body"><div id="chart-materiais"></div></div>
+          </div>
+          <div class="card">
+            <div class="card__head"><h2 class="card__title">Cobertura de estoque</h2></div>
+            <div class="card__body"><div id="chart-estoque"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">Insumos por encomenda</h2>
+            <span class="badge badge--neutral" id="badge-materiais"></span>
+          </div>
+          <div class="card__body card__body--flush">
+            <div class="table-wrap">
+              <table id="tabela-materiais">
+                <caption class="sr-only">Insumos necessários por encomenda com lead time, estoque e criticidade</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">SKU</th>
+                    <th scope="col">Descrição</th>
+                    <th scope="col">Encomenda</th>
+                    <th scope="col" class="num">Qtd.</th>
+                    <th scope="col" class="num">Lead time</th>
+                    <th scope="col">Disponibilidade</th>
+                    <th scope="col">Criticidade</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================ INSTALAÇÕES =========================== -->
+    <section class="view" id="view-instalacoes" role="tabpanel" aria-labelledby="tab-instalacoes" tabindex="-1" hidden>
+      <div class="stack">
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">A cadeia: do estoque à instalação no site</h2>
+              <p class="card__hint">Cada fase tem um dono e um relógio. A promessa ao cliente final só é honesta se a cadeia fechar.</p>
+            </div>
+          </div>
+          <div class="card__body"><div id="cadeia"></div></div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">Instalações</h2>
+            <span class="badge badge--neutral" id="badge-instalacoes"></span>
+          </div>
+          <div class="card__body card__body--flush">
+            <div class="table-wrap">
+              <table id="tabela-instalacoes">
+                <caption class="sr-only">Instalações por cliente com tipo, equipamentos, janela e estado</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Local</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Equipamentos</th>
+                    <th scope="col" class="num">Skids</th>
+                    <th scope="col" class="num">Janela</th>
+                    <th scope="col" class="num">Equipa</th>
+                    <th scope="col">Estado</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================== CUSTO & ORÇAMENTO ======================= -->
+    <section class="view" id="view-custo" role="tabpanel" aria-labelledby="tab-custo" tabindex="-1" hidden>
+      <div class="stack">
+
+        <div class="grid grid--kpi" id="kpis-custo"></div>
+
+        <div class="grid grid--split">
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title">Custo atrelado ao equipamento</h2>
+                <p class="card__hint">Horas-homem de referência × valor da hora, por encomenda. É a base do orçamento — não um ERP.</p>
+              </div>
+            </div>
+            <div class="card__body"><div id="chart-custo"></div></div>
+          </div>
+          <div class="card">
+            <div class="card__head"><h2 class="card__title">Onde o custo se concentra</h2></div>
+            <div class="card__body"><div id="chart-etapas"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Serviço sob encomenda</h2>
+              <p class="card__hint">Orçamento de um caso concreto: modelo, número de skids, prazo pedido e margem.</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="grid grid--2">
+              <div class="stack">
+                <div class="field">
+                  <label class="note" for="in-modelo">Modelo</label>
+                  <select class="btn" id="in-modelo" style="width:100%"></select>
+                </div>
+                <div class="field">
+                  <label class="note" for="in-qtd">Número de skids</label>
+                  <input class="btn" id="in-qtd" type="number" min="1" max="20" value="1" style="width:100%" />
+                </div>
+                <div class="field">
+                  <label class="note" for="in-prazo">Prazo pedido (dias)</label>
+                  <input class="btn" id="in-prazo" type="number" min="1" max="180" value="30" style="width:100%" />
+                </div>
+                <div class="field">
+                  <label class="note" for="in-margem">Margem alvo (%)</label>
+                  <input class="btn" id="in-margem" type="number" min="0" max="80" value="25" style="width:100%" />
+                </div>
+              </div>
+              <div id="orcamento" class="stack"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================== LIMITES ============================= -->
+    <section class="view" id="view-limites" role="tabpanel" aria-labelledby="tab-limites" tabindex="-1" hidden>
+      <div class="stack">
+        <div class="card">
+          <div class="card__head"><h2 class="card__title">O que é método e o que é número</h2></div>
+          <div class="card__body stack" id="limites"></div>
+        </div>
+        <div class="card">
+          <div class="card__head"><h2 class="card__title">De onde vem cada número</h2></div>
+          <div class="card__body"><div id="fontes"></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>PAUTA · protótipo do produto de dados · <span class="mono">v0.2</span></span>
+    <span class="badge badge--warn">DADOS SINTÉTICOS — DEMO</span>
+    <span>Sem rede. Sem servidor. Sem recolha de dados.</span>
+    <span class="spacer"></span>
+    <span>Data de referência: <span class="mono" id="data-ref"></span></span>
+  </footer>
+</div>
+
+<div class="sr-only" role="status" aria-live="polite" id="live"></div>
+
+<dialog class="dialog" id="dlg-limite">
+  <div class="dialog__head">
+    <h2 class="card__title">Limite do protótipo</h2>
+    <button class="btn btn--sm btn--ghost" data-close>✕</button>
+  </div>
+  <div class="dialog__body" id="dlg-limite-body"></div>
+  <div class="dialog__foot">
+    <button class="btn btn--primary" data-close>Entendi</button>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
