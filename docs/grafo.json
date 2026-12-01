@@ -27,6 +27,42 @@
       "o_que_e": "Mood board da peça de identidade visual: paleta, tipografia, luz, câmara, composição e frames de referência (cópia pública curada)"
     },
     {
+      "id": "artefato/figura-incendio",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/incendio.html",
+      "o_que_e": "Figura isométrica interativa do conjunto de incêndio (NFPA 20 / NBR 16704), em quatro camadas (tema escuro)"
+    },
+    {
+      "id": "artefato/figura-incendio-claro",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/incendio-light.html",
+      "o_que_e": "O mesmo conjunto de incêndio, no tema claro"
+    },
+    {
+      "id": "artefato/figura-motobomba",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/motobomba.html",
+      "o_que_e": "Figura isométrica interativa do conjunto motobomba acoplado, em quatro camadas (tema escuro)"
+    },
+    {
+      "id": "artefato/figura-motobomba-claro",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/motobomba-light.html",
+      "o_que_e": "A mesma figura do conjunto motobomba acoplado, no tema claro"
+    },
+    {
+      "id": "artefato/figura-painel",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/painel.html",
+      "o_que_e": "Figura isométrica interativa da secção do painel de comando, em quatro camadas (tema escuro)"
+    },
+    {
+      "id": "artefato/figura-painel-claro",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/painel-light.html",
+      "o_que_e": "A mesma secção do painel de comando, no tema claro"
+    },
+    {
       "id": "artefato/frames-pitch",
       "tipo": "artefato",
       "caminho": "docs/pitch/frames/",
@@ -181,6 +217,12 @@
       "tipo": "pesquisa",
       "caminho": "docs/pesquisa/normas-sst-ergonomia-qualidade.md",
       "o_que_e": "O que NR-17/01/04/10/11, IEC 61439 e NIOSH exigem de uma oficina de montagem"
+    },
+    {
+      "id": "pitch/anatomia-3d",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/anatomia-3d.md",
+      "o_que_e": "Modelagem 3D em camadas com o kit Anatomy: o método, as três figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga"
     },
     {
       "id": "pitch/aviso",
@@ -407,6 +449,42 @@
       "porque": "o mapa de processo e a curva de capacidade são a base do modelo do protótipo"
     },
     {
+      "de": "artefato/figura-incendio-claro",
+      "tipo": "espelha",
+      "para": "artefato/figura-incendio",
+      "porque": "a variante clara é a mesma geometria com a folha de estilo do tema claro"
+    },
+    {
+      "de": "artefato/figura-incendio",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 3 materializa o método sobre o conjunto de incêndio"
+    },
+    {
+      "de": "artefato/figura-motobomba-claro",
+      "tipo": "espelha",
+      "para": "artefato/figura-motobomba",
+      "porque": "a variante clara é a mesma geometria com a folha de estilo do tema claro"
+    },
+    {
+      "de": "artefato/figura-motobomba",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 1 materializa o método sobre a motobomba acoplada: quatro camadas, da entrega à peça de desgaste"
+    },
+    {
+      "de": "artefato/figura-painel-claro",
+      "tipo": "espelha",
+      "para": "artefato/figura-painel",
+      "porque": "a variante clara é a mesma geometria com a folha de estilo do tema claro"
+    },
+    {
+      "de": "artefato/figura-painel",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 2 materializa o método sobre a secção do painel de comando"
+    },
+    {
       "de": "artefato/frames-pitch",
       "tipo": "implementa",
       "para": "pitch/frames-nano",
@@ -495,6 +573,18 @@
       "tipo": "deriva-de",
       "para": "edital/procedimento",
       "porque": "o backlog B1–B8 é um dos produtos do mesmo procedimento"
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "tipo": "deriva-de",
+      "para": "pitch/composicao-servicos-3d",
+      "porque": "a cena anterior dava breadth (seis skids lado a lado); a figura isométrica troca por profundidade sobre a mesma lista de linhas de serviço"
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "tipo": "implementa",
+      "para": "pitch/requisitos-simulacao-3d",
+      "porque": "as figuras executam os requisitos: medidas reais de catálogo e de edital, camadas e a linha de serviço que cada camada serve"
     },
     {
       "de": "pitch/aviso",
@@ -965,6 +1055,30 @@
       "para": "pesquisa/normas-sst",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "artefato/figura-motobomba",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "pesquisa/casos-skids",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "pitch/composicao-servicos-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "pitch/requisitos-simulacao-3d",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/b-roll-5min",
@@ -1678,9 +1792,9 @@
     }
   ],
   "resumo": {
-    "nos": 65,
-    "arestas_declaradas": 65,
-    "citacoes": 138,
+    "nos": 72,
+    "arestas_declaradas": 73,
+    "citacoes": 142,
     "isolados": [
       "protegido/privado"
     ],

@@ -1,0 +1,331 @@
+# Modelagem 3D em camadas — o passo atrás, e o que sai dali
+
+> **Data:** 2026-12-01. **Estado:** três figuras construídas e com geometria auditada.
+> **Ferramenta:** [Anatomy](https://github.com/wheresryan22/anatomy) (MIT), skill de figuras
+> isométricas interativas. **Números:** todos ancorados em fontes públicas citadas em
+> `## Sources` ou em dossiês do próprio repo.
+
+## TL;DR
+
+1. **O passo atrás é de método, não de estilo.** A cena anterior (`docs/pitch/composicao-servicos-3d.html`,
+   Three.js scroll-driven) mostrava *seis skids lado a lado* — breadth sem profundidade. A figura
+   isométrica mostra **um** objeto real, desmontado em camadas, com o leitor a abrir o que quer.
+2. **O drill-down não é um efeito: é o catálogo de serviços da TW.** Cada camada é uma linha de
+   negócio — L0 é o que se entrega, L1 são os conjuntos, L2 são os componentes, L3 é a peça de
+   desgaste que a Garantia e a Manutenção de Bombas vendem.
+3. **Três artefactos, escolhidos por volume de serviço, dor do cliente, disponibilidade de planta
+   pública e riqueza de camadas:** Fig 1 o conjunto motobomba acoplado, Fig 2 a secção do painel de
+   comando, Fig 3 o conjunto de incêndio (NFPA 20 / NBR 16704).
+4. **Regra que a geometria impôs:** nada pode estar *dentro* de outra peça em espaço de tela. O
+   rotor da bomba, por isso, **não é modelado**; a vedação é desenhada em seccionada, como num
+   desenho técnico. Isto não é limitação do desenho: é o que torna a figura honesta.
+5. **As três figuras passam os dois portões do kit**: `audit passed` (clearance, ordem de
+   profundidade, suporte, terminais, dobragens: 0 problemas) e `line ends: 0` (nenhuma ponta de
+   linha a flutuar) — em repouso e nos dois temas.
+6. **A 2.ª vaga está especificada, não adivinhada**: a ETA de dosagem, o booster Grundfos e a
+   **bancada de testes da própria TW** já têm números públicos; a §5.1 dá o que cada uma rende em
+   camadas — e a bancada é a única cuja peça de L3 é um instrumento de calibração, não uma peça
+   mecânica.
+
+## 1. Por que foi preciso dar um passo atrás
+
+A cena Three.js anterior cumpria um objectivo: mostrar que a TW industrializa sistemas completos.
+Cumpria-o com um custo alto — seis skids com geometria primitiva, nenhuma peça com nome, e um
+scroll que não respondia a nenhuma pergunta que a banca faça ("o que é isto?", "quanto pesa?",
+"quem garante?"). A figura isométrica troca breadth por **uma pergunta de cada vez**.
+
+O que muda com o método Anatomy:
+
+| | Cena anterior (Three.js) | Figuras Anatomy |
+|---|---|---|
+| Unidade | a cena | a máquina |
+| Medidas | proporcionais, sem fonte | medidas reais de catálogo e de edital, citadas |
+| Interacção | scroll (6 cenas) | desmontagem por camada, com câmara a seguir a peça |
+| Garantia | "confia" | audit de geometria: 0 sobreposições, 0 ordenações erradas, 0 apoios a ar |
+| Offshore | precisa de CDN e de GPU | ficheiro único, sem rede, sem build |
+
+## 2. O método, em três regras
+
+1. **O objecto é a explicação.** Não se desenham caixas com setas: constrói-se a máquina que a TW
+   monta, com as peças que a BOM observada lista.
+2. **Cada número vem da mesma fonte que move as peças.** As dimensões, as potências e os diâmetros
+   vêm da BOM do PNCP (SAAE Amparo), de catálogos de fabricante e do descritivo técnico do painel
+   do SAMAE — nunca de um palpite.
+3. **A geometria é auditada.** O kit vem com um audit que prova, em repouso, desmontado e em cada
+   quadro da animação, que nada passa através de nada, que todas as ordens de desenho estão certas
+   e que nenhuma peça está a ar. As três figuras fecham com **`audit passed`**.
+
+## 3. Que artefactos se podem modelar (e porquê estes três)
+
+**[observado]** As dez linhas de serviço da TW são: Consultoria e Análise, Contrato de Manutenção,
+Garantia, Governo, Industrialização de Sistemas, Locação, Manutenção de Bombas, Partidas de
+Equipamentos (Startups), Quadros de Comando e Visitas Técnicas — a lista está na secção "O que
+fazemos?" do site institucional [1]. É esta lista, e não o dossiê interno (retirado da árvore
+pública), que ancora o mapeamento camada → linha de serviço.
+
+| # | Artefacto modelável | Linha de serviço | Camadas que rendem | Planta/especificação pública disponível | Escolhido? |
+|---|---|---|---|---|---|
+| 1 | **Conjunto motobomba acoplado** (base, motor, acoplamento, bomba) | Manutenção de Bombas · Energy Check · Garantia | 4 | BOM PNCP SAAE Amparo: bomba 150 cv, 360 m³/h, 70 mca, GGG40, flanges DN250/DN200 PN40, motor 125 cv IEC 280, acoplamento AX50, eixo 32 mm | **Sim** (Fig 1) |
+| 2 | **Painel de comando** (rack DIN: CLP, I/O, inversor, disjuntores, bornes, IHM, porta) | Quadros de Comando · Partidas de Equipamentos | 4 | Descritivo técnico do painel do SAMAE Jaraguá do Sul: 1900×1620×600 mm, RAL 7035, IP-55, NR-10 / NBR IEC 60439 / NBR 5410, CLP CodeSys, 2 inversores ≥24 A + 1 ≥16 A, IHM 7" | **Sim** (Fig 2) |
+| 3 | **Conjunto de incêndio** (bomba principal, jockey, painel, sinos, chave de pressão, retenção) | Governo · Industrialização · Combate a incêndio | 4 | FB Bombas FBFS: NFPA 20 e NBR 16704, conjunto com bomba principal (elétrica/diesel), jockey e painel; CNAE 4322-3/03 | **Sim** (Fig 3) |
+| 4 | Skid de dosagem química (tanque, agitador, bomba injetora, linha de dose) | Tratamento de água | 3 | ETA compacta do PNCP (SAAE Amparo), 4 módulos | Não (2.ª vague) |
+| 5 | Booster / pressurização (3 conjuntos verticais, inversor, manifold) | Sistemas de pressurização | 3 | Grundfos Hydro MPC sixplex 3,2×1,9×1,6 m | Não (2.ª vague) |
+| 6 | Base soldada / jig de montagem (matriz, apoios, pinos) | Industrialização | 3 | Referência setorial: solda automática, hidrojateamento, pintura em costado | Não (2.ª vague) |
+| 7 | **Bancada de testes da TW** (reservatório, grupo de ensaio, instrumentos) | Consultoria e Análise · Visitas Técnicas | 4 | Site da TW: bancada para bombas centrífugas e de deslocamento positivo, 150 m³/h e 30 bar, com tratamento automático de água | Não (2.ª vaga) |
+
+**[inferência]** Os critérios de escolha foram, por esta ordem: (1) **volume da linha de serviço** —
+Manutenção de Bombas e Quadros de Comando são as duas linhas que o site lista com prova de entrega;
+(2) **dor do cliente** — o painel sob medida é o item mais rápido da oficina e o que mais depende de
+aprovação do cliente (90 dias da ordem à instalação no caso VISAN); (3) **existência de planta
+pública** — sem medidas verificáveis a figura vira ficção; (4) **riquez de camadas** — quantos
+níveis o objecto rende sem repetir o mesmo gesto.
+
+## 4. As camadas: o drill-down é o catálogo de serviços
+
+Cada figura tem quatro níveis. O leitor abre um por clique; a câmara acompanha a peça aberta.
+
+| Nível | Fig 1 — motobomba | Fig 2 — painel | Fig 3 — incêndio | Linha de serviço que a camada serve |
+|---|---|---|---|---|
+| **L0** | conjunto montado, como a TW entrega | rack montado, como a TW entrega | conjunto montado, como é entregue | Industrialização de Sistemas |
+| **L1** | base, motor, acoplamento e bomba separados | os dispositivos saem do trilho DIN | bomba, jockey e painel separados | Contrato de Manutenção (o que se desmonta na manutenção) |
+| **L2** | a bomba abre: carcaca e tampa sobem, mancal e vedação recuam | o inversor abre: teclado e dissipador fora | a bomba abre: o motor sobe e revela o acoplamento | Partidas de Equipamentos (o que se comissiona) |
+| **L3** | a vedação mecânica sai do mancal | o CLP abre: a tampa revela os bornes | o painel abre: a porta abre e o controlador sai | **Garantia e Manutenção de Bombas** (a peça de desgaste) |
+
+**[inferência]** É esta a coluna que a banca pode vender: as três camadas de cima são o que a TW
+**entrega e garante**; a camada L3 é exatamente o que a **Garantia** cobre e o que a **Manutenção
+de Bombas** factura como peça de reposição. O drill-down deixa de ser interactividade e passa
+a ser a estrutura de receita.
+
+## 5. As specs que ancoram cada figura
+
+### Fig 1 — conjunto motobomba acoplado (1 unidade = 10 mm)
+
+| Elemento | Medida modelada | Fonte |
+|---|---|---|
+| Base metálica | 2,4 × 1,1 m, chapa 100 mm, vigas soldadas, pintura epóxi | PNCP SAAE Amparo; VIBROPAC (skid único) |
+| Motor | 125 cv, 380 V, 2 polos, 3600 rpm, IP-55, IC411, classe F, carcaça IEC 280 S/M, PT100 de 3 fios nos mancais, olhal de içamento | PNCP SAAE Amparo |
+| Acoplamento | flexível tipo pneu AX50, eixo de 32 mm | PNCP VISAN Videira |
+| Bomba | centrífuga 2 estágios, 360 m³/h, 70 mca, GGG40, rotor GGG40/CL30, eixo SAE 4140/420C com revestimento em carbeto de tungstênio, anéis de desgaste bronze TM-23, selo mecânico de faces carbeto/silício, flanges DN250/DN200 PN40 (ISO 2531), ≈860 kg | PNCP SAAE Amparo |
+| Instrumentação | PT100/RTD com controlador, nível com relé, filtro de equalização de pressão, vazão ultrassônica, pressão até 300 mca, 4-20 mA, INMETRO/ANATEL | PNCP SAAE Amparo |
+
+### Fig 2 — secção do painel de comando
+
+| Elemento | Medida/especificação modelada | Fonte |
+|---|---|---|
+| Painel | modular 1900 + 100 × 1620 × 600 mm, RAL 7035, IP-55, NR-10, NBR IEC 60439, NBR 5410 | Descritivo técnico SAMAE Jaraguá do Sul |
+| Disjuntor geral | manopla rotativa na porta do quadro | idem |
+| Medição e comando | multimedidor de energia com RS-485; transformador isolador e nobreak de 800 VA; iluminação LED; ventilação com termostato | idem |
+| Acionamentos | 2 inversores ≥ 24 A em 380 V + 1 inversor ≥ 16 A; relés para 7 válvulas pneumáticas 24 V | idem |
+| Cargas externas | 1 disjuntor trifásico 32 A + 6 monofásicos 10 A | idem |
+| Automação | CLP CodeSys com 60 DI, 40 DO a transistor, 12 AI, 6 AO, Modbus RTU com os inversores e o multimedidor, Ethernet (Modbus TCP) | idem |
+| Interface | IHM touch colorida de 7", ligação Ethernet | idem |
+
+### Fig 3 — conjunto de incêndio
+
+| Elemento | Especificação modelada | Fonte |
+|---|---|---|
+| Configuração | bomba principal elétrica (ou diesel), jockey e painel de comando; projeto conforme NFPA 20 ou ABNT NBR 16704 | FB Bombas FBFS |
+| Jockey | bomba jockey com chave de pressão, para manter a rede pressurizada | FB Bombas FBFS; NBR 16704 |
+| Painel | controlador de partida e sinos de alarme | FB Bombas FBFS |
+| Retenção e medição | retenção na descarga e manômetro | FB Bombas FBFS; NBR 16704 |
+| Jockey (regra de dimensionamento) | 3% da vazão nominal da bomba principal (mínimo 1 GPM) e 110% da pressão nominal, para repor a pressão da rede em 10 minutos depois de detectar a fuga | STANDART, catálogo NFPA 20 [9] |
+
+## 5.1 A 2.ª vague: o que está especificado e o que rende em camadas
+
+A pesquisa continua sobre artefactos que a TW industrializa, com a mesma regra: **sem planta
+pública com medidas, a figura vira ficção.** As duas candidatos abaixo já a têm.
+
+### Candidato 4 — ETA compacta com 4 módulos de dosagem (SAAE Amparo)
+
+**[observado]** A especificação pública [2] descreve uma ETA compacta pré-fabricada em PRFV com
+capacidade nominal de 100 L/s em **4 módulos de 25 L/s cada**, para água bruta com turbidez até
+800 NTU e cor aparente até 200 mg/L, conforme Portaria GM/MS nº 888/2021. O mesmo caderno de
+especificações inclui a **unidade de tratamento de resíduos** com **UAP 2000** (unidade automática
+de polímero) para adensamento e desidratação [2].
+
+**[observado]** Noutra compra pública do mesmo tipo [3], a preparação de produtos químicos exige
+**tanques de preparação com capacidade mínima de 2500 L**, **agitadores elétricos** com eixo e
+hélice em aço inox, **dois tanques por produto**, e a dosagem é feita por **bombas dosadoras**
+comandadas pelo sistema de controlo com base na vazão: **helicoidais com inversor de frequência**
+para polímero e **peristálticas com accionamento electrónico** para os restantes, todas com
+**válvulas de bloqueio manuais** na sucção e na descarga, **calibradas**, e dimensionadas para
+que a vazão máxima de dosagem **não ultrapasse 60% da capacidade nominal** da bomba.
+
+| Camada | O que a figura mostraria | Linha de serviço servida |
+|---|---|---|
+| **L0** | a ETA montada, os 4 módulos em linha e a sala de química ao lado | Industrialização de Sistemas |
+| **L1** | um módulohighlightado separa-se dos outros três; a UAP 2000 sai da sala de química | Contrato de Manutenção |
+| **L2** | o módulo abre: coagulação, floculação, decantação, filtração e desinfecção | Partidas de Equipamentos |
+| **L3** | o conjunto de dosagem abre: tanque, agitador, bomba dosadora, válvula de bloqueio e linha | Garantia e Manutenção (a peça que se calibra) |
+
+**[observado]** A peça de L3 — a bomba dosadora — tem catálogo público com dimensões: a Grundfos DME
+cobre **375 a 940 l/h até 10 bar**, com ligação de 1¼" e dimensões declaradas (DME 375: 238 × 218 ×
+410 mm; DME 940: 238 × 218 × 430 mm) [7]. O mesmo manual traz a curva anti-cavitação: com essa
+função activa, a vazão cai para 75% (282 l/h no DME 375), 50% (210 l/h) e 25% (101 l/h) da nominal [7].
+
+**[inferência]** É isto que casa com a regra do caderno de especificações: a dosagem **não pode
+ultrapassar 60% da capacidade nominal** da bomba [3]. Com a curva do fabricante, 60% fica entre
+os patamares de 75% e de 50% — dimensionar a bomba pela regra do edital deixa a folga de
+anti-cavitação, que é exactamente o que se quer numa obra com água suja. É a ligação técnica que
+justifica a camada: a L3 não é um desenho, é a peça que se calibra e se factura.
+
+**[inferência]** É a candidata com **mais camadas por metro de geometria**: quatro módulos
+repetidos dão um ritmo de desmontagem que as outras não têm, e a L3 é a bomba dosadora — a
+peça que a TW calibra e factura. A figura é também a que melhor prova a competência do
+comissionamento (Portaria 888/2021, G de 700 a 1000 s⁻¹ na mistura rápida [4]).
+
+### Candidato 5 — conjunto de pressurização Grundfos Hydro MPC
+
+**[observado]** A folha técnica do Hydro MPC [5] dá: **2 a 6 bombas** CR/CRI/CRE em paralelo
+sobre base comum, **0 a 1080 m³/h**, altura máxima **155 m**, pressão de workings **16 bar**,
+**PN10 e PN16**, potência até **6 × 75 kW**, líquido de **0 a 60 °C**, flanges **DN 80 a DN 350**,
+**selo HQQE (SiC/SiC/EPDM)**, e três variantes de controlo: **-E** (electrónica com velocidade
+variável), **-F** e **-S** (velocidade fixa). O colector é em **aço inoxidável** [5].
+
+**[observado]** A tabela dimensional do modelo de 6 bombas CR 45-4 [6] dá, para o conjunto
+completo: **270 m³/h** nominais (348 m³/h máx.), **79,6 m** de altura nominal (102,4 m máx.),
+**6 bombas CR 45-4** de **15 kW**, colector de entrada e saída **DN 200 PN 16**, **IP54**,
+**164 A** a 3×380-415 V, partida **S/D**, **1800 kg** de peso líquido (1940 kg bruto) e
+**retentor na descarga**.
+
+| Camada | O que a figura mostraria | Linha de serviço servida |
+|---|---|---|
+| **L0** | o conjunto completo sobre a base, com o quadro de controlo | Industrialização de Sistemas |
+| **L1** | as 6 bombas saem da base; o colector e as ligações ficam | Contrato de Manutenção |
+| **L2** | uma bomba abre: motor, Hydraulics CR e vedação HQQE | Partidas de Equipamentos |
+| **L3** | a vedação HQQE sai do alojamento | Garantia e Manutenção de Bombas |
+
+**[inferência]** Esta é a figura que mais rende **economicamente**: é a única em que a peça de L3
+(a vedação HQQE) é um item de stock com código e substitui-se em manutenção. Serve também de
+prova de que a TW industrializa conjuntos com **6 bombas** — o que o portfolio anterior (skids
+unitários) não mostrava.
+
+### Candidato 6 — a bancada de testes da TW (o activo que fecha o ciclo)
+
+**[observado]** O site institucional da TW anuncia, na secção "Central de Serviços", a bancada
+de testes para bombas centrífugas e de deslocamento positivo: **vazão máxima de 150 m³/h**,
+**pressão máxima de 30 bar**, com **sistema automático de tratamento de água** [8]. É um activo da
+TW já declarado publicamente — e é o que fecha o ciclo: a mesma peça que a TW entrega é a peça
+que a TW ensaia antes de sair.
+
+| Camada | O que a figura mostraria | Linha de serviço servida |
+|---|---|---|
+| **L0** | a bancada completa: reservatório de tratamento, grupo de ensaio, painel de medição | Consultoria e Análise · Visitas Técnicas |
+| **L1** | o skid de ensaio separa-se da bancada: reservatório, bombas, tubagem de teste | Industrialização de Sistemas |
+| **L2** | a bomba ensaiada abre: motor, acoplamento, Hydraulics | Partidas de Equipamentos |
+| **L3** | o instrumento, não a peça: manômetro, placa de orifício, sensor de vazão | Garantia e Manutenção (a calibração) |
+
+**[inferência]** É a figura que responde à pergunta que a banca faz primeiro — "como é que vocês
+sabem que isto funciona?" — com um activo que a TW já tem e já custa. Uma bancada com 150 m³/h e
+30 bar é o que permite facturar comissionamento com evidência em vez de promessa. Em camadas é
+a única cuja L3 é um **instrumento** e não uma peça mecânica: o que se calibra.
+
+### O que fica em aberto sobre a 2.ª vaga
+
+| Lacuna | Porque bloqueia |
+|---|---|
+| A TW instala ETAs de 100 L/s ou mais? | A escala da Fig 4 (4 módulos de 25 L/s) define o número de módulos desenhados |
+| As bombas dosadoras da TW são peristálticas, helicoidais ou de diafragma? | muda a forma da L3 em Fig 4; o catálogo com dimensões já está [7] |
+| A TW monta Hydro MPC ou conjuntos vertical de 3 bombas? | decide entre a base comum de 6 e um skid próprio |
+| A bancada de testes da TW entra no pitch? | decide se é a quarta figura; a escala e as specs já são públicas [8] |
+
+### As três figuras, camada a camada
+
+As imagens são as capturas das figuras em cada nível (tema claro, 1200×880). São a evidência de que
+o drill-down funciona: cada nível é uma montagem diferente, com a câmara a seguir a peça que abriu.
+
+| | L0 — como se entrega | L1 — o que se desmonta | L2 — o que se comissiona | L3 — a peça de desgaste |
+|---|---|---|---|---|
+| **Fig 1 — motobomba** | ![Fig 1, L0](anatomia/shots/fig1-l0.png) | ![Fig 1, L1](anatomia/shots/fig1-l1.png) | ![Fig 1, L2](anatomia/shots/fig1-l2.png) | ![Fig 1, L3](anatomia/shots/fig1-l3.png) |
+| **Fig 2 — painel** | ![Fig 2, L0](anatomia/shots/fig2-l0.png) | ![Fig 2, L1](anatomia/shots/fig2-l1.png) | ![Fig 2, L2](anatomia/shots/fig2-l2.png) | ![Fig 2, L3](anatomia/shots/fig2-l3.png) |
+| **Fig 3 — incêndio** | ![Fig 3, L0](anatomia/shots/fig3-l0.png) | ![Fig 3, L1](anatomia/shots/fig3-l1.png) | ![Fig 3, L2](anatomia/shots/fig3-l2.png) | ![Fig 3, L3](anatomia/shots/fig3-l3.png) |
+
+**[observado]** Duas decisões de desenho nasceram do portão de geometria, não do gosto:
+
+- **A vedação é uma secção, com três peças irmãs.** O audit não consegue ordenar geometria
+  escondida dentro de outra, portanto o rotor da bomba **não é modelado** e a vedação mecânica
+  aparece como três peças — a face rotativa, o anel de apoio e a mola — desenhadas lado a lado
+  no alojamento, como num desenho técnico em secção.
+- **A tampa do CLP desliza para o lado, não para a frente.** Na frente, a tampa passava por
+  cima do inversor e a ordem de desenho invertia-se no nível 3; de lado, os bornes ficam
+  à vista e a profundidade mantém-se coerente em todos os quadros da animação.
+
+## 6. Como se compila (e como se audita)
+
+```bash
+npx skills add wheresryan22/anatomy -g -a minimax-code   # instala o kit (MIT)
+node docs/pitch/anatomia/build-fig1-motobomba.mjs --audit   # Fig 1 + audit
+node docs/pitch/anatomia/build-fig2-painel.mjs      --audit   # Fig 2 + audit
+node docs/pitch/anatomia/build-fig3-incendio.mjs    --audit   # Fig 3 + audit
+node docs/pitch/anatomia/build-fig1-motobomba.mjs --light      # tema claro
+
+# os dois portões do kit (a geometria e as linhas):
+node docs/pitch/anatomia/build-fig1-motobomba.mjs --audit    # -> audit passed
+node "$HOME/.minimax/skills/anatomy/scripts/lines.mjs" docs/pitch/anatomia/motobomba.html
+                                                       # -> line ends: 0
+```
+
+O código comum vive em `docs/pitch/anatomia/tw-kit.mjs` (resolução do kit, registo de peças,
+runtime das camadas, câmaras, folha de estilo). Cada figura é só a sua geometria. O `--audit`
+fecha com `audit passed` nas três, e o `lines.mjs` fecha com `line ends: 0` nas três (nos dois
+temas).
+
+**[observado] A câmara é derivada, não escrita à mão.** Cada nível declara as peças que abre, e a
+câmara enquadra essas peças **nas posições em que ficam nesse nível** — a soma dos movimentos de
+cada nível, com os limites da forma real de cada peça. Uma câmara com pontos fixos erra sempre
+que uma peça se mexe: a figura fecha no sítio errado. O `zoom` por nível decide se a vista é de
+conjunto (1,06 — o que o nível abre ocupa quase toda a carta) ou de detalhe (1,8 a 3 — a peça de
+desgaste ocupa um quarto a um terço, com a máquina à volta). A carta mantém a proporção da
+figura, por isso a altura não muda entre níveis.
+
+**[observado]** O `lines.mjs` é o portão que faltava na primeira passagem: apanhou 7 pontas soltas
+na Fig 1 (nervuras do motor fora da superfície e uma banda de raio errado no acoplamento), 14 na
+Fig 2 (os rasgos da calha de cabos eram traços sem apoio) e 2 na Fig 3 (anéis de raio errado). As
+correcções foram na geometria — nervuras com juntas de banda, anéis calculados sobre a própria
+superfície, rasgos desenhados como contornos fechados — e não no *bias* das chaves.
+
+**[observado]** A restrição que moldou o desenho é do audit: *nenhuma peça pode estar dentro de
+outra em espaço de tela*, porque o pintor não consegue ordenar o que se esconde. Daí duas
+decisões honestas: o **rotor da bomba não é modelado** (está dentro da carcaca fechada) e a
+**vedação é desenhada em seccionada**, com as faces, o anel e a mola como peças irmãs.
+
+## 7. Lacunas — o que a visita técnica tem de fechar
+
+| # | Pergunta | Para que serve na figura |
+|---|---|---|
+| 1 | O rotor é de fundição ou usinado? Qual o diâmetro e o material da impelente? | Fig 1 L3: hoje o rotor não existe na figura |
+| 2 | A vedação é de cartucho (montada no veio) ou de selo (montada no alojamento)? | Fig 1 L3: a secção muda conforme a resposta |
+| 3 | O skid é pintado de vermelho em todos os casos ou só no incêndio? | A cor de base das três figuras |
+| 4 | Quais as marcas predominantes de CLP e de inversor nos painéis atuais? | Fig 2: a forma do rack e do dissipador |
+| 5 | O IHM vai no painel ou no painel remoto? | Fig 2 L1: a posição da IHM |
+| 6 | A bomba de incêndio é de eixo vertical ou horizontal nos projetos atuais? | Fig 3: o arranjo do conjunto |
+| 7 | A bancada de testes (150 m³/h, 30 bar) entra no pitch? | Resolvido quanto à existência e às specs: o site da TW anuncia a bancada [8]. Falta a decisão do dono sobre a figura |
+| 8 | Há renderes/fotos de skids entregues que se possam usar só como referência visual? | Aumenta a fidelidade sem violar sigilo |
+| 9 | A chapa de montagem da Fig 2 deve ser landscape, como um painel real de 1900 × 1620 mm? | Hoje é uma secção vertical de 640 × 800 mm: serve para o detalhe, mas a chapa domina a vista |
+| 10 | A vedação da Fig 1 sai pelo lado do alojamento ou é um cartucho montado no veio? | Fig 1 L3: muda o gesto desenhado e a peça que se factura |
+
+## Sources
+
+Fontes externas acedidas em **2026-12-01**.
+
+- [1] TW Automação — site institucional, secção "O que fazemos?" (as dez linhas de serviço) — `https://twautomacao.com.br/`
+- Anatomy (skill de figuras isométricas, MIT) — `https://github.com/wheresryan22/anatomy` · documentação e kit: `https://skills.wheresryan.sh/anatomy`
+- PNCP — SAAE Amparo/SP, especificações técnicas de ETA, motobombas e telemetria — `https://pncp.gov.br/pncp-api/v1/orgaos/43465459000173/compras/2026/333/arquivos/5` (via `docs/pesquisa/casos-instalacao-skids-brasil.md`)
+- Descritivo técnico do painel elétrico completo, ETE São Luís — SAMAE Jaraguá do Sul/SC — `https://www.samaejs.com.br/?jet_download=b6d1767f4152fee58051368fabfe7e0d9232b7b2`
+- FB Bombas — Sistemas de incêndio (FBFS), conforme NFPA 20 / ABNT NBR 16704 — `https://www.fbbombas.com.br/produtos/sistemas-incendio`
+- FB Bombas — Skid de bombas industriais — `https://www.fbbombas.com.br/skid-de-bombas`
+- FB Bombas — Aplicações incêndio (NFPA 20 + NBR 16704) — `https://www.fbbombas.com.br/aplicacoes/incendio`
+- VIBROPAC — definição de skid e BOM típica — `https://fluidos.vibropac.com.br/skids-para-bombas`
+- Grundfos Hydro MPC (dimensões do skid sixplex) — `https://pfcestore.com/product/grundfos-booster-skid-sixplex-hydro-mpc-e-6-cre-64-1-1/`
+- WEG W22 125 cv (dimensões e frame) — `https://www.zoro.com/weg-three-phase-general-purpose-motor-125-hp-4445t-frame-230460v-ac-voltage-1780-rpm-nameplate-rpm-12518et3g444t-w22/i/G9859491/`
+- Danfoss VLT AQUA Drive FC 202 / Schneider Altivar Process ATV630 (dimensões de inversor) — `https://www.electricautomationnetwork.com/en/danfoss-drives/131x0174-danfoss-drives-vlt-aqua-drive-fc-202-37-kw-50-hp-380-480-vacip20-chassis-backplate-rfi-class` · `https://wsu-industrials.com/nl/schneider-electric-atv630c13n4-altivar-process-atv630-frequentieregelaar-130kw-380-480v-ip00`
+- Schneider Modicon M241 (dimensões do CLP) — `https://iportal.se.com/Contents/docs/TM241CE24R_DATA%20SHEET.PDF`
+- [2] PNCP — SAAE Amparo/SP, especificações técnicas de ETA compacta de 100 L/s com 4 módulos e UAP 2000 — `https://pncp.gov.br/pncp-api/v1/orgaos/43465459000173/compras/2026/333/arquivos/5`
+- [3] PNCP — SAAE Amparo/SP, projeto básico da ETA com 50 L/s (tanques de 2500 L, agitadores, bombas dosadoras) — `https://pncp.gov.br/pncp-api/v1/orgaos/82636028000184/compras/2025/19/arquivos/3`
+- [4] PNCP — memorial descritivo de ETA compacta de 5 L/s (mistura rápida, G de 700 a 1000 s⁻¹) — `https://pncp.gov.br/pncp-api/v1/orgaos/94702818000108/compras/2026/11/arquivos/2`
+- [5] Grundfos — Hydro MPC, sistemas de pressurização com 2 a 6 bombas (dados técnicos e tabela dimensional) — `https://api.grundfos.com/literature/Grundfosliterature-2838787.pdf`
+- [6] Grundfos Hydro MPC-F 6 CR 45-4 (dados do conjunto completo: 270 m³/h, 79,6 m, DN 200, 1800 kg) — `https://waterials.com/pumps/booster-sets-systems/grundfos/hydro-mpc-f/grundfos-hydro-mpc-f-6-cr-45-4-95009061/`
+- [7] Grundfos DME — bombas dosadoras digitais (375 a 940 l/h até 10 bar; dimensões e curva anti-cavitação) — `https://api.grundfos.com/literature/Grundfosliterature-5153618.pdf`
+- [8] TW Automação — site institucional, secção "Central de Serviços" (a bancada de testes: 150 m³/h, 30 bar, tratamento automático de água) — `https://twautomacao.com.br/`
+- [9] STANDART — catálogo de bombas de incêndio conforme NFPA 20 (regra de dimensionamento da bomba jockey: 3% da vazão nominal, mínimo 1 GPM, 110% da pressão nominal) — `https://docuport.standartpompa.com/Home/Download?filePath=ftp://download.standartpompa.com/KATALOGLAR%20-%20CATALOGUES/30-NFPA%2020/NFPA20_KATALOG_(ENG).pdf`
+- Dossiês internos: `docs/pesquisa/casos-instalacao-skids-brasil.md`, `docs/pitch/requisitos-simulacao-3d.md`

@@ -1,0 +1,444 @@
+/**
+ * tw-kit.mjs — camada comum das figuras Anatomy da TW.
+ *
+ * Empacota o kit Anatomy (https://github.com/wheresryan22/anatomy, MIT) e o
+ * runtime de drill-down com varios niveis, para que cada figura seja so a sua
+ * geometria. Regra de geometria que o audit impoe: nenhuma peca dentro de
+ * outra em espaco de tela (o audit nao consegue ordenar o que se esconde).
+ */
+
+import { existsSync } from "node:fs";
+import { homedir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+export function resolveKit() {
+  const candidates = [
+    process.env.ANATOMY_KIT,
+    resolve(dirname(fileURLToPath(import.meta.url)), "../../../.minimax/skills/anatomy"),
+    join(homedir(), ".minimax", "skills", "anatomy"),
+    join(homedir(), ".claude", "skills", "anatomy"),
+    join(homedir(), ".agents", "skills", "anatomy"),
+  ].filter(Boolean);
+  for (const candidate of candidates) {
+    if (existsSync(join(candidate, "kit", "iso-kit.mjs"))) return resolve(candidate);
+  }
+  throw new Error(
+    "Kit Anatomy nao encontrado. Instale com: npx skills add wheresryan22/anatomy -g -a minimax-code, ou aponte ANATOMY_KIT.",
+  );
+}
+
+export const KIT = resolveKit();
+const kitUrl = (file) => pathToFileURL(join(KIT, "kit", file)).href;
+export const k = await import(kitUrl("iso-kit.mjs"));
+export const G = await import(kitUrl("lathe.mjs"));
+export const A = await import(kitUrl("audit.mjs"));
+const { kitScript } = await import(pathToFileURL(join(KIT, "scripts", "inline-kit.mjs")).href);
+export { kitScript };
+
+export const S = (paths, style) => k.solidSvg(paths, style);
+export const SS = (list, style) => list.map((paths) => k.solidSvg(paths, style)).join("");
+export const Ln = (d, style) => k.lineSvg(Array.isArray(d) ? d.join("") : d, style);
+export const Dots = (points, style) => k.dotsSvg(points, style);
+
+/**
+ * Construtor de cena: guarda as pecas, os niveis de movimento e o audit.
+ *
+ * `levels` e um array de { id, name, say, groups } onde cada grupo diz que
+ * pecas se mexem nesse nivel e para onde.
+ */
+export function scene({ width, height, P, pieces, levels, orders = [] }) {
+  const R = A.recorder(P, { order: orders, spring: { stagger: 0.05, stiffness: 70, damping: 15, substeps: 4 } });
+  const items = [];
+
+  /** Regista uma peca: desenho, forma verdadeira e o grupo a que pertence. */
+  function put(piece, name, svg, shape, { group = null, bias = 0, m1 = [0, 0, 0], m2 = [0, 0, 0], m3 = [0, 0, 0] } = {}) {
+    const item = R.put({ piece, name, svg, shapes: shape ? [shape] : [], move: [0, 0, 0], bias });
+    item.group = group;
+    item.m1 = m1.slice();
+    item.m2 = m2.slice();
+    item.m3 = m3.slice();
+    items.push(item);
+    return item;
+  }
+
+  /** Calcula o vector profundo (a soma dos tres niveis). */
+  function resolveMoves() {
+    for (const item of items) {
+      item.deep = [item.m1[0] + item.m2[0] + item.m3[0], item.m1[1] + item.m2[1] + item.m3[1], item.m1[2] + item.m2[2] + item.m3[2]];
+      item.move = item.deep.slice();
+    }
+  }
+
+  /** Ordena pelo pintor resolvido e emite os grupos do SVG. */
+  function groups() {
+    A.settle(R, P);
+    const ordered = items.slice().sort((a, b) => a.key - b.key);
+    const vec = (v) => v.map((value) => value.toFixed(1)).join(",");
+    return ordered.map((item, index) => {
+      const extra = [item.m2, item.m3]
+        .map((move) => (move.some((value) => value !== 0) ? ` data-m${move === item.m2 ? "2" : "3"}="${vec(move)}"` : ""))
+        .join("");
+      return `<g class="it" data-piece="${item.piece}" data-name="${item.name}" data-k="${item.key.toFixed(2)}" data-m1="${vec(item.m1)}"${extra} data-i="${index}">${item.svg}</g>`;
+    });
+  }
+
+  function audit() {
+    return A.auditOrExit(R, P);
+  }
+
+  return { R, items, put, groups, audit, resolveMoves };
+}
+
+/**
+ * Caixas de camera por nivel, a partir de pontos do mundo.
+ *
+ * A proportion da caixa e sempre a da figura: o SVG do kit tem a altura
+ * automatica, portanto um viewBox com outra proporcao faria a carta mudar de
+ * altura a cada nivel. A camera afasta-se, a carta nao.
+ */
+export function cameras(width, height, at, specs) {
+  const aspect = width / height;
+  return specs.map((spec) => {
+    if (!spec) return [0, 0, width, height];
+    const screen = spec.points.map((point) => at(point));
+    const xs = screen.map(([x]) => x);
+    const ys = screen.map(([, y]) => y);
+    const x0 = Math.min(...xs);
+    const x1 = Math.max(...xs);
+    const y0 = Math.min(...ys);
+    const y1 = Math.max(...ys);
+    const cx = (x0 + x1) / 2;
+    const cy = (y0 + y1) / 2;
+    let w = Math.max((x1 - x0) * spec.zoom, 140);
+    let h = Math.max((y1 - y0) * spec.zoom, 100);
+    if (w / h < aspect) w = h * aspect;
+    else h = w / aspect;
+    return [cx - w / 2, cy - h / 2, w, h];
+  });
+}
+
+
+/* ------------------------------------------------- camera que segue as pecas */
+
+const vAdd = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const vMul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+
+/** Cantos de uma caixa do referencial F, com o extentido em s e o extentido em u/v. */
+function frameCorners(F, s0, s1, u0, u1, v0, v1) {
+  const out = [];
+  for (const s of [s0, s1]) {
+    for (const u of [u0, u1]) {
+      for (const v of [v0, v1]) {
+        out.push(vAdd(F.o, vAdd(vMul(F.a, s), vAdd(vMul(F.u, u), vMul(F.v, v)))));
+      }
+    }
+  }
+  return out;
+}
+
+/** Pontos do mundo que descrevem a forma registada de uma peca. */
+function shapePoints(shape) {
+  if (!shape) return [];
+  if (shape.kind === "box") {
+    const out = [];
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          out.push(
+            vAdd(
+              shape.o,
+              vAdd(
+                vMul(shape.axes[0], sx * shape.half[0]),
+                vAdd(vMul(shape.axes[1], sy * shape.half[1]), vMul(shape.axes[2], sz * shape.half[2])),
+              ),
+            ),
+          );
+        }
+      }
+    }
+    return out;
+  }
+  if (shape.kind === "ball") {
+    const r = shape.r;
+    return [
+      [shape.o[0] - r, shape.o[1] - r, shape.o[2] - r],
+      [shape.o[0] + r, shape.o[1] + r, shape.o[2] + r],
+    ];
+  }
+  if (shape.kind === "body") {
+    const s = shape.poly.map((p) => p[0]);
+    const r = Math.max(...shape.poly.map((p) => p[1]));
+    return frameCorners(shape.F, Math.min(...s), Math.max(...s), -r, r, -r, r);
+  }
+  if (shape.kind === "prism") {
+    const xs = shape.poly.map((p) => p[0]);
+    const ys = shape.poly.map((p) => p[1]);
+    return frameCorners(shape.F, shape.s0, shape.s1, Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys));
+  }
+  return [];
+}
+
+/** Soma dos movimentos ate um nivel dado (1, 2 ou 3). */
+function moveUpTo(item, level) {
+  const move = [0, 0, 0];
+  if (level >= 1) for (let i = 0; i < 3; i += 1) move[i] += item.m1[i];
+  if (level >= 2) for (let i = 0; i < 3; i += 1) move[i] += item.m2[i];
+  if (level >= 3) for (let i = 0; i < 3; i += 1) move[i] += item.m3[i];
+  return move;
+}
+
+/**
+ * Camera que acompanha as pecas: enquadra o que o nivel abre, nas posicoes
+ * em que as pecas ficam nesse nivel. Uma camera com pontos fixos erra sempre
+ * que uma peca se mexe — a figura fecha no sitio errado.
+ *
+ * `levels` e um array de { focus }, onde focus lista pecas (por nome de grupo
+ * ou por nome de peca) ou e null para a vista inteira.
+ */
+/**
+ * Extensao projectada de um conjunto de pecas, nas posicoes do nivel dado.
+ * `wanted` nulo = todas as pecas.
+ */
+function boundsAt(items, at, wanted, level) {
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  for (const item of items) {
+    if (wanted && !wanted.has(item.piece) && !wanted.has(item.name)) continue;
+    const move = moveUpTo(item, level);
+    for (const shape of item.shapes) {
+      for (const point of shapePoints(shape)) {
+        const [sx, sy] = at(vAdd(point, move));
+        if (sx < x0) x0 = sx;
+        if (sx > x1) x1 = sx;
+        if (sy < y0) y0 = sy;
+        if (sy > y1) y1 = sy;
+      }
+    }
+  }
+  return Number.isFinite(x0) ? { x0, y0, x1, y1 } : null;
+}
+
+/**
+ * Camera que acompanha as pecas: enquadra o que o nivel abre, nas posicoes
+ * em que as pecas ficam nesse nivel. Uma camera com pontos fixos erra sempre
+ * que uma peca se mexe — a figura fecha no sitio errado.
+ *
+ * `levels` e um array de { focus }, onde focus lista pecas (por nome de grupo
+ * ou por nome de peca) ou e null para a vista inteira.
+ *
+ * O enquadramento e relativo ao que se abre, nao a um valor fixo: `zoom` e o
+ * numero de vezes que o foco e ampliado (2,4 = o foco ocupa 40% da carta).
+ * Com um piso fixo em unidades do mundo, uma peca pequena — a vedacao de 12 mm
+ * dentro de uma maquina de 2,4 m — abria a figura tao perto que deixava de se
+ * ler, e a propria maquina tomava conta do ecra.
+ */
+export function camerasFor(items, width, height, at, levels, { margin = 0.12, zoom = 1.06, maxFrac = 2.5 } = {}) {
+  const aspect = width / height;
+  const whole = boundsAt(items, at, null, 0);
+  const figW = whole ? whole.x1 - whole.x0 : width;
+  return levels.map((level, index) => {
+    const focus = level && level.focus;
+    if (!focus || focus.length === 0) return [0, 0, width, height];
+    const b = boundsAt(items, at, new Set(focus), index);
+    if (!b) return [0, 0, width, height];
+    const pad = Math.max(b.x1 - b.x0, b.y1 - b.y0) * margin;
+    const x0 = b.x0 - pad;
+    const x1 = b.x1 + pad;
+    const y0 = b.y0 - pad;
+    const y1 = b.y1 + pad;
+    const cx = (x0 + x1) / 2;
+    const cy = (y0 + y1) / 2;
+    // A menor caixa, com a proporcao da figura, que contem o que o nivel abre.
+    const fitW = Math.max(x1 - x0, (y1 - y0) * aspect);
+    // `zoom` afasta a camera: 1 e o enquadramento exacto do que se abre.
+    const k = (level && level.zoom) || zoom;
+    let w = fitW * k;
+    let h = w / aspect;
+    // Tecto: a camera nao foge para fora da maquina — mas nunca ao ponto de
+    // cortar o que o nivel abriu.
+    const cap = figW * maxFrac;
+    if (w > cap && fitW <= cap) {
+      w = cap;
+      h = w / aspect;
+    }
+    return [cx - w / 2, cy - h / 2, w, h];
+  });
+}
+
+/**
+ * Runtime: L0 montado, L1 conjuntos, L2 abertura, L3 peca de desgaste.
+ * A camara segue o nivel; cada peca soma os movimentos dos niveis que a affectam.
+ */
+export function liveScript(data) {
+  return `
+const D = ${JSON.stringify(data)};
+const P = ${JSON.stringify(data.P)};
+const root = document.querySelector(".${data.root}");
+const stage = root.querySelector(".${data.stageClass}");
+const svg = stage.querySelector("svg");
+const readout = root.querySelector("[data-readout]");
+const live = root.querySelector("[data-live]");
+const buttons = [...root.querySelectorAll(".${data.buttonClass}")];
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+const nodes = [...svg.querySelectorAll(".it")].map((el) => ({
+  el,
+  piece: el.dataset.piece,
+  m1: el.dataset.m1.split(",").map(Number),
+  m2: el.dataset.m2 ? el.dataset.m2.split(",").map(Number) : null,
+  m3: el.dataset.m3 ? el.dataset.m3.split(",").map(Number) : null,
+}));
+
+const levels = [0, 0, 0];
+const targets = [0, 0, 0];
+const rates = [0, 0, 0];
+let level = 0;
+let cam = 0;
+let camRate = 0;
+let frame = 0;
+let last = 0;
+let visible = false;
+
+const add = (a, b) => (b ? [a[0] + b[0], a[1] + b[1], a[2] + b[2]] : a);
+
+function describe() {
+  const text = D.levels[level].say;
+  if (readout.textContent !== text) readout.textContent = text;
+  if (live.textContent !== text) live.textContent = text;
+  stage.setAttribute("aria-valuenow", String(level));
+  stage.setAttribute("aria-valuetext", text);
+}
+
+function setLevel(next) {
+  next = Math.max(0, Math.min(D.levels.length - 1, next));
+  if (next === level) return;
+  level = next;
+  for (let index = 0; index < 3; index += 1) targets[index] = level > index ? 1 : 0;
+  buttons.forEach((button) => {
+    const on = D.levels[level].pieces.includes(button.dataset.part);
+    button.toggleAttribute("data-on", on);
+  });
+  describe();
+  run();
+}
+
+function draw() {
+  for (const node of nodes) {
+    const v = add(add(node.m1.map((value) => value * levels[0]), node.m2 ? node.m2.map((value) => value * levels[1]) : null), node.m3 ? node.m3.map((value) => value * levels[2]) : null);
+    node.el.setAttribute("transform", translateAlong(P, v));
+  }
+  const low = Math.floor(cam);
+  const from = D.cameras[low];
+  const to = D.cameras[Math.min(D.cameras.length - 1, low + 1)];
+  const t = cam - low;
+  svg.setAttribute("viewBox", from.map((value, index) => value + (to[index] - value) * t).map((value) => value.toFixed(1)).join(" "));
+}
+
+function step(value, rate, goal, dt) {
+  if (still.matches) return [goal, 0];
+  let x = value;
+  let v = rate;
+  for (let sub = 0; sub < 4; sub += 1) {
+    v += ((goal - x) * 70 - v * 15) * (dt / 4);
+    x += v * (dt / 4);
+  }
+  if (Math.abs(goal - x) < 0.001 && Math.abs(v) < 0.001) return [goal, 0];
+  return [x, v];
+}
+
+function tick(now) {
+  const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+  last = now;
+  let moving = false;
+  for (let index = 0; index < 3; index += 1) {
+    const [value, rate] = step(levels[index], rates[index], targets[index], dt);
+    levels[index] = value;
+    rates[index] = rate;
+    if (value !== targets[index]) moving = true;
+  }
+  [cam, camRate] = step(cam, camRate, level, dt);
+  if (cam !== level) moving = true;
+  draw();
+  frame = visible && moving ? requestAnimationFrame(tick) : 0;
+}
+
+const run = () => {
+  if (!frame && visible) {
+    last = 0;
+    frame = requestAnimationFrame(tick);
+  }
+};
+
+new IntersectionObserver((entries) => {
+  visible = entries[entries.length - 1].isIntersecting;
+  if (visible) run();
+}, { rootMargin: "120px 0px" }).observe(stage);
+
+stage.addEventListener("pointerenter", () => setLevel(Math.max(1, level)));
+stage.addEventListener("pointerleave", () => {
+  if (level === 1) setLevel(0);
+});
+stage.addEventListener("click", (event) => {
+  const part = event.target.closest("[data-piece]");
+  const id = part ? part.dataset.piece : null;
+  const step2 = D.click[id] ?? D.click.default;
+  setLevel(step2 === "next" ? level + 1 : step2 === "toggle" ? (level >= 2 ? 0 : 2) : level);
+});
+stage.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowRight" || event.key === "ArrowUp") setLevel(level + 1);
+  else if (event.key === "ArrowLeft" || event.key === "ArrowDown") setLevel(level - 1);
+  else if (event.key === "Escape") setLevel(0);
+  else return;
+  event.preventDefault();
+});
+buttons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const step2 = D.click[button.dataset.part] ?? D.click.default;
+    setLevel(step2 === "next" ? level + 1 : step2 === "toggle" ? (level >= 2 ? 0 : 2) : level);
+  });
+});
+describe();
+draw();
+`;
+}
+
+/** Folha de estilo das figuras TW (ficha do atelier: papel, grafite, vermelho do skid). */
+export const CSS = `
+.tw-stage{cursor:crosshair}
+.tw-controls{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem .2rem 0;font-size:.78rem;color:var(--anatomy-muted)}
+.tw-parts{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+.tw-part{display:inline-flex;align-items:center;gap:.45rem;background:transparent;border:1px solid var(--anatomy-faint);color:var(--anatomy-text);border-radius:999px;padding:.25rem .7rem;font:inherit;font-size:.75rem;cursor:pointer}
+.tw-part:hover{border-color:var(--anatomy-mid);color:var(--anatomy-strong)}
+.tw-part[data-on]{border-color:var(--anatomy-lit);color:var(--anatomy-strong)}
+.tw-num{font-family:var(--anatomy-mono);font-size:.68rem;color:var(--anatomy-muted)}
+`;
+
+/** Monta a pagina completa (ficha, legenda, legenda de pecas, runtime). */
+export function page({ title, theme, svg, pieces, levels, cameras, caption, fig = "Fig 1", hint = "Passa o rato para separar", root = "tw", width = 1060, P }) {
+  const buttons = Object.entries(pieces)
+    .map(([id, piece], index) => `<button type="button" class="tw-part" data-part="${id}"><span class="tw-num">${String(index + 1).padStart(2, "0")}</span>${piece.name}</button>`)
+    .join("");
+  const body = `<figure class="iso-figure ${root}">
+  <div class="iso-plate">
+    <div class="iso-plate-corners" aria-hidden="true">
+      <span class="iso-plate-corner" data-corner="fig">${fig}</span>
+      <span class="iso-plate-corner" data-corner="title">${title}</span>
+      <span class="iso-plate-corner" data-corner="hint">${hint}</span>
+      <span class="iso-plate-corner" data-corner="readout" data-readout>${levels[0].say}</span>
+    </div>
+    <div class="tw-stage" tabindex="0" role="slider" aria-label="${title}. Passa o rato ou usa as setas para separar; clica para abrir a proxima camada; Escape fecha tudo." aria-valuemin="0" aria-valuemax="${levels.length - 1}" aria-valuenow="0" aria-valuetext="${levels[0].say}">${svg}</div>
+    <div class="tw-controls"><span class="tw-hint">Rato: separa · clica: abre a camada · Esc: fecha</span><span class="tw-live" aria-live="polite" data-live>${levels[0].say}</span></div>
+  </div>
+  <figcaption class="iso-legend"><span class="tw-parts">${buttons}</span><span class="iso-caption">${caption}</span></figcaption>
+</figure>`;
+  const data = {
+    P,
+    levels: levels.map((level) => ({ say: level.say, pieces: level.pieces ?? [] })),
+    cameras,
+    click: { default: "next", ...(levels.click ?? {}) },
+  };
+  return k.pageHtml({ title, theme, body: `<style>${CSS}</style>${body}`, script: kitScript() + liveScript({ ...data, root, stageClass: "tw-stage", buttonClass: "tw-part" }), width });
+}

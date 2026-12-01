@@ -1,0 +1,214 @@
+/**
+ * build-fig2-painel.mjs — Figura 2 (Anatomy): a secção do painel de comando.
+ *
+ * Objeto: o rack DIN de um painel de comando de bombeamento, visto de frente,
+ * com a porta aberta fora do enquadramento. Medidas e conteudo vem do descritivo
+ * tecnico do SAMAE Jaragua do Sul (painel ETE Sao Luis) e da BOM de skids do repo.
+ *
+ * Camadas de drill-down:
+ *   L0  painel montado  -> CLP, I/O, inversor, disjuntores, bornes, IHM
+ *   L1  rack aberto    -> os dispositivos saem do trilho DIN
+ *   L2  inversor aberto-> teclado e dissipador saem
+ *   L3  CLP aberto     -> a tampa sai e revela os bornes
+ *
+ * Escala: 1 unidade = 10 mm. O painel real mede 1900 x 1620 x 600 mm (RAL 7035,
+ * IP-55); aqui so a area do rack, para o detalhe ser legivel.
+ *
+ * Uso: node docs/pitch/anatomia/build-fig2-painel.mjs [--light] [--audit]
+ */
+
+import { writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { A, Dots, G, Ln, S, camerasFor, k, page, scene } from "./tw-kit.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const THEME = process.argv.includes("--light") ? "light" : "dark";
+const AUDIT = process.argv.includes("--audit");
+
+const W = 1020;
+const H = 700;
+const PLATE = { x: -32, y: 0, w: 64, d: 1.6, r: 1 };
+const RAIL_Z = 30;
+const DEVICE_Y = 4.6;
+
+const P = k.fitProjection(
+  [...k.boxCorners({ x: -34, y: -2, w: 68, d: 40 }, -8, 86), [34, 38, 44]],
+  W,
+  H,
+  { pad: 26, azimuth: 34, elevation: 22 },
+);
+const at = (point) => k.iso(point, P);
+
+const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["rack", "drive", "aux"] });
+const put = sc.put;
+
+// Nivel 1: os dispositivos saem do trilho para a frente.
+const OUT = { clp: [0, 14, 0], drive: [0, 14, 0], breakers: [0, 14, 0], aux: [0, 14, 0], ihm: [0, 14, 0] };
+const L2 = { keypad: [0, 16, 0], sink: [0, 0, 16] };
+const L3 = { cover: [-14, 0, 0] };
+
+/* ------------------------------------------------- o fundo: chapa e trilho */
+
+{
+  const platePart = S(k.slabOf(PLATE, 0, 80, P, 4, 0.6), { tone: "lo" }) + Ln(k.planOutline(k.insetPlan(PLATE, 0.4), 80, P), { tone: "faint" });
+  put("rack", "rack.plate", platePart, A.box([PLATE.x, PLATE.y, 0], [PLATE.x + PLATE.w, PLATE.y + PLATE.d, 80], { name: "rack.plate" }), { bias: 200 });
+
+  const rail = { x: -30, y: 1.6, w: 60, d: 3, r: 0.4 };
+  const railPart = S(k.slabOf(rail, RAIL_Z, 2.6, P, 3, 0.4), { tone: "mid" }) + Ln(k.planOutline(k.insetPlan(rail, 0.3), RAIL_Z + 2.6, P), { tone: "faint" });
+  put("rack", "rack.rail", railPart, A.box([rail.x, rail.y, RAIL_Z], [rail.x + rail.w, rail.y + rail.d, RAIL_Z + 2.6], { name: "rack.rail" }), { bias: 190 });
+
+  // Calha de passagem de cabos: a tampa e perfurada. Cada rasgo e um contorno
+  // fechado na face de cima, para nenhuma ponta de linha ficar no ar.
+  const duct = { x: -30, y: 1.6, w: 44, d: 8, r: 0.6 };
+  const slots = [];
+  for (let x = duct.x + 2; x <= duct.x + duct.w - 3.4; x += 2.6) {
+    slots.push(k.planOutline({ x, y: duct.y + 2.6, w: 1.3, d: 4.4, r: 0.4 }, 17, P));
+  }
+  const ductPart = S(k.slabOf(duct, 14, 3, P, 4, 0.4), { tone: "lo" }) + Ln(slots.join(""), { tone: "faint" });
+  put("rack", "rack.duct", ductPart, A.box([duct.x, duct.y, 14], [duct.x + duct.w, duct.y + duct.d, 17], { name: "rack.duct" }), { bias: 185 });
+
+  // Bornes de campo.
+  const terminal = [];
+  for (let index = 0; index < 10; index += 1) terminal.push({ x: -30 + index * 2.6, y: 1.6, w: 2.4, d: 7, r: 0.3 });
+  const terminalPart = terminal.map((box) => S(k.slabOf(box, 4, 6, P, 2, 0.3), { tone: "hi" })).join("");
+  const terminalDots = Dots(terminal.map((box) => at([box.x + box.w / 2, box.y + 3.5, 10.2])), { size: 0.5, tone: "lo" });
+  put("rack", "rack.terminals", terminalPart + terminalDots, A.box([-30, 1.6, 4], [-4, 8.6, 10], { name: "rack.terminals" }), { bias: 180 });
+}
+
+/* ---------------------------------------------------------------- o CLP */
+
+{
+  const cpu = { x: -30, y: DEVICE_Y, w: 11, d: 9, r: 0.8 };
+  const cpuPart = S(k.slabOf(cpu, RAIL_Z + 2.6, 9, P, 4, 0.5), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(cpu, 1.6), RAIL_Z + 11.6, P), { tone: "faint" });
+  put("clp", "clp.cpu", cpuPart, A.box([cpu.x, cpu.y, RAIL_Z + 2.6], [cpu.x + cpu.w, cpu.y + cpu.d, RAIL_Z + 11.6], { name: "clp.cpu" }), { m1: OUT.clp, bias: 60 });
+
+  const modules = [];
+  for (let index = 0; index < 4; index += 1) modules.push({ x: -19 + index * 6.4, y: DEVICE_Y, w: 6, d: 9, r: 0.8 });
+  const modulePart = modules
+    .map((box) => S(k.slabOf(box, RAIL_Z + 2.6, 6.4, P, 4, 0.4), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(box, 1.4), RAIL_Z + 9, P), { tone: "faint" }))
+    .join("");
+  put("clp", "clp.io", modulePart, A.box([-19, DEVICE_Y, RAIL_Z + 2.6], [6.6, DEVICE_Y + 9, RAIL_Z + 9], { name: "clp.io" }), { m1: OUT.clp, bias: 62 });
+
+  // Bornes do CLP, na face frontal, sob a tampa.
+  const clpTerminal = [];
+  for (let index = 0; index < 12; index += 1) clpTerminal.push({ x: -29 + index * 2.4, y: DEVICE_Y + 9.4, w: 2.1, d: 1.4, r: 0.2 });
+  const clpTerminalPart = clpTerminal.map((box) => S(k.slabOf(box, RAIL_Z + 3.2, 3, P, 2, 0.2), { tone: "mid" })).join("");
+  put("clp", "clp.terminals", clpTerminalPart, A.box([-29, DEVICE_Y + 9.4, RAIL_Z + 3.2], [-0.2, DEVICE_Y + 10.8, RAIL_Z + 6.2], { name: "clp.terminals" }), { m1: OUT.clp, bias: 63 });
+
+  // A tampa transparente do conjunto (frente).
+  const cover = { x: -30.6, y: DEVICE_Y + 11.2, w: 38, d: 0.8, r: 0.3 };
+  const coverPart = S(k.slabOf(cover, RAIL_Z + 2.2, 10, P, 4, 0.3), { tone: "flat" });
+  put("clp", "clp.cover", coverPart, A.box([cover.x, cover.y, RAIL_Z + 2.2], [cover.x + cover.w, cover.y + cover.d, RAIL_Z + 12.2], { name: "clp.cover" }), { m1: OUT.clp, m3: L3.cover, bias: 64 });
+}
+
+/* ------------------------------------------------------------- o inversor */
+
+{
+  const body = { x: 12, y: DEVICE_Y, w: 15, d: 22, r: 1 };
+  const bodyPart = S(k.slabOf(body, RAIL_Z + 2.6, 30, P, 5, 0.6), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(body, 2), RAIL_Z + 32.6, P), { tone: "faint" });
+  put("drive", "drive.body", bodyPart, A.box([body.x, body.y, RAIL_Z + 2.6], [body.x + body.w, body.y + body.d, RAIL_Z + 32.6], { name: "drive.body" }), { m1: OUT.drive, bias: 70 });
+
+  // Dissipador: aletas verticais no topo.
+  const fins = [];
+  for (let index = 0; index < 9; index += 1) fins.push({ x: 13 + index * 1.6, y: DEVICE_Y + 1, w: 0.7, d: 20, r: 0.2 });
+  const finPart = fins.map((box) => S(k.slabOf(box, RAIL_Z + 32.6, 7, P, 2, 0.2), { tone: "mid" })).join("");
+  put("drive", "drive.sink", finPart, A.box([13, DEVICE_Y + 1, RAIL_Z + 32.6], [26, DEVICE_Y + 21, RAIL_Z + 39.6], { name: "drive.sink" }), { m1: OUT.drive, m2: L2.sink, bias: 72 });
+
+  // Teclado e visor na face frontal.
+  const keypad = { x: 13.4, y: DEVICE_Y + 22, w: 12.2, d: 1.6, r: 0.4 };
+  const keypadPart = S(k.slabOf(keypad, RAIL_Z + 16, 12, P, 4, 0.3), { tone: "mid" }) + Ln(k.planOutline(k.insetPlan(keypad, 0.8), RAIL_Z + 28, P), { tone: "faint" });
+  put("drive", "drive.keypad", keypadPart, A.box([keypad.x, keypad.y, RAIL_Z + 16], [keypad.x + keypad.w, keypad.y + keypad.d, RAIL_Z + 28], { name: "drive.keypad" }), { m1: OUT.drive, m2: L2.keypad, bias: 74 });
+}
+
+/* --------------------------------------------------------- auxiliar e porta */
+
+{
+  const breakers = [];
+  for (let index = 0; index < 3; index += 1) breakers.push({ x: -30 + index * 7, y: DEVICE_Y, w: 6.4, d: 8, r: 0.6 });
+  const breakerPart = breakers.map((box) => S(k.slabOf(box, 18, 9, P, 3, 0.4), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(box, 1.4), 27, P), { tone: "faint" })).join("");
+  put("breakers", "aux.breakers", breakerPart, A.box([-30, DEVICE_Y, 18], [-8.8, DEVICE_Y + 8, 27], { name: "aux.breakers" }), { m1: OUT.breakers, bias: 80 });
+
+  const meter = { x: -20, y: DEVICE_Y, w: 10, d: 8, r: 0.6 };
+  const meterPart = S(k.slabOf(meter, 46, 10, P, 3, 0.4), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(meter, 1.2), 56, P), { tone: "faint" });
+  put("aux", "aux.meter", meterPart, A.box([meter.x, meter.y, 46], [meter.x + meter.w, meter.y + meter.d, 56], { name: "aux.meter" }), { m1: OUT.aux, bias: 82 });
+
+  // Transformador isolador e nobreak do comando.
+  const trafo = { x: 14, y: DEVICE_Y, w: 14, d: 16, r: 0.8 };
+  const trafoPart = S(k.slabOf(trafo, 2, 14, P, 4, 0.5), { tone: "lo" }) + Ln(k.planOutline(k.insetPlan(trafo, 1.6), 16, P), { tone: "faint" });
+  put("aux", "aux.trafo", trafoPart, A.box([trafo.x, trafo.y, 2], [trafo.x + trafo.w, trafo.y + trafo.d, 16], { name: "aux.trafo" }), { m1: OUT.aux, bias: 84 });
+
+  // IHM de 7 polegadas num braco articulado.
+  const ihm = { x: 12, y: 1.6, w: 15, d: 2, r: 0.6 };
+  const arm = { x: 13, y: 3.6, w: 3, d: 6, r: 0.5 };
+  const ihmPart = S(k.slabOf(arm, 60, 4, P, 3, 0.3), { tone: "mid" }) + S(k.slabOf(ihm, 64, 14, P, 4, 0.4), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(ihm, 1), 78, P), { tone: "faint" });
+  put("aux", "aux.ihm", ihmPart, A.box([ihm.x, ihm.y, 64], [ihm.x + ihm.w, ihm.y + ihm.d, 78], { name: "aux.ihm" }), { m1: OUT.ihm, bias: 86 });
+
+  // Aro da porta: manopla rotativa do disjuntor geral e bota de emergencia.
+  const door = { x: 31, y: 18, w: 3, d: 2.4, r: 0.4 };
+  const doorPart = S(k.slabOf(door, 0, 80, P, 4, 0.4), { tone: "mid" });
+  put("aux", "aux.door", doorPart, A.box([door.x, door.y, 0], [door.x + door.w, door.y + door.d, 80], { name: "aux.door" }), { bias: 88 });
+
+  const handleFrame = G.frameOf([32.5, 21, 66], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
+  const handlePart = S(G.solidOf([ [0, 3.4], [3, 3.4] ], handleFrame, P, { smooth: true }), { tone: "hi" }) + Ln(G.arcOf(handleFrame, 3, 3.4, P, { slope: 0 }), { tone: "lo" });
+  put("aux", "aux.handle", handlePart, A.solid(handleFrame, [ [0, 3.4], [3, 3.4] ], { name: "aux.handle" }), { bias: 90 });
+
+  const stopFrame = G.frameOf([32.5, 21, 56], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
+  const stopPart = S(G.solidOf([ [0, 2.2], [2.4, 2.2] ], stopFrame, P, { smooth: true }), { tone: "lit" });
+  put("aux", "aux.stop", stopPart, A.solid(stopFrame, [ [0, 2.2], [2.4, 2.2] ], { name: "aux.stop" }), { bias: 92 });
+}
+
+/* -------------------------------------------------------------- a cena toda */
+
+sc.resolveMoves();
+const svg = k.figureSvg({
+  width: W,
+  height: H,
+  label:
+    "Secao do painel de comando de bombeamento: chapa de montagem com trilho DIN, CLP com modulos de entrada e saida, inversor de frequencia, disjuntores, bornes de campo, multimedidor, transformador isolador, IHM de 7 polegadas e o aro da porta com manopla e bota de emergencia.",
+  body: [`<g class="it-all">${sc.groups().join("")}</g>`],
+});
+
+const PIECES = {
+  rack: { name: "Chapa e trilho DIN" },
+  clp: { name: "CLP e modulos de I/O" },
+  drive: { name: "Inversor de frequencia" },
+  breakers: { name: "Disjuntores" },
+  aux: { name: "IHM, multimedidor e comando" },
+};
+
+const LEVELS = [
+  { say: "Painel montado · o rack como a TW entrega", pieces: [] },
+  { say: "Os dispositivos saem do trilho DIN", pieces: ["clp", "drive", "breakers", "aux"] },
+  { say: "Inversor aberto · teclado e dissipador fora", pieces: ["drive"] },
+  { say: "CLP aberto · a tampa revela os bornes", pieces: ["clp"] },
+];
+
+// A camera segue as pecas: cada nivel enquadra o que esse nivel abre.
+const CAM = camerasFor(sc.items, W, H, at, [
+  { focus: null },
+  { focus: ["clp", "drive", "breakers", "aux"] },
+  { focus: ["drive"], zoom: 1.3 },
+  { focus: ["clp"], zoom: 3 },
+]);
+
+const CAPTION =
+  "Secao do painel de comando de bombeamento da TW Automacao: CLP com 60 entradas digitais, 40 saidas a transistor, 12 entradas e 6 saidas analogicas, Modbus RTU e Ethernet; inversores de frequencia por bomba; multimedidor de energia; transformador isolador com nobreak de 800 VA; IHM touch de 7 polegadas; disjuntor geral com manopla rotativa na porta e bota de emergencia. Painel modular RAL 7035 IP-55, conforme NR-10 e NBR IEC 60439.";
+
+const html = page({
+  title: "Painel de comando · secção do rack · TW Automacao",
+  theme: THEME,
+  svg,
+  pieces: PIECES,
+  levels: LEVELS,
+  cameras: CAM,
+  caption: CAPTION,
+  root: "tw",
+  width: 1060,
+  P,
+});
+
+const NAME = THEME === "light" ? "painel-light.html" : "painel.html";
+writeFileSync(join(HERE, NAME), html);
+console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
+if (AUDIT) sc.audit();
