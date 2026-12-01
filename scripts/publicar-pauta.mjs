@@ -327,7 +327,10 @@ function modoBuild(siteDir) {
   }
 
   /* Catalogo hub: index.html com build-sha + noindex, declarando tudo o que foi publicado. */
-  const urlNetlify = process.env.URL_NETLIFY || 'https://pauta.netlify.app'
+  /* Sem URL_NETLIFY o hub NAO inventa um host: um default apontava para pauta.netlify.app,
+   * que e o site de outra pessoa. Sem host configurado, a entrada do produto fica sem
+   * ligacao e diz por que. */
+  const urlNetlify = (process.env.URL_NETLIFY || '').trim()
   const htmlHub = gerarHub(entradas, {
     nome: SITE_NAME,
     sha,
