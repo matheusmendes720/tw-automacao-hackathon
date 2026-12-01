@@ -64,6 +64,13 @@
       "titulo": "Composição 3D de serviços",
       "descricao": "Seis plantas de serviço scroll-driven com exploded view: skid, processo, dosagem, booster, painel e moto-bomba."
     },
+    "docs/solucao/leitura-financeira.html": {
+      "ordem": 88,
+      "host": "pages",
+      "link": "/leitura-financeira.html",
+      "titulo": "A leitura financeira da implantação",
+      "descricao": "Quanto vale cada camada de tecnologia, quando o valor chega, o que o corroi e o que decide o resto — a sintese do estudo de viabilidade em linguagem simples."
+    },
     "prototypes/plano/index.html": {
       "ordem": 90,
       "host": "publico",

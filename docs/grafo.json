@@ -75,6 +75,12 @@
       "o_que_e": "Os 15 frames do storyboard em JPEG de 1280 px; os originais de 2688×1536 ficam fora do git"
     },
     {
+      "id": "artefato/leitura-financeira",
+      "tipo": "artefato",
+      "caminho": "docs/solucao/leitura-financeira.html",
+      "o_que_e": "A leitura financeira da implantação: quanto vale cada camada, quando o valor chega, o que o corroi e o que decide o resto — gerada do motor"
+    },
+    {
       "id": "artefato/nano-prompts",
       "tipo": "artefato",
       "caminho": "docs/pitch/nano-banana/",
@@ -497,6 +503,30 @@
       "porque": "os 15 JPEG de 1280 px são as imagens que o storyboard carrega"
     },
     {
+      "de": "artefato/leitura-financeira",
+      "tipo": "deriva-de",
+      "para": "artefato/vistas-modelo",
+      "porque": "as quatro vistas mostram o resultado; a leitura mostra a história que esse resultado conta"
+    },
+    {
+      "de": "artefato/leitura-financeira",
+      "tipo": "deriva-de",
+      "para": "solucao/viabilidade",
+      "porque": "a reconciliação em três degraus (tecto do business case, estudo, E0 com fase zero) é a do estudo económico"
+    },
+    {
+      "de": "artefato/leitura-financeira",
+      "tipo": "deriva-de",
+      "para": "solucao/viabilidade-sistema",
+      "porque": "os cinco escopos, a fase zero e os portões de investimento são os do estudo de sistema"
+    },
+    {
+      "de": "artefato/leitura-financeira",
+      "tipo": "implementa",
+      "para": "solucao/modelo",
+      "porque": "a leitura é gerada do `resultados.json`: nenhum número escrito à mão"
+    },
+    {
       "de": "artefato/nano-prompts",
       "tipo": "implementa",
       "para": "pitch/frames-nano",
@@ -893,6 +923,48 @@
       "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 4
+    },
+    {
+      "de": "artefato/leitura-financeira",
+      "para": "solucao/blueprint",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/leitura-financeira",
+      "para": "solucao/design",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/leitura-financeira",
+      "para": "solucao/mercado",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/leitura-financeira",
+      "para": "solucao/modelo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/leitura-financeira",
+      "para": "solucao/observabilidade",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/leitura-financeira",
+      "para": "solucao/viabilidade",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/leitura-financeira",
+      "para": "solucao/viabilidade-sistema",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "artefato/vistas-modelo",
@@ -1352,6 +1424,12 @@
     },
     {
       "de": "processo/progresso",
+      "para": "artefato/leitura-financeira",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "artefato/roteiro-cinematico",
       "tipo": "cita",
       "mencoes": 1
@@ -1804,9 +1882,9 @@
     }
   ],
   "resumo": {
-    "nos": 72,
-    "arestas_declaradas": 73,
-    "citacoes": 144,
+    "nos": 73,
+    "arestas_declaradas": 77,
+    "citacoes": 152,
     "isolados": [
       "protegido/privado"
     ],
