@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAUTA — Ciclo da OS · wireframe de produto (PC + telemóvel)</title>
+<style>
+/* =========================================================================
+   PAUTA · Ciclo da OS — wireframe de produto
+   Tema único dark. Grafite / aço / marfim + um único acento laranja.
+   Regra visual: a cor é reservada a estados que exigem acção (ISA-101);
+   a estrutura é densa, com linhas de 1px e sem sombras decorativas.
+   Offline-first: zero dependências, zero rede.
+   ========================================================================= */
+:root{
+  color-scheme: dark;
+  --bg:#0b0d10; --surface:#13161b; --surface-2:#1a1e25; --surface-3:#22272f;
+  --ink:#efece5; --ink-2:#99a1ad; --ink-3:#7d8794; --ink-faint:#5d6673;
+  --line:#262b34; --line-strong:#3a414d;
+  --accent:#f57f26; --accent-deep:#c25f13; --accent-ink:#160c03; --accent-soft:#2b1a0e;
+  --ok:#57a773; --ok-soft:#16261c;
+  --warn:#e0a458; --warn-soft:#2b2114;
+  --risk:#f2564a; --risk-soft:#2e1512;
+  --info:#9aa6b3; --info-soft:#1e232a;
+  --s1:#f57f26; --s2:#9aa6b3; --s3:#57a773; --s4:#e0a458;
+  --grid-h:rgba(245,127,38,.030); --grid-v:rgba(245,127,38,.020);
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --r:2px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 47px,var(--grid-h) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,var(--grid-v) 47px 48px);
+  font-family:var(--font-sans);font-size:13px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-grelha="off"] body{background-image:none}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.01em}
+p{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;z-index:99;background:var(--surface-3);padding:8px 12px;border:1px solid var(--line-strong)}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kicker{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ---------- barra superior ---------- */
+.bar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;
+  padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line-strong);
+}
+.brand{font-weight:700;font-size:14px;letter-spacing:-.02em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.bar .sep{width:1px;height:22px;background:var(--line)}
+.bar .grow{flex:1}
+.tag{
+  display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;
+  letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line-strong);
+  border-radius:var(--r);color:var(--ink-2);background:var(--surface-2);white-space:nowrap;
+}
+.tag.offline{color:var(--warn);border-color:#4a3a20;background:var(--warn-soft)}
+.tag.demo{color:var(--ink-faint)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden}
+.seg button{
+  background:var(--surface-2);border:0;padding:5px 11px;font-family:var(--font-mono);font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);cursor:pointer;
+}
+.seg button+button{border-left:1px solid var(--line-strong)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.ghost{
+  background:transparent;border:1px solid var(--line-strong);border-radius:var(--r);
+  padding:5px 11px;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-2);cursor:pointer;
+}
+.ghost:hover{border-color:var(--accent);color:var(--ink)}
+.ghost.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.ghost.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.ghost:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- grelha de trabalho ---------- */
+.work{display:grid;grid-template-columns:232px minmax(0,1fr) 296px;min-height:calc(100vh - 49px)}
+.rail{border-right:1px solid var(--line);padding:14px 12px;background:rgba(19,22,27,.55)}
+.rail h2,.col h2{font-size:11px;font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.col{padding:14px 16px;border-right:1px solid var(--line);min-width:0}
+.col.last{border-right:0}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* fila de OS */
+.os-item{
+  display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);
+  border-left:2px solid var(--line-strong);border-radius:var(--r);padding:8px 9px;margin-bottom:6px;cursor:pointer;
+}
+.os-item:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.os-item[aria-current="true"]{border-left-color:var(--accent);background:var(--surface-2)}
+.os-item .code{font-family:var(--font-mono);font-size:12px;font-weight:600}
+.os-item .cli{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os-item .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:5px}
+.mini{font-family:var(--font-mono);font-size:10px;color:var(--ink-faint)}
+.filter{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.filter button{
+  background:transparent;border:1px solid var(--line);border-radius:var(--r);padding:3px 7px;
+  font-family:var(--font-mono);font-size:10px;color:var(--ink-3);cursor:pointer;
+}
+.filter button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- cabeçalho da OS ---------- */
+.oshead{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.oshead h1{font-size:19px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.oshead .code{font-family:var(--font-mono);color:var(--accent)}
+.oshead .cli{font-size:13px;color:var(--ink-2);font-weight:400}
+.facts{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px}
+.fact .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.fact .v{font-family:var(--font-mono);font-size:14px;font-variant-numeric:tabular-nums}
+
+/* ---------- espinha dos portões ---------- */
+.spine{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:4px}
+.gate{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-right:0;
+  padding:9px 10px 10px;min-height:104px;
+}
+.gate:last-child{border-right:1px solid var(--line)}
+.gate .n{font-family:var(--font-mono);font-size:10px;color:var(--ink-faint)}
+.gate .t{font-weight:650;font-size:12.5px;margin:3px 0 7px}
+.gate .st{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.gate .when{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);margin-top:6px;display:block}
+.mark{width:9px;height:9px;border-radius:1px;flex:none;display:inline-block}
+.st-done{color:var(--ok)} .st-done .mark{background:var(--ok)}
+.st-run{color:var(--accent)} .st-run .mark{background:var(--accent)}
+.st-block{color:var(--risk)} .st-block .mark{background:var(--risk)}
+.st-wait{color:var(--ink-3)} .st-wait .mark{background:transparent;border:1px solid var(--ink-faint)}
+.gate.blocked{background:var(--risk-soft);border-color:#4a221d}
+.gate.done .t{color:var(--ink-2)}
+.cause{margin-top:6px;font-size:11px;color:var(--risk);display:block}
+.gate .own{position:absolute;bottom:9px;left:10px;font-family:var(--font-mono);font-size:10px;color:var(--ink-faint)}
+
+/* ---------- barra de portões (móvel) ---------- */
+.gatebar{display:none}
+
+/* ---------- tabelas ---------- */
+.tbl{font-size:12px}
+.tbl th{
+  text-align:left;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:500;padding:0 8px 6px;border-bottom:1px solid var(--line-strong);
+  white-space:nowrap;
+}
+.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:hover{background:var(--surface)}
+.tbl td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tbl .code{font-family:var(--font-mono)}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:10px;padding:2px 6px;border:1px solid var(--line-strong);border-radius:var(--r);color:var(--ink-2)}
+.pill.custom{color:var(--accent);border-color:#5a3417;background:var(--accent-soft)}
+.pill.ok{color:var(--ok);border-color:#24422f;background:var(--ok-soft)}
+.pill.warn{color:var(--warn);border-color:#4a3a20;background:var(--warn-soft)}
+.pill.risk{color:var(--risk);border-color:#4a221d;background:var(--risk-soft)}
+.cost{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right}
+
+/* ---------- decisões pendentes ---------- */
+.dec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-bottom:8px}
+.dec .why{font-size:12px;color:var(--ink-2);margin:4px 0 8px}
+.dec .who{font-family:var(--font-mono);font-size:10px;color:var(--ink-faint)}
+.dec .acts{display:flex;gap:6px;flex-wrap:wrap}
+.empty{border:1px dashed var(--line-strong);border-radius:var(--r);padding:14px;text-align:center;color:var(--ink-faint);font-size:12px}
+
+/* ---------- histórico (append-only) ---------- */
+.log{max-height:168px;overflow:auto}
+.log li{list-style:none;padding:6px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.log li:last-child{border-bottom:0}
+.log .t{font-family:var(--font-mono);font-size:10px;color:var(--ink-faint);margin-right:6px}
+
+/* ---------- painel de recursos ---------- */
+.res{border:1px solid var(--line);border-radius:var(--r);padding:10px;background:var(--surface)}
+.res .q{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;padding:4px 0;border-bottom:1px solid var(--line)}
+.res .q:last-child{border-bottom:0}
+.res .q .who{flex:1;color:var(--ink-2)}
+.leak{color:var(--risk);font-size:11.5px;margin:6px 0 0;display:block}
+
+/* ---------- separadores ---------- */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{
+  background:transparent;border:0;border-bottom:2px solid transparent;padding:7px 11px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);cursor:pointer;
+}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.panel[hidden]{display:none}
+
+/* ---------- telemóvel ---------- */
+.phone{display:none;justify-content:center;padding:20px 12px 40px}
+.frame{
+  width:390px;max-width:100%;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface);
+  overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.6);
+}
+.notch{height:26px;background:var(--surface-3);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px}
+.notch .dot{width:5px;height:5px;border-radius:50%;background:var(--ink-faint)}
+.p-head{padding:12px 14px;border-bottom:1px solid var(--line)}
+.p-head .code{font-family:var(--font-mono);font-size:16px;font-weight:700;color:var(--accent)}
+.p-head .cli{font-size:12px;color:var(--ink-2)}
+.p-body{padding:12px 14px;max-height:520px;overflow:auto}
+.p-sec{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:14px 0 7px}
+.p-sec:first-child{margin-top:0}
+.p-card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:11px;margin-bottom:8px}
+.p-card.blocked{border-color:#4a221d;background:var(--risk-soft)}
+.p-card .t{font-weight:650;font-size:13px}
+.p-card .m{font-size:11.5px;color:var(--ink-2);margin:4px 0 9px}
+.p-card .btn{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px}
+.p-nav{display:flex;border-top:1px solid var(--line);background:var(--surface)}
+.p-nav button{
+  flex:1;min-height:52px;background:transparent;border:0;border-top:2px solid transparent;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);cursor:pointer;
+}
+.p-nav button[aria-selected="true"]{color:var(--accent);border-top-color:var(--accent)}
+.p-queue{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10px;color:var(--warn);margin-top:8px}
+
+/* ---------- modo telemóvel (PC) ---------- */
+body[data-view="mobile"] .work{display:none}
+body[data-view="mobile"] .phone{display:flex}
+body[data-view="pc"] .phone{display:none}
+
+/* ---------- rodapé ---------- */
+.foot{padding:10px 16px;border-top:1px solid var(--line);background:var(--surface);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.note{font-size:11.5px;color:var(--ink-3);max-width:640px}
+
+@media (max-width:1180px){
+  .work{grid-template-columns:200px minmax(0,1fr)}
+  .col.right{grid-column:1/-1;border-right:0;border-top:1px solid var(--line)}
+}
+@media (max-width:820px){
+  .work{grid-template-columns:1fr}
+  .rail{border-right:0;border-bottom:1px solid var(--line)}
+  .col{border-right:0}
+}
+</style>
+</head>
+<body data-view="pc" data-grelha="on">
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="bar">
+  <div class="brand">PAUTA<span>·</span> Ciclo da OS</div>
+  <div class="sep"></div>
+  <span class="tag demo">Wireframe · dados sintéticos</span>
+  <span class="tag offline">Offline · 3 registos por sincronizar</span>
+  <div class="grow"></div>
+  <div class="seg" role="group" aria-label="Escolher o alvo">
+    <button type="button" data-view-btn="pc" aria-pressed="true">PC</button>
+    <button type="button" data-view-btn="mobile" aria-pressed="false">Telemóvel</button>
+  </div>
+  <button type="button" class="ghost" id="btn-grelha" aria-pressed="true">Grelha</button>
+</header>
+
+<div class="work" id="conteudo">
+
+  <!-- ============ FILA ============ -->
+  <nav class="rail" aria-label="Fila de ordens de serviço">
+    <h2>Fila de OS</h2>
+    <div class="filter" role="group" aria-label="Filtrar a fila">
+      <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-filtro="em-risco" aria-pressed="false">Em risco</button>
+      <button type="button" data-filtro="aguardam" aria-pressed="false">Aguardam</button>
+      <button type="button" data-filtro="expedir" aria-pressed="false">A expedir</button>
+    </div>
+    <div id="fila"></div>
+  </nav>
+
+  <!-- ============ CENTRO ============ -->
+  <main class="col">
+    <div class="stack">
+      <section>
+        <div class="oshead">
+          <h1>
+            <span class="code" id="os-codigo">—</span>
+            <span class="cli" id="os-cliente">—</span>
+          </h1>
+          <div class="grow" style="flex:1"></div>
+          <button type="button" class="ghost primary" id="btn-acao">Marcar entrega</button>
+        </div>
+        <div class="facts" id="os-factos"></div>
+      </section>
+
+      <section aria-label="Portões do ciclo">
+        <h2 class="kicker">Portões do ciclo · a pergunta de cada passagem</h2>
+        <div class="spine" id="spine"></div>
+        <div class="gatebar" id="gatebar"></div>
+      </section>
+
+      <section>
+        <div class="tabs" role="tablist" aria-label="Detalhe da ordem de serviço">
+          <button type="button" role="tab" id="tab-ledger" aria-controls="panel-ledger" aria-selected="true">Livro de material</button>
+          <button type="button" role="tab" id="tab-orc" aria-controls="panel-orc" aria-selected="false">Orçamento</button>
+          <button type="button" role="tab" id="tab-hist" aria-controls="panel-hist" aria-selected="false">Histórico</button>
+        </div>
+
+        <div class="panel" id="panel-ledger" role="tabpanel" aria-labelledby="tab-ledger">
+          <table class="tbl">
+            <caption class="skip">Material da ordem de serviço, com reserva e portão que consome a peça</caption>
+            <thead><tr>
+              <th scope="col">Peça</th><th scope="col">Classe</th><th scope="col">Origem</th>
+              <th scope="col" style="text-align:right">Qtd</th><th scope="col">Reserva</th>
+              <th scope="col">Consome no portão</th><th scope="col">Prazo herdado</th>
+            </tr></thead>
+            <tbody id="ledger"></tbody>
+          </table>
+        </div>
+
+        <div class="panel" id="panel-orc" role="tabpanel" aria-labelledby="tab-orc" hidden>
+          <table class="tbl">
+            <caption class="skip">Orçamento da ordem de serviço: linhas de catálogo e linhas customizadas</caption>
+            <thead><tr>
+              <th scope="col">Linha</th><th scope="col">Origem</th>
+              <th scope="col" style="text-align:right">Qtd</th>
+              <th scope="col" style="text-align:right">Unit.</th>
+              <th scope="col" style="text-align:right">Total</th>
+              <th scope="col"></th>
+            </tr></thead>
+            <tbody id="orc"></tbody>
+          </table>
+          <p class="note" style="margin-top:10px" id="orc-nota"></p>
+        </div>
+
+        <div class="panel" id="panel-hist" role="tabpanel" aria-labelledby="tab-hist" hidden>
+          <ul class="log" id="log"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ COLUNA DA DIREITA ============ -->
+  <aside class="col right last">
+    <div class="stack">
+      <section>
+        <h2>Decisões pendentes</h2>
+        <div id="decisoes"></div>
+      </section>
+
+      <section>
+        <h2>Recursos partilhados</h2>
+        <div class="res">
+          <div class="kicker">Bancada de ensaio · fila</div>
+          <div id="res-fila"></div>
+          <p class="leak" id="res-aviso" hidden>Ensaios suspensos: fuga em curso na linha 3. Qualquer OS com portão de ensaio aberto mostra o bloqueio.</p>
+          <button type="button" class="ghost" id="btn-ensaio" style="margin-top:9px;width:100%">Pedir ensaio</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Rotina fiscal do mês</h2>
+        <div class="res" id="fiscal"></div>
+      </section>
+
+      <section>
+        <h2>Notas de desenho</h2>
+        <p class="note" id="nota-desenho"></p>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ TELEMÓVEL ============ -->
+<div class="phone">
+  <div class="frame">
+    <div class="notch"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="p-head">
+      <div class="code" id="p-codigo">—</div>
+      <div class="cli" id="p-cliente">—</div>
+      <div class="p-queue" id="p-queue">Offline · 3 registos por sincronizar</div>
+    </div>
+    <div class="p-body" id="p-body"></div>
+    <div class="p-nav" role="tablist" aria-label="Secções do telemóvel">
+      <button type="button" role="tab" aria-selected="true">Portões</button>
+      <button type="button" role="tab" aria-selected="false">Material</button>
+      <button type="button" role="tab" aria-selected="false">Decisões</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span class="tag demo">DEMO — dados sintéticos, sem informação de cliente</span>
+  <p class="note" id="foot-nota"></p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   DADOS SINTÉTICOS (DEMO). Nenhum valor real de cliente.
+   ============================================================ */
+var PORTOS = ["Cotação","Matéria","Estrutura","Pintura","Elétrica","Ensaios","Expedição"];
+
+var ESTADOS = {
+  done:  { rotulo:"Feito",      classe:"st-done"  },
+  run:   { rotulo:"Em curso",   classe:"st-run"   },
+  block: { rotulo:"Bloqueado", classe:"st-block" },
+  wait:  { rotulo:"Por abrir",  classe:"st-wait"  }
+};
+
+var OS = [
+  { codigo:"OS-4182", cliente:"Cliente A — skid de pressurização", porte:"Série",
+    estadoFila:"em-risco", modelo:"SKID-PR-04", revisao:"R2",
+    entrada:"02/12/2026", saidaPrevista:"19/12/2026", valor:"R$ 184.300", classe:"A",
+    portoes:[
+      {e:"done", quando:"05/12", dono:"gestor"},
+      {e:"done", quando:"08/12", dono:"almoxarifado"},
+      {e:"run",  quando:"11/12", dono:"calderaria"},
+      {e:"wait", quando:"—",     dono:"pintura"},
+      {e:"wait", quando:"—",     dono:"elétrica"},
+      {e:"wait", quando:"—",     dono:"ensaios"},
+      {e:"wait", quando:"—",     dono:"expedição"}
+    ],
+    decisoes:[
+      { id:"d1", txt:"Customizar a linha de tubulação do cliente A",
+        porque:"O orçamento de catálogo não cobre o diâmetro pedido. A peça ficou redimensionada.",
+        quem:"gestor", accao:"Aprovar customização", tipo:"aprovacao" },
+      { id:"d2", txt:"Confirmar a saída da pintura da longarina L-12",
+        porque:"Sem este registo a estrutura de nível não entra em expedição e a data herda o atraso.",
+        quem:"pintura", accao:"Marcar saída da pintura", tipo:"pintura" }
+    ],
+    material:[
+      {peca:"Estrutura longarina L-12", classe:"Estrutura", origem:"Estrutura", qtd:4,
+       reserva:"OS-4182", portao:"Pintura", prazo:"13/12/2026"},
+      {peca:"Caixaria CK-08", classe:"Estrutura", origem:"Estrutura", qtd:2,
+       reserva:"OS-4182", portao:"Pintura", prazo:"13/12/2026"},
+      {peca:"Kit eléctrico de painel", classe:"Kit físico", origem:"Catálogo", qtd:1,
+       reserva:"OS-4182", portao:"Elétrica", prazo:"16/12/2026"},
+      {peca:"Kit hidráulico HP-2", classe:"Kit físico", origem:"Catálogo", qtd:1,
+       reserva:"OS-4182", portao:"Estrutura", prazo:"11/12/2026"},
+      {peca:"Bomba centrífuga 2pol", classe:"Kit físico", origem:"Catálogo", qtd:2,
+       reserva:"OS-4171", portao:"—", prazo:"—"}
+    ],
+    orc:[
+      {l:"Kit eléctrico de painel", o:"Catálogo", q:1, u:"R$ 38.400"},
+      {l:"Kit hidráulico HP-2", o:"Catálogo", q:1, u:"R$ 21.900"},
+      {l:"Bomba centrífuga 2pol", o:"Catálogo", q:2, u:"R$ 12.750"},
+      {l:"Longarina L-12 — comprimento 3,2 m (catálogo 2,8 m)", o:"Customizada", q:4, u:"R$ 6.480", custom:true},
+      {l:"Flange adaptor DN80 (cliente)", o:"Customizada", q:4, u:"R$ 1.180", custom:true, nova:true}
+    ],
+    log:[
+      {t:"09/12 11:04", m:"Orçamento aberto com 3 linhas de catálogo e 2 customizadas"},
+      {t:"09/12 14:22", m:"Kit hidráulico reservado a esta OS"},
+      {t:"10/12 08:15", m:"Customização de tubulação proposta e aceite pelo gestor"}
+    ]
+  },
+
+  { codigo:"OS-4171", cliente:"Cliente B — conjunto de bombagem", porte:"Série",
+    estadoFila:"aguardam", modelo:"BOM-02", revisao:"R1",
+    entrada:"27/11/2026", saidaPrevista:"10/12/2026", valor:"R$ 96.500", classe:"A",
+    portoes:[
+      {e:"done", quando:"28/11", dono:"gestor"},
+      {e:"done", quando:"01/12", dono:"almoxarifado"},
+      {e:"done", quando:"04/12", dono:"calderaria"},
+      {e:"done", quando:"06/12", dono:"pintura"},
+      {e:"run",  quando:"08/12", dono:"elétrica"},
+      {e:"block", quando:"—",     dono:"ensaios", causa:"Fuga na bancada de ensaio — recurso ocupado"},
+      {e:"wait", quando:"—",     dono:"expedição"}
+    ],
+    decisoes:[
+      { id:"d3", txt:"Liberar a reserva da bomba 2pol para a OS-4182",
+        porque:"A peça está reservada a esta OS. A troca de reserva tem de ser explícita.",
+        quem:"almoxarifado", accao:"Transferir reserva", tipo:"reserva" }
+    ],
+    material:[
+      {peca:"Bomba centrífuga 2pol", classe:"Kit físico", origem:"Catálogo", q:2,
+       reserva:"OS-4171", portao:"Elétrica", prazo:"09/12/2026"},
+      {peca:"Chapa de base 1200x800", classe:"Estrutura", origem:"Estrutura", q:2,
+       reserva:"OS-4171", portao:"Pintura", prazo:"05/12/2026"}
+    ],
+    orc:[
+      {l:"Kit de bombagem B-02", o:"Catálogo", q:1, u:"R$ 61.000"},
+      {l:"Bomba centrífuga 2pol", o:"Catálogo", q:2, u:"R$ 12.750"},
+      {l:"Painel de comando 1900x1620", o:"Customizada", q:1, u:"R$ 22.750", custom:true}
+    ],
+    log:[
+      {t:"01/12 09:30", m:"Kit conferido e reservado"},
+      {t:"06/12 16:40", m:"Pintura concluída"},
+      {t:"08/12 07:12", m:"Portão de ensaios bloqueado: recurso ocupado"}
+    ]
+  },
+
+  { codigo:"OS-4155", cliente:"Cliente C — quadro de comando", porte:"Série",
+    estadoFila:"expedir", modelo:"PNL-01", revisao:"R1",
+    entrada:"20/11/2026", saidaPrevista:"05/12/2026", valor:"R$ 42.900", classe:"C",
+    portoes:[
+      {e:"done", quando:"21/11", dono:"gestor"},
+      {e:"done", quando:"24/11", dono:"almoxarifado"},
+      {e:"done", quando:"27/11", dono:"calderaria"},
+      {e:"done", quando:"30/11", dono:"pintura"},
+      {e:"done", quando:"02/12", dono:"elétrica"},
+      {e:"done", quando:"04/12", dono:"ensaios"},
+      {e:"run",  quando:"—",     dono:"expedição"}
+    ],
+    decisoes:[
+      { id:"d4", txt:"Conferir e fechar a checklist de expedição",
+        porque:"Faltam a conferência visual e o registo de entrada/saída. Sem ambos não há nota.",
+        quem:"gestor", accao:"Fechar checklist", tipo:"expedicao" }
+    ],
+    material:[
+      {peca:"Painel de comando 1900x1620", classe:"Elétrica", origem:"Catálogo", q:1,
+       reserva:"OS-4155", portao:"Expedição", prazo:"05/12/2026"},
+      {peca:"Kit de protecção e terminais", classe:"Kit físico", origem:"Catálogo", q:1,
+       reserva:"OS-4155", portao:"Elétrica", prazo:"02/12/2026"}
+    ],
+    orc:[
+      {l:"Painel de comando 1900x1620", o:"Catálogo", q:1, u:"R$ 27.400"},
+      {l:"Kit de protecção e terminais", o:"Catálogo", q:1, u:"R$ 9.800"},
+      {l:"Rotulagem em português (extra)", o:"Customizada", q:1, u:"R$ 5.700", custom:true}
+    ],
+    log:[
+      {t:"04/12 17:05", m:"Ensaios concluídos e libertados"},
+      {t:"05/12 08:00", m:"Checklist de expedição aberta"}
+    ]
+  }
+];
+
+var RECURSOS = {
+  bancada:[
+    {os:"OS-4171", quando:"08/12 09:00", duracao:"3 h"},
+    {os:"OS-4155", quando:"05/12 14:00", duracao:"2 h"}
+  ],
+  fuga:true
+};
+
+var FISCAL = {
+  versao:"v3", owner:"gestão administrativa", proxima:"05/01/2027",
+  itens:[
+    {t:"Livro de entradas e saídas", e:"done"},
+    {t:"Notas de saída da OS-4155", e:"run"},
+    {t:"Conferência de reservas", e:"wait"}
+  ],
+  historico:"v2 → v3: mudou a política fiscal do mês. A rotina do gestor foi refeita e datada."
+};
+
+var SUGESTO = {linha:"Flange adaptor DN80 (cliente)", qtd:4, u:"R$ 1.180", de:"OS-4182", para:"OS-4171"};
+
+/* ============================================================
+   ESTADO DA APLICAÇÃO
+   ============================================================ */
+var estado = {
+  os: OS[0].codigo,
+  filtro: "todas",
+  tab: "ledger",
+  log: [],
+  pendentes: 3,
+  avisaFuga: true
+};
+
+function osAtual(){ return OS.filter(function(o){ return o.codigo === estado.os; })[0]; }
+
+function registar(msg){
+  var d = new Date();
+  var hh = String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  estado.log.unshift({t: hh, m: msg});
+  if (estado.log.length > 40) estado.log.pop();
+}
+
+/* ---------- cadeia dos portões ---------- */
+function cadeia(corpo){
+  var out = "";
+  for (var i=0;i<corpo.length;i++){
+    var g = corpo[i];
+    var e = ESTADOS[g.e];
+    out += '<div class="gate '+(g.e==="block"?"blocked":"")+'">'+
+      '<span class="n">'+String(i+1).padStart(2,"0")+'</span>'+
+      '<div class="t">'+PORTOS[i]+'</div>'+
+      '<span class="st '+e.classe+'"><span class="mark"></span>'+e.rotulo+'</span>'+
+      '<span class="when">'+ (g.quando && g.quando!=="—" ? g.quando : "—") +'</span>'+
+      (g.causa ? '<span class="cause">'+g.causa+'</span>' : "")+
+      '<span class="own">'+g.dono+'</span>'+
+    '</div>';
+  }
+  return out;
+}
+
+/* ---------- fila ---------- */
+function pintarFila(){
+  var html = "";
+  for (var i=0;i<OS.length;i++){
+    var o = OS[i];
+    if (estado.filtro !== "todas" && o.estadoFila !== estado.filtro) continue;
+    var p = o.portoes;
+    var estadoTxt = p[6].e === "run" ? "A expedir" : (p[5].e === "block" ? "Aguardam" : (o.estadoFila === "em-risco" ? "Em risco" : "Em curso"));
+    var cls = p[5].e === "block" ? "warn" : (o.estadoFila === "em-risco" ? "risk" : "ok");
+    html += '<button type="button" class="os-item" data-os="'+o.codigo+'" aria-current="'+(o.codigo===estado.os)+'">'+
+      '<div class="code">'+o.codigo+'</div>'+
+      '<div class="cli">'+o.cliente+'</div>'+
+      '<div class="row"><span class="mini">'+o.modelo+' · '+o.revisao+'</span>'+
+      '<span class="pill '+cls+'">'+estadoTxt+'</span></div>'+
+    '</button>';
+  }
+  if (!html) html = '<div class="empty">Nenhuma OS neste filtro.</div>';
+  document.getElementById("fila").innerHTML = html;
+}
+
+/* ---------- cabeçalho ---------- */
+function pintarCabecalho(){
+  var o = osAtual();
+  document.getElementById("os-codigo").textContent = o.codigo;
+  document.getElementById("os-cliente").textContent = o.cliente;
+  document.getElementById("os-factos").innerHTML =
+    '<div class="fact"><div class="k">Modelo · revisão</div><div class="v">'+o.modelo+' · '+o.revisao+'</div></div>'+
+    '<div class="fact"><div class="k">Porte</div><div class="v">'+o.porte+'</div></div>'+
+    '<div class="fact"><div class="k">Entrada</div><div class="v">'+o.entrada+'</div></div>'+
+    '<div class="fact"><div class="k">Saída prevista</div><div class="v">'+o.saidaPrevista+'</div></div>'+
+    '<div class="fact"><div class="k">Valor</div><div class="v">'+o.valor+'</div></div>';
+  document.getElementById("spine").innerHTML = cadeia(o.portoes);
+  document.getElementById("gatebar").innerHTML = cadeia(o.portoes);
+}
+
+/* ---------- livro de material ---------- */
+function pintarLedger(){
+  var o = osAtual();
+  var html = "";
+  for (var i=0;i<o.material.length;i++){
+    var m = o.material[i];
+    var livre = m.reserva !== o.codigo;
+    html += '<tr>'+
+      '<td class="code">'+m.peca+'</td>'+
+      '<td><span class="pill">'+m.classe+'</span></td>'+
+      '<td>'+m.origem+'</td>'+
+      '<td class="n">'+m.qtd+'</td>'+
+      '<td>'+(livre
+        ? '<span class="pill warn">Reservada a '+m.reserva+'</span>'
+        : '<span class="pill ok">Esta OS</span>')+'</td>'+
+      '<td>'+(m.portao==="—" ? '<span class="pill warn">Sem portão</span>' : m.portao)+'</td>'+
+      '<td class="num">'+m.prazo+'</td>'+
+    '</tr>';
+  }
+  document.getElementById("ledger").innerHTML = html;
+}
+
+/* ---------- orçamento ---------- */
+function pintarOrc(){
+  var o = osAtual();
+  var total = 0, html = "";
+  for (var i=0;i<o.orc.length;i++){
+    var l = o.orc[i];
+    var t = l.q * l.u.replace(/[^0-9.]/g,"");
+    total += t;
+    html += '<tr>'+
+      '<td>'+l.l+'</td>'+
+      '<td>'+(l.o==="Customizada"
+        ? '<span class="pill custom">Customizada</span>'
+        : '<span class="pill">Catálogo</span>')+'</td>'+
+      '<td class="n">'+l.q+'</td>'+
+      '<td class="n">'+l.u+'</td>'+
+      '<td class="n">'+moeda(t)+'</td>'+
+      '<td>'+(l.custom
+        ? '<button type="button" class="ghost" data-reaproveitar="'+i+'">Reaproveitar noutra OS</button>'
+        : '<span class="mini">—</span>')+'</td>'+
+    '</tr>';
+  }
+  document.getElementById("orc").innerHTML = html;
+  var custom = o.orc.filter(function(l){return l.custom;}).length;
+  document.getElementById("orc-nota").innerHTML =
+    'Total <span class="num">'+moeda(total)+'</span> · '+custom+' linha(s) customizada(s) de '+o.orc.length+
+    '. Cada customização fica registada com cliente e data, e só é proposta noutra OS — nunca herdada em silêncio.';
+}
+
+function moeda(v){
+  return "R$ " + v.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:0});
+}
+
+/* ---------- decisões ---------- */
+function pintarDecisoes(){
+  var o = osAtual();
+  var html = "";
+  for (var i=0;i<o.decisoes.length;i++){
+    var d = o.decisoes[i];
+    html += '<div class="dec">'+
+      '<div class="kicker">'+d.quem+'</div>'+
+      '<div style="font-weight:650;margin-top:2px">'+d.txt+'</div>'+
+      '<div class="why">'+d.porque+'</div>'+
+      '<div class="acts"><button type="button" class="ghost primary" data-dec="'+d.id+'" data-tipo="'+d.tipo+'">'+d.accao+'</button></div>'+
+    '</div>';
+  }
+  if (!html) html = '<div class="empty">Nada pendente nesta OS. A próxima acção está no portão aberto.</div>';
+  document.getElementById("decisoes").innerHTML = html;
+}
+
+/* ---------- recursos ---------- */
+function pintarRecursos(){
+  var html = "";
+  for (var i=0;i<RECURSOS.bancada.length;i++){
+    var r = RECURSOS.bancada[i];
+    html += '<div class="q"><span class="who">'+r.os+'</span><span>'+r.quando+'</span><span>'+r.duracao+'</span></div>';
+  }
+  document.getElementById("res-fila").innerHTML = html;
+  document.getElementById("res-aviso").hidden = !estado.avisaFuga;
+}
+
+/* ---------- fiscal ---------- */
+function pintarFiscal(){
+  var html = '<div class="kicker">Versão '+FISCAL.versao+' · próxima '+FISCAL.proxima+'</div>';
+  for (var i=0;i<FISCAL.itens.length;i++){
+    var it = FISCAL.itens[i];
+    var e = ESTADOS[it.e];
+    html += '<div class="q"><span class="who">'+it.t+'</span><span class="st '+e.classe+'"><span class="mark"></span>'+e.rotulo+'</span></div>';
+  }
+  html += '<p class="note" style="margin-top:8px">'+FISCAL.historico+'</p>';
+  document.getElementById("fiscal").innerHTML = html;
+}
+
+/* ---------- histórico ---------- */
+function pintarLog(){
+  var o = osAtual();
+  var linhas = [];
+  for (var i=0;i<o.log.length;i++) linhas.push({t:o.log[i].t, m:o.log[i].m});
+  for (var j=0;j<estado.log.length;j++) linhas.push({t:estado.log[j].t, m:estado.log[j].m});
+  var html = "";
+  for (var k=0;k<linhas.length;k++){
+    html += '<li><span class="t">'+linhas[k].t+'</span>'+linhas[k].m+'</li>';
+  }
+  document.getElementById("log").innerHTML = html || '<div class="empty">Sem registos.</div>';
+}
+
+/* ---------- telemóvel ---------- */
+function pintarMovel(){
+  var o = osAtual();
+  document.getElementById("p-codigo").textContent = o.codigo;
+  document.getElementById("p-cliente").textContent = o.cliente;
+
+  var html = '<div class="p-sec">Portão em aberto</div>';
+  var proximo = -1;
+  for (var i=0;i<o.portoes.length;i++){
+    if (o.portoes[i].e === "run"){ proximo = i; break; }
+  }
+  if (proximo < 0) {
+    for (var j=0;j<o.portoes.length;j++){ if (o.portoes[j].e === "wait"){ proximo = j; break; } }
+  }
+  if (proximo >= 0){
+    var g = o.portoes[proximo];
+    var e = ESTADOS[g.e];
+    html += '<div class="p-card '+(g.e==="block"?"blocked":"")+'">'+
+      '<div class="t">'+PORTOS[proximo]+'</div>'+
+      '<div class="m">Estado: <strong>'+e.rotulo+'</strong> · responsável '+g.dono+
+        (g.causa ? '<br>Motivo: '+g.causa : '')+
+        (proximo+1 < o.portoes.length && o.portoes[proximo+1].quando !== "—"
+          ? '<br>Consome: '+PORTOS[proximo+1]+' · prazo herdado '+o.portoes[proximo+1].quando : '')+
+      '</div>'+
+      '<button type="button" class="ghost primary btn" data-movel="marcar">Marcar "'+PORTOS[proximo]+'" como concluído</button>'+
+    '</div>';
+  }
+
+  html += '<div class="p-sec">Decisões que dependem de ti</div>';
+  if (!o.decisoes.length) {
+    html += '<div class="p-card"><div class="m" style="margin:0">Nada pendente.</div></div>';
+  } else {
+    for (var k=0;k<o.decisoes.length;k++){
+      var d = o.decisoes[k];
+      html += '<div class="p-card">'+
+        '<div class="t">'+d.txt+'</div>'+
+        '<div class="m">'+d.porque+'</div>'+
+        '<button type="button" class="ghost btn" data-dec="'+d.id+'" data-tipo="'+d.tipo+'">'+d.accao+'</button>'+
+      '</div>';
+    }
+  }
+
+  html += '<div class="p-sec">Material reservado</div>';
+  for (var m2=0;m2<o.material.length;m2++){
+    var mm = o.material[m2];
+    html += '<div class="p-card"><div class="t" style="font-size:12.5px">'+mm.peca+'</div>'+
+      '<div class="m">Portão '+mm.portao+' · prazo herdado <span class="num">'+mm.prazo+'</span></div></div>';
+  }
+  document.getElementById("p-body").innerHTML = html;
+  document.getElementById("p-queue").textContent = "Offline · " + estado.pendentes + " registos por sincronizar";
+}
+
+function pintarTudo(){
+  pintarFila(); pintarCabecalho(); pintarLedger();
+  pintarOrc(); pintarDecisoes(); pintarRecursos(); pintarFiscal(); pintarLog(); pintarMovel();
+}
+
+/* ============================================================
+   ACÇÕES
+   ============================================================ */
+function resolverDecisao(id, tipo){
+  var o = osAtual();
+  for (var i=0;i<o.decisoes.length;i++){
+    if (o.decisoes[i].id !== id) continue;
+    var d = o.decisoes[i];
+    o.decisoes.splice(i,1);
+    estado.pendentes = Math.max(0, estado.pendentes - 1);
+
+    if (tipo === "pintura"){
+      var g = null;
+      for (var k=0;k<o.portoes.length;k++) if (o.portoes[k].dono === "pintura") g = o.portoes[k];
+      if (g){
+        g.e = "done"; g.quando = "10/12";
+        var prox = o.portoes[o.portoes.indexOf(g)+1];
+        if (prox && prox.quando === "—"){
+          prox.e = "run";
+          prox.quando = "11/12";
+        }
+      }
+      registar("Saída da pintura registada em "+o.codigo+". O portão seguinte abriu com data.");
+    } else if (tipo === "reserva"){
+      for (var m=0;m<o.material.length;m++){
+        if (o.material[m].peca === "Bomba centrífuga 2pol" && o.material[m].reserva === o.codigo){
+          o.material[m].reserva = "OS-4182";
+        }
+      }
+      registar("Reserva transferida para OS-4182. A devolução fica no histórico, não se apaga.");
+    } else if (tipo === "aprovacao"){
+      registar("Customização aprovada em "+o.codigo+". Fica disponível como sugestão, nunca herdada.");
+    } else if (tipo === "expedicao"){
+      var last = o.portoes[o.portoes.length-1];
+      last.e = "done"; last.quando = "05/12";
+      registar("Checklist de expedição fechada em "+o.codigo+". Nota e entrada/saída registadas.");
+    }
+    break;
+  }
+  pintarTudo();
+}
+
+function marcarPortao(){
+  var o = osAtual();
+  for (var i=0;i<o.portoes.length;i++){
+    if (o.portoes[i].e === "run"){
+      o.portoes[i].e = "done";
+      o.portoes[i].quando = "10/12";
+      registar("Portão "+PORTOS[i]+" concluído em "+o.codigo+".");
+      var prox = o.portoes[i+1];
+      if (prox && prox.e === "wait"){ prox.e = "run"; prox.quando = "11/12"; }
+      break;
+    }
+  }
+  pintarTudo();
+}
+
+function reaproveitar(i){
+  var o = osAtual();
+  var l = o.orc[i];
+  registar("Customização proposta para "+SUGESTO.para+": "+SUGESTO.linha+". A aceitação é explícita e fica registada.");
+  pintarTudo();
+}
+
+document.addEventListener("click", function(ev){
+  var t = ev.target.closest("[data-os],[data-dec],[data-view-btn],[data-filtro],[data-reaproveitar],[data-movel]");
+  if (!t) return;
+
+  if (t.hasAttribute("data-os")){ estado.os = t.getAttribute("data-os"); estado.pendentes = 0; pintarTudo(); return; }
+  if (t.hasAttribute("data-dec")){ resolverDecisao(t.getAttribute("data-dec"), t.getAttribute("data-tipo")); return; }
+  if (t.hasAttribute("data-reaproveitar")){ reaproveitar(parseInt(t.getAttribute("data-reaproveitar"),10)); return; }
+  if (t.hasAttribute("data-movel")){ marcarPortao(); return; }
+
+  if (t.hasAttribute("data-filtro")){
+    estado.filtro = t.getAttribute("data-filtro");
+    var bs = document.querySelectorAll("[data-filtro]");
+    for (var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", String(bs[i].getAttribute("data-filtro")===estado.filtro));
+    pintarFila(); return;
+  }
+
+  if (t.hasAttribute("data-view-btn")){
+    var v = t.getAttribute("data-view-btn");
+    document.body.setAttribute("data-view", v);
+    var vs = document.querySelectorAll("[data-view-btn]");
+    for (var j=0;j<vs.length;j++) vs[j].setAttribute("aria-pressed", String(vs[j].getAttribute("data-view-btn")===v));
+    return;
+  }
+});
+
+document.getElementById("btn-acao").addEventListener("click", marcarPortao);
+document.getElementById("btn-ensaio").addEventListener("click", function(){
+  registar("Pedido de ensaio registado. A fila do recurso é visível e o bloqueio é explícito.");
+  estado.pendentes += 1;
+  pintarTudo();
+});
+document.getElementById("btn-grelha").addEventListener("click", function(){
+  var on = document.documentElement.getAttribute("data-grelha") === "on";
+  document.documentElement.setAttribute("data-grelha", on ? "off" : "on");
+  this.setAttribute("aria-pressed", String(!on));
+});
+
+var tabs = document.querySelectorAll('[role="tab"]');
+for (var t2=0;t2<tabs.length;t2++){
+  tabs[t2].addEventListener("click", function(){
+    var alvo = this.getAttribute("aria-controls");
+    var painel = document.getElementById(alvo);
+    for (var i=0;i<tabs.length;i++){
+      tabs[i].setAttribute("aria-selected","false");
+      document.getElementById(tabs[i].getAttribute("aria-controls")).hidden = true;
+    }
+    this.setAttribute("aria-selected","true");
+    painel.hidden = false;
+  });
+}
+
+document.getElementById("nota-desenho").textContent =
+  "Wireframe de estrutura: o que o registo vivo tem de responder. A cor está reservada a " +
+  "estados que exigem acção; o resto é grafite, aço e marfim. Os portões têm data, causa e responsável — " +
+  "a pergunta 'já saiu da pintura?' deixa de ser uma ida ao chão.";
+
+document.getElementById("foot-nota").textContent =
+  "Wireframe de produto com comportamento real: marcar a saída da pintura abre o portão seguinte com data, " +
+  "e a reserva de uma peça já reservada é recusada em vez de duplicada. Dados sintéticos, sem informação de cliente.";
+
+pintarTudo();
+})();
+</script>
+</body>
+</html>

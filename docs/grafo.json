@@ -15,6 +15,12 @@
       "o_que_e": "Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio"
     },
     {
+      "id": "artefato/ciclo-os",
+      "tipo": "artefato",
+      "caminho": "prototypes/ciclo-os/index.html",
+      "o_que_e": "Wireframe do cockpit do ciclo administrativo da OS, em PC e telemóvel, offline"
+    },
+    {
       "id": "artefato/diagramas",
       "tipo": "artefato",
       "caminho": "docs/knowledge-base/diagramas.html",
@@ -411,6 +417,12 @@
       "o_que_e": "Viabilidade do sistema de apoio à decisão: cinco escopos de implantação, fase zero, risco × retorno por perfil, limiares de equilíbrio e simulação de infraestrutura dedicada"
     },
     {
+      "id": "spec/ciclo-os",
+      "tipo": "spec",
+      "caminho": "prototypes/ciclo-os/product.md",
+      "o_que_e": "Spec do wireframe do ciclo completo da OS: sete portões, três vistas e o que o wireframe não decide"
+    },
+    {
       "id": "spec/design-system",
       "tipo": "spec",
       "caminho": "docs/knowledge-base/artifact-design-system.md",
@@ -447,6 +459,12 @@
       "tipo": "implementa",
       "para": "pitch/b-roll-5min",
       "porque": "o previz implementa o roteiro e a ficha técnica do insert"
+    },
+    {
+      "de": "artefato/ciclo-os",
+      "tipo": "implementa",
+      "para": "spec/ciclo-os",
+      "porque": "o wireframe é a materialização da spec: sete portões, três vistas e as quatro acções carregadas"
     },
     {
       "de": "artefato/diagramas",
@@ -891,6 +909,12 @@
       "tipo": "deriva-de",
       "para": "solucao/lean-canvas",
       "porque": "o estudo assenta nos nove blocos e nos requisitos VC-xx do canvas"
+    },
+    {
+      "de": "spec/ciclo-os",
+      "tipo": "deriva-de",
+      "para": "solucao/requisitos-pcp",
+      "porque": "o ciclo herda RN-04 (a data só muda com revisão explícita) e acrescenta o portão como unidade de registo"
     },
     {
       "de": "spec/product-ux",
@@ -1807,6 +1831,12 @@
       "mencoes": 1
     },
     {
+      "de": "spec/ciclo-os",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "spec/plano-product",
       "para": "dataset/catalogo",
       "tipo": "cita",
@@ -1900,9 +1930,9 @@
     }
   ],
   "resumo": {
-    "nos": 73,
-    "arestas_declaradas": 77,
-    "citacoes": 155,
+    "nos": 75,
+    "arestas_declaradas": 79,
+    "citacoes": 156,
     "isolados": [
       "protegido/privado"
     ],

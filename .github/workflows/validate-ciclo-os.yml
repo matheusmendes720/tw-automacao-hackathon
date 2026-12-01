@@ -1,0 +1,86 @@
+name: validate-ciclo-os
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'prototypes/ciclo-os/**'
+      - '.github/workflows/validate-ciclo-os.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'prototypes/ciclo-os/**'
+      - '.github/workflows/validate-ciclo-os.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ciclo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Ficheiros obrigatórios
+        run: |
+          set -euo pipefail
+          for f in prototypes/ciclo-os/index.html prototypes/ciclo-os/product.md; do
+            test -f "$f" || { echo "FALTA: $f"; exit 1; }
+          done
+          echo 'ficheiros: OK'
+
+      - name: O wireframe é autossuficiente (sem rede)
+        run: |
+          set -euo pipefail
+          if grep -nE 'https?://|<link [^>]*href="(http|//)|<script [^>]*src="(http|//)|<img [^>]*src="(http|//)' \
+               prototypes/ciclo-os/index.html | grep -v 'www.w3.org'; then
+            echo 'FALHA: o wireframe referencia recursos externos'; exit 1
+          fi
+          echo 'sem referências externas: OK'
+
+      - name: O JavaScript faz parse
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re, subprocess, sys, tempfile
+          html = pathlib.Path('prototypes/ciclo-os/index.html').read_text(encoding='utf-8')
+          blocos = re.findall(r'<script>(.*?)</script>', html, re.S)
+          if not blocos:
+              print('FALHA: o wireframe nao tem script'); sys.exit(1)
+          for i, js in enumerate(blocos):
+              alvo = pathlib.Path(tempfile.gettempdir()) / ('ciclo-os-%d.js' % i)
+              alvo.write_text(js, encoding='utf-8')
+              r = subprocess.run(['node', '--check', str(alvo)], capture_output=True, text=True)
+              if r.returncode != 0:
+                  print('FALHA: script %d nao faz parse' % i)
+                  print(r.stderr)
+                  sys.exit(1)
+          print('script: OK')
+          PY
+
+      - name: O wireframe não leva identificadores do cliente
+        run: |
+          set -euo pipefail
+          if grep -inE 'CNPJ|Manutenção e Automa|twautomacao|TW Automação|Lauro de Freitas|11\.609\.786|herdr|Hetzner|\bOMH\b|Bailian|docs/privado' prototypes/ciclo-os/index.html; then
+            echo 'FALHA: o wireframe leva identificadores que não podem ser públicos'; exit 1
+          fi
+          echo 'sigilo: OK'
+
+      - name: Os dados estão rotulados como sintéticos
+        run: |
+          set -euo pipefail
+          grep -q 'sintéticos' prototypes/ciclo-os/index.html || { echo 'FALHA: o wireframe não declara os dados sintéticos'; exit 1; }
+          grep -q 'DEMO' prototypes/ciclo-os/index.html || { echo 'FALHA: o wireframe não rotula DEMO'; exit 1; }
+          echo 'rotulagem: OK'
+
+      - name: O texto não tem caracteres corrompidos (CJK/cirílico)
+        run: |
+          set -euo pipefail
+          if grep -rInP '[\x{4e00}-\x{9fff}\x{3040}-\x{30ff}\x{0400}-\x{04ff}]' \
+               --include='*.md' --include='*.html' prototypes/ciclo-os/; then
+            echo 'FALHA: caracteres CJK/cirílico encontrados'; exit 1
+          fi
+          echo 'texto: OK'
