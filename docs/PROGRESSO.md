@@ -53,6 +53,20 @@
 - `docs/solucao/slide6-roteiro.md`: números do case em 4 blocos + fala de 40 s + Q&A armado
   com as fontes (E1–E4) — alimenta critério V, o desempate.
 
+## 2026-12-01 (madrugada) — b-roll do pitch em vídeo: batch 1 pronto, **não submetido**
+- `docs/pitch/b-roll-pauta-5min.md` + `docs/pitch/b-roll-pauta-5min.html` + 10 quadros hiper-realistas
+  (PR #51): o insert de 45 s do slide 3, com stings, guardrails 5.1.f e os prompts de imagem.
+- `docs/pitch/video-plano.md` (PR #63): a cota de **3 vídeos** compra **3 clips × 15 s = 45 s** — o
+  insert inteiro. Cada clip é um *take* contínuo em modo **first-frame image-to-video** ancorado num
+  quadro já existente (`docs/pitch/frames/`), sem geração de imagem extra. **9 prompts I2VA** prontos:
+  batch 1 (V1 chão · V2 dado vivo · V3 show-up), batch 2 (V4 escritório · V5 diagnóstico · V6 poka-yoke),
+  batch 3 (V7 capacidade · V8 laudo · V9 cadeia de valor), batch 4 = takes alternativos.
+- Pre-flight dos quadros-âncora: **válido** (16:9; 5472×3072 e 2688×1536; 0,7–4,5 MB). Schema vivo do
+  Connector lido antes de qualquer submissão; H3 exige `duration` 4–15 e `resolution` `768P`/`2K`.
+- **Decisão do dono: não submeter agora.** A cota fica intacta; o batch 1 fica pronto para sair quando a
+  cota repor (as âncoras serão recarregadas na altura — o upload é grátis). Nenhum vídeo foi gerado,
+  nenhuma cobrança ocorreu.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
@@ -62,4 +76,5 @@
 | B7 — checklist `submissao.md` | líder | **pré-rodado 30/11**; rodada final 02/12 à noite |
 | Pré-banca: capturar feedback → arquitetura | equipe | 03/12, 8h |
 | Demoday: pitch 5+3 min | equipe | 03/12, 14h |
+| Batch 1 do b-roll em vídeo (3 clips MiniMax-H3 · 2K · 15 s) | dono | quando a cota de vídeo repor |
 | LICENSE + política de publicação do repo | dono | antes de tornar público |
