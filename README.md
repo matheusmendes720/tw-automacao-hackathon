@@ -50,6 +50,8 @@ encomenda + registo de tempos ao fim do turno. Detalhe em `docs/solucao/resumo-s
 
 - [x] Fluxo remoto validado: celular → herdr topic → worktree → push → PR → merge (2026-11-30)
 - [x] Edital recebido e digerido (`docs/edital/`) — regras, avaliação, backlog, submissão
+- [x] Digest validado contra o PDF canónico do regulamento (30/11; sha256 `75c53ec1…`)
+      — linha do tempo com evidências em `docs/PROGRESSO.md`
 - [x] Desafio assimilado (apresentação da TW: 30/11, 14h) — `docs/desafio/brief.md`
 - [x] Protótipo de baixa fidelidade construído e validado em browser — `prototipo.html`,
       `docs/prototipo/validation.md`

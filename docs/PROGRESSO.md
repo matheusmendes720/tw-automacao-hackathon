@@ -1,0 +1,65 @@
+# Progresso do Projeto — registro datado
+
+> Convenção: entradas curtas e factuais com evidência (commit/PR/arquivo). **Append-only** —
+> nunca reescrever passado; acrescentar. Estado corrente das trilhas mora no `README.md`
+> (Status) e no `docs/edital/backlog.md`; esta página é a linha do tempo.
+> Sigilo 5.1.f: nada de conteúdo do brief da TW aqui — só referências a caminhos.
+
+## 2026-11-29 — Fundação
+- Repo criado, scaffold com CI e gate de segredos (commits iniciais; CI consolidado depois no PR #9).
+- Dossiê de arquitetura de interoperabilidade (38 fontes, citações verificadas).
+
+## 2026-11-30 (manhã) — Edital digerido
+- Dossiê da patrocinadora (17 fontes) + panorama de direções.
+- **13:44** — Digestão do Regulamento (`GJUR26006685`, 12 págs): `regras.md`, `avaliacao.md`,
+  `backlog.md` (B1–B8), `submissao.md` — Passos 0–4 do `PROCEDIMENTO.md`. Fundida em `main`
+  via PR #1 (squash `89e37a7`).
+
+## 2026-11-30 (início da noite) — Validação canónica do digest
+- PDF canónico do regulamento ingerido: `docs/edital/originals/edital-senai-gp-inovacao-2026-GJUR26006685.pdf`
+  (fora do git). SHA-256 `75c53ec1b3b5c00f634b04e810f4984eeb0755f0cc483c7defa04f17268c85d7`,
+  byte-idêntico ao arquivo usado na digestão.
+- Re-extração independente (pdfplumber; 12 págs, sem criptografia, camada de texto nativa)
+  confirmou **todas** as âncoras do digest: elegibilidade/Termo 16–17 (4.1, p. 6); líder 5.1.d
+  e sigilo 5.1.f (p. 7); entregáveis (6.e) e demoday 8 min = 5+3 (6.f, p. 8); cronograma
+  (p. 9: fim inscrição 25/11, equipes 27/11, largada 30/11, pré-banca 03/12 8h, demoday 03/12 14h);
+  desempate V→IV (p. 9); cessão de PI (item 10, p. 11). **Nenhuma divergência.**
+  O edital não declara pesos: 5 critérios × 1–5 pts.
+
+## 2026-11-30 (noite) — Frente larga (PRs #10–#32)
+- Desafio assimilado e consolidado no repo privado (base estratégica, ideação, nome da
+  escuderia **CADEIA**, solução **PAUTA**); protótipo validado em browser; dossiês de
+  normas de SST/ergonomia/qualidade e de prototipagem (LingBot-Map, medido em RTX 4060 8 GB).
+- Repo **privado** como fonte única; material derivado do brief marcado para remoção antes de
+  qualquer re-publicação (regra no `AGENTS.md`); fluxo de task atómica com papéis Codex.
+- Backlog: **B1, B2, B2b concluídos** (estado registrado no `docs/edital/backlog.md`).
+
+## 2026-11-30 (madrugada de 01/12) — B5: business case com âncoras
+- `docs/solucao/business-case.md` criado (task `task/b5-business-case`): âncoras externas verificadas
+  uma a uma — SINAPI/Caixa 2026-BA (R$ 30,40–53,93/h montador, bandas E1), MDPI *Appl. Sci.* 2026
+  16(13):6442 (−44,75% tempo, −83,93% erros, instruções digitais), regra ASQ 15–20% COPQ,
+  ABB/Sapio 2023 (87% por contratos por resultado).
+- Bloco B **rebased** conforme exigido pelo `resumo-solucao.md` §3: R$ 78–155/skid (era 125–440).
+- Sensibilidade 3×4 e payback 0,8–1,3 mês calculados em código (caso central R$ 3.591/mês bate com
+  o ~R$ 3.600 do resumo — consistência interna confirmada).
+- Backlog: B5 marcado concluído.
+
+## 2026-11-30 (noite) — B7: pré-rodada do checklist de submissão
+- `submissao.md` ganhou "Estado da pré-rodada": 4 linhas ✅ com evidência (sigilo medido:
+  repo PRIVATE via API + Pages **404 anônimo**; protótipo validado; gate de segredos verde
+  em PRs #1–#34), linhas ⏳ da véspera e 🔴 das decisões do dono (líder/Termo não registrados).
+- **Descoberta da pré-rodada**: voltar o repo a público reativa o Pages com o `gh-pages`
+  antigo — a regra de pré-publicação do AGENTS.md deve cobrir o branch/site, não só o `main`.
+- `docs/solucao/slide6-roteiro.md`: números do case em 4 blocos + fala de 40 s + Q&A armado
+  com as fontes (E1–E4) — alimenta critério V, o desempate.
+
+## Em aberto a partir daqui
+| Item | Dono | Janela |
+|------|------|--------|
+| B4 — tese de interoperabilidade → slide | mentor TW | até 02/12 |
+| B5 — business case com números | equipe + mentor | **concluído 30/11** (PR #34); M1–M5 refinalizam na pré-banca |
+| B6 — ensaios cronometrados do pitch (3×) | equipe | 02–03/12 |
+| B7 — checklist `submissao.md` | líder | **pré-rodado 30/11**; rodada final 02/12 à noite |
+| Pré-banca: capturar feedback → arquitetura | equipe | 03/12, 8h |
+| Demoday: pitch 5+3 min | equipe | 03/12, 14h |
+| LICENSE + política de publicação do repo | dono | antes de tornar público |
