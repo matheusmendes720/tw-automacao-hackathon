@@ -1,3 +1,14 @@
 # Ficheiro gerado por script: LF no working tree para bater certo com o gerador
 prototypes/plano/data.js text eol=lf
 prototypes/plano/gerar-data.mjs text eol=lf
+
+# Ficheiros que entram no pacote de entrega (docs/prototipo/pacote.md, secao 2).
+# LF em qualquer plataforma: o gate do CI compara o ZIP byte a byte com o
+# checkout (Linux, LF), e um ZIP reconstruido num Windows nao pode ter CRLF.
+prototypes/plano/app.js text eol=lf
+prototypes/plano/app.css text eol=lf
+prototypes/plano/index.html text eol=lf
+prototypes/plano/product.md text eol=lf
+docs/knowledge-base/diagramas.html text eol=lf
+docs/prototipo/LEIA-ME.txt text eol=lf
+docs/datasets/*.csv text eol=lf
