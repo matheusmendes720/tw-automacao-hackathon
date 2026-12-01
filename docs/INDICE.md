@@ -64,7 +64,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `spec/prototipo-states` | spec | `docs/prototipo/states.md` | Os seis estados do artefacto, com gatilho e resultado visível |
 | `spec/plano-product` | spec | `prototypes/plano/product.md` | Spec do protótipo do produto de dados em seis vistas |
 | `artefato/analise-cliente` | artefato | `docs/artifacts/analise-deep-cliente.html` | Dossiê navegável: OSINT, engenharia reversa, knowledge graph e casos com dataset |
-| `artefato/produto-pauta` | artefato | `docs/artifacts/produto-pauta.html` | Protótipo interativo do PAUTA: seis abas, poka-yoke do kit, capacidade, expedição, tema |
+| `artefato/produto-pauta` | artefato | `docs/artifacts/produto-pauta.html` | Protótipo interativo do PAUTA: seis abas, poka-yoke do kit, medidor de capacidade e checklist de expedição (variante dark; ver §6) |
 | `artefato/diagramas` | artefato | `docs/knowledge-base/diagramas.html` | Quatro vistas da engenharia reversa: cadeia de valor, processo, causas, capacidade |
 | `artefato/prototipo-baixa` | artefato | `prototipo.html` | Protótipo de baixa fidelidade do PAUTA, autossuficiente, na raiz |
 | `artefato/plano-6vistas` | artefato | `prototypes/plano/index.html` | Protótipo do produto de dados em seis vistas, offline |
@@ -92,8 +92,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 
 | de | tipo | para | porquê |
 |---|---|---|---|
-| `edital/avaliacao` | deriva-de | `edital/regras` | as duas saem da digestão do mesmo regulamento (`edital/procedimento`) |
-| `edital/backlog` | deriva-de | `edital/regras` | o backlog B1–B8 nasceu do digest das exigências |
+| `edital/avaliacao` | deriva-de | `edital/procedimento` | saiu do passo de análise do edital, que o procedimento registra |
+| `edital/backlog` | deriva-de | `edital/procedimento` | o backlog B1–B8 é um dos produtos do mesmo procedimento |
 | `desafio/design` | implementa | `desafio/brief` | o plano de design serve os comportamentos que o brief define |
 | `spec/prototipo-brief` | implementa | `desafio/brief` | o brief do artefacto traduz o do desafio numa peça mostrável |
 | `spec/product-ux` | espelha | `artefato/produto-pauta` | as regras (RN-01/02/03) e os widgets da spec estão no artefacto; os tokens da §1 não (ver §6) |
@@ -109,8 +109,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `contrato/agents` | documenta | `contrato/contributing` | o contrato manda ler o CONTRIBUTING para o guia de git |
 | `spec/prototipo-states` | documenta | `artefato/prototipo-baixa` | os seis estados descrevem esse artefacto |
 | `processo/prototipo-validacao` | documenta | `artefato/prototipo-baixa` | o registo de validação mede esse artefacto em browser |
-| `processo/pacote` | publica | `artefato/prototipo-baixa` | o ZIP de entrega inclui o protótipo da raiz |
-| `processo/publicacao` | documenta | `contrato/agents` | a regra de publicação e o sigilo estão no contrato do repo |
+| `processo/pacote` | publica | `artefato/diagramas` | o ZIP leva `diagramas.html` como entrada (a tabela do pacote lista-a) |
+| `processo/publicacao` | deriva-de | `edital/regras` | a fronteira que o documento guarda é a do 5.1.f, que ele cita |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -169,10 +169,10 @@ O que o grafo diz hoje, em três leituras:
 
 ## 6. Pendências conhecidas
 
-Duas classes, ambas verificadas pelo portão. **Referência:** aponta para algo que ainda não existe; o
-portão falha se aparecer uma nova e falha também se uma destas desaparecer (sinal de que a dívida foi
-paga e a linha deve sair). **Divergência:** dois documentos descrevem coisas diferentes; o portão não a
-pode decidir, mas não a deixa cair no esquecimento.
+Duas classes. **Referência** aponta para algo que ainda não existe: o portão falha se aparecer uma nova e
+falha também se uma destas desaparecer (sinal de que a dívida foi paga e a linha deve sair).
+**Divergência** é julgamento humano: dois documentos descrevem coisas diferentes e o portão não a decide —
+só a transporta para o grafo, para que não caia no esquecimento. Quem a fecha é o dono.
 
 | ficheiro | menção | tipo | porquê |
 |---|---|---|---|
@@ -192,6 +192,8 @@ referenciar, não a definir.
 |---|---|
 | `RN-xx` | `solucao/requisitos-pcp` |
 
+A classe `divergencia` do §6 não tem verificação automática: o portão transporta-a para o grafo e nada mais.
+
 `node scripts/validar-indice.mjs` (e, no CI, o passo "O índice central está em sintonia" do
 `validate-repo.yml`):
 
@@ -203,7 +205,12 @@ referenciar, não a definir.
 5. **nenhuma menção pendurada nova**: toda menção a `docs/...` resolve para um nó, ou está em §6;
 6. **nenhum `RN-xx` pendurado novo**: todo id de regra citado é definido em algum documento indexado,
    ou está em §6;
-7. `docs/grafo.json` é exactamente o que este ficheiro produz.
+7. `docs/grafo.json` é exactamente o que este ficheiro produz. Ele é **estado derivado** e é por isso que
+   está versionado: agentes e ferramentas leem o grafo sem parsear markdown, e o portão recusa qualquer
+   divergência entre os dois. Nunca se edita à mão — edita-se o índice e corre-se `--emit`.
+8. A prova de que o portão não é vazio vive no repo: `node scripts/autoteste-indice.mjs` aplica quatro
+   mutações adversariais numa cópia temporária e exige que cada uma falhe pelo motivo certo. O CI corre-o
+   a seguir ao portão.
 
 **Para acrescentar um documento:** escreve o ficheiro, acrescenta a linha em §2 (id estável, tipo,
 caminho, uma linha), liga-o a pelo menos um nó em §3 se a relação não for uma citação, corre
