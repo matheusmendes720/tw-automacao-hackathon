@@ -135,6 +135,35 @@
   durações, custo publicado, controlo de câmara — e as **3 cenas de vídeo** novas, prontas a colar, fora do
   storyboard dos slides e fora dos 3 beats do filme de 18 s.
 - Índice: 5 nós novos e 8 arestas declaradas; grafo reemitido (53 nós, 39 arestas, 41/41 documentos).
+## 2026-12-01 — Estudo de viabilidade económica da PAUTA a 60 meses (PR #82)
+
+- **A pergunta**: o stakeholder da operação afirmou que não há orçamento suficiente para
+  investir em robótica e automação. O estudo responde com aritmética: caso base com
+  **VPL de R$ 14.233,31** a 60 meses, **payback de 2,0 meses** (descontado, 2,5) e
+  probabilidade de VPL positivo de **1,0** em 10.000 simulações, com um investimento
+  inicial de **R$ 3.650**.
+- **O que o estudo corrige**: o payback de 0,8 a 1,3 meses do business case era um
+  *tecto* (adoção plena, sem custo marginal e sem sustentação). Com a rampa de
+  adopção de 5 meses, o custo marginal por skid e os **R$ 180 por mês de sustentação
+  do programa** — uma linha que o business case não contava — o número defensável é
+  **2,0 meses**. A conclusão não muda; o número muda.
+- **A resposta à objeção**: a célula robotizada de solda (R$ 280.000) só se paga a
+  partir de **23 skids/mês**, e o tecto físico da operação é 12. O que liberta
+  capacidade é o método: as mesmas 285,6 horas por mês levam a operação de **8 para
+  12 skids por mês**, mais 50% de produção sem contratar.
+- **As peças**: `docs/solucao/lean-canvas-pauta.md` (nove blocos e 28 requisitos
+  `VC-xx`, família nova) · `docs/solucao/viabilidade-economica.md` (o estudo) ·
+  `docs/solucao/blueprint-cadeia.md` (o dinheiro em cada um dos seis elos da cadeia) ·
+  `docs/solucao/modelo/` (premissas com selo, motor, resultados e testes).
+- **O portão novo**: `validate-viabilidade.yml` verifica que o modelo é reprodutível e
+  que **os 63 números citados no estudo batem com o modelo** — se as premissas mudarem
+  e o estudo não mudar com elas, o CI falha.
+- **Sigilo**: o cliente âncora é modelado pelo papel que exerce; a identificação não é
+  versionada (5.1.f).
+- **Em aberto**: M1 (cronometragem real do roteiro de 9 etapas) é a maior lacuna — os
+  34,5 h são modelo, não medição. M2 (o preço do skid) é o que converte a capacidade
+  liberada em receita.
+
 
 ## Em aberto a partir daqui
 | Item | Dono | Janela |

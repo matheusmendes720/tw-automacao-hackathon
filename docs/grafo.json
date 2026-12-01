@@ -1100,7 +1100,25 @@
     },
     {
       "de": "processo/progresso",
+      "para": "solucao/blueprint",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "solucao/lean-canvas",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "solucao/viabilidade",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1314,7 +1332,7 @@
   "resumo": {
     "nos": 57,
     "arestas_declaradas": 45,
-    "citacoes": 108,
+    "citacoes": 111,
     "isolados": [
       "pesquisa/arquitetura-interop",
       "processo/vsm",
