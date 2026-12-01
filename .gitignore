@@ -33,3 +33,6 @@ node_modules/
 dist/
 build/
 .DS_Store
+
+# frames originais do storyboard (PNG 2688x1536, cerca de 110 MB): a versão web (JPEG 1280 px) é a que fica no git
+docs/artifacts/storyboard-frames/

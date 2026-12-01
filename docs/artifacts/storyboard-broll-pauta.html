@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAUTA — Storyboard B-roll</title>
+<style>
+:root{
+  --bg: oklch(0.13 0.015 250);
+  --surface: oklch(0.17 0.018 250);
+  --panel: oklch(0.21 0.02 250);
+  --text: oklch(0.93 0.012 250);
+  --muted: oklch(0.62 0.02 250);
+  --cyan: oklch(0.64 0.13 245);
+  --warn: oklch(0.79 0.15 80);
+  --ok: oklch(0.70 0.15 150);
+  --danger: oklch(0.63 0.20 25);
+  --line: color-mix(in oklch, var(--cyan) 15%, transparent);
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --sans: "Segoe UI", system-ui, Arial, sans-serif;
+  --disp: Bahnschrift, "Arial Narrow", "Segoe UI Condensed", sans-serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--sans); line-height:1.5;
+  padding: 48px max(16px, env(safe-area-inset-left, 0px));
+  padding-block: 48px;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+.wrap{max-width:1200px;margin:0 auto}
+a{color:var(--cyan)}
+
+/* header */
+.masthead{
+  border:1px solid var(--line); background:var(--surface);
+  border-radius:12px; padding:32px 32px 28px; margin-bottom:28px;
+  box-shadow:0 0 0 1px rgb(0 0 0/.25), 0 0 40px rgb(0 0 0/.25);
+}
+.kicker{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--cyan); margin:0 0 12px}
+h1{font-family:var(--disp); font-size:clamp(28px,5vw,44px); letter-spacing:.02em; margin:0 0 8px; text-transform:uppercase}
+.sub{color:var(--muted); margin:0; max-width:60ch}
+.rulebar{height:2px; background:linear-gradient(90deg,var(--cyan),transparent); margin-top:20px}
+
+/* section labels */
+.sec{margin:40px 0 16px; display:flex; align-items:baseline; gap:12px}
+.sec h2{font-family:var(--disp); text-transform:uppercase; letter-spacing:.04em; font-size:20px; margin:0}
+.sec .n{font-family:var(--mono); color:var(--cyan); font-size:13px; letter-spacing:.08em}
+
+/* sync card */
+.sync{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:8px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px}
+.card h3{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+.card p{margin:0; font-size:14px; color:var(--text)}
+.card.mono p{font-family:var(--mono); font-size:13px}
+.big{font-family:var(--mono); font-size:22px; color:var(--cyan)}
+.warn{color:var(--warn)} .ok{color:var(--ok)} .danger{color:var(--danger)}
+
+/* timeline strip */
+.timeline{display:flex; gap:0; margin:16px 0 40px; overflow-x:auto; padding-bottom:8px}
+.tl{flex:0 0 auto; min-width:74px; text-align:center; position:relative; padding-top:10px}
+.tl::before{content:""; position:absolute; top:0; left:0; right:0; height:3px; background:var(--cyan)}
+.tl .t{font-family:var(--mono); font-size:11px; color:var(--muted)}
+.tl .s{font-family:var(--disp); font-size:18px; color:var(--cyan)}
+
+/* shot cards */
+.shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:24px}
+.shot{background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 8px 30px rgb(0 0 0/.3)}
+.shot.tall{grid-column:span 1}
+.frame{position:relative; background:#000}
+.frame img{display:block; width:100%; aspect-ratio:16/9; object-fit:cover}
+.frame .slug{position:absolute; top:12px; left:14px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--text); text-shadow:0 1px 3px #000; opacity:.85}
+.frame .no{position:absolute; bottom:10px; right:14px; font-family:var(--mono); font-size:12px; color:var(--cyan); text-shadow:0 1px 3px #000}
+.body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:10px; flex:1}
+.meta{display:flex; flex-wrap:wrap; gap:8px}
+.tag{font-family:var(--mono); font-size:11px; letter-spacing:.04em; padding:3px 8px; border-radius:5px; border:1px solid var(--line); color:var(--muted)}
+.tag.act{color:var(--cyan); border-color:color-mix(in oklch, var(--cyan) 35%, transparent)}
+.tag.rule{color:var(--warn); border-color:color-mix(in oklch, var(--warn) 35%, transparent)}
+.cam{font-family:var(--disp); text-transform:uppercase; letter-spacing:.03em; font-size:15px; color:var(--text)}
+.action{font-size:14px; color:var(--muted); margin:0}
+.vo{border-left:2px solid var(--cyan); padding:2px 0 2px 12px; font-size:14px; color:var(--text)}
+.vo .lbl{font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:2px}
+.osm{font-family:var(--mono); font-size:13px; color:var(--cyan); background:color-mix(in oklch, var(--cyan) 8%, transparent); border-radius:6px; padding:6px 10px; display:inline-block}
+.sfx{font-family:var(--mono); font-size:12px; color:var(--muted)}
+
+/* cue sheet table */
+table{width:100%; border-collapse:collapse; font-size:13px; background:var(--surface); border-radius:10px; overflow:hidden; border:1px solid var(--line)}
+th,td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:var(--panel)}
+td.no,td.sec{font-family:var(--mono); color:var(--cyan); white-space:nowrap}
+td.vo{color:var(--text)} td.sfx{color:var(--muted)} td.osm{font-family:var(--mono); color:var(--cyan)}
+.tblwrap{overflow-x:auto; border-radius:10px}
+
+/* critic */
+.critic{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px; margin-top:8px}
+.score{display:flex; align-items:center; gap:16px; margin-bottom:16px}
+.score .num{font-family:var(--mono); font-size:48px; color:var(--warn); line-height:1}
+.find{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.find li{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:12px 14px; font-size:13px}
+.find .sev{font-family:var(--mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; padding:2px 7px; border-radius:4px; margin-right:8px}
+.sev.media{background:color-mix(in oklch, var(--warn) 16%, transparent); color:var(--warn)}
+.sev.baixa{background:color-mix(in oklch, var(--muted) 14%, transparent); color:var(--muted)}
+.find .sh{font-family:var(--mono); color:var(--cyan); margin-right:8px}
+
+footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--muted)}
+@media(max-width:640px){ body{padding-block:24px} .masthead{padding:22px 18px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="kicker">TW Automação · GP SENAI 2026 · insert de vídeo</p>
+    <h1>PAUTA — Storyboard B-roll</h1>
+    <p class="sub">Do palpite à conta. 15 planos gerados por IA (Bailian <code>wan2.7-image</code>), 58 segundos, 16:9 — o caos vira uma data auditável. Locução, texto de tela e direção de arte por plano, mais o card de sincronia no minute 5 do pitch.</p>
+    <div class="rulebar"></div>
+  </header>
+
+  <div class="sec"><span class="n">01</span><h2>Sincronia com o deck — minuto 5</h2></div>
+  <div class="sync" id="sync"></div>
+
+  <div class="sec"><span class="n">02</span><h2>Linha do tempo (58s)</h2></div>
+  <div class="timeline" id="timeline"></div>
+
+  <div class="sec"><span class="n">03</span><h2>Planos — quadro a quadro</h2></div>
+  <div class="shots" id="shots"></div>
+
+  <div class="sec"><span class="n">04</span><h2>Cue sheet — VO · tela · som</h2></div>
+  <div class="tblwrap"><table id="cue"><thead><tr><th>#</th><th>s</th><th>Locução (VO)</th><th>Na tela</th><th>SFX</th></tr></thead><tbody></tbody></table></div>
+
+  <div class="sec"><span class="n">05</span><h2>Crítica de coerência</h2></div>
+  <div class="critic" id="critic"></div>
+
+  <footer>
+    <span id="overlay"></span> · imagens <code>storyboard-web/shot-01..15.jpg</code> (1280px, JPEG) — originais 2688×1536 em <code>storyboard-frames/</code>. Dados sintéticos DEMO; sem conteúdo confidencial do brief (edital 5.1.f).
+  </footer>
+
+</div>
+
+<script>
+const SHOTS=[
+ {no:1,sec:0,dur:3,act:"ATO I — O Caos",scene:"Cena 01",slug:"INT. ESCRITÓRIO — DIA",camera:"CLOSE ON — a célula",action:'Planilha Excel; coluna PRAZO preenchida com "?".',uc:"UC-01",rule:"",voLine:"Uma coluna inteira, e nenhuma resposta.",onScreen:"PRAZO = ?",sfx:"clique em célula vazia"},
+ {no:2,sec:3,dur:3,act:"ATO I — O Caos",scene:"Cena 01",slug:"INT. ESCRITÓRIO — DIA",camera:"WIDE",action:"Gestor digita, apaga, refaz; o telefone toca, sem resposta.",uc:"UC-01",rule:"",voLine:"Ele digita, apaga, refaz. O telefone insiste; ninguém atende.",onScreen:"cada pedido começa do zero",sfx:"teclas, toque de telefone sem resposta"},
+ {no:3,sec:6,dur:3,act:"ATO I — O Caos",scene:"Cena 02",slug:"INT. BANCADA — DIA",camera:"WIDE",action:"Skid pela metade; ferramentas abertas.",uc:"UC-02",rule:"RN-01",voLine:"Na bancada, o skid espera uma peça que ninguém achou.",onScreen:"KIT INCOMPLETO · FORA DA FILA",sfx:"metal solto, chave na bancada"},
+ {no:4,sec:9,dur:4,act:"ATO I — O Caos",scene:"Cena 02",slug:"INT. BANCADA — DIA",camera:"CLOSE ON — a mão",action:'Conexão no ar. "Cadê o parafuso M8?". O relógio de parede corre.',uc:"UC-02",rule:"RN-01",voLine:"Cadê o parafuso M8? A resposta custa horas.",onScreen:"RN-01 · sem kit, sem data",sfx:"relógio de parede, passos ao fundo"},
+ {no:5,sec:13,dur:4,act:"ATO II — A Descoberta",scene:"Cena 03",slug:"INT. SALA DE REUNIÃO — DIA",camera:"O.C. — a lousa",action:'"Quanto tempo leva este skid?" Silêncio na sala.',uc:"UC-03",rule:"",voLine:"A pergunta é simples. O silêncio, não.",onScreen:"Quanto tempo leva este skid?",sfx:"ar-condicionado baixo, silêncio de sala"},
+ {no:6,sec:17,dur:5,act:"ATO II — A Descoberta",scene:"Cena 04",slug:"INT. TELA — O MECANISMO",camera:"CLOSE ON — os dígitos",action:"A fila se ordena em FIFO; capacidade consumida dia a dia.",uc:"UC-04",rule:"RN-02 · RN-03",voLine:"Então a fila ordena sozinha, dia após dia.",onScreen:"forecastOrders() · FIFO",sfx:"pulso eletrônico ao ordenar a fila"},
+ {no:7,sec:22,dur:4,act:"ATO III — O Dado Vivo",scene:"Cena 05",slug:"INT. BANCADA — PAUTA NA MÃO",camera:"CLOSE ON — o tablet",action:'Dedo toca "iniciar etapa". O cronômetro roda.',uc:"UC-05",rule:"MAC L1",voLine:"O montador toca. O cronômetro abre a contagem.",onScreen:"MAC L1 · HH por etapa",sfx:"toque na tela, cronômetro abrindo"},
+ {no:8,sec:26,dur:4,act:"ATO III — O Dado Vivo",scene:"Cena 05",slug:"GRÁFICO",camera:"INSERT — barras MAC",action:"As camadas L1→L5 sobem: HH, disponibilidade, OEE, lead time, desvio.",uc:"UC-05",rule:"MAC L2–L5",voLine:"Disponibilidade, OEE, lead time, desvio: a oficina fica visível.",onScreen:"MAC L1 → L5",sfx:"barras subindo, tique de dados"},
+ {no:9,sec:30,dur:4,act:"ATO III — O Dado Vivo",scene:"Cena 06",slug:"INT. EXPEDIÇÃO — DIA",camera:"WIDE — a alavanca",action:"Poka-yoke confirma o kit. A alavanca vira verde.",uc:"UC-06",rule:"RN-08",voLine:"Kit completo. Verde na alavanca. O skid sai.",onScreen:"poka-yoke · kit conferido",sfx:"estalo de trava, sinal verde"},
+ {no:10,sec:34,dur:4,act:"ATO III — O Dado Vivo",scene:"Cena 06",slug:"INT. EXPEDIÇÃO — DIA",camera:"CLOSE ON — o livro",action:"O livro de garantia digital fecha a entrega.",uc:"UC-06",rule:"RN-08",voLine:"O livro de garantia fecha a entrega com prova.",onScreen:"livro de garantia digital",sfx:"página virando, carimbo"},
+ {no:11,sec:38,dur:4,act:"ATO IV — Qualidade & Escala",scene:"Cena 07",slug:"INT. SALA DO CLIENTE — DIA",camera:"CLOSE ON — a data",action:"Prometida × estimada, auditável, dia a dia.",uc:"UC-07",rule:"RN-08",voLine:"Prometida contra estimada, dia a dia, sem esconder o desvio.",onScreen:"prometida × estimada",sfx:"clique de mouse, respiração contida"},
+ {no:12,sec:42,dur:4,act:"ATO IV — Qualidade & Escala",scene:"Cena 07",slug:"INT. SALA DO CLIENTE — DIA",camera:"WIDE",action:"O cliente confere. Não precisa confiar — basta conferir.",uc:"UC-07",rule:"RN-08",voLine:"O cliente não precisa acreditar. Ele pode conferir.",onScreen:"auditável · dia a dia",sfx:"papel na mesa, caneta"},
+ {no:13,sec:46,dur:4,act:"ATO IV — Qualidade & Escala",scene:"Cena 08",slug:"EXT. CADEIA DE VALOR — ANOITECER",camera:"CRANE UP",action:"A fábrica encolhe; os setores aparecem ao redor.",uc:"UC-08",rule:"",voLine:"A conta atravessa água, óleo, indústria, energia.",onScreen:"água · óleo&amp;gás · indústria · energia",sfx:"drone ascendendo, vento"},
+ {no:14,sec:50,dur:4,act:"ATO IV — Qualidade & Escala",scene:"Cena 08",slug:"GRÁFICO",camera:"INSERT — a biblioteca",action:"R0 vira R1; biblioteca de modelos + design specs.",uc:"UC-08",rule:"R0→R1",voLine:"Cada modelo rende um roteiro próprio — nada volta ao zero.",onScreen:"R0 → R1 · biblioteca + design specs",sfx:"pulso de dados, clique de versão"},
+ {no:15,sec:54,dur:4,act:"COLD CLOSE",scene:"Fecho",slug:"TITLE CARD",camera:"HARD CUT — preto",action:'"Pare de adivinhar. Comece a medir." — PAUTA.',uc:"—",rule:"",voLine:"Pare de adivinhar. Comece a medir.",onScreen:"Pare de adivinhar. Comece a medir. — PAUTA",sfx:"corte seco, tímpano grave, silêncio"}
+];
+
+const SYNC={
+ insertTitle:"Demo ao vivo — 58s (B-roll: o caos vira conta)",
+ insertLengthSec:58,
+ minuteMark:"5:00 — transição do slide 4 (O Caos) para o slide 5 (A Descoberta)",
+ slideBefore:'Pausa no slide 4, "O Caos", com a pergunta do prazo no ar: não avança, deixa o silêncio fazer o gancho.',
+ slideAfter:'Retoma no slide 5, "A Descoberta", apontando para a fila FIFO e a capacidade consumida dia a dia que o vídeo acabou de mostrar.',
+ hookLine:"Quanto tempo leva este skid — e por que ninguém consegue responder isso com uma data que se possa confiar?",
+ heroLine:"A data prometida não é palpite. É conta.",
+ transitionIn:"Cut seco do slide 4 para preto; o primeiro frame já é o CLOSE na célula com \"?\", som entrando no corte — sem fade, sem claquete.",
+ transitionOut:"Hard cut para preto no title card; segura 1–2s de silêncio total antes de voltar ao palco.",
+ callToAction:"É isso que o PAUTA já faz na bancada: transforma cada etapa medida em data auditável. Agora vamos ver como essa conta entra na operação, no slide 6.",
+ runNotes:'Ensaie o corte como um único gesto: o vídeo começa no instante em que você para de falar — nada de "vamos ver um vídeo". Deixe o áudio assumir e não narre por cima; se o player falhar, diga o hook, respire e siga direto para o slide 5 sem pedir desculpas.',
+ music:"Documentário cinematográfico: drone grave de cordas e sub-bass contínuo que aperta do Ato I ao II; percussão seca de oficina marca o mecanismo; pulso eletrônico medido acompanha o dado vivo; resolve num único golpe de tímpano no corte para preto.",
+ overlayText:"PAUTA · demo ao vivo · dados sintéticos"
+};
+
+const CRITIC={
+ score:82,
+ findings:[
+  {sev:"media",shot:"5",issue:'O beat de "diagnóstico (método não escrito)" fica só implícito — nenhum VO ou onScreen nomeia a causa. O arco salta de sintoma para mecanismo sem verbalizar o diagnóstico.',fix:'Acrescentar VO em 5 (ex.: "O método existe — só não está escrito em lugar nenhum").'},
+  {sev:"media",shot:"1",issue:"Célula chamada de D7 não alinha à grade (x=818 invade colunas E/F).",fix:"Mover o destaque para x=630 ou renomear para E7."},
+  {sev:"media",shot:"11",issue:"Contradição: frame diz 'prometida = estimada' com check ok, mas VO afirma 'sem esconder o desvio'.",fix:"Exibir um dia danger na faixa de auditoria, ou ajustar o VO para igualdade."},
+  {sev:"media",shot:"SYNC",issue:"Ponto de retomada ambíguo: slideAfter volta ao 5, callToAction leva ao 6.",fix:"Unificar: retoma no 5, entrega CTA, então avança ao 6."},
+  {sev:"baixa",shot:"11",issue:"Faixa de auditoria (14×56+13×12=940px) transborda o intervalo declarado de 800px.",fix:"Reduzir a 12 quadrados ou ampliar o fim."},
+  {sev:"baixa",shot:"4",issue:"Gap entre flanges declarado 16px, coordenadas somam 20px.",fix:"Posicionar Flange B em x=816 ou corrigir texto."},
+  {sev:"baixa",shot:"2",issue:"Gestor em x=1250 não alcança o teclado/monitor da planilha.",fix:"Definir teclado à frente do gestor."},
+  {sev:"baixa",shot:"12",issue:"Alcance impossível: braço do cliente atravessaria ~560px para tocar o tablet.",fix:"Mover o tablet para junto do cliente."},
+  {sev:"baixa",shot:"9,10,11,12",issue:"Só RN-01 aparece em onScreen; RN-02/03/08 ficam só como metadado.",fix:"Padronizar: exibir todos os códigos relevantes ou remover RN-01."},
+  {sev:"baixa",shot:"14",issue:"VO 'Cada modelo rende um roteiro' ambiguo frente ao conceito R0→R1.",fix:'Usar: "Cada modelo de produto herda a mesma biblioteca e as mesmas specs".'},
+  {sev:"baixa",shot:"10",issue:"Spread de páginas mede 1040px (~65% do frame), descrito como 75%.",fix:"Ajustar para ~1200px ou corrigir porcentagem."}
+ ]
+};
+
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+/* sync */
+const sync=document.getElementById("sync");
+function card(h,body,cls){const c=el("div","card");c.appendChild(el("h3",null,h));const p=el("p",cls||null);p.innerHTML=body;c.appendChild(p);return c}
+sync.appendChild(card("Insert", `<span class="big">${SYNC.insertLengthSec}s</span> · ${esc(SYNC.insertTitle)}`));
+sync.appendChild(card("Minute mark", `<span class="warn">${esc(SYNC.minuteMark)}</span>`));
+sync.appendChild(card("Hook", esc(SYNC.hookLine)));
+sync.appendChild(card("Hero", `<strong class="ok">${esc(SYNC.heroLine)}</strong>`));
+sync.appendChild(card("Antes", esc(SYNC.slideBefore),"mono"));
+sync.appendChild(card("Depois", esc(SYNC.slideAfter),"mono"));
+sync.appendChild(card("Entrada", esc(SYNC.transitionIn),"mono"));
+sync.appendChild(card("Saída", esc(SYNC.transitionOut),"mono"));
+sync.appendChild(card("Call to action", esc(SYNC.callToAction)));
+sync.appendChild(card("Notas de ensaio", esc(SYNC.runNotes),"mono"));
+sync.appendChild(card("Música", esc(SYNC.music),"mono"));
+
+/* timeline */
+const tl=document.getElementById("timeline");
+SHOTS.forEach(s=>{const t=el("div","tl");t.appendChild(el("span","t",s.sec+"s"));t.appendChild(el("div","s",String(s.no).padStart(2,"0")));tl.appendChild(t)});
+
+/* shots */
+const shots=document.getElementById("shots");
+SHOTS.forEach(s=>{
+  const card=el("article","shot");
+  const frame=el("div","frame");
+  const img=el("img"); img.src="storyboard-web/shot-"+String(s.no).padStart(2,"0")+".jpg"; img.alt="shot "+s.no; img.loading="lazy";
+  frame.appendChild(img);
+  frame.appendChild(el("span","slug",s.slug));
+  frame.appendChild(el("span","no",String(s.no).padStart(2,"0")+" / "+String(s.sec).padStart(2,"0")+"s"));
+  card.appendChild(frame);
+  const body=el("div","body");
+  const meta=el("div","meta");
+  meta.appendChild(el("span","tag act",s.act));
+  meta.appendChild(el("span","tag",s.scene+" · "+s.uc));
+  if(s.rule) meta.appendChild(el("span","tag rule",s.rule));
+  body.appendChild(meta);
+  body.appendChild(el("div","cam",s.camera));
+  const act=el("p","action"); act.textContent=s.action; body.appendChild(act);
+  const vo=el("div","vo"); vo.appendChild(el("span","lbl","Voz off")); vo.appendChild(document.createTextNode(s.voLine)); body.appendChild(vo);
+  const osm=el("span","osm"); osm.textContent=s.onScreen; body.appendChild(osm);
+  const sfx=el("span","sfx","SFX · "+s.sfx); body.appendChild(sfx);
+  card.appendChild(body);
+  shots.appendChild(card);
+});
+
+/* cue table */
+const tb=document.querySelector("#cue tbody");
+SHOTS.forEach(s=>{const r=el("tr");r.appendChild(el("td","no",String(s.no).padStart(2,"0")));r.appendChild(el("td","sec",s.sec+"–"+(s.sec+s.dur)));r.appendChild(el("td","vo",s.voLine));const osm=el("td","osm");osm.textContent=s.onScreen;r.appendChild(osm);r.appendChild(el("td","sfx",s.sfx));tb.appendChild(r)});
+
+/* critic */
+const critic=document.getElementById("critic");
+const sc=el("div","score"); const num=el("div","num",String(CRITIC.score)); sc.appendChild(num);
+const sl=el("div"); sl.appendChild(el("p","kicker","Score de prontidão para storyboard — ")) ; sl.appendChild(el("p",null,"isReadyToStoryboard: true · 11 achados (4 media, 7 baixa) já documentados para o passe de refinamento.")); sc.appendChild(sl);
+critic.appendChild(sc);
+const ul=el("ul","find");
+CRITIC.findings.forEach(f=>{const li=el("li");const sev=el("span","sev "+f.sev,f.sev);const sh=el("span","sh","shot "+f.shot);li.appendChild(sev);li.appendChild(sh);const t=document.createElement("span");t.textContent=f.issue;li.appendChild(t);ul.appendChild(li)});
+critic.appendChild(ul);
+
+document.getElementById("overlay").textContent=SYNC.overlayText;
+</script>
+</body>
+</html>
