@@ -55,6 +55,13 @@ Navegação por teclado nos separadores, foco visível, `aria-live` nas
 atualizações de estado, um quadro equivalente a cada gráfico e cor nunca
 usada como único canal — o estado é sempre texto + marca + cor.
 
+## Actualização
+
+Esta variante é gerada a partir do código-fonte e republicada automaticamente a
+cada alteração: o que está aqui é sempre a última versão validada. A publicação
+é bloqueada se a verificação automática detectar material interno que não devia
+sair.
+
 ## Licença
 
 Ainda não escolhida: todos os direitos reservados por omissão.
