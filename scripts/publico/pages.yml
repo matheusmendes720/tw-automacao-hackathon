@@ -22,7 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - uses: actions/configure-pages@v5
+      - name: A variante publicada nao leva material interno
+        run: node scripts/verificar-publicacao.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'

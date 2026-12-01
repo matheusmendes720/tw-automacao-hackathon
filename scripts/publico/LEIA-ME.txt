@@ -3,23 +3,31 @@ Prototipo de um produto de dados para a montagem industrial (variante publica)
 
 COMO ABRIR
   1. Descompacte (ou clone) este repositorio.
-  2. Abra "index.html" com duplo clique. Nao precisa de internet, nem de
+  2. Abra "artefactos.html" - indice das quatro pecas.
+  3. Cada peca abre-se do mesmo modo: nao precisa de internet, nem de
      servidor, nem de instalar nada.
-  3. "diagramas.html" tambem se abre sozinho.
 
-O QUE ESTA AQUI
-  index.html     Prototipo: seis vistas (painel, fila, materiais, instalacoes,
-                 custo, limites). Deep-link por vista: index.html#materiais
-  app.css        Tokens de design: cores, gradientes, espaco e tipo.
-  app.js         Motor de previsao FIFO por capacidade acumulada, regra do kit,
-                 custo e simulacoes.
-  data.js        Dados sinteticos gerados a partir de dados/*.csv.
-  gerar-data.mjs Gerador dos dados. Regenerar: node gerar-data.mjs
-  dados/         Os seis CSV de origem (mesmos dados, em texto simples).
-  product.md     Especificacao de UX e de produto.
-  diagramas.html Cadeia de valor, mapa de processo por area, arvore de causas
-                 e curva de capacidade.
-  README.md      O mesmo que este ficheiro, com mais detalhe.
+AS QUATRO PECAS
+  artefactos.html  Indice das quatro pecas.
+  index.html       Produto de dados: seis vistas (painel, fila e prazos,
+                   materiais, instalacoes, custo, limites).
+                   Deep-link por vista: index.html#materiais
+  diagramas.html   Cadeia de valor, mapa de processo por area, arvore de
+                   causas e curva de capacidade.
+  prototipo.html   Prototipo de produto desenhado com a identidade final.
+  mood-board.html  Direccao visual: paleta, tipografia, luz, camera,
+                   composicao, ritmo e frames de referencia.
+
+O RESTO
+  app.css          Tokens de design: cores, gradientes, espaco e tipo.
+  app.js           Motor de previsao FIFO por capacidade acumulada, regra do
+                   kit, custo e simulacoes.
+  data.js          Dados sinteticos gerados a partir de dados/*.csv.
+  gerar-data.mjs   Gerador dos dados. Regenerar: node gerar-data.mjs
+  dados/           Os seis CSV de origem (mesmos dados, em texto simples).
+  product.md       Especificacao de UX e de produto.
+  MANIFESTO.txt    A lista do que a publicacao gerou.
+  README.md        O mesmo que este ficheiro, com mais detalhe.
 
 O QUE E METODO E O QUE E PREMISSA
   Metodo: motor de previsao FIFO por capacidade acumulada, modelo de roteiro
