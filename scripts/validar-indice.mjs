@@ -25,7 +25,7 @@
  */
 
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -349,7 +349,9 @@ const grafo = {
 };
 
 const grafoTexto = JSON.stringify(grafo, null, 2) + '\n';
-const grafoAtual = existe(GRAFO) ? ler(GRAFO) : null;
+// Compara conteudo, não bytes: num checkout Windows com core.autocrlf=true o
+// ficheiro vem com CRLF e o portao estaria a medir o sistema de ficheiros, nao o grafo.
+const grafoAtual = existe(GRAFO) ? ler(GRAFO).replace(/\r\n/g, '\n') : null;
 
 if (EMITIR) {
   writeFileSync(join(base, GRAFO), grafoTexto, 'utf8');

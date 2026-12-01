@@ -42,7 +42,7 @@
       "id": "artefato/produto-pauta",
       "tipo": "artefato",
       "caminho": "docs/artifacts/produto-pauta.html",
-      "o_que_e": "Protótipo interativo do PAUTA: seis abas, poka-yoke do kit, capacidade, expedição, tema"
+      "o_que_e": "Protótipo interativo do PAUTA: seis abas, poka-yoke do kit, medidor de capacidade e checklist de expedição (variante dark; ver §6)"
     },
     {
       "id": "artefato/prototipo-baixa",
@@ -361,14 +361,14 @@
     {
       "de": "edital/avaliacao",
       "tipo": "deriva-de",
-      "para": "edital/regras",
-      "porque": "as duas saem da digestão do mesmo regulamento (`edital/procedimento`)"
+      "para": "edital/procedimento",
+      "porque": "saiu do passo de análise do edital, que o procedimento registra"
     },
     {
       "de": "edital/backlog",
       "tipo": "deriva-de",
-      "para": "edital/regras",
-      "porque": "o backlog B1–B8 nasceu do digest das exigências"
+      "para": "edital/procedimento",
+      "porque": "o backlog B1–B8 é um dos produtos do mesmo procedimento"
     },
     {
       "de": "pitch/slide6",
@@ -379,14 +379,14 @@
     {
       "de": "processo/pacote",
       "tipo": "publica",
-      "para": "artefato/plano-6vistas",
-      "porque": "o ZIP de entrega é a cópia do protótipo em `prototypes/plano/`"
+      "para": "artefato/diagramas",
+      "porque": "o ZIP leva `diagramas.html` como entrada (a tabela do pacote lista-a)"
     },
     {
       "de": "processo/pacote",
       "tipo": "publica",
-      "para": "artefato/prototipo-baixa",
-      "porque": "o ZIP de entrega inclui o protótipo da raiz"
+      "para": "artefato/plano-6vistas",
+      "porque": "o ZIP de entrega é a cópia do protótipo em `prototypes/plano/`"
     },
     {
       "de": "processo/prototipo-validacao",
@@ -396,9 +396,9 @@
     },
     {
       "de": "processo/publicacao",
-      "tipo": "documenta",
-      "para": "contrato/agents",
-      "porque": "a regra de publicação e o sigilo estão no contrato do repo"
+      "tipo": "deriva-de",
+      "para": "edital/regras",
+      "porque": "a fronteira que o documento guarda é a do 5.1.f, que ele cita"
     },
     {
       "de": "solucao/business-case",
