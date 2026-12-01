@@ -408,3 +408,17 @@ etlify para publico (o
 | LICENSE + política de publicação do repo | dono | antes de tornar público |
 | Figuras da 2.ª vaga (ETA de dosagem · booster Hydro MPC) | equipe | depois da pré-banca |
 | Promover as figuras Anatomy ao site público (hoje estão só no repo) | dono | uma linha no manifesto |
+## 2026-12-01 - As paginas 3D do pitch deixam de depender da rede
+
+- **O problema**: a composicao e a landing eram as unicas paginas do catalogo que carregavam CDN
+  (three.js, GSAP e as fontes). Numa sala sem rede - o caso de um demoday - a pagina 3D abria preta, e
+  o site tinha paginas que so funcionavam com internet.
+- **O que muda**: o three.js r128 (MIT) passa a viver versionado em `docs/pitch/vendor/`, e o GSAP e
+  substituido por um motor de animacao local (`vendor/anim.js`) que faz o que as paginas usavam:
+  timeline ligada ao scroll, revelacao com stagger e tween temporal. As webfonts dao lugar aos tokens
+  de tipografia da casa (`--display`/`--corpo`), os mesmos de `prototipo.html`.
+- **A prova**: zero URLs externas nas duas paginas e no site construido; o JS inline faz parse; o
+  autoteste novo (`scripts/testes/paginas-3d.test.mjs`) e o portao novo (`validate-pitch-3d.yml`)
+  fecham a porta, e o deploy do site passa a falhar se voltar a haver uma referencia externa.
+- **O que fica pendente**: as paginas 3D continuam a ser um blockout de primitivas - a geometria
+  auditada do kit Anatomy ainda nao entra na cena; e as decisoes de catalogo continuam ao dono.

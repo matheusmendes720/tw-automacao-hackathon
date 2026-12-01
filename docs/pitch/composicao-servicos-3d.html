@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TW Automação — Composição de Serviços 3D</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Sem CDN: a pagina abre sem rede. O three.js (MIT) e o motor de
+       animacao vivem em docs/pitch/vendor/ - ver o NOTICE do pitch. -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/anim.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -18,6 +18,10 @@
       --verde: #8a9b6a;
       --cinza: #a8b2c1;
       --texto: #f2f4f8;
+      /* Tipografia da casa: os mesmos tokens de prototipo.html, sem webfont,
+         para a pagina abrir igual sem rede. */
+      --display: "Bahnschrift", "DIN Alternate", "Segoe UI Variable Display", system-ui, sans-serif;
+      --corpo: system-ui, "Segoe UI", Roboto, sans-serif;
     }
     html {
       width: 100%;
@@ -29,7 +33,7 @@
       min-height: 100%;
       background: var(--bg);
       color: var(--texto);
-      font-family: 'Inter', sans-serif;
+      font-family: var(--corpo);
       overflow-x: hidden;
     }
     #canvas-container {
@@ -58,7 +62,7 @@
       align-items: flex-start;
     }
     .brand {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--display);
       font-weight: 700;
       font-size: 1.1rem;
       letter-spacing: 0.08em;
@@ -88,7 +92,7 @@
     }
     .scene-label.active { opacity: 1; transform: translateY(0); }
     .scene-label h2 {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--display);
       font-size: clamp(1.6rem, 3vw, 3rem);
       font-weight: 700;
       line-height: 1.05;
@@ -138,7 +142,7 @@
       border: 1px solid rgba(242,244,248,0.18);
       color: var(--texto);
       padding: 0.65rem 1.2rem;
-      font-family: 'Inter', sans-serif;
+      font-family: var(--corpo);
       font-size: 0.78rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -172,7 +176,7 @@
     }
     .intro.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .intro h1 {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--display);
       font-size: clamp(2.2rem, 6vw, 5.5rem);
       font-weight: 700;
       line-height: 1.05;
@@ -268,8 +272,6 @@
   </div>
 
   <script>
-    gsap.registerPlugin(ScrollTrigger);
-
     const palette = {
       bg: 0x0e1116,
       azul: 0x6fb3d2,
@@ -730,7 +732,7 @@
       const btn = document.getElementById('btn-explode');
       btn.classList.toggle('active', exploded);
       btn.textContent = exploded ? 'Montar peças' : 'Explodir peças';
-      gsap.to(explodeState, { value: exploded ? 1 : 0, duration: 1.2, ease: 'power2.inOut' });
+      anim.to(explodeState, { value: exploded ? 1 : 0, duration: 1.2, ease: 'power2.inOut' });
     }
 
     function toggleRotate() {
@@ -787,7 +789,7 @@
     document.getElementById('btn-autoplay').addEventListener('click', toggleAutoplay);
 
     const totalScroll = -stationSpacing * 5;
-    const cameraTimeline = gsap.timeline({
+    const cameraTimeline = anim.timeline({
       scrollTrigger: {
         trigger: '#scroll-track',
         start: 'top top',
