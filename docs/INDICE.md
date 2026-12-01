@@ -12,7 +12,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 53 nós, 21 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
+**Números de hoje:** 55 nós, 23 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -80,6 +80,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/slide6` | pitch | `docs/solucao/slide6-roteiro.md` | Roteiro do slide 6, "os números", para o critério V |
 | `pitch/b-roll-5min` | pitch | `docs/pitch/b-roll-pauta-5min.md` | Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts |
 | `pitch/landing-3d` | pitch | `docs/pitch/landing-3d.html` | Landing page scroll-driven com cenário 3D do skid para introdução do pitch |
+| `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das plantas de serviço da TW |
+| `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em specs reais de equipamentos |
 | `processo/progresso` | processo | `docs/PROGRESSO.md` | Linha do tempo append-only, com evidência por commit ou PR |
 | `processo/vsm` | processo | `docs/guia-vsm.md` | Guia de mapeamento do fluxo de valor (método, estado atual e futuro) |
 | `processo/perguntas-cliente` | processo | `docs/visita-tecnica/perguntas-cliente.md` | Perguntas da visita técnica, em blocos, em linguagem natural |
@@ -118,6 +120,9 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/b-roll-5min` | implementa | `pitch/b-roll-5min` | o previz implementa o roteiro e a ficha técnica do insert |
 | `pitch/landing-3d` | deriva-de | `pitch/b-roll-5min` | a narrativa e a direção de arte da landing vêm do roteiro do insert |
 | `pitch/landing-3d` | deriva-de | `solucao/resumo` | o copy e o argumento comercial da landing vêm do resumo da solução |
+| `pitch/composicao-servicos-3d` | implementa | `pitch/requisitos-simulacao-3d` | a cena 3D executa os cenários e comportamentos definidos nos requisitos |
+| `pitch/requisitos-simulacao-3d` | deriva-de | `pesquisa/casos-skids` | as specs dimensionais e os cenários vêm dos casos de instalação de skid no Brasil |
+| `pitch/requisitos-simulacao-3d` | deriva-de | `pitch/landing-3d` | a direção de arte, a paleta e o padrão scroll-driven são herdados da landing |
 
 ## 4. Arestas derivadas (`cita`)
 

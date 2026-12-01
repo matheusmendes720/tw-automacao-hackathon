@@ -225,10 +225,22 @@
       "o_que_e": "Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts"
     },
     {
+      "id": "pitch/composicao-servicos-3d",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/composicao-servicos-3d.html",
+      "o_que_e": "Composição 3D scroll-driven das plantas de serviço da TW"
+    },
+    {
       "id": "pitch/landing-3d",
       "tipo": "pitch",
       "caminho": "docs/pitch/landing-3d.html",
       "o_que_e": "Landing page scroll-driven com cenário 3D do skid para introdução do pitch"
+    },
+    {
+      "id": "pitch/requisitos-simulacao-3d",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/requisitos-simulacao-3d.md",
+      "o_que_e": "Requisitos de simulação 3D ancorados em specs reais de equipamentos"
     },
     {
       "id": "pitch/slide6",
@@ -401,6 +413,12 @@
       "porque": "o mapa do insert deriva do pitch de 7 slides que está no resumo §5"
     },
     {
+      "de": "pitch/composicao-servicos-3d",
+      "tipo": "implementa",
+      "para": "pitch/requisitos-simulacao-3d",
+      "porque": "a cena 3D executa os cenários e comportamentos definidos nos requisitos"
+    },
+    {
       "de": "pitch/landing-3d",
       "tipo": "deriva-de",
       "para": "pitch/b-roll-5min",
@@ -411,6 +429,18 @@
       "tipo": "deriva-de",
       "para": "solucao/resumo",
       "porque": "o copy e o argumento comercial da landing vêm do resumo da solução"
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "tipo": "deriva-de",
+      "para": "pesquisa/casos-skids",
+      "porque": "as specs dimensionais e os cenários vêm dos casos de instalação de skid no Brasil"
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "tipo": "deriva-de",
+      "para": "pitch/landing-3d",
+      "porque": "a direção de arte, a paleta e o padrão scroll-driven são herdados da landing"
     },
     {
       "de": "pitch/slide6",
@@ -1009,6 +1039,42 @@
       "mencoes": 1
     },
     {
+      "de": "pitch/requisitos-simulacao-3d",
+      "para": "artefato/panorama",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "para": "desafio/brief",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "para": "pesquisa/casos-skids",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "para": "pesquisa/osint-v2",
+      "tipo": "cita",
+      "mencoes": 5
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "para": "pitch/composicao-servicos-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "pitch/slide6",
       "para": "solucao/business-case",
       "tipo": "cita",
@@ -1228,9 +1294,9 @@
     }
   ],
   "resumo": {
-    "nos": 54,
-    "arestas_declaradas": 23,
-    "citacoes": 120,
+    "nos": 56,
+    "arestas_declaradas": 26,
+    "citacoes": 126,
     "isolados": [
       "protegido/privado",
       "spec/design-system"
