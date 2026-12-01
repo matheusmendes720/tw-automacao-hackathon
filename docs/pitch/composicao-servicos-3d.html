@@ -364,7 +364,7 @@
     const leds = [];
     const stationInstruments = [];
 
-    function createBox(w, h, d, color, x, y, z, parent, name, explodeVector) {
+    function createBox(w, h, d, color, x, y, z, parent, name, explodeVector, assembleVector) {
       const geo = new THREE.BoxGeometry(w, h, d);
       const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.35 });
       const mesh = new THREE.Mesh(geo, mat);
@@ -373,12 +373,13 @@
       mesh.receiveShadow = true;
       mesh.name = name;
       mesh.userData.explodeVector = explodeVector || new THREE.Vector3(0, 0, 0);
+      mesh.userData.assembleVector = assembleVector || new THREE.Vector3(0, 0, -3);
       mesh.userData.basePosition = mesh.position.clone();
       if (parent) parent.add(mesh);
       return mesh;
     }
 
-    function createCylinder(rt, rb, h, color, x, y, z, parent, name, explodeVector, radialSegments = 16) {
+    function createCylinder(rt, rb, h, color, x, y, z, parent, name, explodeVector, radialSegments = 16, assembleVector) {
       const geo = new THREE.CylinderGeometry(rt, rb, h, radialSegments);
       const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.45 });
       const mesh = new THREE.Mesh(geo, mat);
@@ -387,12 +388,13 @@
       mesh.receiveShadow = true;
       mesh.name = name;
       mesh.userData.explodeVector = explodeVector || new THREE.Vector3(0, 0, 0);
+      mesh.userData.assembleVector = assembleVector || new THREE.Vector3(0, 0, -3);
       mesh.userData.basePosition = mesh.position.clone();
       if (parent) parent.add(mesh);
       return mesh;
     }
 
-    function createPipe(points, radius, color, parent, name, explodeVector) {
+    function createPipe(points, radius, color, parent, name, explodeVector, assembleVector) {
       const curve = new THREE.CatmullRomCurve3(points);
       const geo = new THREE.TubeGeometry(curve, 32, radius, 12, false);
       const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.25, metalness: 0.55 });
@@ -401,6 +403,7 @@
       mesh.receiveShadow = true;
       mesh.name = name;
       mesh.userData.explodeVector = explodeVector || new THREE.Vector3(0, 0, 0);
+      mesh.userData.assembleVector = assembleVector || new THREE.Vector3(0, 0, -3);
       mesh.userData.basePosition = mesh.position.clone();
       mesh.userData.curve = curve;
       if (parent) parent.add(mesh);
@@ -677,7 +680,10 @@
     stations.push(buildStation4(-stationSpacing * 4));
     stations.push(buildStation5(-stationSpacing * 5));
 
-    stations.forEach(s => stationGroup.add(s));
+    stations.forEach(s => {
+      s.userData.assemblyProgress = 0;
+      stationGroup.add(s);
+    });
 
     const ambientParticlesCount = 180;
     const ambientParticleGeo = new THREE.BufferGeometry();
@@ -697,15 +703,23 @@
     let exploded = false;
     let autoplay = false;
     let autoplayRaf = null;
+    let scrollProgress = 0;
 
     function applyExplode() {
       stations.forEach(station => {
+        const assembly = station.userData.assemblyProgress ?? 1;
+        const manualExplode = explodeState.value;
+        const explodeFactor = Math.max(1 - assembly, manualExplode);
         station.traverse(child => {
           if (child.isMesh && child.userData.explodeVector) {
-            const target = child.userData.basePosition.clone().add(
-              child.userData.explodeVector.clone().multiplyScalar(explodeState.value)
-            );
-            child.position.lerp(target, 0.12);
+            const target = child.userData.basePosition.clone()
+              .add(child.userData.explodeVector.clone().multiplyScalar(explodeFactor))
+              .add(child.userData.assembleVector.clone().multiplyScalar(explodeFactor));
+            if (explodeFactor < 0.02) {
+              child.position.copy(child.userData.basePosition);
+            } else {
+              child.position.lerp(target, 0.22);
+            }
           }
         });
       });
@@ -780,6 +794,7 @@
         end: 'bottom bottom',
         scrub: 1,
         onUpdate: self => {
+          scrollProgress = self.progress;
           progressFill.style.width = `${self.progress * 100}%`;
           scrollHint.style.opacity = self.progress > 0.08 ? '0' : '1';
           const idx = Math.min(Math.floor(self.progress * scenes.length), scenes.length - 1);
@@ -846,6 +861,23 @@
     function animate() {
       requestAnimationFrame(animate);
       time += 0.005;
+
+      const mountBands = [
+        [0.00, 0.14],
+        [0.14, 0.28],
+        [0.28, 0.42],
+        [0.42, 0.56],
+        [0.56, 0.70],
+        [0.70, 0.88]
+      ];
+      stations.forEach((station, i) => {
+        const [start, end] = mountBands[i];
+        let progress = 0;
+        if (scrollProgress <= start) progress = 0;
+        else if (scrollProgress >= end) progress = 1;
+        else progress = (scrollProgress - start) / (end - start);
+        station.userData.assemblyProgress = Math.max(0, Math.min(1, progress));
+      });
 
       applyExplode();
 
