@@ -1,0 +1,241 @@
+/* Constroi a variante publica do prototipo PAUTA.
+ *
+ * O repositorio e PRIVADO (sigilo 5.1.f do Regulamento GP SENAI). O que vai
+ * para o GitHub Pages e um subconjunto: o prototipo com dados DEMO e os
+ * diagramas, sem brief, sem dossies, sem paths internos e sem o nome do
+ * cliente.
+ *
+ * Este script e a unica fonte da variante publica. Nao ha copia mantida a mao:
+ * o conteudo publico e sempre gerado a partir daqui, e o build falha se
+ * sobrar algo que nao devia.
+ *
+ * Uso: node scripts/publicar-pauta.mjs <pasta-de-destino>
+ */
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const aqui = dirname(fileURLToPath(import.meta.url))
+const raiz = resolve(aqui, '..')
+const destino = resolve(process.argv[2] || join(raiz, 'build', 'publico'))
+
+/* ------------------------------------------------------------ 1. lista branca */
+const FICHEIROS = [
+  ['prototypes/plano/index.html', 'index.html'],
+  ['prototypes/plano/app.css', 'app.css'],
+  ['prototypes/plano/app.js', 'app.js'],
+  ['prototypes/plano/data.js', 'data.js'],
+  ['prototypes/plano/product.md', 'product.md'],
+  ['prototypes/plano/gerar-data.mjs', 'gerar-data.mjs'],
+  ['docs/knowledge-base/diagramas.html', 'diagramas.html'],
+]
+const CSVS = ['ordens.csv', 'capacidade.csv', 'apontamentos.csv', 'tempos_padrao.csv', 'materiais.csv', 'instalacoes.csv']
+
+/* ------------------------------------------------------------ 2. caminhos internos
+ * Cada path do repositorio privado vira um rotulo neutro. O numero de linha
+ * e consumido com o path: na variante publica nao ha ficheiro para apontar. */
+const MAPA = {
+  'apps/pcp/src/production.ts': 'motor de previsao',
+  'apps/pcp/src/mockProduction.ts': 'motor de previsao',
+  'apps/pcp/src/mockRouting.ts': 'modelo de roteiro',
+  'apps/pcp/src/routing.ts': 'modelo de roteiro',
+  'docs/knowledge-base/engenharia-reversa-negocio.md': 'modelo do processo',
+  'docs/knowledge-base/evidencia-base.md': 'base de evidencia',
+  'docs/knowledge-base/product-ux.md': 'especificacao de produto',
+  'docs/solucao/requisitos-pcp.md': 'requisitos',
+  'docs/solucao/resumo-solucao.md': 'resumo da solucao',
+  'docs/desafio/brief.md': 'enunciado do caso',
+  'docs/visita-tecnica/perguntas-cliente.md': 'perguntas em aberto',
+  'docs/datasets/dataset-catalog.md': 'dicionario de dados',
+  'docs/diagnostico-fluxo-montagem.md': 'diagnostico do fluxo',
+  'docs/prototipo/brief.md': 'brief do artefacto',
+  'docs/prototipo/validation.md': 'validacao do artefacto',
+  'docs/prototipo/LEIA-ME.txt': 'instrucoes de abertura',
+  'docs/prototipo/pacote.md': 'contrato do pacote',
+  'docs/panorama/mood-board.html': 'direcao visual',
+  'prototypes/plano/index.html': 'prototipo',
+  'prototypes/plano/app.js': 'motor do prototipo',
+  'prototypes/plano/app.css': 'tokens do prototipo',
+  'prototypes/plano/data.js': 'dados sinteticos',
+  'prototypes/plano/product.md': 'especificacao do produto',
+  'prototypes/plano/gerar-data.mjs': 'gerador de dados',
+}
+
+/* path -> regex, com o numero de linha opcional consumido em conjunto */
+function reDoPath(p) {
+  const corpo = p.split('.').join('\\.').split('*').join('[^/]*')
+  return new RegExp(corpo + '(?::\\d{1,4}(?:-\\d{1,4})?)?', 'g')
+}
+
+/* Substituicoes ordenadas. Cada regra reescreve texto que so existe por causa
+ * do contexto do desafio (cliente, concurso, paths, documentos internos). */
+const REGRAS = [
+  /* cliente e concurso */
+  [/TW Automa[cç][aã]o/g, 'a empresa'],
+  [/\bTW\b/g, 'empresa'],
+  [/GP SENAI( de Inova[cç][aã]o)?( 2026)?/g, ''],
+  [/\bSENAI\b/g, ''],
+  [/Regulamento do Grand Prix[^.]*\./g, ''],
+  [/cl[aá]usula 5\.1\.f/g, 'acordo de reserva'],
+  [/5\.1\.f/g, 'acordo de reserva'],
+  [/Grand Prix SENAI de Inova[cç][aã]o/g, 'o concurso'],
+  [/\bedital\b/g, 'chamada'],
+  [/\bEdital\b/g, 'Chamada'],
+  [/\bbanca\b/g, 'jurado'],
+  [/\bmentoria\b/g, 'acompanhamento'],
+  [/\bdemoday\b/g, 'demonstracao'],
+  [/visita t[eé]cnica/g, 'visita a operacao'],
+  [/\bdesafio\b/g, 'caso'],
+  [/\bDesafio\b/g, 'Caso'],
+  [/\bsigilo\b/g, 'reservado'],
+  [/\bconfidencial\b/g, 'reservado'],
+  [/\bprivad[oa]s?\b/g, 'reservados'],
+  /* titulos e texto que soariam a traducao automatica */
+  [/a empresa - /g, ''],
+  [/engenharia reversa do neg[oó]cio/gi, 'engenharia reversa do processo'],
+  [/do roteiro real/g, 'do roteiro de referencia'],
+  [/na operacao\./g, 'na operacao.'],
+  /* produto: o combate a incendio e especifico do cliente */
+  [/tw-diagramas-tema/g, 'pauta-diagramas-tema'],
+  [/DEMO-SKID-INC/g, 'DEMO-SKID-PRO'],
+  [/ESP-INC-/g, 'ESP-PRO-'],
+  [/inc[eê]ndio/gi, 'processo'],
+  /* o gerador, na variante publica, le os CSV de dados/ */
+  [/resolve\(aqui, '\.\.', '\.\.', 'docs', 'datasets'\)/g, "resolve(aqui, 'dados')"],
+  /* frases que dependem do contexto do desafio
+     (por marcador: o texto vem partido em varios literais no codigo) */
+  [/<h3>Quem continua<\/h3><p>[\s\S]*?';/g,
+    "<h3>Quem continua<\/h3><p>A equipa fecha as perguntas em aberto e converte a linha de base em dado. O acompanhamento valida o processo real contra o roteiro de referencia.';"],
+  [/na visita a operacao/g, 'na operacao real'],
+  [/A equipa do\s+fecha as 12 perguntas/g, 'A equipa fecha as perguntas'],
+  [/Estes vivem no repositorio e podem ser lidos linha a linha\./g,
+    'Estes estao descritos na documentacao do projeto e podem ser lidos linha a linha.'],
+  [/A equipa fecha as 12 perguntas de [^']*converte a linha de base em dado\./g,
+    'A equipa fecha as perguntas em aberto e converte a linha de base em dado.'],
+  [/O mentor da empresa valida o processo real contra o roteiro R1\/R2\./g,
+    'O acompanhamento valida o processo real contra o roteiro de referencia.'],
+  [/Nao tem lastro na operacao da empresa/g, 'Nao tem lastro na operacao'],
+  [/Substituem-se pela linha de base medida na visita a operacao\./g,
+    'Substituem-se pela linha de base medida na operacao real.'],
+]
+
+/* Rede de seguranca: qualquer path interno que nao esteja no mapa acima
+ * vira um rotulo generico. E o que garante que um path novo, escrito amanha
+ * no repositorio privado, nao vaza com o path completo. A ordem importa:
+ * primeiro os paths com prefixo, depois os abreviados. */
+const CATCHALL = [
+  [/docs\/datasets\/[A-Za-z0-9_.\-*]*/g, 'dados sinteticos'],
+  [/docs\/[A-Za-z0-9_.\-\/]+\.(md|html|txt|csv)/g, 'documentacao do projeto'],
+  [/apps\/[A-Za-z0-9_.\-\/]+\.(ts|tsx|js|mjs)/g, 'codigo do projeto'],
+  [/prototypes\/[A-Za-z0-9_.\-\/]+/g, 'prototipo'],
+  [/docs\/[A-Za-z0-9_.\-\/]+/g, 'documentacao do projeto'],
+  [/apps\/[A-Za-z0-9_.\-\/]+/g, 'codigo do projeto'],
+  [/[A-Za-z0-9_.\-]+\.md(?::\d{1,4}(?:-\d{1,4})?)?/g, 'documentacao do projeto'],
+  [/[A-Za-z0-9_.\-]+\.ts(?::\d{1,4}(?:-\d{1,4})?)?/g, 'codigo do projeto'],
+  /* referencias de linha que ficaram penduradas apos o path */
+  [/\s:\d{1,4}(?:-\d{1,4})?/g, ''],
+]
+
+/* ------------------------------------------------------------ 3. negacao
+ * Se sobrar qualquer um destes padroes no conteudo publico, o build falha.
+ * E o que garante que uma frase nova no repositorio privado nao vaza sem
+ * alguem dar por isso. */
+const NEGADO = [
+  /TW Automa[cç][aã]o/i,
+  /\bTW\b/,
+  /GP SENAI/i,
+  /\bSENAI\b/,
+  /5\.1\.f/,
+  /\bedital\b/i,
+  /\bbanca\b/i,
+  /\bdemoday\b/i,
+  /visita t[eé]cnica/i,
+  /\bsigilo\b/i,
+  /\bconfidencial\b/i,
+  /docs\//,
+  /apps\//,
+  /prototypes\//,
+  /\.md:\d/,
+  /\.ts:\d/,
+  /Lauro de Freitas/i,
+  /11\.609\.786/,
+  /inc[eê]ndio/i,
+]
+
+/* ------------------------------------------------------------ execucao */
+function aplicarRegras(texto) {
+  let s = texto
+  for (const [re, rep] of REGRAS) {
+    s = s.replace(re, rep)
+  }
+  /* paths conhecidos primeiro (mais longo primeiro), depois a rede de seguranca */
+  const paths = Object.keys(MAPA).sort((a, b) => b.length - a.length)
+  for (const p of paths) {
+    s = s.replace(reDoPath(p), MAPA[p])
+  }
+  for (const [re, rep] of CATCHALL) {
+    s = s.replace(re, rep)
+  }
+  return s
+}
+
+function escrever(destinoRel, conteudo) {
+  const alvo = join(destino, destinoRel)
+  mkdirSync(dirname(alvo), { recursive: true })
+  writeFileSync(alvo, conteudo, 'utf8')
+}
+
+mkdirSync(destino, { recursive: true })
+
+for (const [origem, alvo] of FICHEIROS) {
+  const bruto = readFileSync(join(raiz, origem), 'utf8')
+  escrever(alvo, aplicarRegras(bruto))
+}
+
+/* CSVs: os dados sao sinteticos (DEMO); so mudam os rotulos */
+for (const csv of CSVS) {
+  const bruto = readFileSync(join(raiz, 'docs', 'datasets', csv), 'utf8')
+  escrever(join('dados', csv), aplicarRegras(bruto))
+}
+
+/* ficheiros publicos escritos a mao (README e instrucoes de abertura) */
+for (const nome of ['README.md', 'LEIA-ME.txt']) {
+  const bruto = readFileSync(join(raiz, 'scripts', 'publico', nome), 'utf8')
+  escrever(nome, bruto)
+}
+
+/* ------------------------------------------------------------ verificacao */
+function percorrer(dir, acc) {
+  for (const nome of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, nome.name)
+    if (nome.isDirectory()) percorrer(p, acc)
+    else acc.push(p)
+  }
+  return acc
+}
+
+let falhou = false
+for (const ficheiro of percorrer(destino, [])) {
+  const texto = readFileSync(ficheiro, 'utf8')
+  for (const re of NEGADO) {
+    const m = texto.match(re)
+    if (m) {
+      falhou = true
+      const i = Math.max(0, m.index - 70)
+      console.error('NEGADO em ' + ficheiro.slice(destino.length + 1) + ': ' + re + ' -> ' + JSON.stringify(texto.slice(i, m.index + 70)))
+    }
+  }
+  const externo = texto.replace(/http:\/\/www\.w3\.org[^\s"']*/g, '').match(/https?:\/\//)
+  if (externo) {
+    falhou = true
+    console.error('RECURSO EXTERNO em ' + ficheiro.slice(destino.length + 1))
+  }
+}
+
+if (falhou) {
+  console.error('FALHA: o conteudo publico tem material que nao deve sair. Nada foi publicado.')
+  process.exit(1)
+}
+
+console.log('publicado em ' + destino)
+console.log('ficheiros: ' + FICHEIROS.length + ' + ' + CSVS.length + ' CSV')
