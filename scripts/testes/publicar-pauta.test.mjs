@@ -9,10 +9,10 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync, mkdtempSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
-import { aplicarRegras, NEGADO, FICHEIROS } from '../publicar-pauta.mjs'
+import { aplicarRegras, NEGADO, FICHEIROS, injetarSha, construirSite } from '../publicar-pauta.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..', '..')
@@ -67,10 +67,38 @@ test('a ordem medida esta escrita no codigo: REGRAS -> MAPA -> CATCHALL', () => 
 })
 
 test('a verificacao NEGADO corre depois da construcao, nao antes', () => {
-  const iConstrucao = fonte.indexOf('function principal()')
-  const iVerificacao = fonte.indexOf('for (const ficheiro of percorrer(destino, []))')
+  const iConstrucao = fonte.indexOf('function principal(')
+  const iVerificacao = fonte.indexOf('for (const ficheiro of percorrer(base, []))')
   assert.ok(iConstrucao > 0 && iVerificacao > 0)
   assert.ok(iConstrucao < iVerificacao, 'a verificacao tem de olhar para a arvore ja escrita')
+})
+
+test('o build-sha entra antes do fim do head', () => {
+  const saida = injetarSha('<html><head><title>x</title></head><body></body></html>', 'abc1234')
+  assert.match(saida, /<meta name="build-sha" content="abc1234">\n<\/head>/)
+})
+
+test('o build-sha nao duplica numa segunda passagem', () => {
+  const uma = injetarSha('<html><head></head><body></body></html>', 'abc1234')
+  const duas = injetarSha(uma, 'def5678')
+  assert.equal((duas.match(/name="build-sha"/g) || []).length, 1)
+  assert.match(duas, /content="def5678"/)
+})
+
+test('sem head, o build-sha vai a frente e a pagina nao se perde', () => {
+  const saida = injetarSha('<p>solto</p>', 'abc1234')
+  assert.match(saida, /^<meta name="build-sha"/)
+  assert.match(saida, /<p>solto<\/p>/)
+})
+
+test('construirSite so copia o host pages e marca todos', () => {
+  const dir = mkdtempSync(join(process.env.TMPDIR || '.', 'site-teste-'))
+  const artefactos = [{ caminho: 'a.html', host: 'pages' }, { caminho: 'produto/index.html', host: 'netlify' }]
+  const feitos = construirSite(artefactos, dir, 'shaX', () => '<html><head></head></html>')
+  assert.deepEqual(feitos, ['a.html'])
+  const texto = readFileSync(join(dir, 'a.html'), 'utf8')
+  assert.match(texto, /content="shaX"/)
+  assert.equal(existsSync(join(dir, 'produto/index.html')), false, 'o produto nao entra na arvore do site')
 })
 
 test('importar o modulo nao dispara um build', () => {

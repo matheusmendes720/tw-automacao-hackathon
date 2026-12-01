@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { carregarMeta, validar, versionados } from './manifesto.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..')
@@ -179,8 +180,30 @@ export function aplicarRegras(texto) {
   return s
 }
 
-function escrever(destinoRel, conteudo) {
-  const alvo = join(destino, destinoRel)
+/* Cada pagina publicada leva o SHA do commit que a produziu. Sem marcador, um 200
+ * pode ser uma pagina de ontem — e o job de deploy nao tem como distinguir. */
+export function injetarSha(html, sha) {
+  const tag = `<meta name="build-sha" content="${sha}">`
+  if (/<meta name="build-sha"/i.test(html)) return html.replace(/<meta name="build-sha"[^>]*>/i, tag)
+  if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, `  ${tag}\n</head>`)
+  return tag + '\n' + html
+}
+
+/* Copia os artefactos do host pages para uma arvore, com o build-sha injectado.
+ * O conteudo nao e sanitizado: sao os artefactos do deck, servidos como estao. */
+export function construirSite(artefactos, destinoSite, sha, ler) {
+  const escritos = []
+  for (const a of artefactos.filter((x) => x.host === 'pages')) {
+    const alvo = join(destinoSite, a.caminho)
+    mkdirSync(dirname(alvo), { recursive: true })
+    writeFileSync(alvo, injetarSha(ler(a.caminho), sha), 'utf8')
+    escritos.push(a.caminho)
+  }
+  return escritos
+}
+
+function escrever(base, destinoRel, conteudo) {
+  const alvo = join(base, destinoRel)
   mkdirSync(dirname(alvo), { recursive: true })
   writeFileSync(alvo, conteudo, 'utf8')
 }
@@ -197,41 +220,41 @@ function percorrer(dir, acc) {
 
 /* A construcao so corre quando este ficheiro e o programa, nunca quando e importado:
  * o autoteste importa as regras e nao pode disparar nem um build nem um process.exit. */
-function principal() {
-  mkdirSync(destino, { recursive: true })
+function principal(base = destino) {
+  mkdirSync(base, { recursive: true })
 
-  for (const [origem, alvo] of FICHEIROS) {
+  for (const [origem, alvoRel] of FICHEIROS) {
     const bruto = readFileSync(join(raiz, origem), 'utf8')
-    escrever(alvo, aplicarRegras(bruto))
+    escrever(base, alvoRel, aplicarRegras(bruto))
   }
 
   /* CSVs: os dados sao sinteticos (DEMO); so mudam os rotulos */
   for (const csv of CSVS) {
     const bruto = readFileSync(join(raiz, 'docs', 'datasets', csv), 'utf8')
-    escrever(join('dados', csv), aplicarRegras(bruto))
+    escrever(base, join('dados', csv), aplicarRegras(bruto))
   }
 
   /* ficheiros publicos escritos a mao (README e instrucoes de abertura) */
   for (const nome of ['README.md', 'LEIA-ME.txt']) {
     const bruto = readFileSync(join(raiz, 'scripts', 'publico', nome), 'utf8')
-    escrever(nome, bruto)
+    escrever(base, nome, bruto)
   }
 
   let falhou = false
-  for (const ficheiro of percorrer(destino, [])) {
+  for (const ficheiro of percorrer(base, [])) {
     const texto = readFileSync(ficheiro, 'utf8')
     for (const re of NEGADO) {
       const m = texto.match(re)
       if (m) {
         falhou = true
         const i = Math.max(0, m.index - 70)
-        console.error('NEGADO em ' + ficheiro.slice(destino.length + 1) + ': ' + re + ' -> ' + JSON.stringify(texto.slice(i, m.index + 70)))
+        console.error('NEGADO em ' + ficheiro.slice(base.length + 1) + ': ' + re + ' -> ' + JSON.stringify(texto.slice(i, m.index + 70)))
       }
     }
     const externo = texto.replace(/http:\/\/www\.w3\.org[^\s"']*/g, '').match(/https?:\/\//)
     if (externo) {
       falhou = true
-      console.error('RECURSO EXTERNO em ' + ficheiro.slice(destino.length + 1))
+      console.error('RECURSO EXTERNO em ' + ficheiro.slice(base.length + 1))
     }
   }
 
@@ -240,10 +263,34 @@ function principal() {
     process.exit(1)
   }
 
-  console.log('publicado em ' + destino)
+  console.log('publicado em ' + base)
   console.log('ficheiros: ' + FICHEIROS.length + ' + ' + CSVS.length + ' CSV')
 }
 
+/* Duas arvores a partir da mesma fonte: `build/site/` (os artefactos do deck, com
+ * o build-sha de cada um) e `build/produto/` (a variante sanitizada do produto).
+ * Exige --sha: sem o marcador nao ha como provar o que esta no ar. */
+function modoBuild() {
+  const i = process.argv.indexOf('--sha')
+  const sha = i > -1 ? String(process.argv[i + 1] || '').trim() : ''
+  if (!sha) {
+    console.error('FALHA: build exige --sha <sha-do-commit>.')
+    process.exit(1)
+  }
+  const meta = carregarMeta()
+  const { entradas, problemas } = validar(meta, versionados())
+  if (problemas.length) {
+    for (const p of problemas) console.error('FALHA: ' + p)
+    console.error('FALHA: o manifesto nao esta em sintonia — nada foi construido.')
+    process.exit(1)
+  }
+  const base = join(raiz, 'build')
+  const doSite = construirSite(entradas, join(base, 'site'), sha, (p) => readFileSync(join(raiz, p), 'utf8'))
+  console.log(`site: ${doSite.length} artefacto(s) em build/site (build-sha ${sha})`)
+  principal(join(base, 'produto'))
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  principal()
+  if (process.argv[2] === 'build') modoBuild()
+  else principal()
 }
