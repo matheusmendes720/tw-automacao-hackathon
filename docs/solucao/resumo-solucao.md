@@ -1,7 +1,8 @@
 # Resumo da solução — PAUTA
 
 > **Entregável 6.e do Regulamento GP SENAI** ("resumo da solução" em linguagem de negócio) +
-> base do pitch de 5 minutos (6.f). Repo **privado**: material confidencial da TW.
+> base do pitch de 5 minutos (6.f). Repo **público**, com direitos reservados: o material
+> confidencial da TW não está aqui.
 >
 > Documento canónico da solução. O protótipo é `prototipo.html`; o registo de design é
 > `docs/prototipo/` (brief · estados · validação); o brief da TW é `o brief do desafio (retirado do repositorio)`.

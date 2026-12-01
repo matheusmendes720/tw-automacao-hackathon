@@ -2,8 +2,8 @@
 
 > Peça de pitch: 7 slides, 5 minutos. Um **insert principal de 45 s** corre por cima do slide 3
 > («Como funciona no chão») e **seis stings de 2–3 s** marcam a entrada dos outros slides.
-> Material do projeto PAUTA (TW Automação). Repo **privado**: este pacote é material de pitch e
-> não sai do perímetro do desafio (item 5.1.f do Regulamento).
+> Material do projeto PAUTA (TW Automação). Repo **público** com direitos reservados: este pacote
+> é material de pitch e o material do cliente não está aqui (item 5.1.f do Regulamento).
 
 ## TL;DR
 

@@ -56,16 +56,16 @@ jobs:
       # github-pages were found" — o site fica parado sem o workflow se recuperar.
       - name: Esperar que o artefacto do Pages fique visivel
         env:
-          GH_TOKEN: ¤{{ github.token }}
+    59→          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           for tentativa in $(seq 1 24); do
-            total=$(gh api "repos/¤{GITHUB_REPOSITORY}/actions/runs/¤{GITHUB_RUN_ID}/artifacts" --jq '.total_count' 2>/dev/null || echo 0)
-            if [ "¤total" -gt 0 ]; then
-              echo "artefacto visivel na API (tentativa ¤tentativa)"
+    63→            total=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq '.total_count' 2>/dev/null || echo 0)
+    64→            if [ "$total" -gt 0 ]; then
+    65→              echo "artefacto visivel na API (tentativa $tentativa)"
               exit 0
             fi
-            echo "tentativa ¤tentativa/24 — artefacto ainda nao visivel; a aguardar 5s"
+    68→            echo "tentativa $tentativa/24 — artefacto ainda nao visivel; a aguardar 5s"
             sleep 5
           done
           echo "FALHA: o artefacto do Pages nao apareceu na API."

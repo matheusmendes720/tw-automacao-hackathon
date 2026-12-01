@@ -18,7 +18,7 @@ import { createHash } from 'node:crypto'
 import { dirname, join, resolve, posix } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { carregarMeta, validar, versionados, ficheirosVersionados } from './manifesto.mjs'
-import { gerarHub, publicoDe } from './hub.mjs'
+import { gerarHub, publicoDe, relativoDe } from './hub.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..')
@@ -378,7 +378,7 @@ export function construirSite(artefactos, destinoSite, sha, ler, opcoes = {}) {
 
   for (const a of artefactos.filter((x) => x.host === 'pages')) {
     const html = ler(a.caminho)
-    const destinoRel = publicoDe(a).replace(/^\//, '')
+    const destinoRel = publicoDe(a)
     const alvo = join(destinoSite, ...destinoRel.split('/'))
     mkdirSync(dirname(alvo), { recursive: true })
     writeFileSync(alvo, injetarSha(reescreverLigacoes(html, a.caminho, ligacoes), sha), 'utf8')
@@ -413,7 +413,7 @@ export function construirSite(artefactos, destinoSite, sha, ler, opcoes = {}) {
         escreverAsset(destino, asset)
       }
       escritos.push(destinoAsset)
-      itens.push({ url: '/' + destinoAsset, nome: posix.basename(asset) })
+      itens.push({ url: destinoAsset, nome: posix.basename(asset) })
     }
     media[publicoDe(a)] = itens
   }
@@ -432,7 +432,10 @@ export function reescreverLigacoes(html, caminho, ligacoes) {
     const alvo = posix.normalize(posix.join(posix.dirname(caminho), ref))
     const destino = ligacoes.get(alvo)
     if (!destino) return m
-    return attr + '="' + destino + resto + '"'
+    /* O endereco e relativo ao sitio do artefacto: o site vive num sub-caminho
+     * (github.io/<repo>/) e um endereco absoluto resolveria para fora dele. */
+    const origem = ligacoes.get(caminho) || caminho
+    return attr + '="' + relativoDe(origem, destino) + resto + '"'
   })
 }
 
