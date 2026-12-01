@@ -844,7 +844,10 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import
       console.error('FALHA: resultados.json nao existe — correr o modelo')
       process.exit(1)
     }
-    const atual = readFileSync(destino, 'utf8')
+    /* Compara conteudo, nao bytes: num checkout Windows com core.autocrlf=true o
+     * ficheiro vem com CRLF e o portao estaria a medir o sistema de ficheiros, nao
+     * o modelo. O mesmo cuidado que o portao do indice tem. */
+    const atual = readFileSync(destino, 'utf8').replace(/\r\n/g, '\n')
     if (atual !== saida) {
       console.error('FALHA: resultados.json esta desatualizado face a premissas.csv')
       console.error('       correr: node docs/solucao/modelo/calcular.mjs')
