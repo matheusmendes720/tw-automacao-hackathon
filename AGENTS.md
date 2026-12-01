@@ -10,7 +10,8 @@ Contrato operacional para agentes que trabalham neste repo: projeto do hackathon
 - **Não invente a stack** (nem `package.json`, nem `pyproject.toml`, nem arquitetura cloud-native) fora do módulo já decidido. O módulo de PCP usa React + Vite + TypeScript + Vitest + shadcn/ui (`apps/pcp/`); **fora dele, não há toolchain** — não criar manifestos de outra stack sem o dono. Cloud native é meio, não fim.
 - **LICENSE**: o edital **não exige** licença específica — o regime é a cessão de PI das soluções à TW/SENAI (item 10). Ainda não escolhida: decisão do dono.
 - Edital recebido e digerido em 30/11/2026: `docs/edital/regras.md` (obrigações, IP, lacunas) e `docs/edital/avaliacao.md` (critérios da banca).
-- Fontes canónicas: `README.md` (visão e princípios), `docs/edital/PROCEDIMENTO.md` (pipeline do edital), `docs/pesquisa/*.md` (dossiês).
+- Fontes canónicas: `README.md` (visão e princípios), `docs/INDICE.md` (**o mapa do conhecimento**: nós,
+  arestas e por onde começar), `docs/edital/PROCEDIMENTO.md` (pipeline do edital), `docs/pesquisa/*.md` (dossiês).
 
 ## Fluxo de trabalho (obrigatório)
 
@@ -32,7 +33,7 @@ Em `.codex/agents/`: `implementador-atomico` (faz a mudança na worktree e pusha
 - **Kit de orquestração de worktrees:** `scripts/tw.sh {new|ls|sync|state|rm|gc}` —
   `tw.sh new <id> <slug>` substitui o passo manual de worktree (+ workspace herdr quando disponível).
 - **Instalar / Build / Test / Lint: indefinidos.** Não há manifesto nem toolchain até a arquitetura ser decidida; não criar ficheiros de toolchain só para preencher esta secção.
-- **Gate canónico:** `.github/workflows/validate-repo.yml` — presença de `README.md`, `docs/edital/PROCEDIMENTO.md`, `docs/edital/avaliacao.md` + grep de segredos + varredura de caracteres corrompidos (CJK/cirílico). Complementos: `validate-commits.yml` (padrão `<tipo>: <desc>` do CONTRIBUTING §1), `validate-prototipo.yml`, `validate-pcp.yml`, `validate-plano.yml` (protótipo do produto de dados: autossuficiência, parse do JS, `data.js` em sintonia com os CSV).
+- **Gate canónico:** `.github/workflows/validate-repo.yml` — presença de `README.md`, `docs/edital/PROCEDIMENTO.md`, `docs/edital/avaliacao.md` + o índice central em sintonia (`node scripts/validar-indice.mjs`) + grep de segredos + varredura de caracteres corrompidos (CJK/cirílico). Complementos: `validate-commits.yml` (padrão `<tipo>: <desc>` do CONTRIBUTING §1), `validate-prototipo.yml`, `validate-pcp.yml`, `validate-plano.yml` (protótipo do produto de dados: autossuficiência, parse do JS, `data.js` em sintonia com os CSV).
 - Reproduzir localmente (Git Bash):
 
 ```bash
@@ -46,6 +47,8 @@ test -f README.md && test -f docs/edital/PROCEDIMENTO.md && test -f docs/edital/
 ## Layout
 
 - `docs/edital/` — análise do edital: `PROCEDIMENTO.md` (pipeline) + templates `regras.md`, `avaliacao.md`, `submissao.md`
+- `docs/INDICE.md` — **índice central**: o grafo do conhecimento do repo (nós, arestas, camadas, dívida
+  registada) e a regra para acrescentar um nó; verificado por `scripts/validar-indice.mjs` no CI
 - `docs/edital/originals/` — PDFs originais; **fora do git** até sabermos se são redistribuíveis
 - `docs/privado/` — notas internas sigilosas da TW (demandas do desafio): **fora do git**, nunca versionar
 - `docs/pesquisa/` — dossiês da patrocinadora e de arquitetura, com fontes
@@ -89,5 +92,6 @@ test -f README.md && test -f docs/edital/PROCEDIMENTO.md && test -f docs/edital/
 ## Fora de escopo (não fazer sem o dono)
 
 - Desenhar arquitetura cloud-native, escolher linguagem/framework ou escrever o primeiro serviço antes do edital.
-- Escolher licença, publicar o repo ou fazer merge.
+- Escolher licença ou publicar o repo. (O merge de um PR de tarefa com o CI verde **é** o fluxo normal —
+  ver a secção "Fluxo de trabalho"; sem CI verde, nunca.)
 - Commitar os originais do edital.

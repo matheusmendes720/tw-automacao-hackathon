@@ -15,8 +15,13 @@ processo `GJUR26006685`).
 
 ## Estrutura
 
+**Mapa do repositório:** `docs/INDICE.md` — o índice central do grafo de conhecimento: cada documento é um
+nó com tipo e caminho, cada relação é uma aresta, e o portão `scripts/validar-indice.mjs` impede que o
+mapa minta. Comece por lá; o resto desta secção é a mesma informação em forma de árvore.
+
 ```
 docs/
+  INDICE.md    -> índice central: nós, arestas, camadas e por onde começar
   edital/      -> análise do edital (originais ficam fora do git)
   pesquisa/    -> dossiês com fontes (patrocinadora, padrões técnicos)
   desafio/     -> brief do desafio + plano de design
