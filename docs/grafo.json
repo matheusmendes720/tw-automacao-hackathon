@@ -404,6 +404,12 @@
     },
     {
       "de": "contrato/agents",
+      "para": "pitch/aviso",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "contrato/agents",
       "para": "processo/publicacao",
       "tipo": "cita",
       "mencoes": 1
@@ -507,6 +513,12 @@
     {
       "de": "edital/submissao",
       "para": "processo/prototipo-validacao",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "edital/submissao",
+      "para": "processo/publicacao",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -732,7 +744,7 @@
   "resumo": {
     "nos": 40,
     "arestas_declaradas": 20,
-    "citacoes": 54,
+    "citacoes": 56,
     "isolados": [
       "pesquisa/arquitetura-interop",
       "pesquisa/casos-skids",
