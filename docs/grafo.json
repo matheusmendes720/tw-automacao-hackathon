@@ -998,6 +998,24 @@
     },
     {
       "de": "processo/progresso",
+      "para": "pitch/cenarios",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "pitch/dreamina-video",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "pitch/frames-nano",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "pitch/slide6",
       "tipo": "cita",
       "mencoes": 1
@@ -1146,7 +1164,7 @@
   "resumo": {
     "nos": 53,
     "arestas_declaradas": 39,
-    "citacoes": 90,
+    "citacoes": 93,
     "isolados": [
       "pesquisa/arquitetura-interop",
       "processo/vsm",
