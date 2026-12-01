@@ -42,6 +42,7 @@ export const FICHEIROS = [
   ['prototypes/plano/product.md', 'product.md'],
   ['prototypes/plano/gerar-data.mjs', 'gerar-data.mjs'],
   ['docs/knowledge-base/diagramas.html', 'diagramas.html'],
+  ['docs/pitch/composicao-servicos-3d.html', 'composicao-servicos-3d.html'],
 ]
 const CSVS = ['ordens.csv', 'capacidade.csv', 'apontamentos.csv', 'tempos_padrao.csv', 'materiais.csv', 'instalacoes.csv']
 
