@@ -66,13 +66,35 @@
 
           <div class="stack">
             <div class="card">
-              <div class="card__head"><h2 class="card__title">Bloqueadores de agora</h2></div>
-              <div class="card__body stack" id="bloqueadores"></div>
-            </div>
-            <div class="card">
               <div class="card__head"><h2 class="card__title">Decisões que dependem de ti</h2></div>
               <div class="card__body stack" id="decisoes"></div>
             </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Capacidade dia a dia</h2>
+              <p class="card__hint">A mesma curva em números: capacidade acumulada, carga acumulada e a folga que fica entre as duas, dia a dia da janela.</p>
+            </div>
+            <span class="badge badge--neutral" id="badge-capacidade"></span>
+          </div>
+          <div class="card__body">
+            <div id="tabela-capacidade"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Bloqueadores de agora</h2>
+              <p class="card__hint">O que impede a fila de andar: kits por confirmar, ordens sem capacidade na janela e prazos já ultrapassados.</p>
+            </div>
+            <span class="badge badge--neutral" id="badge-bloqueadores"></span>
+          </div>
+          <div class="card__body">
+            <div class="alerts-flow" id="bloqueadores"></div>
           </div>
         </div>
 
