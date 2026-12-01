@@ -77,6 +77,12 @@ function previa(e, urlNetlify) {
 /** Um <article> do catalogo, na ordem dada. */
 function artigo(e, i, urlNetlify) {
   const posicao = numPt(i + 1)
+  /* Só o que é servido no próprio sitio ganha ligação interna. Um artefacto de host
+   * proprio (netlify) liga-se pelo host dele em `previa`; uma ligação para /<caminho>
+   * daria 404 no site publicado — foi o que aconteceu na primeira publicacao. */
+  const ligacaoLocal = e.host === 'pages'
+    ? `      <a class="abrir" href="/${esc(e.caminho)}">abrir artefacto</a>\n`
+    : ''
   return (
     '    <article class="pecas">\n' +
     '      <header class="cabecalho-peca">\n' +
@@ -85,7 +91,7 @@ function artigo(e, i, urlNetlify) {
     '      </header>\n' +
     `      <p class="linha-descricao">${esc(e.descricao)}</p>\n` +
     `      <p class="caminho"><span class="rotulo">caminho</span><code>${esc(e.caminho)}</code></p>\n` +
-    `      <a class="abrir" href="/${esc(e.caminho)}">abrir artefacto</a>\n` +
+    ligacaoLocal +
     previa(e, urlNetlify) + '\n' +
     '    </article>'
   )
