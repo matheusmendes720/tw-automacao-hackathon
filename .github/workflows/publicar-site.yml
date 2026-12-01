@@ -1,0 +1,65 @@
+# Publica o site do deck no GitHub Pages.
+# O passo final é a garantia de que este workflow: um deploy verde pode, na prática,
+# servir o conteúdo de um commit ANTERIOR (cache do Pages, corrida de publicações,
+# artefacto errado). A verificação confirma que a URL publicada contém o SHA deste
+# run no meta `content="<sha>"` — sem isso o "sucesso" não significa que o site é este.
+name: publicar-site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Construir o site com o SHA do commit
+        run: node scripts/publicar-pauta.mjs build --sha "${{ github.sha }}"
+
+      - uses: actions/configure-pages@v5
+
+      - name: Enviar o artefacto do Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: A URL publicada carrega este SHA
+        run: |
+          set -euo pipefail
+          URL="${{ steps.deployment.outputs.page_url }}"
+          SHA="${{ github.sha }}"
+          echo "a verificar $URL por content=\"$SHA\""
+          for tentativa in $(seq 1 12); do
+            if curl -fsS "$URL" | grep -q "content=\"$SHA\""; then
+              echo "página publicada: OK (SHA confirmado ao vivo na tentativa $tentativa)"
+              exit 0
+            fi
+            echo "tentativa $tentativa/12 — SHA ainda não presente; a aguardar 5s"
+            sleep 5
+          done
+          echo "FALHA: a URL publicada ($URL) não serve o SHA $SHA após 12 tentativas."
+          echo "       O deploy ficou verde mas o site é de um commit anterior — não dar por bom."
+          exit 1
