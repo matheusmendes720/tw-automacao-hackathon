@@ -15,6 +15,12 @@
       "o_que_e": "Dossiê navegável: OSINT, engenharia reversa, knowledge graph e casos com dataset"
     },
     {
+      "id": "artefato/b-roll-5min",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/b-roll-pauta-5min.html",
+      "o_que_e": "Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio"
+    },
+    {
       "id": "artefato/diagramas",
       "tipo": "artefato",
       "caminho": "docs/knowledge-base/diagramas.html",
@@ -213,6 +219,12 @@
       "o_que_e": "Roadmap LingBot-Map × TW: tarefas, checkpoints e ADRs planeados"
     },
     {
+      "id": "pitch/b-roll-5min",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/b-roll-pauta-5min.md",
+      "o_que_e": "Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts"
+    },
+    {
       "id": "pitch/slide6",
       "tipo": "pitch",
       "caminho": "docs/solucao/slide6-roteiro.md",
@@ -323,6 +335,12 @@
       "porque": "o artefacto renderiza a engenharia reversa (e traz o seu knowledge graph)"
     },
     {
+      "de": "artefato/b-roll-5min",
+      "tipo": "implementa",
+      "para": "pitch/b-roll-5min",
+      "porque": "o previz implementa o roteiro e a ficha técnica do insert"
+    },
+    {
       "de": "artefato/diagramas",
       "tipo": "visualiza",
       "para": "conhecimento/engenharia-reversa",
@@ -369,6 +387,12 @@
       "tipo": "deriva-de",
       "para": "edital/procedimento",
       "porque": "o backlog B1–B8 é um dos produtos do mesmo procedimento"
+    },
+    {
+      "de": "pitch/b-roll-5min",
+      "tipo": "deriva-de",
+      "para": "solucao/resumo",
+      "porque": "o mapa do insert deriva do pitch de 7 slides que está no resumo §5"
     },
     {
       "de": "pitch/slide6",
@@ -435,6 +459,12 @@
     {
       "de": "artefato/analise-cliente",
       "para": "artefato/mood-board",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/b-roll-5min",
+      "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -895,6 +925,66 @@
       "mencoes": 1
     },
     {
+      "de": "pitch/b-roll-5min",
+      "para": "artefato/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/b-roll-5min",
+      "para": "artefato/panorama",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/b-roll-5min",
+      "para": "artefato/produto-pauta",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/b-roll-5min",
+      "para": "conhecimento/antitese",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/b-roll-5min",
+      "para": "conhecimento/diagnostico",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/b-roll-5min",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/b-roll-5min",
+      "para": "desafio/brief",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/b-roll-5min",
+      "para": "pitch/slide6",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/b-roll-5min",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/b-roll-5min",
+      "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
       "de": "pitch/slide6",
       "para": "solucao/business-case",
       "tipo": "cita",
@@ -1096,9 +1186,9 @@
     }
   ],
   "resumo": {
-    "nos": 51,
-    "arestas_declaradas": 19,
-    "citacoes": 105,
+    "nos": 53,
+    "arestas_declaradas": 21,
+    "citacoes": 116,
     "isolados": [
       "protegido/privado",
       "spec/design-system"

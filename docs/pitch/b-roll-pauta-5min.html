@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Método Ganha Hora — previz do b-roll do pitch (PAUTA)</title>
+<meta name="description" content="Previz interativo do insert cinematico de 45 s do pitch de 5 minutos do PAUTA: 10 planos, timecodes, legenda e storyboard.">
+<style>
+  :root{color-scheme:dark;--bg:#0e1116;--bg2:#141923;--bg3:#1a2130;--line:#2a3446;--line2:#3b4a63;--ink:#e8e6df;--ink-dim:#9aa5b4;--ink-faint:#5c6779;--accent:#6fb3d2;--ready:#57a773;--block:#e0a458;--risk:#c65f5f;--open:#8b93c9;--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;background-image:repeating-linear-gradient(0deg,transparent 0 47px,rgba(107,179,210,.03) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(107,179,210,.02) 47px 48px)}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header.posta{padding:30px 0 20px;border-bottom:2px solid var(--line2);margin-bottom:26px}
+  .kicker{font:600 .72rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:.4rem 0 .3rem;font-size:clamp(1.6rem,4.4vw,2.6rem);font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+  h1 .clock{font:500 .8rem var(--mono);color:var(--ink-dim)}
+  .sub{color:var(--ink-dim);max-width:70ch;margin:.4rem 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1rem;font:500 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+  .meta b{color:var(--ink);font-weight:600}
+  h2{font:600 1.05rem/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:2.8rem 0 .3rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  h2 span{color:var(--accent)}
+  .lead{color:var(--ink-dim);max-width:76ch;margin:.6rem 0 1.2rem}
+  .stage{position:relative;background:#000;border:1px solid var(--line2);border-radius:8px;overflow:hidden;aspect-ratio:16/9}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+  .stage img.on{opacity:1}
+  @keyframes kb{from{transform:scale(1.005) translate(0,0)}to{transform:scale(1.085) translate(-.8%,-1.2%)}}
+  .stage img.kb{animation:kb linear forwards}
+  .ovl{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;background:linear-gradient(180deg,rgba(8,10,14,.62) 0%,rgba(8,10,14,0) 26%,rgba(8,10,14,0) 52%,rgba(8,10,14,.78) 100%)}
+  .ovl .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .slug{font:600 .72rem/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#dfe7ef;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .tc{font:600 .8rem var(--mono);color:var(--accent);text-shadow:0 1px 6px rgba(0,0,0,.8);white-space:nowrap}
+  .cap{font:400 clamp(.85rem,2.1vw,1.1rem)/1.45 var(--sans);color:#f2efe8;text-shadow:0 1px 8px rgba(0,0,0,.9);max-width:44ch}
+  .cap b{color:var(--accent);font:600 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:.25rem}
+  .ctrl{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+  button{font:600 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--bg3);border:1px solid var(--line2);border-radius:5px;padding:.5rem .9rem;cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  input[type=range]{flex:1 1 260px;accent-color:var(--accent);min-width:200px}
+  .readout{font:500 .78rem var(--mono);color:var(--ink-dim);white-space:nowrap}
+  .strip{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+  .strip button{padding:0;border-radius:4px;overflow:hidden;background:#000;display:block;position:relative;line-height:0}
+  .strip img{width:100%;height:62px;object-fit:cover;opacity:.62;transition:opacity .2s}
+  .strip button:hover img,.strip button.on img{opacity:1}
+  .strip .t{position:absolute;left:0;right:0;bottom:0;font:600 .6rem var(--mono);color:#dfe7ef;background:rgba(8,10,14,.7);padding:2px 3px;text-align:left;line-height:1.2}
+  table{width:100%;border-collapse:collapse;margin:.6rem 0 1rem;font-size:.92rem}
+  th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font:600 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+  td.mono,.mono{font-family:var(--mono);font-size:.84rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:.8rem 0 1.4rem}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .card .in{padding:.7rem .85rem .9rem}
+  .card .hd{display:flex;justify-content:space-between;gap:.6rem;font:600 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .card .hd .id{color:var(--accent)}
+  .card .hd .t{color:var(--ink-faint)}
+  .card .pl{font:600 .7rem var(--mono);letter-spacing:.1em;color:var(--block);text-transform:uppercase;margin:.35rem 0 .2rem}
+  .card p{margin:.2rem 0;color:var(--ink-dim);font-size:.9rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.3rem .45rem;margin-top:.55rem}
+  .chip{font:500 .7rem var(--mono);border:1px solid var(--line2);color:var(--ink-dim);border-radius:999px;padding:.1rem .5rem}
+  .chip.rn{border-color:rgba(224,164,88,.5);color:var(--block)}
+  .chip.vo{border-color:rgba(107,179,210,.5);color:var(--accent)}
+  .scene{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.1rem;margin:.7rem 0}
+  .scene .sh{font:600 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .scene p{margin:.35rem 0;color:var(--ink)}
+  .scene .act{color:var(--ink-dim);font-size:.95rem}
+  .scene .vo{margin-top:.5rem;padding:.5rem .7rem;background:var(--bg3);border-radius:5px;font-style:italic;color:var(--ink-dim)}
+  .scene .vo b{font:600 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--block);font-style:normal;display:block}
+  .scene .snd{font:500 .78rem var(--mono);color:var(--ink-faint);margin-top:.35rem}
+  .acts{font:600 .74rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--open);margin:1.6rem 0 .2rem}
+  .note{background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:.8rem 0;color:var(--ink-dim);font-size:.92rem}
+  .note b{color:var(--ink)}
+  .warn{border-left:3px solid var(--risk)}
+  footer{margin:3rem 0 2rem;padding-top:1rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;font:500 .76rem var(--mono);color:var(--ink-faint)}
+  @media (max-width:720px){.strip{grid-template-columns:repeat(5,1fr)}}
+  @media (prefers-reduced-motion:reduce){.stage img.kb{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="posta">
+  <div class="kicker">TW Automação · PAUTA · material de pitch · repo privado</div>
+  <h1>O Método Ganha Hora <span class="clock">previz · 00:00–00:45</span></h1>
+  <p class="sub">Insert cinematográfico do pitch de 5 minutos: 10 planos, 45 s, com voz do apresentador em três momentos. O resto é imagem e som de oficina. Depois do último frame, o corte é para o slide 4.</p>
+  <div class="meta"><span><b>Formato</b> b-roll / previz</span><span><b>Insert</b> 45 s (slide 3)</span><span><b>Stings</b> 6 × 2–3 s</span><span><b>Quadros</b> 10 · hiper-realistas</span><span><b>Dados</b> 100% sintéticos</span></div>
+</header>
+
+<h2><span>01</span> Previz — toca os 10 planos</h2>
+<p class="lead">Play/pause, barra de tempo e atalhos: <span class="mono">espaço</span> play/pause, <span class="mono">←/→</span> um plano, <span class="mono">0–9</span> saltar para um plano. As imagens são keyframes estáticos: é um previz de ritmo, não o corte final.</p>
+<div class="stage" id="stage">
+  <img id="frame" alt="" src="frames/broll-01-chao-azul.jpg">
+  <div class="ovl">
+    <div class="top"><div class="slug" id="slug"></div><div class="tc" id="tc"></div></div>
+    <div class="cap" id="cap"></div>
+  </div>
+</div>
+<div class="ctrl">
+  <button id="play" type="button">Play</button>
+  <input id="seek" type="range" min="0" max="45" step="0.05" value="0" aria-label="Linha de tempo do insert">
+  <span class="readout" id="read"></span>
+</div>
+<div class="strip" id="strip"></div>
+
+<h2><span>02</span> Mapa do insert no pitch</h2>
+<p class="lead">O deck e os tempos são os canónicos de <span class="mono">docs/solucao/resumo-solucao.md</span> §5 (7 slides, 5 min). O b-roll não muda um tempo de slide: ocupa o silêncio dentro do slide 3 e marca as transições.</p>
+<table><thead><tr><th>Slide</th><th>Tempo</th><th>Vídeo</th><th>Fala do apresentador</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td class="mono">0:00</td><td>sting BN-01 (2 s)</td><td>«A gente monta skid, sistema de bombeamento e quadro sem saber em quantos dias entrega.»</td></tr>
+<tr><td class="mono">2</td><td class="mono">0:40</td><td>sting BN-05 (2 s)</td><td>«Um padrão de montagem com tempo-padrão: o roteiro nasce com o mentor…»</td></tr>
+<tr><td class="mono">3</td><td class="mono">1:05</td><td><b>insert 45 s</b> (00:00–00:45)</td><td>3 frases sobre o filme</td></tr>
+<tr><td class="mono">4</td><td class="mono">1:50</td><td>sting BN-06 (2,5 s)</td><td>«Kanban e ERP existem há 40 anos… o que ninguém tem é o tempo-padrão da montagem da TW.»</td></tr>
+<tr><td class="mono">5</td><td class="mono">2:30</td><td>sting BN-07 (2,5 s)</td><td>«Cada skid novo é só um roteiro novo. Nenhum servidor novo, nenhuma licença.»</td></tr>
+<tr><td class="mono">6</td><td class="mono">3:05</td><td>sting BN-08 (3 s)</td><td>«R$ 0 de software, 11,3 horas devolvidas por montagem, prazo auditável.»</td></tr>
+<tr><td class="mono">7</td><td class="mono">3:55</td><td>sting BN-10 (2,5 s)</td><td>«Precisamos de um skid, duas semanas e o mentor no início.»</td></tr>
+</tbody></table>
+<div class="note"><b>59,5 s de vídeo em 5 min</b> — ≈ 20 % do pitch em imagem, ≈ 8 % do tempo do apresentador. O slide 6 tem número com lastro: o sting de BN-08 entra <b>antes</b> da frase do número, nunca por cima dela.</div>
+
+<h2><span>03</span> Storyboard — 10 planos</h2>
+<div class="grid" id="cards"></div>
+
+<h2><span>04</span> Roteiro (screenplay)</h2>
+<p class="lead"><span class="mono">INT./EXT.</span> = interior/exterior · <span class="mono">V.O.</span> = voz off · o que está entre parênteses é instrução de som ou de câmara, não fala.</p>
+<div class="acts">Ato I — O problema (00:00–00:11)</div>
+<div class="scene"><div class="sh">Cena 1 · INT. Galpão de montagem — blue hour — 00:00–00:05 — WIDE</div><p class="act">(Som: compressor ao fundo, metal. Nada de música.)</p><p class="act">O galpão de montagem, ao fim da tarde. Um skid de bombeamento pintado de vermelho, meio montado, sobre carrinhos. Lâmpadas de trabalho quentes em fila. Janelas altas com luz azul. Dois operários ao fundo, desfocados, a trabalhar. A câmara não se move: <b>é o chão real que a banca não está a ver.</b></p><div class="vo"><b>Voz do apresentador</b>«Semana 1 o mentor dita o roteiro de um skid real.»</div></div>
+<div class="scene"><div class="sh">Cena 2 · INT. Escritório da fábrica — noite — 00:05–00:08 — OVER-SHOULDER</div><p class="act">Portátil aberto com uma grelha de células. Um telefone toca. A mão do gestor fica sobre o rato, sem clicar. O capacete amarelo está em cima da mesa, ao lado do rolo de desenho.</p><p class="snd">(Campainha do telefone: dois toques e silêncio.)</p></div>
+<div class="scene"><div class="sh">Cena 3 · INT. Bancada — 00:08–00:11 — MACRO</div><p class="act">Mãos com luva de trabalho levantam uma flange no ar. O caixote de peças está aberto. Falta a peça. A câmara vai ao relógio de parede: um minuto. Dois.</p></div>
+<div class="acts">Ato II — O diagnóstico (00:11–00:15)</div>
+<div class="scene"><div class="sh">Cena 4 · INT. Sala de reunião — noite — 00:11–00:15 — OVER-SHOULDER DA MESA</div><p class="act">Uma lousa com uma grelha desenhada à mão e uma pergunta grande no topo. Cinco pessoas em volta da mesa. Ninguém responde. Cada uma tem a resposta na cabeça; nenhuma a tem no papel.</p><p class="snd">(Só o zumbido do projetor desligado.)</p><div class="vo"><b>Voz do apresentador</b>«E o primeiro número que sai é o tempo-padrão — que hoje não existe em lugar nenhum.»</div></div>
+<div class="acts">Ato III — O mecanismo e o dado vivo (00:15–00:25)</div>
+<div class="scene"><div class="sh">Cena 5 · INT. Painel de oficina — 00:15–00:20 — INSERT ECRÃ</div><p class="act">As ordens entram por ordem de chegada e a capacidade é consumida dia a dia. A data prometida deixa de ser palpite e passa a ser o resultado de uma conta. <i>A interface é sintética: nenhuma linha pode ser lida como dado de cliente.</i></p><div class="vo"><b>Voz do apresentador</b>«No fim do dia o painel mostra o que está atrasado.»</div></div>
+<div class="scene"><div class="sh">Cena 6 · INT. Bancada — 00:20–00:25 — MACRO</div><p class="act">Um tablet robusto preso à bancada. O temporizador corre. O dedo, com luva e graxa, carrega no botão. O número entra: <b>medido, não lembrado.</b></p><div class="vo"><b>Voz do apresentador</b>«O montador marca cada etapa, sem internet.»</div></div>
+<div class="acts">Ato IV — Qualidade nas duas pontas (00:25–00:33)</div>
+<div class="scene"><div class="sh">Cena 7 · INT. Armazém de peças — 00:25–00:29 — MEDIUM</div><p class="act">Bins de aço etiquetados, arrumados por ponto de uso. O operador confere cada item contra a lista. Ao fundo, pela porta, o skid vermelho. <b>Só com o kit completo a encomenda entra na fila.</b></p></div>
+<div class="scene"><div class="sh">Cena 8 · INT. Bancada — fim de tarde — 00:29–00:33 — CLOSE</div><p class="act">Um laudo de testes impresso num clipboard. Uma mão assina. Uma fotografia do skid, plastificada, presa ao canto. Torquímetro e marcador vermelho ao lado.</p></div>
+<div class="acts">Ato V — A escala e o show-up (00:33–00:45)</div>
+<div class="scene"><div class="sh">Cena 9 · EXT. Zona industrial — blue hour — 00:33–00:39 — CRANE / AÉREA</div><p class="act">A fábrica com a luz ligada por dentro; atrás, tanques, racks de tubulação, uma estação de bombeamento, as luzes da cidade no horizonte. Ninguém em cena: a escala não precisa de rosto.</p></div>
+<div class="scene"><div class="sh">Cena 10 · INT. Galpão — noite — 00:39–00:45 — HERO</div><p class="act">O skid pronto. Motor, tubulação com flanges, manómetros, armário de comando. Luz de recorte a contornar o equipamento; reflexo molhado no chão.</p><div class="vo"><b>Voz do apresentador</b>«É assim que a data deixa de ser chute: um método escrito, medido, no chão.»</div><p class="snd">(O filme corta para o slide 4 no último frame: «O que já existe, o que é nosso».)</p></div>
+
+<h2><span>05</span> Stings — 6 recortes, 0 quadros novos</h2>
+<p class="lead">Os stings são recortes (push-in) dos mesmos 10 quadros: um master, várias framings. Nenhum quadro novo, nenhuma inconsistência de luz.</p>
+<table><thead><tr><th>Slide</th><th>Entrada</th><th>Dur.</th><th>Recorte</th><th>Intenção</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td class="mono">0:00</td><td class="mono">2 s</td><td>BN-01 · push-in no skid</td><td>abre no chão real, não numa tela</td></tr>
+<tr><td class="mono">2</td><td class="mono">0:40</td><td class="mono">2 s</td><td>BN-05 · 60 % do ecrã</td><td>a promessa aparece como mecanismo</td></tr>
+<tr><td class="mono">4</td><td class="mono">1:50</td><td class="mono">2,5 s</td><td>BN-06 · dedo + temporizador</td><td>«o que já existe, o que é nosso»</td></tr>
+<tr><td class="mono">5</td><td class="mono">2:30</td><td class="mono">2,5 s</td><td>BN-07 · bins etiquetados</td><td>escala: cada skid novo é só um roteiro novo</td></tr>
+<tr><td class="mono">6</td><td class="mono">3:05</td><td class="mono">3 s</td><td>BN-08 · mão a assinar</td><td>os números: custo conhecido</td></tr>
+<tr><td class="mono">7</td><td class="mono">3:55</td><td class="mono">2,5 s</td><td>BN-10 · skid herói</td><td>o pedido: um skid, duas semanas</td></tr>
+</tbody></table>
+
+<h2><span>06</span> Guardrails</h2>
+<div class="note warn"><b>Sigilo (5.1.f).</b> Nenhum nome de cliente, nenhum número de telefone, nenhum logótipo, nenhum documento real. As fotocópias da lousa, do checklist e do laudo são sintéticas e ilegíveis de propósito. Figurantes, não staff da TW — até a visita técnica.</div>
+<div class="note"><b>Honestidade do pitch.</b> O filme mostra <b>método</b>, não software: não aparece «tempo real», «IoT» nem «dashboard» (erro n.º 2 da lista do pitch). O operário é que marca, não o gerente. O poka-yoke <b>trava</b> a entrada da encomenda: o valor está no que não entra na fila (RN-01).</div>
+<div class="note"><b>Números.</b> Nenhum número aparece escrito no ecrã. Os únicos números do pitch são os do slide 6, com o selo de evidência na cabeça de quem fala.</div>
+<div class="note"><b>Escopo do que o filme promete.</b> Não mostra ERP, SCADA, telemetria, servidor, nuvem, licença, IoT. Mostra: roteiro escrito, tempo medido, fila com data, kit conferido, laudo assinado.</div>
+
+<h2><span>07</span> Som, cor e entrega</h2>
+<table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td><b>Som</b></td><td>Sem música nos primeiros 45 s do pitch. Som de oficina (metal, apito, compressor) + voz. Cada corte casa com um impacto real. Um único baixo no fecho do slide 7. Mix sugerido: −14 LUFS para o insert (referência, não medido).</td></tr>
+<tr><td><b>Cor</b></td><td>Azul-petróleo nas sombras, âmbar nas fontes práticas, névoa volumétrica, grão fino — a mesma paleta da direção de arte do pitch.</td></tr>
+<tr><td><b>Câmara</b></td><td>35 mm anamórfico, profundidade de campo curta; sem movimento nos planos de problema e movimento lento no clímax (BN-09, BN-10).</td></tr>
+<tr><td><b>Entrega</b></td><td>4K, 16:9, 25 fps, ProRes 422 HQ ou DNxHR HQX. Se o projetor for 4:3, recortar o master para 1,85:1 no editor — nunca no deck.</td></tr>
+</tbody></table>
+
+<h2><span>08</span> Lacunas</h2>
+<ol style="color:var(--ink-dim)">
+<li><b>Filmagem real.</b> Até à visita técnica, os quadros são sintéticos. Na TW, filmar os mesmos enquadramentos de BN-01, BN-03, BN-06, BN-07 e BN-10 com o mentor e substituir.</li>
+<li><b>Tempos-padrão são estimativa.</b> O filme não escreve números; a voz também não deve prometer 23,2 h-homem sem o selo de [estimativa].</li>
+<li><b>Complementaridade.</b> Existe um documento-irmão com 8 cenas (documentário de 8 min), ainda não indexado no grafo central. Este pacote não o substitui: é o corte curto que cabe nos 5 minutos.</li>
+<li><b>Legendas.</b> O previz tem legendas; o ficheiro final precisa de legendas queimadas em PT-BR e de um <span class="mono">.srt</span>.</li>
+</ol>
+
+<footer><span>Dados 100% sintéticos · sem conteúdo confidencial (5.1.f)</span><span>TW Automação · PAUTA · previz do b-roll do pitch</span></footer>
+</div>
+<script>
+var SHOTS = [
+  {id:"BN-01",t0:0,t1:5,file:"frames/broll-01-chao-azul.jpg",plano:"WIDE",slug:"Int. galpão de montagem — blue hour",vo:"Semana 1 o mentor dita o roteiro de um skid real.",desc:"Chão de fábrica no blue hour; skid vermelho meio montado sobre carrinhos, dois operários desfocados ao fundo.",regra:""},
+  {id:"BN-02",t0:5,t1:8,file:"frames/broll-02-planilha-chute.jpg",plano:"Over-shoulder",slug:"Int. escritório da fábrica — noite",vo:"",desc:"Portátil com grelha de células, telefone a tocar, capacete na mesa: o prazo é palpite.",regra:""},
+  {id:"BN-03",t0:8,t1:11,file:"frames/broll-03-espera-peca.jpg",plano:"Macro",slug:"Int. bancada",vo:"",desc:"Mãos com luva a procurar a peça no caixote: a espera, não a montagem, é que atrasa.",regra:"RN-01"},
+  {id:"BN-04",t0:11,t1:15,file:"frames/broll-04-diagnostico-lousa.jpg",plano:"Over-shoulder da mesa",slug:"Int. sala de reunião — noite",vo:"E o primeiro número que sai é o tempo-padrão — que hoje não existe em lugar nenhum.",desc:"Lousa com a pergunta que ninguém responde: o método nunca foi escrito.",regra:""},
+  {id:"BN-05",t0:15,t1:20,file:"frames/broll-05-mecanismo-fila.jpg",plano:"Insert ecrã",slug:"Int. painel de oficina",vo:"No fim do dia o painel mostra o que está atrasado.",desc:"A fila alimenta a barra de capacidade; a data deixa de ser chute.",regra:"RN-02 · RN-03"},
+  {id:"BN-06",t0:20,t1:25,file:"frames/broll-06-cronometro-dedo.jpg",plano:"Macro",slug:"Int. bancada",vo:"O montador marca cada etapa, sem internet.",desc:"Dedo com luva a carregar no botão; o temporizador corre. Medido, não lembrado.",regra:"RN-06"},
+  {id:"BN-07",t0:25,t1:29,file:"frames/broll-07-poka-yoke-bins.jpg",plano:"Medium",slug:"Int. armazém de peças",vo:"",desc:"Bins etiquetados e conferência de kit: só com o kit completo a encomenda entra na fila.",regra:"RN-01"},
+  {id:"BN-08",t0:29,t1:33,file:"frames/broll-08-livro-garantia.jpg",plano:"Close",slug:"Int. bancada — fim de tarde",vo:"",desc:"Laudo de testes assinado e foto do skid presa ao clipboard: a garantia auditável.",regra:"RN-04"},
+  {id:"BN-09",t0:33,t1:39,file:"frames/broll-09-cadeia-valor.jpg",plano:"Crane / aérea",slug:"Ext. zona industrial — blue hour",vo:"",desc:"A fábrica e, atrás, a cadeia de valor; o mesmo roteiro versionado para cada projeto sob demanda.",regra:"RN-05"},
+  {id:"BN-10",t0:39,t1:45,file:"frames/broll-10-skid-heroi.jpg",plano:"Hero",slug:"Int. galpão — noite",vo:"É assim que a data deixa de ser chute: um método escrito, medido, no chão.",desc:"O skid pronto, luz de recorte, reflexo no chão. O corte vai para o slide 4.",regra:""}
+];
+var DUR = 45, t = 0, playing = false, last = 0, cur = -1;
+var frame = document.getElementById("frame"), slug = document.getElementById("slug"), tc = document.getElementById("tc"),
+    cap = document.getElementById("cap"), seek = document.getElementById("seek"), read = document.getElementById("read"),
+    playBtn = document.getElementById("play"), strip = document.getElementById("strip"), cards = document.getElementById("cards");
+function fmt(s){ var m = Math.floor(s/60), r = s - m*60; return (m<10?"0":"") + m + ":" + (r<10?"0":"") + r.toFixed(2); }
+function indexAt(x){ for (var i=0;i<SHOTS.length;i++){ if (x >= SHOTS[i].t0 && x < SHOTS[i].t1) return i; } return SHOTS.length-1; }
+function render(){
+  var i = indexAt(t), s = SHOTS[i];
+  if (i !== cur){
+    cur = i;
+    frame.style.animation = "none"; void frame.offsetWidth;
+    frame.style.animation = "";
+    frame.classList.remove("on");
+    frame.src = s.file;
+    (function(){ frame.classList.add("on"); })();
+    frame.style.animation = "kb " + (s.t1 - s.t0) + "s linear forwards";
+    slug.textContent = s.id + " · " + s.plano + " — " + s.slug;
+    var chips = "";
+    if (s.vo) chips += "<b>Voz do apresentador</b>" + s.vo;
+    else chips += "<b>Som</b>(só som de oficina — sem fala)";
+    cap.innerHTML = chips;
+    var btns = strip.getElementsByTagName("button");
+    for (var k=0;k<btns.length;k++) btns[k].className = (k===i ? "on" : "");
+  }
+  tc.textContent = fmt(t) + " / " + fmt(DUR);
+  read.textContent = s.id + " · " + fmt(s.t0) + "–" + fmt(s.t1);
+  if (document.activeElement !== seek) seek.value = t;
+}
+function tick(ts){
+  if (!playing) return;
+  if (!last) last = ts;
+  var dt = (ts - last) / 1000; last = ts;
+  t += dt;
+  if (t >= DUR){ t = DUR; playing = false; playBtn.textContent = "Play"; last = 0; }
+  render();
+  if (playing) requestAnimationFrame(tick);
+}
+function toggle(){ playing = !playing; playBtn.textContent = playing ? "Pausa" : "Play"; last = 0; if (playing) requestAnimationFrame(tick); }
+playBtn.addEventListener("click", toggle);
+seek.addEventListener("input", function(){ t = parseFloat(seek.value); render(); });
+for (var i=0;i<SHOTS.length;i++){
+  (function(s, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.title = s.id + " · " + s.plano;
+    b.innerHTML = "<img src=\"" + s.file + "\" alt=\"" + s.id + "\"><span class=\"t\">" + s.id + " " + fmt(s.t0) + "</span>";
+    b.addEventListener("click", function(){ t = s.t0; render(); });
+    strip.appendChild(b);
+    var c = document.createElement("div"); c.className = "card";
+    var chips = "";
+    if (s.vo) chips += "<span class=\"chip vo\">voz</span>";
+    if (s.regra) chips += "<span class=\"chip rn\">" + s.regra + "</span>";
+    chips += "<span class=\"chip\">" + fmt(s.t1 - s.t0) + "</span>";
+    c.innerHTML = "<img src=\"" + s.file + "\" alt=\"" + s.id + " — " + s.desc + "\"><div class=\"in\">" +
+      "<div class=\"hd\"><span class=\"id\">" + s.id + "</span><span class=\"t\">" + fmt(s.t0) + "–" + fmt(s.t1) + "</span></div>" +
+      "<div class=\"pl\">" + s.plano + " · " + s.slug + "</div>" +
+      "<p>" + s.desc + "</p>" +
+      (s.vo ? "<p><b>«" + s.vo + "»</b></p>" : "") +
+      "<div class=\"chips\">" + chips + "</div></div>";
+    cards.appendChild(c);
+  })(SHOTS[i], i);
+}
+document.addEventListener("keydown", function(e){
+  if (e.key === " "){ e.preventDefault(); toggle(); }
+  else if (e.key === "ArrowRight"){ t = Math.min(DUR, t + 3); render(); }
+  else if (e.key === "ArrowLeft"){ t = Math.max(0, t - 3); render(); }
+  else if (/^[0-9]$/.test(e.key)){ var i = parseInt(e.key,10); if (i < SHOTS.length){ t = SHOTS[i].t0; render(); } }
+});
+render();
+</script>
+</body>
+</html>
