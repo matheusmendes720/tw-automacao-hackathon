@@ -6,7 +6,7 @@ Contrato operacional para agentes que trabalham neste repo: projeto do hackathon
 
 - Repo **privado** e **fonte única**: `github.com/matheusmendes720/tw-automacao-hackathon`. Branch padrão: `main`.
 - Conteúdo atual: knowledge-base (`docs/knowledge-base/`), dossiês de pesquisa, pipeline do edital, brief do desafio (`docs/desafio/`), protótipo de baixa fidelidade (`prototipo.html`) e o **protótipo do produto de dados** (`prototypes/plano/`), datasets sintéticos (`docs/datasets/`) e resumo da solução (`docs/solucao/`).
-- **Se o repo voltar a ser público**, remover antes: `docs/desafio/`, `docs/prototipo/`, `docs/panorama/`, `docs/solucao/`, `docs/knowledge-base/`, `docs/datasets/`, `docs/visita-tecnica/`, `docs/roadmap-lingbot.md`, `prototypes/` e `prototipo.html` (sigilo 5.1.f).
+- **Se o repo voltar a ser público**, remover antes: `docs/desafio/`, `docs/prototipo/`, `docs/panorama/`, `docs/pitch/`, `docs/solucao/`, `docs/knowledge-base/`, `docs/datasets/`, `docs/visita-tecnica/`, `docs/roadmap-lingbot.md`, `prototypes/` e `prototipo.html` (sigilo 5.1.f).
 - **Não invente a stack** (nem `package.json`, nem `pyproject.toml`, nem arquitetura cloud-native) fora do módulo já decidido. O módulo de PCP usa React + Vite + TypeScript + Vitest + shadcn/ui (`apps/pcp/`); **fora dele, não há toolchain** — não criar manifestos de outra stack sem o dono. Cloud native é meio, não fim.
 - **LICENSE**: o edital **não exige** licença específica — o regime é a cessão de PI das soluções à TW/SENAI (item 10). Ainda não escolhida: decisão do dono.
 - Edital recebido e digerido em 30/11/2026: `docs/edital/regras.md` (obrigações, IP, lacunas) e `docs/edital/avaliacao.md` (critérios da banca).
