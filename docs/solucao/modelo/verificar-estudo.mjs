@@ -30,6 +30,7 @@ const FICHEIROS = {
   sistema: 'docs/solucao/viabilidade-sistema.md',
   observabilidade: 'docs/solucao/observabilidade.md',
   mercado: 'docs/solucao/mercado-e-crescimento.md',
+  design: 'docs/solucao/design-system-study.md',
 }
 
 const FORMATOS = {
@@ -37,6 +38,7 @@ const FORMATOS = {
   moeda0: (n) => br(Math.abs(n), 0),
   num1: (n) => br(Math.abs(n), 1),
   num2: (n) => br(Math.abs(n), 2),
+  num3: (n) => br(Math.abs(n), 3),
   int: (n) => br(Math.abs(n), 0),
   pct1: (n) => br(Math.abs(n) * 100, 1),
   pct0: (n) => br(Math.abs(n) * 100, 0),
@@ -206,6 +208,39 @@ export function listaExigidosMercado(r) {
   return ex
 }
 
+
+/**
+ * Os numeros do estudo do design system: o orcamento de cada arquitectura e o
+ * que cada uma devolve. Mesma regra — se o modelo mudar, o documento tem de
+ * mudar com ele.
+ */
+export function listaExigidosDesign(r) {
+  const ex = []
+  const a = r.arquitetura
+  for (const c of a.cenarios) {
+    ex.push(exigido('horas de arquitectura de ' + c.id, c.extraHoras, 'int', ' horas', 'design'))
+    ex.push(exigido('custo de arquitectura de ' + c.id, c.extraCusto, 'moeda0', '', 'design'))
+    ex.push(exigido('infraestrutura de ' + c.id, c.infraMensal, 'moeda0', '', 'design'))
+    ex.push(exigido('VPL de ' + c.id, c.vpl, 'moeda', '', 'design'))
+    ex.push(exigido('payback de ' + c.id, c.paybackMeses, 'num1', ' meses', 'design'))
+    ex.push(exigido('payback descontado de ' + c.id, c.paybackDescontado, 'num1', '', 'design'))
+    ex.push(exigido('custo descontado de ' + c.id, c.custoDescontado, 'moeda', '', 'design'))
+    ex.push(exigido('capacidade liberada por ' + c.id, c.capacidadeDescontada, 'num2', ' skids', 'design'))
+    ex.push(exigido('decisao habilitada por ' + c.id, c.decisao, 'texto', '', 'design'))
+  }
+  ex.push(exigido('infraestrutura de A3 em 60 meses', a.cenarios[2].infra60Meses, 'moeda0', '', 'design'))
+  for (const i of a.incremental) {
+    ex.push(exigido('VPL incremental de ' + i.de + ' para ' + i.para, i.vplIncremental, 'moeda', '', 'design'))
+    ex.push(exigido('custo incremental de ' + i.de + ' para ' + i.para, i.custoIncremental, 'moeda', '', 'design'))
+    ex.push(exigido('capacidade incremental de ' + i.de + ' para ' + i.para, i.capacidadeIncremental, 'num2', ' skids', 'design'))
+  }
+  ex.push(exigido('retorno por real de A1 para A2', a.incremental[0].roiIncremental, 'num3', '', 'design'))
+  ex.push(exigido('VPL do escopo E0 no estudo de sistema', r.fluxosEscopo.E0.realista.vpl, 'moeda', '', 'design'))
+  const e3 = r.quebraEven.find((x) => x.escopo === 'E3')
+  ex.push(exigido('preco de equilibrio de E3', e3.precoEquilibrio, 'moeda', '', 'design'))
+  return ex
+}
+
 export function listaExigidos(r) {
   const c = r.cenarios
   const rec = r.reconciliacao
@@ -300,7 +335,7 @@ export function verificar(raiz, r) {
     textos[chave] = existsSync(p) ? readFileSync(p, 'utf8').replace(/[*\x60]/g, '') : null
   }
   const problemas = []
-  for (const e of listaExigidos(r).concat(listaExigidosSistema(r), listaExigidosMercado(r))) {
+  for (const e of listaExigidos(r).concat(listaExigidosSistema(r), listaExigidosMercado(r), listaExigidosDesign(r))) {
     if (textos[e.doc] === null) {
       problemas.push(`${e.rotulo}: o ficheiro ${FICHEIROS[e.doc]} não existe`)
       continue
@@ -321,7 +356,7 @@ function principal() {
   }
   const r = JSON.parse(readFileSync(resultados, 'utf8'))
   const problemas = verificar(raiz, r)
-  const total = listaExigidos(r).length + listaExigidosSistema(r).length + listaExigidosMercado(r).length
+  const total = listaExigidos(r).length + listaExigidosSistema(r).length + listaExigidosMercado(r).length + listaExigidosDesign(r).length
   if (problemas.length) {
     console.error(`ESTUDO: FALHA — ${problemas.length} de ${total} número(s) não batem com o modelo:`)
     for (const p of problemas) console.error('  · ' + p)
