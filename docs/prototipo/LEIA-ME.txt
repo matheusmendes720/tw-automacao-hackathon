@@ -1,11 +1,25 @@
 PAUTA — Plano de Producao e Prazos
 Pacote de entrega dos artefactos (GP SENAI de Inovacao 2026 — TW Automacao)
 
+AS QUATRO PECAS DO DESAFIO
+  1. diagramas.html             A engenharia reversa: cadeia de valor, processo por
+                                area, arvore de causas e curva de capacidade — o "porque".
+  2. index.html                 O prototipo do produto de dados, seis vistas, com os CSV
+                                a vista — o "como funciona".
+  3. analise-deep-cliente.html  O dossie de diagnostico: OSINT, numeros do negocio,
+                                knowledge graph causa -> efeito e casos — o "onde doi".
+  4. produto-pauta.html         O cockpit do PAUTA, seis abas, com a regra do kit e o
+                                medidor de capacidade — a demonstracao do mesmo produto.
+  As pecas 2 e 4 sao o mesmo produto em dois momentos: a 2 le os CSV do pacote, a 4 e a
+  versao de demonstracao do cockpit.
+
 COMO ABRIR
   1. Descompacte este ZIP numa pasta (a pasta de origem basta).
   2. Abra "index.html" com duplo clique. Nao precisa de internet, nem de servidor,
      nem de instalar nada: e HTML + CSS + JavaScript local.
   3. "diagramas.html" tambem se abre sozinho, com duplo clique.
+  4. "analise-deep-cliente.html" e "produto-pauta.html" sao as duas pecas
+     navegaveis novas: abrem do mesmo modo, sem rede.
 
 O QUE ESTA AQUI
   index.html    Prototipo do produto de dados PAUTA (peca 2). Seis vistas:
@@ -22,6 +36,16 @@ O QUE ESTA AQUI
                 acessibilidade, limites e riscos).
   diagramas.html  Diagrama da cadeia de valor, mapa de processo por area,
                 arvore de causas e curva de capacidade/gap (peca 1).
+  analise-deep-cliente.html
+                Dossie de diagnostico (peca 3): anamnese OSINT, engenharia
+                reversa do negocio, knowledge graph causa -> efeito, datasets
+                sinteticos DEMO e estudos de caso por tipo de instalacao.
+  produto-pauta.html
+                Cockpit do PAUTA (peca 4): seis abas (visao geral, ordens,
+                capacidade, estoque, instalacao, a jornada), poka-yoke do kit
+                (RN-01), medidor de capacidade e checklist de expedicao.
+  product-ux.md Especificacao de UX e tokens do cockpit: abas, widgets, as
+                regras que a UI espelha e a divergencia de tokens registada.
   LEIA-ME.txt   Este ficheiro.
 
 AVISO DE SIGILO
