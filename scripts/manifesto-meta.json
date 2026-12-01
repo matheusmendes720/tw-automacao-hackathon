@@ -73,13 +73,14 @@
   },
   "exclusoes": {
     "apps/pcp/index.html": "shell do Vite: sem build e sem base os assets dão 404 — entra só depois do build do PCP (T6)",
-    "docs/solucao/vistas-modelo.html": "leitura interna do modelo: mostra as curvas completas (pessimista, realista, optimista) e o quadro de arquitectura — decisão do dono (01/12/2026): ficam de fora do site público e do pacote de entrega; promover passa a ser uma mudança explícita no manifesto, não um esquecimento"
+    "docs/solucao/vistas-modelo.html": "leitura interna do modelo: mostra as curvas completas (pessimista, realista, optimista) e o quadro de arquitectura — decisão do dono (01/12/2026): ficam de fora do site público e do pacote de entrega; promover passa a ser uma mudança explícita no manifesto, não um esquecimento",
+    "docs/artifacts/roteiro-cinematico-pauta.html": "peça de trabalho de pitch: fica versionada no repo e contada pelo índice, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
+    "docs/artifacts/storyboard-broll-pauta.html": "peça de trabalho de pitch: fica versionada no repo e contada pelo índice, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono"
   },
   "foraDoGit": {
     "docs/privado/pitch/deck/deck.html": "material reservado: fora do git (sigilo), nenhum job de Actions o vê — decisão G2 do plano",
     "docs/privado/pitch/guia-pitch.html": "material reservado: fora do git (sigilo), guião do pitch com o mesmo tratamento do deck",
-    "docs/artifacts/roteiro-cinematico-pauta.html": "não versionado (trabalho de outra sessão): quarentena até alguém o classificar",
-    "docs/artifacts/storyboard-broll-pauta.html": "não versionado (trabalho de outra sessão): quarentena até alguém o classificar",
+    "docs/artifacts/storyboard-frames/": "originais dos 15 frames em PNG de 2688×1536 (cerca de 110 MB): fora do git — o storyboard carrega a versão web em JPEG de 1280 px, que é a que fica versionada",
     "docs/artifacts/analise-deep-cliente.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git",
     "docs/panorama/panorama.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git"
   }

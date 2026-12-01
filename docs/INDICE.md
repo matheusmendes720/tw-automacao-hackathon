@@ -13,8 +13,8 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 62 nós, 61 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
-referência e 1 divergência registadas no §6.
+**Números de hoje:** 65 nós, 65 arestas declaradas, as derivadas contadas pelo portão; 8 pendências de
+referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
 mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o dono de cada família de ids.
@@ -34,6 +34,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ver o modelo em quatro leituras | `artefato/vistas-modelo` | `solucao/mercado` · `solucao/design` |
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
+| ver o insert de 58 s, plano a plano | `artefato/storyboard-broll` | `artefato/roteiro-cinematico` |
 | gerar as imagens e as cenas de vídeo | `pitch/cenarios` · `pitch/frames-nano` | `pitch/dreamina-video` |
 | saber o que é público e o que não sai | `processo/publicacao` | `contrato/agents` · `edital/regras` |
 | continuar de onde o trabalho parou | `processo/progresso` | `edital/backlog` · `contrato/readme` |
@@ -69,6 +70,9 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
 | `artefato/frames-pitch` | artefato | `docs/pitch/frames/` | Os frames em imagem do pitch: o storyboard de 10 dos slides e a série nova de 21 rotinas de cliente |
 | `artefato/nano-prompts` | artefato | `docs/pitch/nano-banana/` | As submissões que geraram a série nova: os pedidos JSON, os recibos com o id de cada imagem e o registo do que correu mal |
+| `artefato/roteiro-cinematico` | artefato | `docs/artifacts/roteiro-cinematico-pauta.html` | Roteiro cinematográfico do PAUTA: oito cenas em formato documental, com a locução, o caso de uso e a regra que cada cena serve |
+| `artefato/storyboard-broll` | artefato | `docs/artifacts/storyboard-broll-pauta.html` | Storyboard do insert de 58 s: 15 planos com cue sheet (VO, tela, som), linha do tempo e o card de sincronia com o pitch |
+| `artefato/frames-storyboard` | artefato | `docs/artifacts/storyboard-web/` | Os 15 frames do storyboard em JPEG de 1280 px; os originais de 2688×1536 ficam fora do git |
 | `dataset/catalogo` | dataset | `docs/datasets/dataset-catalog.md` | Catálogo dos seis CSV sintéticos DEMO e as suas convenções |
 | `dataset/csv` | dataset | `docs/datasets/` | Os seis CSV DEMO: ordens, capacidade, apontamentos, tempos-padrão, materiais, instalações |
 | `solucao/resumo` | solucao | `docs/solucao/resumo-solucao.md` | Documento canónico da solução: Lean Canvas, business case e pitch |
@@ -168,6 +172,10 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `solucao/modelo` | alimenta | `artefato/vistas-modelo` | o ficheiro é gerado do `resultados.json`: nenhum número escrito à mão |
 | `artefato/vistas-modelo` | deriva-de | `solucao/mercado` | a vista do mercado é a leitura visual do estudo de mercado e crescimento |
 | `artefato/vistas-modelo` | deriva-de | `solucao/design` | a vista da arquitectura é a leitura visual do estudo do design system |
+| `artefato/roteiro-cinematico` | implementa | `solucao/requisitos-pcp` | as oito cenas materializam as regras que o roteiro cita: RN-01 (kit pendente = fora da fila), RN-02 (FIFO) e RN-03 (fora da janela) |
+| `artefato/storyboard-broll` | deriva-de | `artefato/roteiro-cinematico` | os 15 planos são a folha de planos do roteiro: os quatro atos, as oito cenas e os mesmos casos de uso (UC-01 a UC-08) |
+| `artefato/storyboard-broll` | deriva-de | `pitch/deck` | o card de sincronia marca o minuto 5 do deck como o ponto de corte e de retomada do insert; o conteúdo do slide diverge (ver §6) |
+| `artefato/frames-storyboard` | implementa | `artefato/storyboard-broll` | os 15 JPEG de 1280 px são as imagens que o storyboard carrega |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -201,7 +209,7 @@ solucao       resumo · business-case · requisitos-pcp · viabilidade
                  ▼
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
                  direcao-visual · wireframe-panorama · frames-pitch · nano-prompts
-               vistas-modelo
+               vistas-modelo · roteiro-cinematico · storyboard-broll
                  ▼
 entrega       pitch/deck · pitch/slide6 · b-roll-5min · pitch/landing-3d
                  pitch/composicao-servicos-3d · pitch/video-batches
@@ -250,7 +258,10 @@ referência para seguir.
 | `docs/prototipo/publicacao.md` | `docs/roadmap-lingbot.md` | caminho | registo do ficheiro **retirado** para `docs/privado/arquivo/` — é memória do que saiu, não uma referência viva |
 | `docs/prototipo/publicacao.md` | `docs/panorama/panorama.html` | caminho | registo do ficheiro **retirado** para `docs/privado/arquivo/` — a direção de arte continua fora; só o mood board e o wireframe voltaram |
 | `docs/knowledge-base/product-ux.md` | `RN-08` | id | a spec cita RN-08; o dono da numeração (`solucao/requisitos-pcp`) define RN-01 a RN-06 |
+| `docs/artifacts/roteiro-cinematico-pauta.html` | `RN-08` | id | o roteiro cita RN-08 (prometida vs estimada); o dono da numeração (`solucao/requisitos-pcp`) define RN-01 a RN-06 |
+| `docs/artifacts/storyboard-broll-pauta.html` | `RN-08` | id | o storyboard cita RN-08 nos planos 9 a 12; a regra ainda não está definida no documento dono |
 | `docs/knowledge-base/product-ux.md` | tokens `--paper`/`--accent` e o toggle de tema | divergencia | a spec descreve a versão clara do protótipo; o artefacto em `main` (PR #47) passou a dark, com outro vocabulário (`--bg`, `--ink`, `--tw-*`) e sem toggle nem `localStorage` — decidir se volta o tema duplo ou se a spec acompanha o artefacto |
+| `docs/artifacts/storyboard-broll-pauta.html` | o card de sincronia põe «slide 4 (O Caos) → slide 5 (A Descoberta)» | divergencia | o deck de 7 slides tem no 4 «A Solução» e no 5 «O Protótipo»: os nomes do card são os atos do filme, não os slides — o minuto 5 do deck tem de ser confirmado |
 
 ## 7. O portão, e a regra para acrescentar um nó
 
@@ -293,7 +304,7 @@ dela mesma: as menções aos ficheiros dentro dela resolvem por contenção.
 
 - Estrutura e regras do repo: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`.
 - Regulamento: `docs/edital/regras.md` (digest do `GJUR26006685`, 12 páginas).
-- Medição do grafo (49/49 documentos, 62 nós, 61 arestas declaradas, 136 citações, 1 isolado): feita em
+- Medição do grafo (51/51 documentos, 65 nós, 65 arestas declaradas, 138 citações, 1 isolado): feita em
   01/12/2026 sobre a árvore pública, com o próprio `scripts/validar-indice.mjs`.
 - Convenção de forma (TL;DR → secções numeradas → Sources) e de sigilo: o `AGENTS.md` deste
   repositório e a cláusula 5.1.f do edital.

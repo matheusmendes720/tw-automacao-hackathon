@@ -33,6 +33,12 @@
       "o_que_e": "Os frames em imagem do pitch: o storyboard de 10 dos slides e a série nova de 21 rotinas de cliente"
     },
     {
+      "id": "artefato/frames-storyboard",
+      "tipo": "artefato",
+      "caminho": "docs/artifacts/storyboard-web/",
+      "o_que_e": "Os 15 frames do storyboard em JPEG de 1280 px; os originais de 2688×1536 ficam fora do git"
+    },
+    {
       "id": "artefato/nano-prompts",
       "tipo": "artefato",
       "caminho": "docs/pitch/nano-banana/",
@@ -55,6 +61,18 @@
       "tipo": "artefato",
       "caminho": "prototipo.html",
       "o_que_e": "Protótipo de baixa fidelidade do PAUTA, autossuficiente, na raiz"
+    },
+    {
+      "id": "artefato/roteiro-cinematico",
+      "tipo": "artefato",
+      "caminho": "docs/artifacts/roteiro-cinematico-pauta.html",
+      "o_que_e": "Roteiro cinematográfico do PAUTA: oito cenas em formato documental, com a locução, o caso de uso e a regra que cada cena serve"
+    },
+    {
+      "id": "artefato/storyboard-broll",
+      "tipo": "artefato",
+      "caminho": "docs/artifacts/storyboard-broll-pauta.html",
+      "o_que_e": "Storyboard do insert de 58 s: 15 planos com cue sheet (VO, tela, som), linha do tempo e o card de sincronia com o pitch"
     },
     {
       "id": "artefato/video-story",
@@ -395,6 +413,12 @@
       "porque": "os frames são a materialização da biblioteca de prompts"
     },
     {
+      "de": "artefato/frames-storyboard",
+      "tipo": "implementa",
+      "para": "artefato/storyboard-broll",
+      "porque": "os 15 JPEG de 1280 px são as imagens que o storyboard carrega"
+    },
+    {
       "de": "artefato/nano-prompts",
       "tipo": "implementa",
       "para": "pitch/frames-nano",
@@ -411,6 +435,24 @@
       "tipo": "implementa",
       "para": "solucao/requisitos-pcp",
       "porque": "as abas espelham RN-01, RN-02 e RN-03 (fila, FIFO, capacidade)"
+    },
+    {
+      "de": "artefato/roteiro-cinematico",
+      "tipo": "implementa",
+      "para": "solucao/requisitos-pcp",
+      "porque": "as oito cenas materializam as regras que o roteiro cita: RN-01 (kit pendente = fora da fila), RN-02 (FIFO) e RN-03 (fora da janela)"
+    },
+    {
+      "de": "artefato/storyboard-broll",
+      "tipo": "deriva-de",
+      "para": "artefato/roteiro-cinematico",
+      "porque": "os 15 planos são a folha de planos do roteiro: os quatro atos, as oito cenas e os mesmos casos de uso (UC-01 a UC-08)"
+    },
+    {
+      "de": "artefato/storyboard-broll",
+      "tipo": "deriva-de",
+      "para": "pitch/deck",
+      "porque": "o card de sincronia marca o minuto 5 do deck como o ponto de corte e de retomada do insert; o conteúdo do slide diverge (ver §6)"
     },
     {
       "de": "artefato/video-story",
@@ -1190,6 +1232,18 @@
     },
     {
       "de": "processo/progresso",
+      "para": "artefato/roteiro-cinematico",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "artefato/storyboard-broll",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "artefato/vistas-modelo",
       "tipo": "cita",
       "mencoes": 2
@@ -1599,16 +1653,34 @@
       "porque": "a spec cita RN-08; o dono da numeração (`solucao/requisitos-pcp`) define RN-01 a RN-06"
     },
     {
+      "ficheiro": "docs/artifacts/roteiro-cinematico-pauta.html",
+      "mencao": "RN-08",
+      "tipo": "id",
+      "porque": "o roteiro cita RN-08 (prometida vs estimada); o dono da numeração (`solucao/requisitos-pcp`) define RN-01 a RN-06"
+    },
+    {
+      "ficheiro": "docs/artifacts/storyboard-broll-pauta.html",
+      "mencao": "RN-08",
+      "tipo": "id",
+      "porque": "o storyboard cita RN-08 nos planos 9 a 12; a regra ainda não está definida no documento dono"
+    },
+    {
       "ficheiro": "docs/knowledge-base/product-ux.md",
       "mencao": "tokens `--paper`/`--accent` e o toggle de tema",
       "tipo": "divergencia",
       "porque": "a spec descreve a versão clara do protótipo; o artefacto em `main` (PR #47) passou a dark, com outro vocabulário (`--bg`, `--ink`, `--tw-*`) e sem toggle nem `localStorage` — decidir se volta o tema duplo ou se a spec acompanha o artefacto"
+    },
+    {
+      "ficheiro": "docs/artifacts/storyboard-broll-pauta.html",
+      "mencao": "o card de sincronia põe «slide 4 (O Caos) → slide 5 (A Descoberta)»",
+      "tipo": "divergencia",
+      "porque": "o deck de 7 slides tem no 4 «A Solução» e no 5 «O Protótipo»: os nomes do card são os atos do filme, não os slides — o minuto 5 do deck tem de ser confirmado"
     }
   ],
   "resumo": {
-    "nos": 62,
-    "arestas_declaradas": 61,
-    "citacoes": 136,
+    "nos": 65,
+    "arestas_declaradas": 65,
+    "citacoes": 138,
     "isolados": [
       "protegido/privado"
     ],
