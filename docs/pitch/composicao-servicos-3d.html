@@ -8,6 +8,7 @@
        animacao vivem em docs/pitch/vendor/ - ver o NOTICE do pitch. -->
   <script src="vendor/three.min.js"></script>
   <script src="vendor/anim.js"></script>
+  <script src="cena/anatomia-motobomba.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -256,6 +257,16 @@
     .status-pill.test { color: var(--dourado); border-color: rgba(224,164,88,0.4); }
     .status-pill.alarm { color: var(--vermelho); border-color: rgba(198,95,95,0.4); }
 
+    /* O nivel da anatomia que a cena esta a mostrar. */
+    .scene-drill {
+      margin: 0.35rem 0 0;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dourado);
+    }
+    .scene-drill[hidden] { display: none; }
+
     /* Texto alternativo: quem nao ve a cena le-a. */
     .sr-only {
       position: absolute;
@@ -343,6 +354,7 @@
       <div class="scene-label" id="scene-label">
         <h2 id="scene-title"></h2>
         <p id="scene-desc"></p>
+        <p class="scene-drill" id="scene-drill" hidden></p>
         <p class="scene-ref" id="scene-ref"></p>
         <details class="scene-alt" id="scene-alt-box">
           <summary>Descrição da cena</summary>
@@ -354,7 +366,7 @@
     <div class="bottom-bar">
       <div>
         <div class="hint" id="scroll-hint">Role para navegar</div>
-        <p class="legend"><b>Cena ilustrativa.</b> Geometria e valores de <b>referência</b> de catálogos públicos (WEG, Grundfos, Schneider, Danfoss) — não são medições de um skid da TW. Fontes: docs/pitch/requisitos-simulacao-3d.md</p>
+        <p class="legend"><b>Cena ilustrativa.</b> Geometria e valores de <b>referência</b> de catálogos públicos e de editais de compra pública (WEG, Grundfos, Schneider, Danfoss, PNCP) — não são medições de um skid da TW. Fontes: docs/pitch/requisitos-simulacao-3d.md e docs/pitch/anatomia-3d.md</p>
       </div>
       <div class="controls">
         <button id="btn-explode">Explodir peças</button>
@@ -405,10 +417,10 @@
         alt: 'Painel de comando sem porta, visto de frente: rack escuro com o CLP no topo, o inversor por baixo, a IHM e três disjuntores dourados, dois barramentos horizontais e a ventilação no topo; à direita, a botoneira de emergência vermelha.',
         tag: 'Ref. Schneider Modicon M241' },
       { title: 'Moto-bomba acoplada',
-        desc: 'Motor elétrico, bomba centrífuga e acoplamento flexível em base comum — o conjunto entregue e depois ensaiado.',
-        ref: 'WEG W22 125 cv / 1.780 rpm · Grundfos CR 5-10 (~0,15 × 0,6 m) · ~810 kg',
-        alt: 'Conjunto moto-bomba em perfil, visto de lado: à esquerda o motor cinzento, ao centro o eixo e o acoplamento escuro sobre o suporte, à direita o corpo da bomba azul com a tampa, a sucção atrás e o recalque à frente; junto à bomba, uma válvula de retenção verde e uma de globo vermelha.',
-        tag: 'Ref. WEG W22 + Grundfos CR' }
+        desc: 'Motor elétrico, acoplamento flexível e bomba centrífuga sobre base comum — a geometria auditada da Fig 1, com as quatro camadas de abertura.',
+        ref: 'Conjunto auditado · Fig 1 do kit Anatomy · BOM PNCP SAAE Amparo · ~860 kg',
+        alt: 'Conjunto motobomba acoplado sobre base metálica, desenhado com a geometria auditada da Fig 1: à esquerda a chapa da base com as suas duas vigas e os quatro pés, sobre ela o corpo do motor cinzento com a caixa de terminais por cima e a ventoinha atrás; ao centro o acoplamento de três cubos, e à direita a bomba azul com o pedestal, a carcaça, a tampa aparafusada, o recalque vertical com o flange e o manómetro por cima. A vedação mecânica está dentro do mancal, a dourado. Role dentro desta cena para separar os quatro conjuntos, abrir a bomba e retirar a vedação do mancal.',
+        tag: 'Ref. Fig 1 · PNCP SAAE Amparo' }
     ];
 
     const container = document.getElementById('canvas-container');
@@ -420,6 +432,7 @@
     const scrollHint = document.getElementById('scroll-hint');
     const statusPill = document.getElementById('status-pill');
     const sceneAltText = document.getElementById('scene-alt-text');
+    const sceneDrill = document.getElementById('scene-drill');
     const sceneLive = document.getElementById('scene-live');
     const canvasContainer = document.getElementById('canvas-container');
 
@@ -793,29 +806,222 @@
       return g;
     }
 
+    /* ---- a geometria auditada do kit Anatomy ---- */
+    /* A Fig 1 (conjunto motobomba acoplado) tem a forma verdadeira de cada
+     * peca registada pelo audit do kit. Aqui essa forma vira malha: corpo de
+     * revolucao para as pecas de eixo, caixa para as chapas. */
+    const ANATOMIA = globalThis.ANATOMIA_MOTOBOMBA;
+    const ESCALA_MM = 1 / 400;   /* 1 unidade da cena = 400 mm: a chapa de 2,4 m ocupa 6 unidades */
+    const VOLTAS = 32;           /* voltas do corpo de revolucao */
+    const pecasAnatomia = [];
+
+    /* Um corpo de revolucao: o perfil (eixo, raio) rodada em torno do eixo do
+     * referencial. Cada faixa do perfil tem as suas proprias vertices, para a
+     * aresta ficar dura onde o perfil muda de direccao e lisa em volta. */
+    function geometriaRevolucao(forma) {
+      const posicoes = [];
+      const normais = [];
+      const indices = [];
+      const o = forma.origem;
+      const a = forma.eixo;
+      const u = forma.u;
+      const v = forma.v;
+      for (let i = 0; i < forma.perfil.length - 1; i++) {
+        const eixo0 = forma.perfil[i][0];
+        const raio0 = forma.perfil[i][1];
+        const eixo1 = forma.perfil[i + 1][0];
+        const raio1 = forma.perfil[i + 1][1];
+        const de = eixo1 - eixo0;
+        const dr = raio1 - raio0;
+        const base = posicoes.length / 3;
+        for (let j = 0; j <= VOLTAS; j++) {
+          const ang = (j / VOLTAS) * Math.PI * 2;
+          const ct = Math.cos(ang);
+          const st = Math.sin(ang);
+          /* A normal da faixa: para fora, e contra a inclinacao do perfil. */
+          const nx = (ct * u[0] + st * v[0]) * de - a[0] * dr;
+          const ny = (ct * u[1] + st * v[1]) * de - a[1] * dr;
+          const nz = (ct * u[2] + st * v[2]) * de - a[2] * dr;
+          const comp = Math.hypot(nx, ny, nz) || 1;
+          for (const [eixo, raio] of [[eixo0, raio0], [eixo1, raio1]]) {
+            posicoes.push(
+              o[0] + a[0] * eixo + raio * (ct * u[0] + st * v[0]),
+              o[1] + a[1] * eixo + raio * (ct * u[1] + st * v[1]),
+              o[2] + a[2] * eixo + raio * (ct * u[2] + st * v[2])
+            );
+            normais.push(nx / comp, ny / comp, nz / comp);
+          }
+        }
+        for (let j = 0; j < VOLTAS; j++) {
+          const a0 = base + j * 2;
+          const a1 = a0 + 2;
+          const b0 = a0 + 1;
+          const b1 = a0 + 3;
+          indices.push(a0, a1, b1, a0, b1, b0);
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(posicoes, 3));
+      geo.setAttribute('normal', new THREE.Float32BufferAttribute(normais, 3));
+      geo.setIndex(indices);
+      return geo;
+    }
+
+    /* Uma chapa: a caixa que o audit registou, com os seus eixos. */
+    function geometriaCaixa(forma) {
+      const geo = new THREE.BoxGeometry(forma.metade[0] * 2, forma.metade[1] * 2, forma.metade[2] * 2);
+      const eixos = forma.eixos;
+      geo.applyMatrix4(new THREE.Matrix4().makeBasis(
+        new THREE.Vector3(eixos[0][0], eixos[0][1], eixos[0][2]),
+        new THREE.Vector3(eixos[1][0], eixos[1][1], eixos[1][2]),
+        new THREE.Vector3(eixos[2][0], eixos[2][1], eixos[2][2])
+      ));
+      geo.translate(forma.centro[0], forma.centro[1], forma.centro[2]);
+      return geo;
+    }
+
+    /* O material segue o que a peca e: chapa pintada, carcaca fundida,
+     * acoplamento e vedacao em bronze, bomba em ferro fundido. */
+    const MATERIAIS_ANATOMIA = {
+      base: { cor: 0x4e5765, rugosidade: 0.75, metal: 0.25 },
+      motor: { cor: 0x69737f, rugosidade: 0.55, metal: 0.45 },
+      coupling: { cor: 0xb8863f, rugosidade: 0.4, metal: 0.55 },
+      pump: { cor: 0x5b93b0, rugosidade: 0.45, metal: 0.4 },
+      selagem: { cor: 0xe0a458, rugosidade: 0.35, metal: 0.6 }
+    };
+
+    function materialDaPeca(peca) {
+      /* A vedacao e a peca de desgaste que a Garantia cobre: fica a dourado,
+       * para se ver quando sai do mancal. */
+      const spec = peca.nome.indexOf('pump.seal-') === 0 ? MATERIAIS_ANATOMIA.selagem : MATERIAIS_ANATOMIA[peca.grupo];
+      return new THREE.MeshStandardMaterial({
+        color: spec.cor,
+        roughness: spec.rugosidade,
+        metalness: spec.metal
+      });
+    }
+
+    /* A extensao do conjunto, em milimetros: e o que o centra na estacao sem
+     * numeros escritos a mao. */
+    function extensaoAnatomia(pecas) {
+      const min = [Infinity, Infinity, Infinity];
+      const max = [-Infinity, -Infinity, -Infinity];
+      const marca = (p) => {
+        for (let i = 0; i < 3; i += 1) {
+          if (p[i] < min[i]) min[i] = p[i];
+          if (p[i] > max[i]) max[i] = p[i];
+        }
+      };
+      for (const peca of pecas) {
+        const f = peca.forma;
+        if (f.tipo === 'caixa') {
+          for (const sx of [-1, 1]) {
+            for (const sy of [-1, 1]) {
+              for (const sz of [-1, 1]) {
+                marca([
+                  f.centro[0] + f.eixos[0][0] * sx * f.metade[0] + f.eixos[1][0] * sy * f.metade[1] + f.eixos[2][0] * sz * f.metade[2],
+                  f.centro[1] + f.eixos[0][1] * sx * f.metade[0] + f.eixos[1][1] * sy * f.metade[1] + f.eixos[2][1] * sz * f.metade[2],
+                  f.centro[2] + f.eixos[0][2] * sx * f.metade[0] + f.eixos[1][2] * sy * f.metade[1] + f.eixos[2][2] * sz * f.metade[2]
+                ]);
+              }
+            }
+          }
+        } else {
+          for (const [eixo, raio] of f.perfil) {
+            marca([f.origem[0] + f.eixo[0] * eixo - raio, f.origem[1] + f.eixo[1] * eixo - raio, f.origem[2] + f.eixo[2] * eixo - raio]);
+            marca([f.origem[0] + f.eixo[0] * eixo + raio, f.origem[1] + f.eixo[1] * eixo + raio, f.origem[2] + f.eixo[2] * eixo + raio]);
+          }
+        }
+      }
+      return { min, max };
+    }
+
+    function construirAnatomia() {
+      const grupo = new THREE.Group();
+      if (!ANATOMIA || !ANATOMIA.pecas || !ANATOMIA.pecas.length) {
+        console.error('A cena precisa do manifesto da anatomia (cena/anatomia-motobomba.js).');
+        return { grupo, pecas: [] };
+      }
+      for (const peca of ANATOMIA.pecas) {
+        const geo = peca.forma.tipo === 'caixa' ? geometriaCaixa(peca.forma) : geometriaRevolucao(peca.forma);
+        const malha = new THREE.Mesh(geo, materialDaPeca(peca));
+        malha.castShadow = true;
+        malha.receiveShadow = true;
+        malha.name = 'anatomia-' + peca.nome;
+        grupo.add(malha);
+        pecasAnatomia.push({ malha, nome: peca.nome, m1: peca.m1, m2: peca.m2, m3: peca.m3 });
+      }
+      /* O kit desenha com o z para cima; o three.js usa o y. O conjunto e
+       * centrado na estacao e assenta na base estrutural (0,4 unidades). */
+      const { min, max } = extensaoAnatomia(ANATOMIA.pecas);
+      grupo.rotation.x = -Math.PI / 2;
+      grupo.scale.setScalar(ESCALA_MM);
+      grupo.position.set(
+        -((min[0] + max[0]) / 2) * ESCALA_MM,
+        -min[2] * ESCALA_MM + 0.4,
+        -((min[1] + max[1]) / 2) * ESCALA_MM
+      );
+      return { grupo, pecas: pecasAnatomia };
+    }
+
+    /* ---- o drill da anatomia ---- */
+    /* Dentro da banda da moto-bomba o scroll abre o conjunto: L0 montado, L1
+     * os quatro conjuntos separados, L2 a bomba aberta, L3 a vedacao fora do
+     * mancal. Os vectores de separacao sao os da figura auditada. */
+    const BANDA_ANATOMIA = [0.81, 0.90];
+
+    function nivelAnatomia(progresso) {
+      const [inicio, fim] = BANDA_ANATOMIA;
+      if (progresso <= inicio) return 0;
+      if (progresso >= fim) return 3;
+      return ((progresso - inicio) / (fim - inicio)) * 3;
+    }
+
+    function applyAnatomia() {
+      const nivel = nivelAnatomia(scrollProgress);
+      /* O botao "explodir pecas" e o primeiro nivel da anatomia: quem o
+       * carrega ve os quatro conjuntos separados, como na figura. */
+      const f1 = Math.max(Math.min(nivel, 1), explodeState.value);
+      const f2 = Math.min(Math.max(nivel - 1, 0), 1);
+      const f3 = Math.min(Math.max(nivel - 2, 0), 1);
+      for (const peca of pecasAnatomia) {
+        const alvo = new THREE.Vector3(
+          peca.m1[0] * f1 + peca.m2[0] * f2 + peca.m3[0] * f3,
+          peca.m1[1] * f1 + peca.m2[1] * f2 + peca.m3[1] * f3,
+          peca.m1[2] * f1 + peca.m2[2] * f2 + peca.m3[2] * f3
+        );
+        if (f1 + f2 + f3 < 0.02) peca.malha.position.set(0, 0, 0);
+        else peca.malha.position.lerp(alvo, 0.22);
+      }
+      return nivel;
+    }
+
+    /* O que a cena esta a mostrar da anatomia, em palavras. */
+    function textoNivel(nivel) {
+      const niveis = (ANATOMIA && ANATOMIA.niveis) || [];
+      if (!niveis.length) return '';
+      const i = Math.min(niveis.length - 1, Math.floor(nivel + 0.0001));
+      const alvo = nivel - i < 0.02 ? i : Math.min(niveis.length - 1, i + 1);
+      return niveis[alvo].id + ' · ' + niveis[alvo].say;
+    }
+
     function buildStation5(z) {
       const g = stationBase(z);
-      const base = createBox(6, 0.35, 3, palette.metal, 0, 0.38, 0, g, 'base-motobomba', new THREE.Vector3(0, -1.2, 0));
 
-      const motor = createBox(2.2, 1.4, 1.3, 0x444444, -1.6, 1.2, 0, g, 'motor-eletrico', new THREE.Vector3(-3.2, 2.8, 0));
-      createCylinder(0.35, 0.35, 1.4, 0x888888, -0.25, 1.2, 0, g, 'eixo-motor', new THREE.Vector3(-0.4, 2.8, 0));
+      /* O conjunto moto-bomba nao e um primitivo: e a geometria auditada da
+       * Fig 1 do kit Anatomy, com os vectores de separacao da figura. */
+      g.add(construirAnatomia().grupo);
 
-      const bomba = createCylinder(0.45, 0.45, 1.5, palette.azul, 1.0, 1.25, 0, g, 'corpo-bomba', new THREE.Vector3(2, 3, 0));
-      createCylinder(0.55, 0.55, 0.3, palette.azul, 1.0, 2.15, 0, g, 'tampa-bomba', new THREE.Vector3(2, 3.9, 0));
-      const succao = createCylinder(0.25, 0.25, 0.7, palette.azul, 1.0, 0.85, -0.9, g, 'succao', new THREE.Vector3(2, 2.5, -1.8));
-      const recalque = createCylinder(0.22, 0.22, 0.7, palette.azul, 1.0, 1.65, 0.9, g, 'recalque', new THREE.Vector3(2, 3.2, 1.8));
+      /* As valvulas nao entram no conjunto auditado: sao do skid, e ficam ao
+       * lado, sobre a base estrutural. */
+      createBox(0.9, 0.7, 0.5, palette.verde, 3.4, 0.75, 0.8, g, 'valvula-retencao', new THREE.Vector3(4, 2, 1.6));
+      createBox(0.6, 0.6, 0.5, palette.vermelho, 3.4, 0.7, -0.8, g, 'valvula-globo', new THREE.Vector3(4, 1.9, -1.6));
 
-      createCylinder(0.55, 0.55, 0.25, 0x333333, 0.35, 1.2, 0, g, 'acoplamento', new THREE.Vector3(0.6, 2.8, 0));
-      createBox(0.8, 0.5, 0.8, 0x222222, 0.35, 0.7, 0, g, 'suporte-acoplamento', new THREE.Vector3(0.6, 1.8, 0));
-
-      createBox(0.9, 0.7, 0.5, palette.verde, 2.8, 0.75, 0.8, g, 'valvula-retencao', new THREE.Vector3(4, 2, 1.6));
-      createBox(0.6, 0.6, 0.5, palette.vermelho, 2.8, 0.7, -0.8, g, 'valvula-globo', new THREE.Vector3(4, 1.9, -1.6));
-
-      createLED(g, new THREE.Vector3(-0.5, 1.9, 0.7), palette.azul, 'led-motor');
-      createLED(g, new THREE.Vector3(1.0, 2.0, 0.7), palette.azul, 'led-bomba');
+      createLED(g, new THREE.Vector3(-2.05, 1.75, 0.55), palette.azul, 'led-motor');
+      createLED(g, new THREE.Vector3(1.5, 1.6, 0.6), palette.azul, 'led-bomba');
 
       g.userData.label = 'Conjunto moto-bomba';
-      g.userData.status = 'Ref. WEG W22 + Grundfos CR';
+      g.userData.status = 'Ref. Fig 1 · PNCP SAAE Amparo';
       return g;
     }
 
@@ -948,6 +1154,7 @@
      * para. A distancia e menor que o espaco entre estacoes, por isso a
      * estacao seguinte nunca entra no mesmo plano. */
     const ENQUADRAMENTO = 13.5;
+    const ENQUADRAMENTO_MOTOBOMBA = 10.5;
     const BANDA = 0.15;          /* 15% de scroll por cena (secao 3.2 do contrato) */
     const VIA = 0.06;            /* a viagem ocupa 40% da banda; o resto e paragem */
     const estacoes = stations.map(s => s.position.z);
@@ -979,11 +1186,11 @@
       { x: -2.4, y: 7.2 },
       { x: 2.0, y: 5.8 },
       { x: -2.0, y: 6.8 },
-      { x: 0, y: 6.2 }
+      { x: 0.6, y: 5.0 }
     ];
     posicoes.forEach((p, i) => {
       cameraTimeline.to(camera.position, {
-        x: p.x, y: p.y, z: estacoes[i] + ENQUADRAMENTO, duration: VIA
+        x: p.x, y: p.y, z: estacoes[i] + (i === 5 ? ENQUADRAMENTO_MOTOBOMBA : ENQUADRAMENTO), duration: VIA
       }, i * BANDA);
     });
     /* O ultimo decimo e o pull-back: a camara recua e sobe. A fila completa
@@ -1001,7 +1208,7 @@
       { x: -0.18, y: -0.20 },
       { x: -0.10, y: 0.22 },
       { x: -0.14, y: -0.12 },
-      { x: -0.08, y: 0 },
+      { x: -0.17, y: 0 },
       /* O pull-back olha para baixo: a moto-bomba fica no centro do plano. */
       { x: -0.30, y: 0 }
     ];
@@ -1123,6 +1330,9 @@
       });
 
       applyExplode();
+      const nivel = applyAnatomia();
+      sceneDrill.textContent = textoNivel(nivel);
+      sceneDrill.hidden = currentScene !== 5;
 
       flowSystems.forEach(sys => {
         const positions = sys.mesh.geometry.attributes.position.array;

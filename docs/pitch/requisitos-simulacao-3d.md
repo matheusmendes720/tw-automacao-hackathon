@@ -130,6 +130,13 @@ Cada cenário deve ter um *modo explodido* e um *modo montado*, controlado por s
 | Painel | CLP, inversor, IHM, disjuntores, barramentos, ventilador | Para frente (porta aberta), radial (componentes saindo do rack) |
 | Moto-bomba | Motor, acoplamento, corpo da bomba, suporte, válvulas | Horizontal (motor esquerda, bomba direita), acoplamento no centro |
 
+**Estado (2026-12-01).** A moto-bomba deixou de ser um conjunto de primitivas: a cena desenha
+agora a geometria auditada da Fig 1 (`docs/pitch/anatomia-3d.md`), com os vetores de separação da
+própria figura — motor à esquerda, acoplamento ao centro, bomba à direita, exatamente como a
+tabela pede, sem ajustes. O scroll dentro da banda desta cena abre o conjunto nas quatro camadas
+da figura: L0 montado, L1 os quatro conjuntos separados, L2 a bomba aberta, L3 a vedação fora do
+mancal. O botão «Explodir peças» é o primeiro nível.
+
 ### 3.2 Transições de câmera
 
 - **Scroll 0–15%:** câmera frontal levemente acima do skid #1, intro textual.
@@ -143,10 +150,12 @@ Cada cenário deve ter um *modo explodido* e um *modo montado*, controlado por s
 **Estado (2026-12-01).** As bandas de 15% estão implementadas: a câmara viaja até cada
 estação durante 40% da sua banda e fica lá o resto, a 13,5 m (o espaço entre estações é 35 m,
 por isso a estação seguinte nunca entra no mesmo plano); o *scrub* do scroll é 0,5 s e a
-rotação do incêndio são os 20° pedidos. **Um desvio registado:** o pull-back final é um recuo
-curto em torno da moto-bomba, não o plano geral dos seis skids — a câmara olha no sentido do
-scroll, a fila fica atrás dela e a névoa não deixa ver tudo de uma vez. Fechar esse desvio
-exige mexer na névoa e vale uma decisão própria.
+rotação do incêndio são os 20° pedidos. A moto-bomba é a exceção: vem num plano mais perto
+(10,5 m contra 13,5 m) e com a câmara mais baixa, porque é o conjunto auditado e o herói do
+pitch — medido no browser, ocupa 43% da largura do quadro em vez de 23%. **Um desvio registado:**
+o pull-back final é um recuo curto em torno da moto-bomba, não o plano geral dos seis skids — a
+câmara olha no sentido do scroll, a fila fica atrás dela e a névoa não deixa ver tudo de uma vez.
+Fechar esse desvio exige mexer na névoa e vale uma decisão própria.
 
 ### 3.3 Micro-animações contínuas
 
@@ -174,11 +183,12 @@ o protótipo de PCP trata:
 ## 5. Requisitos não-funcionais
 
 - **Performance:** 60 fps em 1920×1080, sem GLBs pesados; modelagem procedimental com
-  primitivas Three.js. **Por verificar** — medido em 2026-12-01: 120 chamadas de desenho por
-  frame e 0,66 ms de submissão GL por frame a 1920×1080, mas o ambiente de teste estrangula o
-  `requestAnimationFrame` (7–15 fps até numa página vazia), pelo que o número de fps aqui
-  descreveria o ambiente e não a cena. Fecha-se com uma captura da cena a correr em 1080p com
-  contador de fps, no portátil do demoday.
+  primitivas Three.js. **Por verificar** — medido em 2026-12-01, já com a anatomia na cena:
+  127 chamadas de desenho e 13 486 triângulos na vista mais aberta, 45 chamadas e 5 262
+  triângulos na moto-bomba, 0,43 ms de submissão GL por frame a 1920×1080; mas o ambiente de
+  teste estrangula o `requestAnimationFrame` (7–15 fps até numa página vazia), pelo que o número
+  de fps aqui descreveria o ambiente e não a cena. Fecha-se com uma captura da cena a correr em
+  1080p com contador de fps, no portátil do demoday.
 - **Autossuficiência:** sem rede — Three.js versionado no repositório (`docs/pitch/vendor/`) e motor de animação próprio; nenhum build.
 - **Estilo:** paleta do registo visual do pitch (`#0e1116`, `#6fb3d2`, `#e0a458`,
   `#c65f5f`, `#8a9b6a`, `#a8b2c1`).
@@ -189,7 +199,8 @@ o protótipo de PCP trata:
   canvas (o canvas fica `aria-hidden`), zona viva `aria-live="polite"`, painel visível
   «Descrição da cena», botões Pausar/Retomar e Velocidade (0,5× / 1× / 2×) e
   `prefers-reduced-motion` respeitado (a cena começa parada e a câmara salta de cena em cena
-  em vez de deslizar).
+  em vez de deslizar). A anatomia acrescenta uma linha que diz o nível aberto (L0 a L3), lida
+  do manifesto da figura.
 
 ## 6. Lacunas a confirmar com a empresa
 

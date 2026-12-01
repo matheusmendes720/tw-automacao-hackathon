@@ -19,7 +19,7 @@
  * Uso: node docs/pitch/anatomia/build-fig1-motobomba.mjs [--light] [--audit]
  */
 
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { A, Dots, G, Ln, S, camerasFor, k, page, scene } from "./tw-kit.mjs";
@@ -27,6 +27,9 @@ import { A, Dots, G, Ln, S, camerasFor, k, page, scene } from "./tw-kit.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
 const AUDIT = process.argv.includes("--audit");
+/* --cena exporta a geometria auditada para a cena WebGL do pitch, em vez de
+ * escrever a figura: sao duas saidas do mesmo desenho, nunca duas fontes. */
+const CENAS = process.argv.includes("--cena");
 
 const W = 1020;
 const H = 760;
@@ -249,7 +252,87 @@ const html = page({
   P,
 });
 
+/* ------------------------------------------------------- a cena WebGL */
+/* Exporta a geometria auditada para a cena WebGL do pitch.
+ *
+ * Cada peca vira uma malha com a forma verdadeira que o audit registou: um
+ * corpo de revolucao (frame + perfil) ou uma caixa. Tudo em milimetros, no
+ * referencial do kit (z para cima): a rotacao para o eixo do three.js e
+ * da cena, nao do dado.
+ *
+ * O ficheiro gerado e lido por docs/pitch/composicao-servicos-3d.html.
+ */
+const MM_POR_UNIDADE = 10;   /* a figura e desenhada em unidades de 10 mm */
+
+/** A forma registada de uma peca, em milimetros. */
+function formaEmMilimetros(shape) {
+  if (!shape) return null;
+  if (shape.kind === "body") {
+    return {
+      tipo: "revolucao",
+      origem: shape.F.o.map((v) => v * MM_POR_UNIDADE),
+      eixo: shape.F.a,
+      u: shape.F.u,
+      v: shape.F.v,
+      perfil: shape.poly.map(([s, r]) => [s * MM_POR_UNIDADE, r * MM_POR_UNIDADE]),
+    };
+  }
+  if (shape.kind === "box") {
+    return {
+      tipo: "caixa",
+      centro: shape.o.map((v) => v * MM_POR_UNIDADE),
+      eixos: shape.axes,
+      metade: shape.half.map((v) => v * MM_POR_UNIDADE),
+    };
+  }
+  return null;
+}
+
+const PECAS_CENA = sc.items
+  .map((item) => ({
+    nome: item.name,
+    grupo: item.piece,
+    forma: formaEmMilimetros(item.shapes[0]),
+    m1: item.m1.map((v) => v * MM_POR_UNIDADE),
+    m2: item.m2.map((v) => v * MM_POR_UNIDADE),
+    m3: item.m3.map((v) => v * MM_POR_UNIDADE),
+  }))
+  .filter((peca) => peca.forma);
+
+const MANIFESTO_CENA = {
+  versao: 1,
+  unidade: "mm",
+  fonte: "Fig 1 - conjunto motobomba acoplado, auditado pelo kit Anatomy",
+  grupos: Object.fromEntries(Object.entries(PIECES).map(([id, peca]) => [id, peca.name])),
+  niveis: LEVELS.map((nivel, indice) => ({ id: `L${indice}`, say: nivel.say, pecas: nivel.pieces })),
+  pecas: PECAS_CENA,
+};
+
+/** Escreve o manifesto que a cena carrega. */
+function escreverCena() {
+  const destino = join(HERE, "..", "cena", "anatomia-motobomba.js");
+  const cabecalho = [
+    "/* Geometria auditada da Fig 1 (conjunto motobomba acoplado), em milimetros.",
+    " *",
+    " * Gerado por: node docs/pitch/anatomia/build-fig1-motobomba.mjs --cena",
+    " * Consumido por: docs/pitch/composicao-servicos-3d.html",
+    " *",
+    " * Nao editar a mao: o ficheiro e reescrito pelo gerador. Para mudar a",
+    " * geometria, muda-se a figura e corre-se o gerador de novo.",
+    " */",
+    "globalThis.ANATOMIA_MOTOBOMBA = " + JSON.stringify(MANIFESTO_CENA, null, 2) + ";",
+    "",
+  ].join("\n");
+  mkdirSync(dirname(destino), { recursive: true });
+  writeFileSync(destino, cabecalho, "utf8");
+  console.log("wrote", destino, PECAS_CENA.length, "pecas");
+}
+
 const NAME = THEME === "light" ? "motobomba-light.html" : "motobomba.html";
-writeFileSync(join(HERE, NAME), html);
-console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
+if (CENAS) {
+  escreverCena();
+} else {
+  writeFileSync(join(HERE, NAME), html);
+  console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
+}
 if (AUDIT) sc.audit();

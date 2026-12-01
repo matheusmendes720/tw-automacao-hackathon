@@ -43,5 +43,6 @@ jobs:
         run: |
           set -euo pipefail
           node --check docs/pitch/vendor/anim.js
+          node --check docs/pitch/cena/anatomia-motobomba.js
           node --test scripts/testes/paginas-3d.test.mjs
           echo 'script: OK'
