@@ -552,6 +552,39 @@ etlify para publico (o
   dono, uma linha no manifesto); e a cena 3D agora mostra geometria auditada e primitivas ao mesmo
   tempo — as outras cinco estações continuam a ser primitivas.
 
+## 2026-12-01 — O pull-back geral: a fila inteira num só quadro (PR #109)
+
+- **O desvio que se fecha**: o §3.2 pedia um pull-back geral com os seis skids alinhados em
+  perspectiva e a cena fazia um recuo curto em torno da moto-bomba — a fila ficava atrás da
+  câmara e a névoa não deixava ver 200 m de linha. Fechar o desvio exigia mexer na névoa e
+  valia uma decisão do dono: decisão tomada (01/12/2026), desvio fechado.
+- **O que muda na cena**: no último décimo do scroll a câmara sobe sobre a moto-bomba (2% do
+  scroll, até 10 m de altura) e recua até ao início da fila, de lado, olhando a linha em
+  perspectiva — 38 m do eixo, 35 m à frente do primeiro skid, 20° de guinada. Os seis skids
+  cabem no quadro: o primeiro fica a −27,3° do eixo e o último a +9,6°, dentro dos ±36,4° da
+  lente a 16:9.
+- **A névoa passa a ter duas densidades**: a das cenas (0,024) continua a esconder a estação
+  seguinte, ainda por montar; a do pull-back (0,0025) deixa ver a fila inteira — o skid mais
+  longe fica com 25% de névoa em vez de 100%. A névoa fecha outra vez quando o scroll volta
+  para trás: são exigências opostas da mesma névoa, por isso ela muda com a câmara.
+- **A curva sem becos**: a subida é curta e a câmara olha para baixo durante ela, para a
+  moto-bomba não sair do quadro; a rotação encadeia-se (−0,17 → −0,49 → −0,06 rad). A primeira
+  versão da curva tinha um trecho em que o quadro ficava quase vazio (4 chamadas de desenho)
+  — medido no browser, corrigido, e agora as chamadas sobem sem intervalo (45 no início do
+  pull-back, 127 no fim).
+- **A moto-bomba volta a estar montada** à entrada do pull-back: desmontada, a bomba ficava a
+  flutuar ao fundo, que é o mesmo destroço que a névoa esconde nas cenas. O botão de explodir
+  mantém-se: se o premirem, o conjunto fica aberto.
+- **O estado é próprio**: o plano geral é a sétima cena, com título, descrição e texto
+  alternativo — quem chega por Tab ou por leitor de ecrã ouve «Plano geral da linha» e não
+  «Moto-bomba acoplada».
+- **A prova**: 23/23 nos testes das páginas 3D (2 casos novos: os seis skids dentro do quadro
+  e a névoa a não comer o mais longe); no browser, 127 chamadas de desenho e 13 486 triângulos
+  no plano geral, consola sem erros nem avisos.
+- **O que fica pendente**: o plano geral é um plano 16:9 — num ecrã vertical a fila (175 m) não
+  cabe sem distorção e mostra-se a parte que cabe; e os fps reais continuam por medir no
+  portátil do demoday.
+
 ## 2026-12-01 — As quatro vistas do modelo entram no site público (PR #108)
 
 - **A decisão**: o dono promove as quatro vistas do modelo ao site público. A exclusão sai do
