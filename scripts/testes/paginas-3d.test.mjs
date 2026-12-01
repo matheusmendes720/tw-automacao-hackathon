@@ -311,3 +311,59 @@ test('a geometria auditada bate com as specs da Fig 1', () => {
   assert.equal(manifesto.unidade, 'mm', 'o manifesto tem de dizer em que unidade esta')
   assert.equal(manifesto.niveis.length, 4, 'a anatomia tem de ter os quatro niveis')
 })
+
+/* ---- o pull-back geral: a fila inteira num so quadro ---- */
+
+test('o pull-back mostra os seis skids no mesmo quadro', () => {
+  const comp = ler('docs/pitch/composicao-servicos-3d.html')
+  const final = comp.match(/final: \{ x: (-?[\d.]+), y: (-?[\d.]+), z: (-?[\d.]+) \}/)
+  const rot = comp.match(/rotacao: \{ x: (-?[\d.]+), y: (-?[\d.]+) \}/)
+  const espaco = Number(comp.match(/const stationSpacing = (\d+)/)[1])
+  const fov = Number(comp.match(/PerspectiveCamera\((\d+)/)[1])
+  const nevoaCena = Number(comp.match(/const NEVOA_CENA = ([\d.]+)/)[1])
+  const nevoaPull = Number(comp.match(/const NEVOA_PULLBACK = ([\d.]+)/)[1])
+  assert.ok(final && rot, 'a cena tem de ter as constantes do pull-back')
+  assert.ok(nevoaCena > nevoaPull, 'a nevoa do pull-back tem de ser mais fina que a das cenas')
+
+  /* A camara do fim: posicao, inclinacao e guinada, como a cena as escreve. */
+  const cam = { x: Number(final[1]), y: Number(final[2]), z: Number(final[3]) }
+  const pitch = Number(rot[1])
+  const yaw = Number(rot[2])
+  const meiaV = (fov / 2) * Math.PI / 180
+  const meiaH = Math.atan(Math.tan(meiaV) * (16 / 9))
+  const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z
+  const frente = { x: -Math.sin(yaw), y: Math.cos(yaw) * Math.sin(pitch), z: -Math.cos(yaw) * Math.cos(pitch) }
+  const lado = { x: Math.cos(yaw), y: 0, z: -Math.sin(yaw) }
+  const cima = { x: 0, y: Math.cos(pitch), z: Math.sin(pitch) }
+
+  let longe = 0
+  for (let i = 0; i < 6; i++) {
+    const d = { x: -cam.x, y: 3.5 - cam.y, z: -i * espaco - cam.z }
+    const f = dot(d, frente)
+    assert.ok(f > 0, 'a estacao ' + (i + 1) + ' ficou atras da camara no pull-back')
+    const h = Math.abs(Math.atan(dot(d, lado) / f))
+    const v = Math.abs(Math.atan(dot(d, cima) / f))
+    assert.ok(h <= meiaH, 'a estacao ' + (i + 1) + ' sai pela lateral do quadro no pull-back (' + (h * 180 / Math.PI).toFixed(1) + ' deg)')
+    assert.ok(v <= meiaV, 'a estacao ' + (i + 1) + ' sai por cima ou por baixo do quadro no pull-back')
+    longe = Math.max(longe, Math.sqrt(d.x * d.x + d.y * d.y + d.z * d.z))
+  }
+
+  /* A nevoa do pull-back e a que deixa a fila aparecer: a estacao mais longe
+   * ainda se ve, e nao desaparece na bruma. */
+  const nevoa = 1 - Math.exp(-Math.pow(longe * nevoaPull, 2))
+  assert.ok(nevoa < 0.5, 'a nevoa come a estacao mais longe (' + (nevoa * 100).toFixed(0) + '%)')
+  assert.ok(cam.z > 0, 'a camara do pull-back tem de ficar antes do primeiro skid, para a fila estar a frente')
+})
+
+test('o pull-back e um estado proprio, com a moto-bomba montada', () => {
+  const comp = ler('docs/pitch/composicao-servicos-3d.html')
+  const cenas = cenasDaPagina()
+  assert.equal(cenas.length, 7, 'o pull-back acrescenta um estado as seis cenas')
+  assert.match(cenas[6].title, /Plano geral/, 'o ultimo estado tem de ser o plano geral da linha')
+  assert.ok(cenas[6].alt.length > 60, 'o plano geral precisa de texto alternativo')
+  assert.match(comp, /cameraTimeline\.to\(scene\.fog, \{/, 'a nevoa tem de mudar com a camara')
+  assert.match(comp, /const PULLBACK = \{/, 'a cena tem de ter o bloco do pull-back')
+  /* No plano geral a moto-bomba volta a estar montada: desmontada, a bomba
+   * ficava a flutuar ao fundo, que e o destroco que a nevoa esconde. */
+  assert.match(comp, /if \(progresso >= fim\) return 0;/, 'a anatomia tem de fechar no fim da banda')
+})
