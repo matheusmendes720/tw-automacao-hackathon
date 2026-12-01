@@ -1,79 +1,122 @@
 {
-  "versao": 1,
+  "versao": 2,
   "data": "2026-12-01",
   "projeto": "PAUTA — insert do pitch de 5 minutos",
-  "tipo": "animatic (stills + Ken Burns) — nao e video gerado por IA",
-  "ficheiro": "docs/pitch/video-story/output/final_video.mp4",
-  "ficheiro_legendado": "docs/pitch/video-story/output/final_video-legendado.mp4",
-  "legendas": "docs/pitch/video-story/output/final_video.srt",
-  "duracao_s": 24,
-  "fps": 25,
-  "resolucao": "1920x1080",
+  "tipo": "dois artefactos: um animatic (stills + Ken Burns) e um filme real (3 clipes Hailuo-2.3)",
+  "ficheiro_animatic": "docs/pitch/video-story/output/final_video.mp4",
+  "ficheiro_filme": "docs/pitch/video-story/output/pauta-film.mp4",
+  "ficheiro_legendado": "docs/pitch/video-story/output/pauta-film-legendado.mp4",
+  "legendas_animatic": "docs/pitch/video-story/output/final_video.srt",
+  "legendas_filme": "docs/pitch/video-story/output/pauta-film.srt",
+  "animatic": {
+    "duracao_s": 24,
+    "fps": 25,
+    "resolucao": "1920x1080",
+    "descricao": "4 beats de 6 s: stills com movimento Ken Burns (ffmpeg zoompan)",
+    "pipeline": "docs/pitch/video-story/animatic.ps1"
+  },
+  "filme_real": {
+    "duracao_s": 18,
+    "fps": 25,
+    "resolucao": "1920x1080",
+    "modelo": "MiniMax-Hailuo-2.3",
+    "modo": "first-frame image-to-video (I2VA), 1080P, 6 s por clip",
+    "audio": "saida do modelo muda: locucao PT-BR + room tone sintetico por cima",
+    "loudness_lufs": -16.5,
+    "pipeline": "docs/pitch/video-story/montar-film.ps1",
+    "clipes": [
+      {
+        "id": "V1",
+        "ancora": "broll-01-chao-azul.jpg",
+        "beat": "problema: o chao sem padrao",
+        "clip": "output/videos/pauta-chao-azul.mp4",
+        "task_id": "469211970879812",
+        "node_id": "469212945297757",
+        "duracao_s": 5.875,
+        "largura_px": 1924,
+        "bytes": 2006108
+      },
+      {
+        "id": "V2",
+        "ancora": "broll-06-cronometro-dedo.jpg",
+        "beat": "mecanismo: o metodo escrito e medido",
+        "clip": "output/videos/pauta-dado-vivo-no-montador.mp4",
+        "task_id": "469211542847852",
+        "node_id": "469212533133681",
+        "duracao_s": 5.875,
+        "largura_px": 1924,
+        "bytes": 4320913
+      },
+      {
+        "id": "V3",
+        "ancora": "broll-10-skid-heroi.jpg",
+        "beat": "resultado: a data que a TW pode prometer",
+        "clip": "output/videos/pauta-skid-pronto.mp4",
+        "task_id": "469211751563478",
+        "node_id": "469212698636560",
+        "duracao_s": 5.875,
+        "largura_px": 1890,
+        "bytes": 3634892
+      }
+    ]
+  },
   "voz": {
     "motor": "Matrix TTS",
     "voz_id": "Portuguese_Narrator",
     "nota": "locucao sintetica — nao e o apresentador; substituir por gravacao no demoday"
   },
-  "audio": {
-    "integrado_lufs": -16.5,
-    "canais": 2,
-    "sample_rate": 48000,
-    "room_tone": "sintetico (anoisesrc brown)"
-  },
-  "segmentos": [
+  "narracao": [
     {
-      "id": "01",
-      "inicio_s": 0,
-      "duracao_s": 6,
-      "quadro": "broll-01-chao-azul.jpg",
-      "beat": "problema: o chao sem padrao",
-      "movimento": "push in lento, centrado",
-      "fala": "Cada skid começa do zero: nenhum roteiro, nenhuma data.",
-      "vo": "vo-01.mp3",
-      "duracao_fala_s": 4.876,
-      "node_id": "469199121285502"
+      "arquivo": "vo-01.mp3",
+      "node_id": "469199121285502",
+      "duracao_s": 4.876,
+      "texto": "Cada skid começa do zero: nenhum roteiro, nenhuma data.",
+      "usado_em": [
+        "animatic 01",
+        "filme V1"
+      ]
     },
     {
-      "id": "02",
-      "inicio_s": 6,
-      "duracao_s": 6,
-      "quadro": "broll-03-espera-peca.jpg",
-      "beat": "problema: a hora que ninguem mede",
-      "movimento": "push in macro com deriva vertical",
-      "fala": "Quando a peça falta a meio, a hora que se perde é a que ninguém mede.",
-      "vo": "vo-02.mp3",
-      "duracao_fala_s": 5.074,
-      "node_id": "469199121285486"
+      "arquivo": "vo-02.mp3",
+      "node_id": "469199121285486",
+      "duracao_s": 5.074,
+      "texto": "Quando a peça falta a meio, a hora que se perde é a que ninguém mede.",
+      "usado_em": [
+        "animatic 02"
+      ]
     },
     {
-      "id": "03",
-      "inicio_s": 12,
-      "duracao_s": 6,
-      "quadro": "broll-06-cronometro-dedo.jpg",
-      "beat": "mecanismo: o metodo escrito e medido",
-      "movimento": "push in com deriva lateral",
-      "fala": "O PAUTA escreve o método e mede o tempo de cada etapa, sem internet.",
-      "vo": "vo-03.mp3",
-      "duracao_fala_s": 5.12,
-      "node_id": "469202104803679"
+      "arquivo": "vo-03.mp3",
+      "node_id": "469202104803679",
+      "duracao_s": 5.12,
+      "texto": "O PAUTA escreve o método e mede o tempo de cada etapa, sem internet.",
+      "usado_em": [
+        "animatic 03",
+        "filme V2"
+      ]
     },
     {
-      "id": "04",
-      "inicio_s": 18,
-      "duracao_s": 6,
-      "quadro": "broll-10-skid-heroi.jpg",
-      "beat": "resultado: a data que a TW pode prometer",
-      "movimento": "pull out a partir do skid, leve subida",
-      "fala": "E o prazo deixa de ser chute: passa a ser uma data que a TW pode prometer.",
-      "vo": "vo-04.mp3",
-      "duracao_fala_s": 5.41,
-      "node_id": "469200235401538"
+      "arquivo": "vo-04.mp3",
+      "node_id": "469200235401538",
+      "duracao_s": 5.41,
+      "texto": "E o prazo deixa de ser chute: passa a ser uma data que a TW pode prometer.",
+      "usado_em": [
+        "animatic 04",
+        "filme V3"
+      ]
     }
   ],
+  "custo_medido": {
+    "MiniMax-H3 2K 15s": 1950,
+    "MiniMax-H3 768P 15s": 1200,
+    "MiniMax-H3 768P 6s": 480,
+    "MiniMax-Hailuo-2.3 1080P 6s": "aceite",
+    "Bailian wan3.0-video 5s": "429 — pool mensal ate 23/12"
+  },
   "guardrails": [
     "sem a expressao 'tempo real' (erro n.º 2 do pitch) — a fala 03 foi re-sintetizada",
     "nenhum numero escrito no ecra; a voz e identificada como sintetica",
-    "sigilo 5.1.f: sem nome de cliente, logotipo, documento real ou telefone"
-  ],
-  "pipeline": "docs/pitch/video-story/animatic.ps1"
+    "sigilo 5.1.f: sem nome de cliente, logotipo, documento real ou telefone",
+    "o repo e publico com direitos reservados: o material do cliente nao esta aqui"
+  ]
 }
