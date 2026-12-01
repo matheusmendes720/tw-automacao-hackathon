@@ -1,94 +1,64 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TW Automação - Diagramas da engenharia reversa do negócio</title>
-<script>
-(function () {
-  var t = 'light';
-  try {
-    var guardado = localStorage.getItem('tw-diagramas-tema');
-    if (guardado) { t = guardado; }
-    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) { t = 'dark'; }
-  } catch (e) { t = 'light'; }
-  document.documentElement.setAttribute('data-theme', t);
-})();
-</script>
 <style>
 :root {
-  color-scheme: light;
-  --bg: #eef1f4;
-  --surface: #ffffff;
-  --surface-2: #f3f6f9;
-  --ink: #16212b;
-  --muted: #5a6a78;
-  --line: #d2dae1;
-  --accent: #0d6f8e;
-  --on-accent: #ffffff;
-  --ok: #1d7a4c;
-  --warn: #95580a;
-  --risk: #a32727;
-  --t-prep: #0d6f8e;
-  --t-fab: #95580a;
-  --t-mont: #5a3d9c;
-  --t-acab: #1d7a4c;
-  --t-test: #a8326b;
-  --shadow: 0 1px 2px rgba(16,32,43,.07), 0 10px 26px rgba(16,32,43,.07);
-  --radius: 12px;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0d151b;
-    --surface: #141f27;
-    --surface-2: #1b2831;
-    --ink: #e7eff4;
-    --muted: #9aabb8;
-    --line: #2c3c47;
-    --accent: #5cb8d8;
-    --on-accent: #06131a;
-    --ok: #57c18c;
-    --warn: #e0a34a;
-    --risk: #e2726e;
-    --t-prep: #5cb8d8;
-    --t-fab: #e0a34a;
-    --t-mont: #a98ee0;
-    --t-acab: #57c18c;
-    --t-test: #e07aa5;
-    --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 26px rgba(0,0,0,.38);
-  }
-}
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d151b;
-  --surface: #141f27;
-  --surface-2: #1b2831;
-  --ink: #e7eff4;
-  --muted: #9aabb8;
-  --line: #2c3c47;
-  --accent: #5cb8d8;
-  --on-accent: #06131a;
-  --ok: #57c18c;
-  --warn: #e0a34a;
-  --risk: #e2726e;
-  --t-prep: #5cb8d8;
-  --t-fab: #e0a34a;
-  --t-mont: #a98ee0;
-  --t-acab: #57c18c;
-  --t-test: #e07aa5;
-  --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 26px rgba(0,0,0,.38);
+
+  /* superfícies — grafite profundo */
+  --bg: #0b0d10;
+  --surface: #13161b;
+  --surface-2: #1a1e25;
+  --ink: #efece5;
+  --muted: #99a1ad;
+  --line: #262b34;
+
+  /* marca — o laranja é o acento único */
+  --accent: #f57f26;
+  --on-accent: #0b0d10;
+
+  /* estados semânticos — cor própria, nunca o único canal */
+  --ok: #57a773;
+  --warn: #e0a458;
+  --risk: #f2564a;
+
+  /* tipos de etapa — tons distintos entre si, legíveis sobre o grafite */
+  --t-prep: #7f8fa3;
+  --t-fab: #c98a3f;
+  --t-mont: #6f9e8f;
+  --t-acab: #a98bc4;
+  --t-test: #cf7f9b;
+
+  --shadow: 0 1px 2px rgba(0,0,0,.50), 0 12px 30px rgba(0,0,0,.42);
+  --radius: 12px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* grelha técnica de fundo — valores do mood board */
+  --grelha:
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.030) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.020) 47px 48px);
+  /* cabeçalho: a luz de marca entra pelo canto */
+  --hero:
+    radial-gradient(120% 140% at 88% -20%,rgba(245,127,38,.16),transparent 62%),
+    linear-gradient(180deg,#12151a,#0b0d10);
+  /* bloco de destaque */
+  --destaque: linear-gradient(180deg,rgba(245,127,38,.07),rgba(245,127,38,0) 55%);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--grelha);
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--sans);
   font-size: 16px;
   line-height: 1.55;
+  font-variant-numeric: tabular-nums;
 }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -100,33 +70,28 @@ body {
   padding: .55rem .9rem; border-radius: 0 0 8px 0; text-decoration: none;
 }
 .pular:focus { left: 0; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 5px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .envolucro { max-width: 1240px; margin: 0 auto; padding: 1rem .85rem 3rem; }
 .topo {
   border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--hero);
 }
 .topo-linha {
   max-width: 1240px; margin: 0 auto; padding: 1.1rem .85rem .8rem;
   display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between;
 }
 .sobrancelha {
-  margin: 0 0 .25rem; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--accent); font-weight: 700;
+  margin: 0 0 .25rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
 }
 h1 { margin: 0; font-size: clamp(1.2rem, 1rem + 1.1vw, 1.7rem); line-height: 1.25; }
 .sub { margin: .45rem 0 0; color: var(--muted); font-size: .92rem; max-width: 72ch; }
-.btn-tema {
-  font: inherit; font-size: .85rem; white-space: nowrap; cursor: pointer;
-  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-  border-radius: 999px; padding: .4rem .85rem;
-}
 .abas {
   max-width: 1240px; margin: 0 auto; padding: 0 .85rem .85rem;
   display: flex; flex-wrap: wrap; gap: .5rem;
 }
 .aba {
-  font: inherit; font-size: .9rem; cursor: pointer;
+  font-family: var(--mono); font-size: .78rem; letter-spacing: .05em; cursor: pointer;
   padding: .5rem .85rem; border: 1px solid var(--line); border-radius: 999px;
   background: var(--surface); color: var(--muted);
 }
@@ -135,11 +100,14 @@ h1 { margin: 0; font-size: clamp(1.2rem, 1rem + 1.1vw, 1.7rem); line-height: 1.2
   color: var(--on-accent); font-weight: 600;
 }
 .painel {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  background:
+    linear-gradient(180deg,rgba(245,127,38,.05),rgba(245,127,38,0) 40%),
+    var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
   padding: 1rem; box-shadow: var(--shadow); margin-top: 1rem;
 }
 [hidden] { display: none !important; }
-h2 { margin: 0 0 .35rem; font-size: 1.12rem; }
+h2 { margin: 0 0 .35rem; font-family: var(--mono); font-size: .88rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
 h3 { margin: 1.2rem 0 .4rem; font-size: .96rem; letter-spacing: .02em; }
 .lead { margin: 0 0 .9rem; color: var(--muted); font-size: .92rem; max-width: 90ch; }
 .figura { margin: 0; }
@@ -183,8 +151,8 @@ table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .88
 caption { caption-side: top; text-align: left; font-size: .84rem; color: var(--muted); padding: .5rem .6rem; }
 th, td { padding: .5rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 thead th {
-  background: var(--surface-2); font-size: .76rem; text-transform: uppercase;
-  letter-spacing: .05em; color: var(--muted); font-weight: 700;
+  background: var(--surface-2); font-family: var(--mono); font-size: .72rem; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--muted); font-weight: 700;
 }
 tbody tr:last-child td { border-bottom: 0; }
 code {
@@ -194,7 +162,8 @@ code {
 }
 td code { white-space: nowrap; }
 .nota {
-  border-left: 4px solid var(--warn); background: var(--surface-2);
+  border-left: 4px solid var(--warn);
+  background: linear-gradient(180deg,rgba(245,127,38,.06),rgba(245,127,38,0) 55%), var(--surface-2);
   padding: .6rem .85rem; border-radius: 0 8px 8px 0; margin: .55rem 0; font-size: .9rem;
 }
 .nota.risco { border-left-color: var(--risk); }
@@ -214,7 +183,7 @@ td code { white-space: nowrap; }
   h1 { font-size: 1.12rem; }
 }
 @media print {
-  .abas, .btn-tema, .pular { display: none; }
+  .abas, .pular { display: none; }
   .painel { box-shadow: none; break-inside: avoid; }
   .painel[hidden] { display: block !important; }
 }
@@ -229,7 +198,6 @@ td code { white-space: nowrap; }
       <h1>Cadeia de valor, mapa de processo, árvore de causas e curva de capacidade</h1>
       <p class="sub">Esqueleto visual dos factos que hoje estão documentados no repositório. Onde o valor ainda não foi medido, o esquema escreve "por medir" em vez de inventar um número. Cada vista traz a tabela de dados equivalente ao desenho e a lista de fontes.</p>
     </div>
-    <button id="botao-tema" class="btn-tema" type="button" aria-pressed="false">Tema: claro</button>
   </div>
   <nav class="abas" role="tablist" aria-label="Vistas do diagrama">
     <button class="aba" role="tab" id="aba-1" type="button" aria-controls="painel-1" aria-selected="true" tabindex="0" data-titulo="Cadeia de valor">1 - Cadeia de valor</button>
@@ -539,10 +507,10 @@ td code { white-space: nowrap; }
 
   <section class="painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" tabindex="0" hidden>
     <h2>Vista 3 - Árvore de causas</h2>
-    <p class="lead">De cima para baixo: o efeito de topo, a causa-raiz, os quatro ramos e a forma como cada um se manifesta. À direita, os pontos de otimização que a própria análise aponta.</p>
+    <p class="lead">De cima para baixo: o efeito de topo, a causa-raiz, os quatro ramos e a forma como cada um se manifesta. À direita, os pontos de otimização que a própria análise aponta. Nos desenhos, <code>doc:</code> remete para o modelo do processo e <code>req:</code> para os requisitos; as fontes completas estão no rodapé desta vista.</p>
 <figure class="figura">
   <div class="svg-scroll">
-    <svg class="diag" viewBox="0 0 1740 600" width="1740" height="600" role="img" aria-labelledby="v3-tit v3-desc"><title id="v3-tit">Árvore de causas: o método de montagem não está escrito</title><desc id="v3-desc">No topo, o efeito de topo, prazo não confiável. Abaixo, a causa-raiz, o método de montagem não está escrito, que se decompõe em quatro ramos: sem tempo-padrão por etapa, método reinventado a cada pedido, sem conferência de kit antes de começar e gestão em folha de cálculo. Cada ramo mostra como se manifesta. À direita, cinco pontos de otimização.</desc><defs><marker id="v3seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker><marker id="v3setaT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--muted)"/></marker></defs><g><rect x="395" y="24" width="440" height="70" rx="10" fill="var(--surface)" stroke="var(--risk)" stroke-width="2"/><text x="615" y="46" text-anchor="middle" class="s-xs" font-weight="700" fill="var(--risk)">EFEITO DE TOPO</text><text x="615" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">prazo não confiável</text></g><line x1="615" y1="94" x2="615" y2="138" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><text x="626" y="122" class="s-sm">explica-se por</text><g><rect x="355" y="140" width="520" height="70" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="615" y="162" text-anchor="middle" class="s-xs" font-weight="700" fill="var(--accent)">CAUSA-RAIZ</text><text x="615" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">O método de montagem não está escrito</text></g><path d="M615,210 V250 M165,250 H1065" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M165,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><path d="M465,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><path d="M765,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><path d="M1065,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="30" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="44" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO A</text><text x="44" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Sem tempo-padrão por etapa</text><text x="44" y="378" class="s-xs">M06 · md:114-115, :138</text></g><line x1="165" y1="392" x2="165" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="30" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="44" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="44" y="492" font-size="11" fill="var(--ink)">Impossível calcular a data prometida</text><text x="44" y="508" font-size="11" fill="var(--ink)">e perde-se o pedido</text></g><g><rect x="330" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="344" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO B</text><text x="344" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Método reinventado a cada pedido</text><text x="344" y="378" class="s-xs">M09, M11 · md:141, :143</text></g><line x1="465" y1="392" x2="465" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="330" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="344" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="344" y="492" font-size="11" fill="var(--ink)">Risco ergonómico recriado a cada pedido</text><text x="344" y="508" font-size="11" fill="var(--ink)">e perda de know-how com a</text><text x="344" y="524" font-size="11" fill="var(--ink)">rotação de pessoal</text></g><g><rect x="630" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="644" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO C</text><text x="644" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Sem conferência de kit</text><text x="644" y="356" font-size="12.5" font-weight="600" fill="var(--ink)">antes de começar</text><text x="644" y="378" class="s-xs">M02 · md:134</text></g><line x1="765" y1="392" x2="765" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="630" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="644" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="644" y="492" font-size="11" fill="var(--ink)">O montador descobre a falta a meio</text><text x="644" y="508" font-size="11" fill="var(--ink)">→ hora-homem em espera</text></g><g><rect x="930" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="944" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO D</text><text x="944" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Gestão em folha de cálculo</text><text x="944" y="378" class="s-xs">M12 · md:144</text></g><line x1="1065" y1="392" x2="1065" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="930" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="944" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="944" y="492" font-size="11" fill="var(--ink)">Erro na conta de prazo, sem</text><text x="944" y="508" font-size="11" fill="var(--ink)">rastreabilidade, e não escala para</text><text x="944" y="524" font-size="11" fill="var(--ink)">mais de 5 ordens simultâneas</text></g><line x1="1230" y1="24" x2="1230" y2="585" stroke="var(--line)" stroke-dasharray="4 4"/><text x="1260" y="40" class="s-band">PONTOS DE OTIMIZAÇÃO</text><path d="M875,175 H1215" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/><path d="M1215,101 V501" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/><text x="1000" y="167" class="s-sm">ataca</text><path d="M1215,101 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="58" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="88" font-size="12.5" font-weight="600" fill="var(--ink)">Roteiro por modelo com revisão (R0→R1)</text><text x="1276" y="108" class="s-sm">O1 + O6 · ataca M01, M02, M09</text><text x="1276" y="126" class="s-xs">md:182, :187 · RF-04 em requisitos-pcp.md:16</text></g><path d="M1215,201 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="158" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="188" font-size="12.5" font-weight="600" fill="var(--ink)">Poka-yoke de kit</text><text x="1276" y="208" class="s-sm">O2 · ataca M02</text><text x="1276" y="226" class="s-xs">md:183 · RN-01 em requisitos-pcp.md:37</text></g><path d="M1215,301 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="258" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="288" font-size="12.5" font-weight="600" fill="var(--ink)">Calendário de capacidade com alocações externas</text><text x="1276" y="308" class="s-sm">O3 · ataca M03</text><text x="1276" y="326" class="s-xs">md:184 · RF-07 em requisitos-pcp.md:19</text></g><path d="M1215,401 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="358" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="388" font-size="12.5" font-weight="600" fill="var(--ink)">Registo de revisões de prazo</text><text x="1276" y="408" class="s-sm">O4 · ataca M05, M08</text><text x="1276" y="426" class="s-xs">md:185 · RF-08 em requisitos-pcp.md:20</text></g><path d="M1215,501 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="458" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="488" font-size="12.5" font-weight="600" fill="var(--ink)">Custo atrelado ao equipamento</text><text x="1276" y="508" class="s-sm">O5 · ataca M06, M09</text><text x="1276" y="526" class="s-xs">md:186 · md:109-110</text></g></svg>
+    <svg class="diag" viewBox="0 0 1740 600" width="1740" height="600" role="img" aria-labelledby="v3-tit v3-desc"><title id="v3-tit">Árvore de causas: o método de montagem não está escrito</title><desc id="v3-desc">No topo, o efeito de topo, prazo não confiável. Abaixo, a causa-raiz, o método de montagem não está escrito, que se decompõe em quatro ramos: sem tempo-padrão por etapa, método reinventado a cada pedido, sem conferência de kit antes de começar e gestão em folha de cálculo. Cada ramo mostra como se manifesta. À direita, cinco pontos de otimização.</desc><defs><marker id="v3seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker><marker id="v3setaT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--muted)"/></marker></defs><g><rect x="395" y="24" width="440" height="70" rx="10" fill="var(--surface)" stroke="var(--risk)" stroke-width="2"/><text x="615" y="46" text-anchor="middle" class="s-xs" font-weight="700" fill="var(--risk)">EFEITO DE TOPO</text><text x="615" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">prazo não confiável</text></g><line x1="615" y1="94" x2="615" y2="138" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><text x="626" y="122" class="s-sm">explica-se por</text><g><rect x="355" y="140" width="520" height="70" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="615" y="162" text-anchor="middle" class="s-xs" font-weight="700" fill="var(--accent)">CAUSA-RAIZ</text><text x="615" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">O método de montagem não está escrito</text></g><path d="M615,210 V250 M165,250 H1065" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M165,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><path d="M465,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><path d="M765,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><path d="M1065,250 V288" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="30" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="44" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO A</text><text x="44" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Sem tempo-padrão por etapa</text><text x="44" y="378" class="s-xs">M06 · doc:114-115,138</text></g><line x1="165" y1="392" x2="165" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="30" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="44" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="44" y="492" font-size="11" fill="var(--ink)">Impossível calcular a data prometida</text><text x="44" y="508" font-size="11" fill="var(--ink)">e perde-se o pedido</text></g><g><rect x="330" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="344" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO B</text><text x="344" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Método reinventado a cada pedido</text><text x="344" y="378" class="s-xs">M09, M11 · doc:141,143</text></g><line x1="465" y1="392" x2="465" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="330" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="344" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="344" y="492" font-size="11" fill="var(--ink)">Risco ergonómico recriado a cada pedido</text><text x="344" y="508" font-size="11" fill="var(--ink)">e perda de know-how com a</text><text x="344" y="524" font-size="11" fill="var(--ink)">rotação de pessoal</text></g><g><rect x="630" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="644" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO C</text><text x="644" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Sem conferência de kit</text><text x="644" y="356" font-size="12.5" font-weight="600" fill="var(--ink)">antes de começar</text><text x="644" y="378" class="s-xs">M02 · doc:134</text></g><line x1="765" y1="392" x2="765" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="630" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="644" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="644" y="492" font-size="11" fill="var(--ink)">O montador descobre a falta a meio</text><text x="644" y="508" font-size="11" fill="var(--ink)">→ hora-homem em espera</text></g><g><rect x="930" y="290" width="270" height="100" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="944" y="312" class="s-xs" font-weight="700" fill="var(--muted)">RAMO D</text><text x="944" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">Gestão em folha de cálculo</text><text x="944" y="378" class="s-xs">M12 · doc:144</text></g><line x1="1065" y1="392" x2="1065" y2="438" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/><g><rect x="930" y="440" width="270" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="944" y="462" class="s-xs" font-weight="700" fill="var(--muted)">COMO SE MANIFESTA</text><text x="944" y="492" font-size="11" fill="var(--ink)">Erro na conta de prazo, sem</text><text x="944" y="508" font-size="11" fill="var(--ink)">rastreabilidade, e não escala para</text><text x="944" y="524" font-size="11" fill="var(--ink)">mais de 5 ordens simultâneas</text></g><line x1="1230" y1="24" x2="1230" y2="585" stroke="var(--line)" stroke-dasharray="4 4"/><text x="1260" y="40" class="s-band">PONTOS DE OTIMIZAÇÃO</text><path d="M875,175 H1215" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/><path d="M1215,101 V501" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/><text x="1000" y="167" class="s-sm">ataca</text><path d="M1215,101 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="58" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="88" font-size="12.5" font-weight="600" fill="var(--ink)">Roteiro por modelo com revisão (R0→R1)</text><text x="1276" y="108" class="s-sm">O1 + O6 · ataca M01, M02, M09</text><text x="1276" y="126" class="s-xs">md:182,187 · RF-04 em req:16</text></g><path d="M1215,201 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="158" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="188" font-size="12.5" font-weight="600" fill="var(--ink)">Poka-yoke de kit</text><text x="1276" y="208" class="s-sm">O2 · ataca M02</text><text x="1276" y="226" class="s-xs">md:183 · RN-01 em req:37</text></g><path d="M1215,301 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="258" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="288" font-size="12.5" font-weight="600" fill="var(--ink)">Calendário de capacidade com alocações externas</text><text x="1276" y="308" class="s-sm">O3 · ataca M03</text><text x="1276" y="326" class="s-xs">md:184 · RF-07 em req:19</text></g><path d="M1215,401 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="358" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="388" font-size="12.5" font-weight="600" fill="var(--ink)">Registo de revisões de prazo</text><text x="1276" y="408" class="s-sm">O4 · ataca M05, M08</text><text x="1276" y="426" class="s-xs">md:185 · RF-08 em req:20</text></g><path d="M1215,501 H1253" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#v3setaT)"/><g><rect x="1260" y="458" width="440" height="86" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="1276" y="488" font-size="12.5" font-weight="600" fill="var(--ink)">Custo atrelado ao equipamento</text><text x="1276" y="508" class="s-sm">O5 · ataca M06, M09</text><text x="1276" y="526" class="s-xs">md:186 · doc:109-110</text></g></svg>
   </div>
   <ul class="legenda">
     <li><span class="pt-cheia"></span>relação de causa</li>
@@ -561,7 +529,7 @@ td code { white-space: nowrap; }
       <tr><th scope="row">Causa-raiz</th><td>O método de montagem não está escrito</td><td>síntese do que o roteiro não resolve: sem tempos reais, sem variabilidade, sem espera modelada</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:112-121</code></td></tr>
       <tr><th scope="row">Ramo A</th><td>Sem tempo-padrão por etapa</td><td>impossível calcular a data prometida e perde-se o pedido</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:114-115</code>, <code>:138</code> (M06)</td></tr>
       <tr><th scope="row">Ramo B</th><td>Método reinventado a cada pedido</td><td>risco ergonómico recriado a cada pedido e perda de know-how com a rotação de pessoal</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:143</code> (M11), <code>:141</code> (M09)</td></tr>
-      <tr><th scope="row">Ramo C</th><td>Sem conferência de kit antes de começar</td><td>o montador descobre a falta a meio → hora-homem em espera</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:134</code> (M02), <code>docs/solucao/requisitos-pcp.md:37</code> (RN-01)</td></tr>
+      <tr><th scope="row">Ramo C</th><td>Sem conferência de kit antes de começar</td><td>o montador descobre a falta a meio → hora-homem em espera</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:134</code> (M02), <code>docs/solucao/req:37</code> (RN-01)</td></tr>
       <tr><th scope="row">Ramo D</th><td>Gestão em folha de cálculo</td><td>erro na conta de prazo, sem rastreabilidade, e não escala para mais de 5 ordens simultâneas</td><td><code>docs/knowledge-base/engenharia-reversa-negocio.md:144</code> (M12)</td></tr>
     </tbody>
   </table>
@@ -593,7 +561,7 @@ td code { white-space: nowrap; }
   <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:133-144</code> - catálogo de modos de falha M01 a M12: gatilho, ponto na cadeia, efeito, sinal observável e o que medir.</p>
   <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:159-166</code> - da falta de kit à ordem sem data e ao gestor que promete sem base; as decisões que hoje não têm base.</p>
   <p><strong>Fonte:</strong> <code>docs/knowledge-base/engenharia-reversa-negocio.md:182-188</code> - pontos de otimização O1 a O7: intervenção, modo que ataca, esforço, efeito esperado, como medir e risco.</p>
-  <p><strong>Fonte:</strong> <code>docs/solucao/requisitos-pcp.md:37</code> (RN-01, kit confirmado) e <code>:16-20</code> (RF-04, RF-06, RF-07, RF-08).</p>
+  <p><strong>Fonte:</strong> <code>docs/solucao/req:37</code> (RN-01, kit confirmado) e <code>:16-20</code> (RF-04, RF-06, RF-07, RF-08).</p>
   <p><strong>Fonte:</strong> <code>docs/solucao/resumo-solucao.md:34</code> - biblioteca de modelos versionada, ficha R0→R1.</p>
   <p><strong>Fonte:</strong> <code>docs/desafio/brief.md:18</code> - "falta padronização e ergonomia".</p>
 </div>
@@ -646,27 +614,9 @@ td code { white-space: nowrap; }
 </main>
 <script>
 (function () {
-  var raiz = document.documentElement;
-  var botao = document.getElementById('botao-tema');
   var anuncio = document.getElementById('anuncio');
   var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var paineis = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
-
-  function tema() { return raiz.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
-  function aplicarTema(valor) {
-    raiz.setAttribute('data-theme', valor);
-    if (botao) {
-      botao.textContent = 'Tema: ' + (valor === 'dark' ? 'escuro' : 'claro');
-      botao.setAttribute('aria-pressed', valor === 'dark' ? 'true' : 'false');
-    }
-    try { localStorage.setItem('tw-diagramas-tema', valor); } catch (e) { /* sem persistencia */ }
-  }
-  if (botao) {
-    botao.addEventListener('click', function () {
-      aplicarTema(tema() === 'dark' ? 'light' : 'dark');
-    });
-    aplicarTema(tema());
-  }
 
   function activar(indice, moverFoco) {
     abas.forEach(function (aba, i) {
