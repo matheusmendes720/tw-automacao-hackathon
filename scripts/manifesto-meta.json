@@ -71,6 +71,13 @@
       "titulo": "A leitura financeira da implantação",
       "descricao": "Quanto vale cada camada de tecnologia, quando o valor chega, o que o corroi e o que decide o resto — a sintese do estudo de viabilidade em linguagem simples."
     },
+    "docs/solucao/vistas-modelo.html": {
+      "ordem": 89,
+      "host": "pages",
+      "link": "/vistas-modelo.html",
+      "titulo": "As quatro vistas do modelo de viabilidade",
+      "descricao": "Mercado, risco × retorno, preço e arquitectura: as quatro leituras do mesmo motor, com as curvas completas."
+    },
     "prototypes/plano/index.html": {
       "ordem": 90,
       "host": "publico",
@@ -80,7 +87,6 @@
   },
   "exclusoes": {
     "apps/pcp/index.html": "shell do Vite: sem build e sem base os assets dão 404 — entra só depois do build do PCP (T6)",
-    "docs/solucao/vistas-modelo.html": "leitura interna do modelo: mostra as curvas completas (pessimista, realista, optimista) e o quadro de arquitectura — decisão do dono (01/12/2026): ficam de fora do site público e do pacote de entrega; promover passa a ser uma mudança explícita no manifesto, não um esquecimento",
     "docs/artifacts/roteiro-cinematico-pauta.html": "peça de trabalho de pitch: fica versionada no repo e contada pelo índice, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
     "docs/artifacts/storyboard-broll-pauta.html": "peça de trabalho de pitch: fica versionada no repo e contada pelo índice, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
     "docs/pitch/anatomia/motobomba.html": "figura isométrica da motobomba acoplada, em quatro camadas: versionada, indexada e auditada, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
