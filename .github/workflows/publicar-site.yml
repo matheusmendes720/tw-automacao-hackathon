@@ -82,7 +82,10 @@ jobs:
           SHA="${{ github.sha }}"
           echo "a verificar $URL por content=\"$SHA\""
           for tentativa in $(seq 1 12); do
-            if curl -fsS "$URL" | grep -q "content=\"$SHA\""; then
+            # A pagina vai para um ficheiro antes do grep: em pipe, o grep -q sai
+            # na primeira ocorrencia, o curl leva SIGPIPE e o pipefail transformava
+            # um site correcto em "SHA ainda nao presente".
+            if curl -fsS "$URL" -o pagina.html && grep -q "content=\"$SHA\"" pagina.html; then
               echo "página publicada: OK (SHA confirmado ao vivo na tentativa $tentativa)"
               exit 0
             fi
