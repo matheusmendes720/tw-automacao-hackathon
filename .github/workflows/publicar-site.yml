@@ -17,7 +17,10 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Nao cancelar o run anterior: o site tem de servir o SHA do ultimo commit
+  # publicado, e um deploy cancelado a meio deixa o site num commit anterior
+  # sem ninguem avisado. O Pages ja garante que a troca e atomica.
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -35,7 +38,12 @@ jobs:
       - name: Construir o site com o SHA do commit
         run: node scripts/publicar-pauta.mjs build --sha "${{ github.sha }}"
 
+      # enablement: o workflow recria o site do Pages se ele for apagado ou
+      # desactivado. Sem isto, um Pages desligado rebenta o deploy com um
+      # "Get Pages site failed" e o site fica parado sem o workflow se recuperar.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Enviar o artefacto do Pages
         uses: actions/upload-pages-artifact@v3
