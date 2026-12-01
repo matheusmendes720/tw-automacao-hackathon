@@ -55,6 +55,12 @@
       "titulo": "Landing page 3D do pitch",
       "descricao": "Introducao scroll-driven com cenario 3D de skid para abrir a apresentacao."
     },
+    "docs/pitch/composicao-servicos-3d.html": {
+      "ordem": 86,
+      "host": "pages",
+      "titulo": "Composicao 3D de servicos TW",
+      "descricao": "Seis plantas de servico scroll-driven com exploded view: skid, incendio, dosagem, booster, painel e moto-bomba."
+    },
     "prototypes/plano/index.html": {
       "ordem": 90,
       "host": "netlify",
