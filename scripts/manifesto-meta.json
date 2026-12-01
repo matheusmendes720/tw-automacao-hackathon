@@ -1,0 +1,68 @@
+{
+  "versao": 1,
+  "artefactos": {
+    "docs/knowledge-base/diagramas.html": {
+      "ordem": 10,
+      "host": "pages",
+      "titulo": "Engenharia reversa do processo",
+      "descricao": "Cadeia de valor, processo por area, arvore de causas e curva de capacidade."
+    },
+    "docs/artifacts/analise-deep-cliente.html": {
+      "ordem": 20,
+      "host": "pages",
+      "titulo": "Dossie de diagnostico",
+      "descricao": "OSINT, numeros do negocio, grafo causa-efeito e casos por tipo de instalacao."
+    },
+    "docs/artifacts/produto-pauta.html": {
+      "ordem": 30,
+      "host": "pages",
+      "titulo": "Cockpit do PAUTA",
+      "descricao": "Seis abas com a regra do kit, o medidor de capacidade e a checklist de expedicao."
+    },
+    "prototipo.html": {
+      "ordem": 40,
+      "host": "pages",
+      "titulo": "Prototipo de baixa fidelidade",
+      "descricao": "Os seis estados do artefacto de entrega, navegaveis sem rede."
+    },
+    "docs/panorama/panorama.html": {
+      "ordem": 50,
+      "host": "pages",
+      "titulo": "Direcao de arte — panorama",
+      "descricao": "O registo visual do pitch: grafite e laranja, deliberadamente fora do papel do prototipo."
+    },
+    "docs/panorama/mood-board.html": {
+      "ordem": 60,
+      "host": "pages",
+      "titulo": "Mood board",
+      "descricao": "As referencias que fixaram o registo da apresentacao."
+    },
+    "docs/panorama/wireframe.html": {
+      "ordem": 70,
+      "host": "pages",
+      "titulo": "Wireframe do pitch",
+      "descricao": "O esqueleto dos slides, antes da arte."
+    },
+    "docs/pitch/b-roll-pauta-5min.html": {
+      "ordem": 80,
+      "host": "pages",
+      "titulo": "B-roll do pitch",
+      "descricao": "O insert de cinco minutos, quadro a quadro, para o demoday."
+    },
+    "prototypes/plano/index.html": {
+      "ordem": 90,
+      "host": "netlify",
+      "titulo": "Produto de dados PAUTA",
+      "descricao": "O prototipo de seis vistas com os CSV a vista — servido fora do Pages, por decisao."
+    }
+  },
+  "exclusoes": {
+    "apps/pcp/index.html": "shell do Vite: sem build e sem base os assets dao 404 — entra so depois do build do PCP (T6)"
+  },
+  "foraDoGit": {
+    "docs/privado/pitch/deck/deck.html": "gitignored (.gitignore:6, sigilo 5.1.f): nenhum job de Actions o ve — decisao G2 do plano",
+    "docs/privado/pitch/guia-pitch.html": "gitignored (.gitignore:6, sigilo 5.1.f): guiao do pitch, mesmo tratamento do deck",
+    "docs/artifacts/roteiro-cinematico-pauta.html": "nao versionado (trabalho de outra sessao): quarentena ate alguem o classificar",
+    "docs/artifacts/storyboard-broll-pauta.html": "nao versionado (trabalho de outra sessao): quarentena ate alguem o classificar"
+  }
+}
