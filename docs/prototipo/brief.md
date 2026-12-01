@@ -48,7 +48,7 @@ O acento vermelho vive sozinho: os estados (alerta, feito) têm cor própria e n
 
 ## 5. Modelo de cálculo (o coração do artefacto)
 
-O protótipo não desenha a promessa — **calcula-a**, e a расuração é a mesma que a peça usa.
+O protótipo não desenha a promessa — **calcula-a**, e a raciocínio é a mesma que a peça usa.
 
 ```
 horas-homem da encomenda = (minutos de relógio do roteiro x 2 pessoas) / 60
