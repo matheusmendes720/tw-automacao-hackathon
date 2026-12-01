@@ -79,6 +79,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `solucao/requisitos-pcp` | solucao | `docs/solucao/requisitos-pcp.md` | Requisitos do módulo de PCP: as regras RN-01 a RN-06 que a UI espelha |
 | `pitch/slide6` | pitch | `docs/solucao/slide6-roteiro.md` | Roteiro do slide 6, "os números", para o critério V |
 | `pitch/b-roll-5min` | pitch | `docs/pitch/b-roll-pauta-5min.md` | Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts |
+| `pitch/landing-3d` | pitch | `docs/pitch/landing-3d.html` | Landing page scroll-driven com cenário 3D do skid para introdução do pitch |
 | `processo/progresso` | processo | `docs/PROGRESSO.md` | Linha do tempo append-only, com evidência por commit ou PR |
 | `processo/vsm` | processo | `docs/guia-vsm.md` | Guia de mapeamento do fluxo de valor (método, estado atual e futuro) |
 | `processo/perguntas-cliente` | processo | `docs/visita-tecnica/perguntas-cliente.md` | Perguntas da visita técnica, em blocos, em linguagem natural |
@@ -115,6 +116,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `processo/publicacao` | deriva-de | `edital/regras` | a fronteira que o documento guarda é a do 5.1.f, que ele cita |
 | `pitch/b-roll-5min` | deriva-de | `solucao/resumo` | o mapa do insert deriva do pitch de 7 slides que está no resumo §5 |
 | `artefato/b-roll-5min` | implementa | `pitch/b-roll-5min` | o previz implementa o roteiro e a ficha técnica do insert |
+| `pitch/landing-3d` | deriva-de | `pitch/b-roll-5min` | a narrativa e a direção de arte da landing vêm do roteiro do insert |
+| `pitch/landing-3d` | deriva-de | `solucao/resumo` | o copy e o argumento comercial da landing vêm do resumo da solução |
 
 ## 4. Arestas derivadas (`cita`)
 

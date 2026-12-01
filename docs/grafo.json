@@ -225,6 +225,12 @@
       "o_que_e": "Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts"
     },
     {
+      "id": "pitch/landing-3d",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/landing-3d.html",
+      "o_que_e": "Landing page scroll-driven com cenário 3D do skid para introdução do pitch"
+    },
+    {
       "id": "pitch/slide6",
       "tipo": "pitch",
       "caminho": "docs/solucao/slide6-roteiro.md",
@@ -393,6 +399,18 @@
       "tipo": "deriva-de",
       "para": "solucao/resumo",
       "porque": "o mapa do insert deriva do pitch de 7 slides que está no resumo §5"
+    },
+    {
+      "de": "pitch/landing-3d",
+      "tipo": "deriva-de",
+      "para": "pitch/b-roll-5min",
+      "porque": "a narrativa e a direção de arte da landing vêm do roteiro do insert"
+    },
+    {
+      "de": "pitch/landing-3d",
+      "tipo": "deriva-de",
+      "para": "solucao/resumo",
+      "porque": "o copy e o argumento comercial da landing vêm do resumo da solução"
     },
     {
       "de": "pitch/slide6",
@@ -985,6 +1003,12 @@
       "mencoes": 4
     },
     {
+      "de": "pitch/landing-3d",
+      "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "pitch/slide6",
       "para": "solucao/business-case",
       "tipo": "cita",
@@ -1204,9 +1228,9 @@
     }
   ],
   "resumo": {
-    "nos": 53,
-    "arestas_declaradas": 21,
-    "citacoes": 119,
+    "nos": 54,
+    "arestas_declaradas": 23,
+    "citacoes": 120,
     "isolados": [
       "protegido/privado",
       "spec/design-system"
