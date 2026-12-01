@@ -44,6 +44,14 @@
   }
   function announce(msg) { var l = $('#live'); if (l) { l.textContent = ''; window.setTimeout(function () { l.textContent = msg; }, 30); } }
 
+  /* Largura util do contentor do grafico, em pixeis de CSS. O SVG e escrito
+     a 1:1 com essa largura, para que os rotulos fiquem legiveis (11 px reais)
+     em vez de encolhidos com o viewBox. */
+  function larguraHost(host, fallback) {
+    var w = host.clientWidth || 0;
+    return w > 0 ? Math.max(280, Math.round(w)) : fallback;
+  }
+
   /* ------------------------------------------------- roteiro (porta de mockRouting.ts)
      Fonte: apps/pcp/src/mockRouting.ts — procedimento padrão de fabricação,
      montagem e teste final do skid de incêndio + painel de comando.            */
@@ -325,7 +333,7 @@
     var host = $('#chart-capacidade'); if (!host) return;
     var cap = capacidadeEfetiva();
     var prev = previsoes();
-    var W = 860, H = 300, ML = 52, MR = 18, MT = 16, MB = 46;
+    var W = larguraHost(host, 860), H = 300, ML = 52, MR = 18, MT = 16, MB = 46;
     var iw = W - ML - MR, ih = H - MT - MB;
     if (!cap.length) { host.innerHTML = '<p class="note">Sem capacidade no cenário.</p>'; return; }
 
@@ -356,14 +364,15 @@
     var x = function (i) { return ML + (total === 1 ? iw / 2 : (i / (total - 1)) * iw); };
     var y = function (v) { return MT + ih - (v / maxY) * ih; };
 
-    var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Capacidade acumulada contra carga acumulada">';
+    var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Capacidade acumulada da janela contra carga acumulada da fila, dia a dia; o transbordo da janela aparece rotulado em horas-homem">';
     for (var g = 0; g <= 4; g++) {
       var v = (maxY / 4) * g;
       s += '<line class="grid" x1="' + ML + '" y1="' + y(v) + '" x2="' + (W - MR) + '" y2="' + y(v) + '"/>';
       s += '<text x="' + (ML - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + dec(v) + '</text>';
     }
     var ptsC = acumCap.map(function (v, i) { return x(i) + ',' + y(v); }).join(' ');
-    s += '<polygon points="' + x(0) + ',' + (MT + ih) + ' ' + ptsC + ' ' + x(nDias - 1) + ',' + (MT + ih) + '" fill="var(--info-soft)" opacity="0.9"/>';
+    s += '<polygon points="' + x(0) + ',' + (MT + ih) + ' ' + ptsC + ' ' + x(nDias - 1) + ',' + (MT + ih) + '" fill="var(--area-fill)"/>';
+    s += '<polyline points="' + ptsC + '" fill="none" stroke="var(--info)" stroke-width="2" stroke-linejoin="round"/>';
     var ptsL = acumCarga.map(function (v, i) { return x(i) + ',' + y(v); }).join(' ');
     s += '<polyline points="' + ptsL + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>';
     acumCarga.forEach(function (v, i) {
@@ -379,14 +388,15 @@
       s += '<text x="' + (xe - 6) + '" y="' + (ye - 8) + '" text-anchor="end" class="label-strong">' + dec(excesso, 1) + ' h-h sem capacidade</text>';
     }
     s += '<line class="axis" x1="' + ML + '" y1="' + (MT + ih) + '" x2="' + (W - MR) + '" y2="' + (MT + ih) + '"/>';
+    var passo = dias.length > 14 ? (W < 560 ? 5 : 3) : 1;
     dias.forEach(function (d, i) {
-      if (dias.length > 14 && i % 3 !== 0) return;
+      if (passo > 1 && i % passo !== 0) return;
       s += '<text x="' + x(i) + '" y="' + (MT + ih + 18) + '" text-anchor="middle">' + iso2br(d).slice(0, 5) + '</text>';
     });
     s += '<text x="' + ML + '" y="' + (MT - 2) + '" class="label-strong">h-homem acumuladas</text>';
     s += '</svg>';
     s += '<div class="legend" style="margin-top:var(--s-3)">' +
-      '<span class="legend__item"><span class="legend__swatch" style="background:var(--info-soft);border:1px solid var(--info)"></span>capacidade acumulada</span>' +
+      '<span class="legend__item"><span class="legend__swatch" style="background:var(--area-fill);border:1px solid var(--info)"></span>capacidade acumulada</span>' +
       '<span class="legend__item"><span class="legend__swatch" style="background:var(--accent)"></span>carga da fila (acumulada por dia)</span>' +
       '<span class="legend__item"><span class="legend__swatch" style="background:var(--risk);opacity:.5"></span>carga sem capacidade na janela</span></div>';
     host.innerHTML = s;
@@ -396,7 +406,10 @@
   function renderFilaChart() {
     var host = $('#chart-fila'); if (!host) return;
     var prev = previsoes();
-    var W = 860, ML = 150, MR = 90, MT = 22, rowH = 26;
+    var W = larguraHost(host, 860);
+    var ML = Math.min(150, Math.max(72, Math.round(W * 0.26)));
+    var MR = Math.min(90, Math.max(58, Math.round(W * 0.20)));
+    var MT = 22, rowH = 26;
     var rows = prev.length;
     var H = MT + rows * rowH + 34;
     var iw = W - ML - MR;
@@ -412,8 +425,9 @@
     var x = function (d) { return ML + (daysBetween(min, d) / span) * iw; };
 
     var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Linha de tempo das encomendas com data prometida">';
-    for (var k = 0; k <= 6; k++) {
-      var d = addDays(min, Math.round(span * k / 6));
+    var ticks = W < 560 ? 3 : 6;
+    for (var k = 0; k <= ticks; k++) {
+      var d = addDays(min, Math.round(span * k / ticks));
       s += '<line class="grid" x1="' + x(d) + '" y1="' + (MT - 8) + '" x2="' + x(d) + '" y2="' + (H - 30) + '"/>';
       s += '<text x="' + x(d) + '" y="' + (H - 12) + '" text-anchor="middle">' + iso2br(d).slice(0, 5) + '</text>';
     }
@@ -557,7 +571,10 @@
   function renderMateriais() {
     var criticos = materials.filter(function (m) { return String(m.criticidade).toLowerCase().indexOf('alta') >= 0 || String(m.criticidade).toLowerCase().indexOf('crit') >= 0; });
     var lista = (criticos.length ? criticos : materials).slice().sort(function (a, b) { return num(b.lead_time_dias) - num(a.lead_time_dias); }).slice(0, 10);
-    var W = 860, ML = 210, MR = 60, rowH = 26, MT = 18;
+    var hostM = $('#chart-materiais');
+    var W = larguraHost(hostM, 860);
+    var ML = Math.min(210, Math.max(96, Math.round(W * 0.40)));
+    var MR = 60, rowH = 26, MT = 18;
     var H = MT + lista.length * rowH + 20;
     var maxL = Math.max.apply(null, lista.map(function (m) { return num(m.lead_time_dias); }).concat([1]));
     var iw = W - ML - MR;
@@ -578,7 +595,10 @@
       var cons = num(m.consumo_por_skid);
       return { m: m, cobertura: cons > 0 ? num(m.estoque_atual) / cons : 0 };
     }).sort(function (a, b) { return a.cobertura - b.cobertura; }).slice(0, 12);
-    var W2 = 420, ML2 = 150, rowH2 = 24, MT2 = 16;
+    var hostE = $('#chart-estoque');
+    var W2 = larguraHost(hostE, 420);
+    var ML2 = Math.min(150, Math.max(88, Math.round(W2 * 0.36)));
+    var rowH2 = 24, MT2 = 16;
     var H2 = MT2 + cob.length * rowH2 + 16;
     var maxC = Math.max.apply(null, cob.map(function (c) { return c.cobertura; }).concat([1]));
     var s2 = '<svg class="chart" viewBox="0 0 ' + W2 + ' ' + H2 + '" role="img" aria-label="Cobertura de estoque em número de skids">';
@@ -698,7 +718,11 @@
   function renderCusto() {
     var prev = previsoes();
     var porOrdem = prev.map(function (f) { return { id: f.order.id, h: f.order.horas, custo: f.order.horas * RATE, cliente: f.order.cliente }; });
-    var W = 860, ML = 150, MR = 90, rowH = 26, MT = 18;
+    var hostC = $('#chart-custo');
+    var W = larguraHost(hostC, 860);
+    var ML = Math.min(150, Math.max(84, Math.round(W * 0.24)));
+    var MR = Math.min(90, Math.max(62, Math.round(W * 0.22)));
+    var rowH = 26, MT = 18;
     var H = MT + porOrdem.length * rowH + 20;
     var maxC = Math.max.apply(null, porOrdem.map(function (o) { return o.custo; }).concat([1]));
     var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Custo de mão de obra por encomenda">';
@@ -720,7 +744,11 @@
     var codigo = sel.value || (listaModelos()[0] ? listaModelos()[0].code : '');
     var etapas = etapasDoModelo(codigo);
     var modeloNome = (listaModelos().filter(function (m) { return m.code === codigo; })[0] || {}).nome || codigo;
-    var W2 = 420, ML2 = 140, rowH2 = 24, MT2 = 16;
+    var hostS = $('#chart-etapas');
+    var W2 = larguraHost(hostS, 420);
+    var ML2 = Math.min(140, Math.max(84, Math.round(W2 * 0.40)));
+    var rowH2 = 24, MT2 = 16;
+    var corte = W2 < 520 ? 11 : 15;
     var H2 = MT2 + etapas.length * rowH2 + 16;
     var maxH = Math.max.apply(null, etapas.map(function (x) { return x.minutos_padrao / 60; }).concat([1]));
     var s2 = '<svg class="chart" viewBox="0 0 ' + W2 + ' ' + H2 + '" role="img" aria-label="Horas de referência por etapa">';
@@ -728,7 +756,7 @@
       var yy = MT2 + i * rowH2;
       var h = x.minutos_padrao / 60;
       var w = (h / maxH) * (W2 - ML2 - 56);
-      s2 += '<text x="' + (ML2 - 8) + '" y="' + (yy + 13) + '" text-anchor="end" class="label-mono">' + esc(rotuloEtapa(x.etapa).slice(0, 15)) + '</text>';
+      s2 += '<text x="' + (ML2 - 8) + '" y="' + (yy + 13) + '" text-anchor="end" class="label-mono">' + esc(rotuloEtapa(x.etapa).slice(0, corte)) + '</text>';
       s2 += '<rect x="' + ML2 + '" y="' + (yy + 2) + '" width="' + Math.max(2, w) + '" height="12" rx="3" fill="var(--s2)" opacity="0.9"/>';
       s2 += '<text x="' + (ML2 + w + 6) + '" y="' + (yy + 13) + '" class="label-strong">' + dec(h, 1) + ' h</text>';
     });
@@ -870,6 +898,14 @@
     if (el) el.textContent = state.desvio ? 'Cenário: ' + state.desvio + ' montador alocado a serviço externo' : 'Cenário: equipa completa';
   }
 
+  /* Ao redimensionar a janela, os graficos sao redesenhados a 1:1 com a
+     nova largura util, para que os rotulos continuem legiveis. */
+  var timerResize = null;
+  window.addEventListener('resize', function () {
+    if (timerResize) window.clearTimeout(timerResize);
+    timerResize = window.setTimeout(function () { renderTudo(); }, 150);
+  });
+
   document.addEventListener('click', function (ev) {
     var t = ev.target;
     var tab = t.closest && t.closest('[data-view]');
@@ -887,13 +923,15 @@
     if (close) { var dlg = $('#dlg-limite'); if (dlg && dlg.open) dlg.close(); return; }
   });
 
-  var btnTema = $('#btn-tema');
-  if (btnTema) btnTema.addEventListener('click', function () {
+  /* O tema e unico (escuro). O que se alterna aqui e a grelha tecnica de
+     fundo do mood board — a malha laranja de 48 px. */
+  var btnGrelha = $('#btn-grelha');
+  if (btnGrelha) btnGrelha.addEventListener('click', function () {
     var el = document.documentElement;
-    var novo = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    el.setAttribute('data-theme', novo);
-    announce('Tema ' + novo + ' ativo.');
-    renderTudo();
+    var ligada = el.getAttribute('data-grelha') !== 'off';
+    el.setAttribute('data-grelha', ligada ? 'off' : 'on');
+    btnGrelha.setAttribute('aria-pressed', String(!ligada));
+    announce('Grelha tecnica ' + (!ligada ? 'ligada' : 'desligada') + '.');
   });
 
   var bConf = $('#btn-confirmar-kit');
