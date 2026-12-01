@@ -7,7 +7,7 @@
  *
  * Este teste apanha a classe de erro antes do push e sem dependencias:
  * marcas de diff, placeholder do dollar, tabulacao (que o YAML nao
- * aceita), estrutura minima e o contract do deploy do site.
+ * aceita), estrutura minima, o shell de cada passo e o contract do deploy do site.
  *
  * Corre com `node --test scripts/testes/workflows.test.mjs`.
  */
@@ -15,12 +15,19 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..', '..')
 const PASTA = join(raiz, '.github', 'workflows')
+
+/** Ha bash para o gate do shell? Sem bash, o gate salta (o CI corre em linux). */
+function temBash() {
+  const r = spawnSync('bash', ['--version'], { encoding: 'utf8' })
+  return r.status === 0
+}
 
 /** Os workflows versionados. */
 function ficheiros() {
@@ -101,4 +108,30 @@ test('o guard do SHA publicado nao faz curl para um pipe (SIGPIPE da falso negat
   // Foi assim que um deploy verde e correcto foi dado como falha.
   assert.doesNotMatch(codigo, /curl[^\n]*\|[^\n]*grep -q/, 'o guard do SHA nao pode fazer curl | grep -q')
   assert.match(codigo, /curl[^\n]*-o [^\s]+/, 'o guard do SHA tem de escrever a pagina num ficheiro antes do grep')
+})
+
+/* O YAML pode ser valido e o shell nao fazer parse: um `if` cujo `fi` foi para
+ * outro passo da o erro 'unexpected end of file' no runner, e o run fica vermelho
+ * na hora de publicar. O gate ve o shell, nao so o YAML. */
+test('o shell de cada passo de workflow faz parse', { skip: temBash() ? false : 'bash nao esta disponivel' }, () => {
+  for (const f of ficheiros()) {
+    const linhas = readFileSync(join(PASTA, f), 'utf8').split(/\r?\n/)
+    for (let i = 0; i < linhas.length; i += 1) {
+      const m = linhas[i].match(/^(\s*)run: \|\s*$/)
+      if (!m) continue
+      const base = m[1].length
+      const corpo = []
+      for (let j = i + 1; j < linhas.length; j += 1) {
+        const l = linhas[j]
+        if (!l.trim()) { corpo.push(''); continue }
+        const indent = l.length - l.trimStart().length
+        if (indent <= base) break
+        corpo.push(l)
+      }
+      /* As expressoes do GitHub nao sao shell: trocam-se por um valor antes do parse. */
+      const script = corpo.join('\n').replace(/\$\{\{[^}]*\}\}/g, 'VALOR')
+      const r = spawnSync('bash', ['-n'], { input: script, encoding: 'utf8' })
+      assert.equal(r.status, 0, `o shell do passo em ${f}:${i + 1} nao faz parse: ${r.stderr}`)
+    }
+  }
 })
