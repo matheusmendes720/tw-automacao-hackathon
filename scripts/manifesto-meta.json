@@ -8,13 +8,6 @@
       "titulo": "Cadeia de valor e processo",
       "descricao": "Cadeia de valor, mapa de processo por área, árvore de causas e curva de capacidade."
     },
-    "docs/artifacts/analise-deep-cliente.html": {
-      "ordem": 20,
-      "host": "pages",
-      "link": "/artefactos/dossie-diagnostico.html",
-      "titulo": "Dossiê de diagnóstico",
-      "descricao": "OSINT, números do negócio, grafo causa-efeito e casos por tipo de instalação."
-    },
     "docs/artifacts/produto-pauta.html": {
       "ordem": 30,
       "host": "pages",
@@ -29,27 +22,6 @@
       "titulo": "Protótipo de baixa fidelidade",
       "descricao": "Os seis estados do artefato de entrega, navegáveis sem rede."
     },
-    "docs/panorama/panorama.html": {
-      "ordem": 50,
-      "host": "pages",
-      "link": "/panorama.html",
-      "titulo": "Direção de arte — panorama",
-      "descricao": "O registo visual do pitch: grafite e laranja, deliberadamente fora do papel do protótipo."
-    },
-    "docs/panorama/mood-board.html": {
-      "ordem": 60,
-      "host": "pages",
-      "link": "/direccao-visual.html",
-      "titulo": "Mood board",
-      "descricao": "As referências que fixaram o registo da apresentação."
-    },
-    "docs/panorama/wireframe.html": {
-      "ordem": 70,
-      "host": "pages",
-      "link": "/wireframe.html",
-      "titulo": "Wireframe do pitch",
-      "descricao": "O esqueleto dos slides, antes da arte."
-    },
     "docs/pitch/b-roll-pauta-5min.html": {
       "ordem": 80,
       "host": "pages",
@@ -57,15 +29,22 @@
       "titulo": "B-roll do pitch",
       "descricao": "O insert de cinco minutos, quadro a quadro, com os frames de referência."
     },
-    "docs/pitch/landing-3d.html": {
+    "docs/pitch/deck.html": {
       "ordem": 85,
+      "host": "pages",
+      "link": "/deck.html",
+      "titulo": "Pitch do PAUTA",
+      "descricao": "Sete slides, um por critério de avaliação, com os números de modelo e a premissa escrita."
+    },
+    "docs/pitch/landing-3d.html": {
+      "ordem": 86,
       "host": "pages",
       "link": "/landing-3d.html",
       "titulo": "Landing page 3D do pitch",
       "descricao": "Introdução scroll-driven com cenário 3D de skid para abrir a apresentação."
     },
     "docs/pitch/composicao-servicos-3d.html": {
-      "ordem": 86,
+      "ordem": 87,
       "host": "pages",
       "link": "/composicao-3d.html",
       "titulo": "Composição 3D de serviços",
@@ -85,6 +64,10 @@
     "docs/privado/pitch/deck/deck.html": "material reservado: fora do git (sigilo), nenhum job de Actions o vê — decisão G2 do plano",
     "docs/privado/pitch/guia-pitch.html": "material reservado: fora do git (sigilo), guião do pitch com o mesmo tratamento do deck",
     "docs/artifacts/roteiro-cinematico-pauta.html": "não versionado (trabalho de outra sessão): quarentena até alguém o classificar",
-    "docs/artifacts/storyboard-broll-pauta.html": "não versionado (trabalho de outra sessão): quarentena até alguém o classificar"
+    "docs/artifacts/storyboard-broll-pauta.html": "não versionado (trabalho de outra sessão): quarentena até alguém o classificar",
+    "docs/artifacts/analise-deep-cliente.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git",
+    "docs/panorama/panorama.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git",
+    "docs/panorama/mood-board.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git",
+    "docs/panorama/wireframe.html": "retirado da árvore pública (material do cliente, sigilo 5.1.f): vive em docs/privado/arquivo, fora do git"
   }
 }

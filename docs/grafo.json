@@ -9,12 +9,6 @@
       "o_que_e": "Módulo de PCP (React + Vite + TS + Vitest) — a única toolchain do repo"
     },
     {
-      "id": "artefato/analise-cliente",
-      "tipo": "artefato",
-      "caminho": "docs/artifacts/analise-deep-cliente.html",
-      "o_que_e": "Dossiê navegável: OSINT, engenharia reversa, knowledge graph e casos com dataset"
-    },
-    {
       "id": "artefato/b-roll-5min",
       "tipo": "artefato",
       "caminho": "docs/pitch/b-roll-pauta-5min.html",
@@ -25,18 +19,6 @@
       "tipo": "artefato",
       "caminho": "docs/knowledge-base/diagramas.html",
       "o_que_e": "Quatro vistas da engenharia reversa: cadeia de valor, processo, causas, capacidade"
-    },
-    {
-      "id": "artefato/mood-board",
-      "tipo": "artefato",
-      "caminho": "docs/panorama/mood-board.html",
-      "o_que_e": "Mood board da direção de arte"
-    },
-    {
-      "id": "artefato/panorama",
-      "tipo": "artefato",
-      "caminho": "docs/panorama/panorama.html",
-      "o_que_e": "Painel de operação noturno: a direção de arte do pitch"
     },
     {
       "id": "artefato/plano-6vistas",
@@ -61,42 +43,6 @@
       "tipo": "artefato",
       "caminho": "docs/pitch/video-story/",
       "o_que_e": "Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta"
-    },
-    {
-      "id": "artefato/wireframe",
-      "tipo": "artefato",
-      "caminho": "docs/panorama/wireframe.html",
-      "o_que_e": "Wireframe de três direções de interface"
-    },
-    {
-      "id": "conhecimento/antitese",
-      "tipo": "conhecimento",
-      "caminho": "docs/knowledge-base/antitese.md",
-      "o_que_e": "Anti-tese: as premissas do PAUTA testadas até quebrarem"
-    },
-    {
-      "id": "conhecimento/diagnostico",
-      "tipo": "conhecimento",
-      "caminho": "docs/knowledge-base/diagnostico-sintese.md",
-      "o_que_e": "Diagnóstico sintetizado da TW e as lacunas L1–L7"
-    },
-    {
-      "id": "conhecimento/engenharia-reversa",
-      "tipo": "conhecimento",
-      "caminho": "docs/knowledge-base/engenharia-reversa-negocio.md",
-      "o_que_e": "Engenharia reversa do negócio: onde o dinheiro se perde e por quê"
-    },
-    {
-      "id": "conhecimento/evidencia",
-      "tipo": "conhecimento",
-      "caminho": "docs/knowledge-base/evidencia-base.md",
-      "o_que_e": "Base de evidência com citações numeradas e lacunas de coleta"
-    },
-    {
-      "id": "conhecimento/proposicoes",
-      "tipo": "conhecimento",
-      "caminho": "docs/knowledge-base/proposicoes.md",
-      "o_que_e": "Proposições técnicas: modelo de dados, datasets para prototipagem, indicadores"
     },
     {
       "id": "contrato/agents",
@@ -127,18 +73,6 @@
       "tipo": "dataset",
       "caminho": "docs/datasets/",
       "o_que_e": "Os seis CSV DEMO: ordens, capacidade, apontamentos, tempos-padrão, materiais, instalações"
-    },
-    {
-      "id": "desafio/brief",
-      "tipo": "desafio",
-      "caminho": "docs/desafio/brief.md",
-      "o_que_e": "Brief da TW (sigilo 5.1.f): comportamentos, restrições e non-goals"
-    },
-    {
-      "id": "desafio/design",
-      "tipo": "desafio",
-      "caminho": "docs/desafio/design.md",
-      "o_que_e": "Plano de design do artefacto pelo método effective-html"
     },
     {
       "id": "edital/avaliacao",
@@ -183,12 +117,6 @@
       "o_que_e": "Casos de instalação de skids e quadros: as cinco fases, requisitos e lead times"
     },
     {
-      "id": "pesquisa/fluxo-montagem",
-      "tipo": "pesquisa",
-      "caminho": "docs/diagnostico-fluxo-montagem.md",
-      "o_que_e": "Diagnóstico do fluxo de montagem e guião de observação da visita técnica"
-    },
-    {
       "id": "pesquisa/lingbot-map",
       "tipo": "pesquisa",
       "caminho": "docs/pesquisa/lingbot-map.md",
@@ -207,22 +135,10 @@
       "o_que_e": "O que NR-17/01/04/10/11, IEC 61439 e NIOSH exigem de uma oficina de montagem"
     },
     {
-      "id": "pesquisa/osint-v2",
-      "tipo": "pesquisa",
-      "caminho": "docs/pesquisa/tw-automacao-osint-v2.md",
-      "o_que_e": "OSINT de aprofundamento da TW: registro, CNAE, fábrica, fornecedores, lacunas"
-    },
-    {
-      "id": "pesquisa/patrocinadora",
-      "tipo": "pesquisa",
-      "caminho": "docs/pesquisa/tw-automacao-patrocinadora.md",
-      "o_que_e": "Dossiê da patrocinadora, com fontes e o que é lacuna de coleta"
-    },
-    {
-      "id": "pesquisa/roadmap-lingbot",
-      "tipo": "pesquisa",
-      "caminho": "docs/roadmap-lingbot.md",
-      "o_que_e": "Roadmap LingBot-Map × TW: tarefas, checkpoints e ADRs planeados"
+      "id": "pitch/aviso",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/NOTICE.md",
+      "o_que_e": "Aviso de direitos reservados do pitch (sem licença open-source)"
     },
     {
       "id": "pitch/b-roll-5min",
@@ -234,7 +150,19 @@
       "id": "pitch/composicao-servicos-3d",
       "tipo": "pitch",
       "caminho": "docs/pitch/composicao-servicos-3d.html",
-      "o_que_e": "Composição 3D scroll-driven das plantas de serviço da TW"
+      "o_que_e": "Composição 3D scroll-driven das seis linhas de serviço: skid, incêndio, dosagem, booster, painel e moto-bomba"
+    },
+    {
+      "id": "pitch/deck",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/deck.html",
+      "o_que_e": "Deck do pitch, 7 slides, um por critério — variante pública, com direitos reservados"
+    },
+    {
+      "id": "pitch/guia",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/README.md",
+      "o_que_e": "Como abrir o deck e o que fica de fora"
     },
     {
       "id": "pitch/landing-3d",
@@ -246,7 +174,7 @@
       "id": "pitch/requisitos-simulacao-3d",
       "tipo": "pitch",
       "caminho": "docs/pitch/requisitos-simulacao-3d.md",
-      "o_que_e": "Requisitos de simulação 3D ancorados em specs reais de equipamentos"
+      "o_que_e": "Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos"
     },
     {
       "id": "pitch/slide6",
@@ -273,12 +201,6 @@
       "o_que_e": "Pacote de entrega dos artefactos: o ZIP e as instruções de abertura"
     },
     {
-      "id": "processo/perguntas-cliente",
-      "tipo": "processo",
-      "caminho": "docs/visita-tecnica/perguntas-cliente.md",
-      "o_que_e": "Perguntas da visita técnica, em blocos, em linguagem natural"
-    },
-    {
       "id": "processo/progresso",
       "tipo": "processo",
       "caminho": "docs/PROGRESSO.md",
@@ -294,7 +216,7 @@
       "id": "processo/publicacao",
       "tipo": "processo",
       "caminho": "docs/prototipo/publicacao.md",
-      "o_que_e": "O que sai e o que fica antes de o repo voltar a ser público"
+      "o_que_e": "A fronteira da publicação: o que é público, o que o site serve e o que nunca sai"
     },
     {
       "id": "processo/vsm",
@@ -359,18 +281,6 @@
   ],
   "arestas": [
     {
-      "de": "artefato/analise-cliente",
-      "tipo": "alimenta",
-      "para": "dataset/catalogo",
-      "porque": "os estudos de caso do artefacto usam os datasets sintéticos DEMO"
-    },
-    {
-      "de": "artefato/analise-cliente",
-      "tipo": "visualiza",
-      "para": "conhecimento/engenharia-reversa",
-      "porque": "o artefacto renderiza a engenharia reversa (e traz o seu knowledge graph)"
-    },
-    {
       "de": "artefato/b-roll-5min",
       "tipo": "implementa",
       "para": "pitch/b-roll-5min",
@@ -378,9 +288,9 @@
     },
     {
       "de": "artefato/diagramas",
-      "tipo": "visualiza",
-      "para": "conhecimento/engenharia-reversa",
-      "porque": "o título e as quatro vistas dizem-no: diagramas da engenharia reversa"
+      "tipo": "alimenta",
+      "para": "artefato/plano-6vistas",
+      "porque": "o mapa de processo e a curva de capacidade são a base do modelo do protótipo"
     },
     {
       "de": "artefato/plano-6vistas",
@@ -413,12 +323,6 @@
       "porque": "o catálogo diz que os CSV alimentam `forecastOrders` em `apps/pcp`"
     },
     {
-      "de": "desafio/design",
-      "tipo": "implementa",
-      "para": "desafio/brief",
-      "porque": "o plano de design serve os comportamentos que o brief define"
-    },
-    {
       "de": "edital/avaliacao",
       "tipo": "deriva-de",
       "para": "edital/procedimento",
@@ -431,6 +335,12 @@
       "porque": "o backlog B1–B8 é um dos produtos do mesmo procedimento"
     },
     {
+      "de": "pitch/aviso",
+      "tipo": "documenta",
+      "para": "pitch/guia",
+      "porque": "o aviso de direitos reservados é a regra que o guia cita"
+    },
+    {
       "de": "pitch/b-roll-5min",
       "tipo": "deriva-de",
       "para": "solucao/resumo",
@@ -441,6 +351,18 @@
       "tipo": "implementa",
       "para": "pitch/requisitos-simulacao-3d",
       "porque": "a cena 3D executa os cenários e comportamentos definidos nos requisitos"
+    },
+    {
+      "de": "pitch/deck",
+      "tipo": "deriva-de",
+      "para": "solucao/business-case",
+      "porque": "os números do slide 6 vêm do business case, com premissa declarada"
+    },
+    {
+      "de": "pitch/guia",
+      "tipo": "documenta",
+      "para": "pitch/deck",
+      "porque": "o guia diz como abrir o deck e o que fica de fora"
     },
     {
       "de": "pitch/landing-3d",
@@ -527,12 +449,6 @@
       "porque": "as regras (RN-01/02/03) e os widgets da spec estão no artefacto; os tokens da §1 não (ver §6)"
     },
     {
-      "de": "spec/prototipo-brief",
-      "tipo": "implementa",
-      "para": "desafio/brief",
-      "porque": "o brief do artefacto traduz o do desafio numa peça mostrável"
-    },
-    {
       "de": "spec/prototipo-states",
       "tipo": "documenta",
       "para": "artefato/prototipo-baixa",
@@ -547,12 +463,6 @@
       "mencoes": 1
     },
     {
-      "de": "artefato/analise-cliente",
-      "para": "artefato/mood-board",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
       "de": "artefato/b-roll-5min",
       "para": "solucao/resumo",
       "tipo": "cita",
@@ -560,213 +470,9 @@
     },
     {
       "de": "artefato/diagramas",
-      "para": "conhecimento/engenharia-reversa",
-      "tipo": "cita",
-      "mencoes": 32
-    },
-    {
-      "de": "artefato/diagramas",
-      "para": "conhecimento/evidencia",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "artefato/diagramas",
-      "para": "desafio/brief",
-      "tipo": "cita",
-      "mencoes": 3
-    },
-    {
-      "de": "artefato/diagramas",
       "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 4
-    },
-    {
-      "de": "artefato/mood-board",
-      "para": "artefato/panorama",
-      "tipo": "cita",
-      "mencoes": 3
-    },
-    {
-      "de": "artefato/mood-board",
-      "para": "edital/regras",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "artefato/mood-board",
-      "para": "pesquisa/patrocinadora",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "artefato/panorama",
-      "para": "artefato/wireframe",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "artefato/produto-pauta",
-      "para": "artefato/mood-board",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "conhecimento/diagnostico",
-      "para": "processo/perguntas-cliente",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "artefato/diagramas",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "conhecimento/antitese",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "conhecimento/diagnostico",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "conhecimento/evidencia",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "conhecimento/proposicoes",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "dataset/catalogo",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "desafio/brief",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "pesquisa/casos-skids",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "pesquisa/fluxo-montagem",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "processo/perguntas-cliente",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "conhecimento/engenharia-reversa",
-      "para": "solucao/requisitos-pcp",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "desafio/brief",
-      "tipo": "cita",
-      "mencoes": 18
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "desafio/design",
-      "tipo": "cita",
-      "mencoes": 11
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "edital/avaliacao",
-      "tipo": "cita",
-      "mencoes": 3
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "pesquisa/arquitetura-interop",
-      "tipo": "cita",
-      "mencoes": 3
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "pesquisa/fluxo-montagem",
-      "tipo": "cita",
-      "mencoes": 20
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "pesquisa/normas-sst",
-      "tipo": "cita",
-      "mencoes": 9
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "pesquisa/osint-v2",
-      "tipo": "cita",
-      "mencoes": 32
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "pesquisa/patrocinadora",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "processo/vsm",
-      "tipo": "cita",
-      "mencoes": 3
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "solucao/requisitos-pcp",
-      "tipo": "cita",
-      "mencoes": 38
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "solucao/resumo",
-      "tipo": "cita",
-      "mencoes": 85
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "spec/prototipo-brief",
-      "tipo": "cita",
-      "mencoes": 6
-    },
-    {
-      "de": "conhecimento/evidencia",
-      "para": "spec/prototipo-states",
-      "tipo": "cita",
-      "mencoes": 11
-    },
-    {
-      "de": "conhecimento/proposicoes",
-      "para": "dataset/csv",
-      "tipo": "cita",
-      "mencoes": 2
     },
     {
       "de": "contrato/agents",
@@ -788,13 +494,13 @@
     },
     {
       "de": "contrato/agents",
-      "para": "pesquisa/roadmap-lingbot",
+      "para": "pitch/aviso",
       "tipo": "cita",
       "mencoes": 1
     },
     {
-      "de": "contrato/readme",
-      "para": "desafio/brief",
+      "de": "contrato/agents",
+      "para": "processo/publicacao",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -809,6 +515,12 @@
       "para": "edital/regras",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "contrato/readme",
+      "para": "pitch/aviso",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "contrato/readme",
@@ -836,69 +548,15 @@
     },
     {
       "de": "dataset/catalogo",
-      "para": "desafio/brief",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "dataset/catalogo",
-      "para": "pesquisa/fluxo-montagem",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "dataset/catalogo",
       "para": "solucao/requisitos-pcp",
       "tipo": "cita",
       "mencoes": 2
-    },
-    {
-      "de": "desafio/design",
-      "para": "artefato/panorama",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "desafio/design",
-      "para": "processo/prototipo-validacao",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "desafio/design",
-      "para": "solucao/resumo",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "desafio/design",
-      "para": "spec/prototipo-states",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "edital/avaliacao",
-      "para": "pesquisa/patrocinadora",
-      "tipo": "cita",
-      "mencoes": 1
     },
     {
       "de": "edital/backlog",
       "para": "edital/submissao",
       "tipo": "cita",
       "mencoes": 2
-    },
-    {
-      "de": "edital/backlog",
-      "para": "pesquisa/fluxo-montagem",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "edital/backlog",
-      "para": "processo/vsm",
-      "tipo": "cita",
-      "mencoes": 1
     },
     {
       "de": "edital/backlog",
@@ -932,12 +590,6 @@
     },
     {
       "de": "edital/submissao",
-      "para": "artefato/panorama",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "edital/submissao",
       "para": "pitch/slide6",
       "tipo": "cita",
       "mencoes": 1
@@ -950,13 +602,13 @@
     },
     {
       "de": "edital/submissao",
-      "para": "solucao/resumo",
+      "para": "processo/publicacao",
       "tipo": "cita",
       "mencoes": 1
     },
     {
-      "de": "pesquisa/casos-skids",
-      "para": "pesquisa/osint-v2",
+      "de": "edital/submissao",
+      "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -979,52 +631,10 @@
       "mencoes": 2
     },
     {
-      "de": "pesquisa/osint-v2",
-      "para": "edital/avaliacao",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "pesquisa/osint-v2",
-      "para": "pesquisa/patrocinadora",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "pesquisa/patrocinadora",
-      "para": "edital/regras",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "pesquisa/patrocinadora",
-      "para": "pesquisa/osint-v2",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "pesquisa/roadmap-lingbot",
-      "para": "edital/backlog",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "pesquisa/roadmap-lingbot",
-      "para": "edital/submissao",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
       "de": "pitch/b-roll-5min",
       "para": "artefato/b-roll-5min",
       "tipo": "cita",
       "mencoes": 1
-    },
-    {
-      "de": "pitch/b-roll-5min",
-      "para": "artefato/panorama",
-      "tipo": "cita",
-      "mencoes": 2
     },
     {
       "de": "pitch/b-roll-5min",
@@ -1034,25 +644,7 @@
     },
     {
       "de": "pitch/b-roll-5min",
-      "para": "conhecimento/antitese",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "pitch/b-roll-5min",
-      "para": "conhecimento/diagnostico",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "pitch/b-roll-5min",
       "para": "dataset/catalogo",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "pitch/b-roll-5min",
-      "para": "desafio/brief",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1075,14 +667,14 @@
       "mencoes": 4
     },
     {
-      "de": "pitch/landing-3d",
-      "para": "solucao/resumo",
+      "de": "pitch/guia",
+      "para": "solucao/business-case",
       "tipo": "cita",
       "mencoes": 1
     },
     {
-      "de": "pitch/requisitos-simulacao-3d",
-      "para": "artefato/panorama",
+      "de": "pitch/landing-3d",
+      "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1094,21 +686,9 @@
     },
     {
       "de": "pitch/requisitos-simulacao-3d",
-      "para": "desafio/brief",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "pitch/requisitos-simulacao-3d",
       "para": "pesquisa/casos-skids",
       "tipo": "cita",
       "mencoes": 1
-    },
-    {
-      "de": "pitch/requisitos-simulacao-3d",
-      "para": "pesquisa/osint-v2",
-      "tipo": "cita",
-      "mencoes": 5
     },
     {
       "de": "pitch/requisitos-simulacao-3d",
@@ -1184,27 +764,21 @@
     },
     {
       "de": "processo/pacote",
-      "para": "artefato/analise-cliente",
-      "tipo": "cita",
-      "mencoes": 3
-    },
-    {
-      "de": "processo/pacote",
       "para": "artefato/diagramas",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 2
     },
     {
       "de": "processo/pacote",
       "para": "artefato/produto-pauta",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 2
     },
     {
       "de": "processo/pacote",
       "para": "spec/product-ux",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 2
     },
     {
       "de": "processo/progresso",
@@ -1244,25 +818,19 @@
     },
     {
       "de": "processo/progresso",
+      "para": "processo/publicacao",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "solucao/business-case",
       "tipo": "cita",
       "mencoes": 1
     },
     {
       "de": "processo/publicacao",
-      "para": "artefato/diagramas",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "processo/publicacao",
-      "para": "artefato/mood-board",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "processo/publicacao",
-      "para": "conhecimento/engenharia-reversa",
+      "para": "pitch/aviso",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1286,12 +854,6 @@
     },
     {
       "de": "solucao/requisitos-pcp",
-      "para": "desafio/design",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "solucao/requisitos-pcp",
       "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 1
@@ -1304,45 +866,15 @@
     },
     {
       "de": "solucao/resumo",
-      "para": "desafio/brief",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "solucao/resumo",
-      "para": "pesquisa/osint-v2",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "solucao/resumo",
       "para": "processo/prototipo-validacao",
       "tipo": "cita",
       "mencoes": 1
     },
     {
       "de": "spec/plano-product",
-      "para": "artefato/mood-board",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "spec/plano-product",
-      "para": "conhecimento/engenharia-reversa",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "spec/plano-product",
       "para": "dataset/catalogo",
       "tipo": "cita",
       "mencoes": 2
-    },
-    {
-      "de": "spec/plano-product",
-      "para": "pesquisa/fluxo-montagem",
-      "tipo": "cita",
-      "mencoes": 1
     },
     {
       "de": "spec/plano-product",
@@ -1367,44 +899,32 @@
       "para": "artefato/produto-pauta",
       "tipo": "cita",
       "mencoes": 1
-    },
-    {
-      "de": "spec/prototipo-brief",
-      "para": "artefato/panorama",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "spec/prototipo-brief",
-      "para": "desafio/brief",
-      "tipo": "cita",
-      "mencoes": 1
     }
   ],
   "dividas": [
-    {
-      "ficheiro": "docs/knowledge-base/proposicoes.md",
-      "mencao": "docs/datasets/standard_times.csv",
-      "tipo": "caminho",
-      "porque": "nome de schema em inglês da proposta; materializou como `datasets/tempos_padrao.csv`"
-    },
-    {
-      "ficheiro": "docs/knowledge-base/proposicoes.md",
-      "mencao": "docs/datasets/changelog.json",
-      "tipo": "caminho",
-      "porque": "log de alterações proposto e nunca implementado"
-    },
-    {
-      "ficheiro": "docs/roadmap-lingbot.md",
-      "mencao": "docs/decisoes.md",
-      "tipo": "caminho",
-      "porque": "artefacto **planeado** na tarefa T3.6 do próprio roadmap"
-    },
     {
       "ficheiro": "docs/pesquisa/arquitetura-interoperabilidade.md",
       "mencao": "docs/normative_statements.md",
       "tipo": "caminho",
       "porque": "nome de schema proposto no dossiê; nunca materializado como ficheiro"
+    },
+    {
+      "ficheiro": "docs/prototipo/publicacao.md",
+      "mencao": "docs/artifacts/analise-deep-cliente.html",
+      "tipo": "caminho",
+      "porque": "registo do ficheiro **retirado** para `docs/privado/arquivo/` — é memória do que saiu, não uma referência viva"
+    },
+    {
+      "ficheiro": "docs/prototipo/publicacao.md",
+      "mencao": "docs/diagnostico-fluxo-montagem.md",
+      "tipo": "caminho",
+      "porque": "registo do ficheiro **retirado** para `docs/privado/arquivo/` — é memória do que saiu, não uma referência viva"
+    },
+    {
+      "ficheiro": "docs/prototipo/publicacao.md",
+      "mencao": "docs/roadmap-lingbot.md",
+      "tipo": "caminho",
+      "porque": "registo do ficheiro **retirado** para `docs/privado/arquivo/` — é memória do que saiu, não uma referência viva"
     },
     {
       "ficheiro": "docs/knowledge-base/product-ux.md",
@@ -1420,10 +940,12 @@
     }
   ],
   "resumo": {
-    "nos": 59,
-    "arestas_declaradas": 30,
-    "citacoes": 140,
+    "nos": 46,
+    "arestas_declaradas": 29,
+    "citacoes": 74,
     "isolados": [
+      "pesquisa/arquitetura-interop",
+      "processo/vsm",
       "protegido/privado",
       "spec/design-system"
     ],

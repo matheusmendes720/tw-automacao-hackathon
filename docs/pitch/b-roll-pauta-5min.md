@@ -2,8 +2,8 @@
 
 > Peça de pitch: 7 slides, 5 minutos. Um **insert principal de 45 s** corre por cima do slide 3
 > («Como funciona no chão») e **seis stings de 2–3 s** marcam a entrada dos outros slides.
-> Material do projeto PAUTA (TW Automação). Repo **privado**: este pacote é material de pitch e
-> não sai do perímetro do desafio (item 5.1.f do Regulamento).
+> Material do projeto PAUTA (TW Automação). Repo **público** com direitos reservados: este pacote
+> é material de pitch e o material do cliente não está aqui (item 5.1.f do Regulamento).
 
 ## TL;DR
 
@@ -30,12 +30,12 @@ b-roll não muda um tempo de slide: ele **ocupa o silêncio dentro do slide 3** 
 | Slide | Tempo | O que o ecrã mostra | Vídeo | Fala do apresentador |
 |---|---|---|---|---|
 | 1 | 0:00 | as 5 dores da TW | **sting** BN-01 (2 s) | «A gente monta skid, sistema de bombeamento e quadro sem saber em quantos dias entrega.» |
-| 2 | 0:40 | proposta de valor | **sting** BN-05 (2 s) | «Um padrão de montagem com tempo-padrão: o roteiro nasce com o mentor…» |
+| 2 | 0:40 | proposta de valor | **sting** BN-05 (2 s) | «Um padrão de montagem com tempo-padrão: o roteiro nasce com undefined…» |
 | 3 | 1:05 | Pauta + Painel | **INSERT 45 s** (00:00–00:45 do filme) | 3 frases sobre o filme (§4) |
 | 4 | 1:50 | standard / adaptação / novo | **sting** BN-06 (2,5 s) | «Kanban e ERP existem há 40 anos… o que ninguém tem é o tempo-padrão da montagem da TW.» |
 | 5 | 2:30 | custo, por skid, offline, margem | **sting** BN-07 (2,5 s) | «Cada skid novo é só um roteiro novo. Nenhum servidor novo, nenhuma licença.» |
 | 6 | 3:05 | business case | **sting** BN-08 (3 s) | «R$ 0 de software, 11,3 horas devolvidas por montagem, prazo auditável.» |
-| 7 | 3:55 | os 3 pedidos | **sting** BN-10 (2,5 s) | «Precisamos de um skid, duas semanas e o mentor no início.» |
+| 7 | 3:55 | os 3 pedidos | **sting** BN-10 (2,5 s) | «Precisamos de um skid, duas semanas e undefined no início.» |
 
 Tempo total de vídeo: **59,5 s em 5 min** (≈ 20 % do pitch em imagem, ≈ 8 % do tempo do apresentador).
 
@@ -93,7 +93,7 @@ sobre carrinhos. Lâmpadas de trabalho quentes em fila. Janelas altas com luz az
 fundo, desfocados, a trabalhar. A câmara não se move: **é o chão real que a banca não está a ver.**
 
 **VOZ DO APRESENTADOR (sobre a imagem):**
-> «Semana 1 o mentor dita o roteiro de um skid real.»
+> «Semana 1 undefined dita o roteiro de um skid real.»
 
 **CENA 2 · INT. ESCRITÓRIO DA FÁBRICA — NOITE — 00:05–00:08 — OVER-SHOULDER**
 
@@ -175,7 +175,7 @@ propósito. Figurantes, não staff da TW — até a visita técnica.
 
 **Honestidade do pitch.** O filme mostra **método**, não *software*: não aparece «tempo real», «IoT»
 nem «dashboard» (é o erro n.º 2 da lista em `docs/solucao/resumo-solucao.md` §5). O operário é que
-marca, não o gerente (`docs/knowledge-base/antitese.md` §2). O poka-yoke **trava** a entrada da
+marca, não o gerente (`a anti-tese (retirada do repositorio)` §2). O poka-yoke **trava** a entrada da
 encomenda: o valor está no que *não* entra na fila (RN-01).
 
 **Números.** Nenhum número aparece escrito no ecrã. Os únicos números do pitch são os do slide 6, com
@@ -189,7 +189,7 @@ licença, IoT. Mostra: roteiro escrito, tempo medido, fila com data, kit conferi
 | | |
 |---|---|
 | Som | Sem música nos primeiros 45 s do pitch. Som de oficina (metal, apito, compressor) + voz. Cada corte casa com um impacto real. Um único baixo no fecho do slide 7. Mix sugerido: −14 LUFS para o insert (valor de referência, não medido). |
-| Cor | Azul-petróleo nas sombras, âmbar nas fontes práticas, névoa volumétrica, grão fino — a mesma paleta da direção de arte em `docs/panorama/panorama.html`. |
+| Cor | Azul-petróleo nas sombras, âmbar nas fontes práticas, névoa volumétrica, grão fino — a mesma paleta da direção de arte em `o painel de operacao noturno (retirado do repositorio)`. |
 | Câmara | 35 mm anamórfico, profundidade de campo curta, sem movimento de câmara nos planos de problema (estáticos, para o olhar parar) e movimento lento no clímax (BN-09, BN-10). |
 | Entrega | 4K, 16:9, 25 fps, ProRes 422 HQ ou DNxHR HQX. Se o projetor for 4:3, recortar o master para 1,85:1 no editor — nunca no deck. |
 | Pacote | 1 ficheiro `.mov` + este storyboard + o previz `.html` como anexo do pacote de pitch. |
@@ -225,7 +225,7 @@ for refinada, regerar os dez no mesmo motor — os prompts acima bastam para iss
 ## 8. Lacunas abertas
 
 1. **Gravação real.** Até à visita técnica, os quadros são sintéticos. Na TW, filmar **os mesmos
-   enquadramentos** de BN-01, BN-03, BN-06, BN-07 e BN-10 com o mentor e substituir os quadros.
+   enquadramentos** de BN-01, BN-03, BN-06, BN-07 e BN-10 com undefined e substituir os quadros.
 2. **Tempos-padrão ainda são estimativa.** O filme não escreve números; a voz também não deve
    prometer 23,2 h-homem sem o selo de [estimativa] (`docs/solucao/resumo-solucao.md` §2.1).
 3. **Complementaridade com o documentário.** Existe um documento-irmão com 8 cenas (formato
@@ -242,10 +242,10 @@ for refinada, regerar os dez no mesmo motor — os prompts acima bastam para iss
 - Regras de negócio citadas por quadro (RN-01 a RN-06): `docs/solucao/requisitos-pcp.md`.
 - Números com selo de evidência e o que **não** dizer: `docs/solucao/slide6-roteiro.md`.
 - Comportamento pedido pela TW e não-objetivos (sem ERP, sem SCADA, sem promessa sem medição):
-  `docs/desafio/brief.md` §6–§7.
+  `o brief do desafio (retirado do repositorio)` §6–§7.
 - Contra-argumentos que o filme tem de respeitar (o montador marcar sozinho; R$ 0):
-  `docs/knowledge-base/antitese.md`.
-- Raiz do problema e lacunas L1–L7: `docs/knowledge-base/diagnostico-sintese.md`.
-- Paleta e direção de arte do pitch: `docs/panorama/panorama.html`.
+  `a anti-tese (retirada do repositorio)`.
+- Raiz do problema e lacunas L1–L7: `o diagnostico sintetizado (retirado do repositorio)`.
+- Paleta e direção de arte do pitch: `o painel de operacao noturno (retirado do repositorio)`.
 - Ecrãs e regras espelhadas na demonstração: `docs/artifacts/produto-pauta.html`.
 - Dados de demonstração (sintéticos, rotulados DEMO): `docs/datasets/dataset-catalog.md`.

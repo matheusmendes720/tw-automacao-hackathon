@@ -866,4 +866,4 @@ TODAS acessadas em **30/11/2026**.
      https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-13-atualizada-2023.pdf
 [24] Fonte **interna** ao repo — dossiê de OSINT da patrocinadora: TW Automação (TW Manutenção e
      Automação Industrial Ltda, CNPJ 11.609.786/0001-65, Lauro de Freitas/BA).
-     docs/pesquisa/tw-automacao-osint-v2.md
+     o dossie OSINT do cliente (retirado do repositorio)

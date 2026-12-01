@@ -7,7 +7,7 @@
 > **Regra de leitura — três selos, sempre.** `[medido]` = executado/cronometrado;
 > `[benchmark externo]` = fonte pública citável abaixo; `[estimativa]` = premissa da equipa
 > **a confirmar com o mentor**. A banca pune promessa inflada mais do que estimativa declarada
-> (erros do pitch, `resumo-solucao.md` §5). Repo privado (5.1.f).
+> (erros do pitch, `resumo-solucao.md` §5). Repo público, com direitos reservados.
 
 ## 1. Âncoras externas (o que a equipa não inventou)
 

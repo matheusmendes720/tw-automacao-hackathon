@@ -463,8 +463,8 @@ Duas decisões do adaptador merecem registro, porque são consequência do model
 
 | Fonte | Uso |
 | --- | --- |
-| `docs/desafio/brief.md` | Escopo do problema: prometer prazo, mostrar capacidade e gap, padronizar etapas, custo atrelado ao equipamento. |
-| `docs/diagnostico-fluxo-montagem.md` | Fluxo OP → liberação; lista de materiais incompleta como hipótese de espera. |
+| `o brief do desafio (retirado do repositorio)` | Escopo do problema: prometer prazo, mostrar capacidade e gap, padronizar etapas, custo atrelado ao equipamento. |
+| `o diagnostico do fluxo de montagem (retirado do repositorio)` | Fluxo OP → liberação; lista de materiais incompleta como hipótese de espera. |
 | `docs/solucao/requisitos-pcp.md` | RN-02 (fila FIFO por entrada), RN-03 (carga × capacidade), RN-06 (apontamentos), RF-03/RF-07, critérios de aceitação. |
 | `apps/pcp/src/production.ts` | Contrato de `ProductionOrder` / `CapacityDay` e algoritmo de `forecastOrders`. |
 | `apps/pcp/src/mockProduction.ts` | Cenário de aceitação: `OS-DEMO-01` (24 h, kit pendente) e `OS-DEMO-02` (12 h), capacidade de 16 h/dia em 04–06/01/2027. |

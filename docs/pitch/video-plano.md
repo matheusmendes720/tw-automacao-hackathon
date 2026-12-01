@@ -2,7 +2,8 @@
 
 > Complemento operacional do roteiro em `docs/pitch/b-roll-pauta-5min.md`. Define **como** os 10
 > planos do storyboard viram clips quando a cota de vídeo repor, em que ordem, e com que prompt.
-> Repo **privado**: material de pitch da operação da TW (5.1.f).
+> Repo **público** com direitos reservados: isto é o plano de produção do b-roll — método,
+> mapa de beats e prompts. Não contém dado de nenhum cliente.
 
 ## TL;DR
 
@@ -161,7 +162,7 @@ overall_soundscape: A dark office: the fan of a laptop, a soft cursor click, the
 non_diegetic_music: There is no audience-only score in this video; every sound is diegetic and comes from the office.
 ```
 
-**V8 — a saída auditada (âncora BN-08)** — o laudo assinado e a garantia que a TW já vende (RN-04).
+**V8 — a saída auditada (âncora BN-08)** — o laudo assinado e a garantia que a empresa já oferece.
 
 ```
 I2VA:

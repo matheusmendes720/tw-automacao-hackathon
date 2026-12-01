@@ -1,97 +1,124 @@
-# Publicação — o que sai do repositório privado
+# Publicação — o que é público, o que sai no site e o que não sai
 
-> Contrato da variante pública do protótipo PAUTA: a fronteira do que é
-> público, como o subconjunto é gerado, e como chega ao GitHub Pages.
+> Contrato da publicação: a fronteira entre o que é público, o que o site publica e o que
+> nunca sai. Repo **público** (decisão do dono, 01/12/2026) e **direitos reservados** — sem
+> licença open-source.
 
 ## 1. A fronteira
 
-Este repositório é **privado**: contém o brief do desafio da TW Automação e a
-cláusula 5.1.f do Regulamento GP SENAI proíbe que material das demandas e da
-operação da TW vá para repo público, PR público, pitch fora do evento ou
-conversa aberta.
+Três camadas, e a ordem importa: a mais restrita nunca entra na mais aberta.
 
-O que é **público** é o produto de dados, com dados sintéticos (DEMO) e sem
-nada que identifique o cliente:
+| Camada | Onde vive | O que é |
+| --- | --- | --- |
+| **Restrito** | `docs/privado/` — **fora do git** | o brief do desafio, o guião da visita, as perguntas e respostas do cliente, a engenharia reversa do negócio, a evidência da operação, a direção de arte e as fotografias da fábrica |
+| **Source** | este repositório, **público** | o método e o produto: índice do conhecimento, análise do edital, pesquisa de fontes abertas, design system, UX, diagramas, protótipos, datasets DEMO, narrativa da solução, contrato do artefacto e o pitch |
+| **Publicado** | o site (GitHub Pages) e o produto de dados (Netlify) | a variante gerada: os artefactos com o vocabulário do cliente neutralizado, sem paths internos e com o SHA do commit que os produziu |
 
-| Sai | Não sai |
+O que saiu da árvore do repositório, e onde está agora:
+
+| Saiu da árvore | Passou a |
 | --- | --- |
-| `prototypes/plano/` (o protótipo) | `docs/desafio/` (brief do desafio) |
-| `docs/knowledge-base/diagramas.html` (os diagramas) | `docs/knowledge-base/` (dossiês, anti-tese, evidência) |
-| `docs/datasets/*.csv` (dados DEMO) | `docs/solucao/`, `docs/visita-tecnica/` |
-| `docs/panorama/mood-board.html` (identidade) | `docs/privado/` (notas internas), `docs/edital/`, `docs/pitch/` (material de pitch: roteiro e quadros do insert) |
+| `docs/desafio/` (brief + plano de design) | `docs/privado/arquivo/docs/desafio/` |
+| `docs/visita-tecnica/` | `docs/privado/arquivo/docs/visita-tecnica/` |
+| `docs/knowledge-base/` (anti-tese, diagnóstico, engenharia reversa, evidência, proposições) | `docs/privado/arquivo/docs/knowledge-base/` |
+| `docs/artifacts/analise-deep-cliente.html` | `docs/privado/arquivo/docs/artifacts/` |
+| `docs/panorama/` (mood board, panorama, wireframe, frames) | `docs/privado/arquivo/docs/panorama/` |
+| `docs/pesquisa/tw-automacao-*.md` (dossiês do cliente) | `docs/privado/arquivo/docs/pesquisa/` |
+| `docs/diagnostico-fluxo-montagem.md`, `docs/roadmap-lingbot.md` | `docs/privado/arquivo/docs/` |
 
-O nome do cliente, o CNPJ, a cidade, as perguntas da visita, as regras do
-concurso e os paths internos do repositório **não** aparecem na variante
-pública. O que aparece é o raciocínio — método e premissa separados, dados
-rotulados como sintéticos.
+Dois portões impedem que isso volte:
 
-## 2. Como a variante pública é gerada
+- `validate-repo.yml` — "o material do cliente não voltou à árvore": nenhum dos caminhos
+  acima pode reaparecer, e a pasta `docs/panorama/` não pode existir.
+- `scripts/manifesto-meta.json` — os ficheiros removidos estão declarados em
+  `foraDoGit`, com a razão. O site diz o que ficou de fora e porquê.
 
-`scripts/publicar-pauta.mjs` é a **única fonte** da variante pública. Não há
-cópia mantida à mão: o conteúdo público é sempre gerado a partir do repositório
-privado, e a build falha se sobrar algo que não devia.
+O **pitch** é público, com direitos reservados: o deck de 7 slides, o guia, o aviso, o
+b-roll do insert (quadros gerados, não fotografias da fábrica), a landing e a composição 3D
+e o plano de batches de vídeo. Onde esses documentos traziam dado interno do cliente — a
+bancada de testes, os códigos de registo, o nome de uma pessoa — passou a trazer catálogo
+público de fabricante ou ficou de fora. O registo visual é o mesmo; a fonte é pública.
 
-```bash
-node scripts/publicar-pauta.mjs build/publico
-```
+O que **fica** no repositório é o raciocínio: método e premissa separados, dados rotulados
+como sintéticos, e as fontes externas com URL e data. A identidade do cliente (nome, CNPJ,
+cidade) não é o segredo; a **demanda** e os **dados internos da operação** são — e esses
+saíram todos.
 
-Três passos, nesta ordem:
+## 2. O manifesto decide o que é publicado
 
-1. **Lista branca** — só saem os ficheiros da §1, com o nome público
-   (`index.html`, `app.js`, `data.js`, `diagramas.html`, `dados/*.csv`, …).
-   Tudo o resto do repositório fica de fora por construção, não por esquecimento.
-2. **Substituições** — cada path interno (`apps/pcp/src/mockRouting.ts:8-14`,
-   `docs/knowledge-base/engenharia-reversa-negocio.md`) vira um rótulo neutro
-   ("modelo de roteiro", "modelo do processo"), sem número de linha: na variante
-   pública não há ficheiro para apontar. O vocabulário do cliente é neutralizado
-   (o combate a incêndio é "skid de processo"), e as frases que dependem do
-   contexto do concurso são reescritas por marcador.
-3. **Negação** — o build **falha** se o resultado ainda contiver o nome do
-   cliente, o concurso, o sigilo, a cláusula 5.1.f, um path interno, um
-   `:linha` de ficheiro, a cidade, o CNPJ ou o vocabulário de incêndio, ou se
-   houver recurso externo (fora do namespace SVG do W3C).
+`scripts/manifesto-meta.json` é a lista; `scripts/manifesto.mjs` é o portão.
 
-A lista de negação é a parte que importa: uma frase nova escrita amanhã no
-repositório privado **não vaza sem alguém dar por isso** — a build quebra.
-
-## 3. Como chega ao GitHub Pages
-
-O repositório público é `matheusmendes720/pauta`, com o Pages ligado ao
-workflow `.github/workflows/pages.yml` (que vive no repositório público).
-
-Dois caminhos, ambos a partir da mesma variante gerada:
-
-**Automático (CI).** `.github/workflows/publicar-pauta.yml`, neste repositório:
-corre em cada merge em `main` (e só quando os ficheiros da §1 mudam), constrói
-a variante, verifica que não há recurso externo e faz push para o repositório
-público. O push usa o segredo `PAUTA_PUBLIC_TOKEN` — um token de acesso fino
-com `contents: write` **apenas** no repositório público.
+A lista não se escreve à mão: deriva de `git ls-files '*.html'` e cruza com o manifesto,
+onde cada HTML versionado tem de estar declarado como **artefacto** (com ordem, título,
+descrição e host) ou como **exclusão** (com a razão). Um HTML novo no repositório falha o
+manifesto até alguém o classificar — é o que impede que uma peça nova vá para o ar sem
+decisão.
 
 ```bash
-# criar o token em https://github.com/settings/personal-access-tokens/new
-# (acesso: repositório public puzzle, permissao contents: write)
-# e guardar o segredo sem o colar em lado nenhum:
-gh secret set PAUTA_PUBLIC_TOKEN --repo matheusmendes720/tw-automacao-hackathon < token.txt
+node scripts/manifesto.mjs            # tabela legível
+node scripts/manifesto.mjs --json     # forma máquina (hub, build)
+node --test scripts/testes/manifesto.test.mjs
 ```
 
-**Manual.** Para publicar sem esperar pelo CI, a partir do repositório privado:
+O **hub** (`scripts/hub.mjs`) é a página-catalogo do site: uma página só, com uma
+pré-visualização por artefacto e a secção "não publicados" com a razão de cada exclusão.
+É gerada a partir do manifesto — não se escreve à mão.
 
-```bash
-node scripts/publicar-pauta.mjs build/publico
-# depois copiar build/publico/ para o repositório publico e fazer push
-```
+## 3. O sanitizador e o portão de negação
 
-## 4. O que o CI garante
+`scripts/publicar-pauta.mjs` produz a variante sanitizada do produto de dados, e é a
+**única fonte** do que sai. O texto passa por três passos, nesta ordem: `REGRAS` (o
+vocabulário do cliente, do concurso e das pessoas), `MAPA` (os paths internos viram rótulos
+neutros, sem número de linha) e `CATCHALL` (qualquer path que escape vira rótulo genérico).
+
+Depois, a build **falha** se sobrar o nome do cliente, o concurso, o sigilo, a cláusula
+5.1.f, um path interno, um `:linha` de ficheiro, a cidade, o CNPJ, o código de registo
+societário, o nome de uma pessoa do cliente, o vocabulário de incêndio, ou se houver
+recurso externo (fora do namespace SVG do W3C).
+
+A lista de negação é a parte que importa: uma frase nova escrita amanhã no repositório
+**não vaza sem alguém dar por isso** — a build quebra.
+
+**Ligações citadas não são recursos.** As fontes externas aparecem como `<a href>` e são
+texto que o leitor segue; o que a build recusa é *carregar* algo da rede (`<script>`,
+`<link>`, `<img>`, `url()`, `@import`). O site abre offline.
+
+## 4. Como chega ao ar
+
+Dois alvos, a partir da mesma fonte:
+
+- **Pages** (`publicar-site.yml`) — o site do catálogo e dos artefactos do deck. O passo
+  final é a garantia de que este workflow funciona: um deploy verde pode, na prática,
+  servir o conteúdo de um commit anterior. A verificação confirma que a URL publicada
+  contém o SHA deste run no meta `build-sha`.
+- **Netlify** (`publicar-netlify.yml`) — o produto de dados, para a banca ver no telemóvel
+  sem login no GitHub. O gatilho é a **tag de release**, nunca o merge: o plano Free do
+  Netlify consome 15 créditos por deploy de produção.
+
+O produto de dados também é publicado no repositório público `matheusmendes720/pauta`
+pelo workflow `publicar-pauta.yml`, com o segredo `PAUTA_PUBLIC_TOKEN` (acesso fino,
+`contents: write` só no repositório público).
+
+## 5. O que o CI garante
 
 | Gate | O que falha |
 | --- | --- |
 | `validate-plano.yml` | `data.js` fora de sintonia com os CSV; JS que não faz parse; referência externa no protótipo; **pacote de entrega** desatualizado face à origem |
-| `validate-repo.yml` | segredo no repositório; **caractere corrompido** (CJK/cirílico); ficheiros obrigatórios em falta |
-| `publicar-pauta.yml` | material que não deve sair na variante pública; recurso externo no site público |
-| `pages.yml` (repo público) | a variante pública é o que está no `main` do repo público — o histórico do git é a versionação do artefacto publicado |
+| `validate-repo.yml` | segredo no repositório; **caractere corrompido** (CJK/cirílico); ficheiros obrigatórios em falta; índice fora de sintonia; **material do cliente de volta na árvore**; manifesto fora de sintonia |
+| `validate-prototipo.yml` | ficheiros obrigatórios em falta; protótipo com recursos externos; segredo |
+| `publicar-site.yml` | o site publicado não serve o SHA deste commit |
+| `publicar-pauta.yml` | material que não deve sair na variante publicada; recurso externo |
 
-## 5. Decisões em aberto
+## 6. Decisões
 
-- **Licença** do repositório público: ainda não escolhida (por omissão, todos os
-  direitos reservados). Decisão do dono.
-- **Nome** do repositório público (`pauta`): adjustável.
+- **Direitos reservados** (decidido pelo dono, 01/12/2026): sem licença open-source.
+  Leitura, execução e prototipagem permitidas; republicação e uso comercial, não. O aviso
+  é `docs/pitch/NOTICE.md` e é parte do artefacto.
+- **Cessão de PI do item 10**: é exigida pelo regulamento e é independente do regime de
+  licença acima. O README declara-o.
+- **Nome do repositório**: `tw-automacao-hackathon`. Identifica o cliente e o concurso — a
+  nomeação é do dono.
+- **Histórico**: o repositório é reescrito para retirar o material do cliente dos commits
+  antigos, com uma tag de segurança antes do force-push.
+- **Panorama**: excluído da publicação (decisão do dono) — não sai no site nem no
+  repositório. As fotografias da fábrica nunca foram publicadas.
