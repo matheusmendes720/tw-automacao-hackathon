@@ -172,3 +172,13 @@ test('o artefacto de host proprio liga-se pelo host dele, nao por um caminho loc
   assert.ok(!h.includes('href="/' + produto.caminho + '"'), 'nao pode haver ligacao local para o produto')
   assert.ok(h.includes('href="' + URL_NETLIFY + '"'), 'tem de haver ligacao para o host do produto')
 })
+
+test('sem host configurado o produto nao ganha ligacao nenhuma', () => {
+  const h = gerarHub(ENTRADAS, { nome: NOME, sha: 'abc', urlNetlify: '' })
+  const produto = ENTRADAS.find((e) => e.host === 'netlify')
+  assert.ok(!h.includes('href="/' + produto.caminho + '"'), 'sem caminho local')
+  assert.ok(!h.includes('class="abrir-host"'), 'sem ligacao para host nenhum')
+  const externas = (h.match(/https?:\/\/[^"'\s>]+/g) || [])
+  assert.deepEqual(externas, [], 'sem URL absoluta: ' + externas.join(','))
+  assert.ok(/host/i.test(h), 'a entrada diz que o host nao esta configurado')
+})
