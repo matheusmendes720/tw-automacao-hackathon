@@ -23,8 +23,8 @@
 - **Tema único, dark mode.** A identidade é a do mood board da TW (`docs/panorama/mood-board.html`):
   grafite, aço e marfim, com um único acento — o laranja da marca — sobre a grelha técnica do
   fundo. Não há tema claro nem alternância de tema.
-- **6 vistas, 34 widgets:** 12 KPI, 6 gráficos SVG, 6 tabelas (uma é a matriz de cadeia),
-  3 listas de alertas e 7 controlos.
+- **6 vistas, 35 widgets:** 12 KPI, 6 gráficos SVG, 7 tabelas (uma é a matriz de cadeia,
+  outra é o ledger dia a dia do gráfico de capacidade), 3 listas de alertas e 7 controlos.
 - **Uma acção carregante:** mudar a alocação da equipa e ver a data de entrega mexer
   (`#btn-desviar` / `#btn-repor`). É o problema declarado pela TW, encenado.
 - **Acessibilidade é um requisito, não um remendo:** foco visível, região `aria-live`, tabelas
@@ -92,7 +92,7 @@ Seis vistas, uma barra de separadores (`.tabs`, `role="tablist"`). A barra é fi
 
 | VISTA | O que responde | Componentes | Fonte dos dados |
 | --- | --- | --- | --- |
-| **Painel** | "Onde estou e o que está a travar-me agora?" | narrativa de 6 passos, 4 KPI, gráfico carga × capacidade, lista de bloqueadores, lista de decisões pendentes, linha do tempo da fila | `orders`, `capacity`, `timesheets` → `forecast()` sobre `capacidadeEfetiva()` |
+| **Painel** | "Onde estou e o que está a travar-me agora?" | narrativa de 6 passos, 4 KPI, gráfico carga × capacidade com o ledger equivalente dia a dia, decisões pendentes ao lado do gráfico, faixa de bloqueadores, linha do tempo da fila | `orders`, `capacity`, `timesheets` → `forecast()` sobre `capacidadeEfetiva()` |
 | **Fila & Prazos** | "Que encomenda entra na fila, quando fica pronta e como chego lá?" | 4 botões de simulação, tabela da fila com confirmação de kit por linha, seletor de encomenda, roteiro por encomenda | `orders`, `capacity`, `standard_times`, `materials`; `ROUTING` (porta de `mockRouting.ts`) |
 | **Materiais** | "O material que falta trava a data? Quanto tempo leva a chegar?" | 4 KPI, gráfico de lead time, gráfico de cobertura de estoque, tabela de insumos por encomenda | `materials` (BOM por modelo), `standard_times` |
 | **Instalações** | "A promessa ao cliente fecha-se até à instalação no site?" | matriz de cadeia (6 fases por cliente), tabela de instalações | `installations`, cruzado com `orders` e com a previsão |
@@ -119,7 +119,8 @@ nomes reais de classe e os rótulos literais do código.
 | KPI *Ordens em risco* | KPI | sem clique | `kpi--risk` quando a data estimada passa o prazo prometido; `kpi--ok` caso contrário | se revoga ou mantém o prazo prometido |
 | KPI *Custo em jogo* | KPI | sem clique | `kpi--warn` com valor maior que zero, `kpi--ok` caso contrário | quanto dinheiro está exposto e se compensa apressar |
 | Carga contra capacidade (`#chart-capacidade`) | gráfico (área + linha) | sem clique | polígono `risk` a 22% de opacidade no transbordo da janela, com linha tracejada e rótulo "N h-h sem capacidade" | a partir de que dia a fila estoura e quanto da carga não cabe |
-| Bloqueadores de agora (`#bloqueadores`) | lista de alertas | sem clique | `alert--warn` (sem kit), `alert--risk` (sem capacidade na janela / em risco), `alert--ok` quando não há bloqueadores | qual é o bloqueio a resolver primeiro e com que área |
+| Capacidade dia a dia (`#tabela-capacidade`) | ledger (tabela) | sem clique | 3 colunas de dias (2 em ecrã médio, 1 em telemóvel); colunas *Dia*, *Capacidade*, *Carga* e *Folga* em h-h acumulados; badge com o número de dias e a capacidade total; nota com o transbordo quando a carga não cabe | quanto tempo sobra em cada dia da janela e onde a folga acaba |
+| Bloqueadores de agora (`#bloqueadores`) | faixa de alertas | sem clique | `alert--warn` (sem kit), `alert--risk` (sem capacidade na janela / em risco), `alert--ok` quando não há bloqueadores; badge com o número de bloqueadores; a lista corre em 3 colunas (2 em ecrã médio, 1 em telemóvel) | qual é o bloqueio a resolver primeiro e com que área |
 | Decisões que dependem de ti (`#decisoes`) | lista | sem clique | quando não há nada pendente, a lista é substituída por "Nada pendente: a fila é promotível com a equipa atual" | a próxima decisão a fechar |
 | A fila, em uma linha (`#chart-fila`) | linha do tempo | sem clique | barra `ok` / `warn` / `risk` por encomenda; marca vertical tracejada na data prometida; extremo direito mostra a data estimada ou "sem data" | onde a fila está atrasada face ao que foi prometido |
 

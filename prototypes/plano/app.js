@@ -328,16 +328,13 @@
     }).join('');
   }
 
-  /* --------- gráfico 1: carga acumulada contra capacidade acumulada -------- */
-  function renderCapacidade() {
-    var host = $('#chart-capacidade'); if (!host) return;
+  /* --------- curva de capacidade: fonte unica do grafico e da tabela -------
+     Capacidade acumulada da janela e carga acumulada da fila, dia a dia, com a
+     mesma logica do motor. O grafico e o ledger leem daqui, para nunca
+     divergirem um do outro. */
+  function curvaCapacidade() {
     var cap = capacidadeEfetiva();
     var prev = previsoes();
-    var W = larguraHost(host, 860), H = 300, ML = 52, MR = 18, MT = 16, MB = 46;
-    var iw = W - ML - MR, ih = H - MT - MB;
-    if (!cap.length) { host.innerHTML = '<p class="note">Sem capacidade no cenário.</p>'; return; }
-
-    var dias = cap.map(function (d) { return d.date; });
     var acumCap = [], t = 0;
     cap.forEach(function (d) { t += d.disponivel; acumCap.push(t); });
 
@@ -357,6 +354,23 @@
     var acc = 0;
     var acumCarga = porDia.map(function (v) { acc = Math.max(acc, v); return acc; });
     var excesso = Math.max(0, demanda - (acumCap[acumCap.length - 1] || 0));
+    return {
+      dias: cap.map(function (d) { return d.date; }),
+      acumCap: acumCap, acumCarga: acumCarga,
+      demanda: demanda, excesso: excesso,
+      totalCapacidade: acumCap[acumCap.length - 1] || 0
+    };
+  }
+
+  /* --------- gráfico 1: carga acumulada contra capacidade acumulada -------- */
+  function renderCapacidade() {
+    var host = $('#chart-capacidade'); if (!host) return;
+    var curva = curvaCapacidade();
+    var dias = curva.dias, acumCap = curva.acumCap, acumCarga = curva.acumCarga;
+    var demanda = curva.demanda, excesso = curva.excesso;
+    var W = larguraHost(host, 860), H = 300, ML = 52, MR = 18, MT = 16, MB = 46;
+    var iw = W - ML - MR, ih = H - MT - MB;
+    if (!dias.length) { host.innerHTML = '<p class="note">Sem capacidade no cenário.</p>'; return; }
 
     var nDias = dias.length;
     var total = nDias + (excesso > 0 ? 1 : 0);
@@ -400,6 +414,51 @@
       '<span class="legend__item"><span class="legend__swatch" style="background:var(--accent)"></span>carga da fila (acumulada por dia)</span>' +
       '<span class="legend__item"><span class="legend__swatch" style="background:var(--risk);opacity:.5"></span>carga sem capacidade na janela</span></div>';
     host.innerHTML = s;
+  }
+
+  /* --------- ledger: a mesma curva em tabela --------------------------------
+     Regra do artefacto: cada grafico tem uma tabela equivalente. Aqui sao os
+     numeros do grafico de capacidade, dia a dia — capacidade acumulada, carga
+     acumulada e a folga que fica entre as duas. */
+  function renderTabelaCapacidade() {
+    var host = $('#tabela-capacidade'); if (!host) return;
+    var badge = $('#badge-capacidade');
+    var curva = curvaCapacidade();
+    var n = curva.dias.length;
+    if (!n) {
+      host.innerHTML = '<p class="note">Sem capacidade no cenário.</p>';
+      if (badge) badge.textContent = '';
+      return;
+    }
+    if (badge) badge.textContent = n + ' dias · ' + dec(curva.totalCapacidade, 1) + ' h-h de capacidade';
+
+    var colunas = 3;
+    var porCol = Math.ceil(n / colunas);
+    var html = '<div class="ledger__grid">';
+    for (var k = 0; k < colunas; k++) {
+      var ini = k * porCol, fim = Math.min(n, ini + porCol);
+      if (ini >= fim) break;
+      html += '<table class="ledger__table"><thead><tr>' +
+        '<th scope="col">Dia</th>' +
+        '<th scope="col" class="num">Capacidade</th>' +
+        '<th scope="col" class="num">Carga</th>' +
+        '<th scope="col" class="num">Folga</th>' +
+        '</tr></thead><tbody>';
+      for (var i = ini; i < fim; i++) {
+        var folga = curva.acumCap[i] - curva.acumCarga[i];
+        html += '<tr><td class="mono">' + iso2br(curva.dias[i]) + '</td>' +
+          '<td class="num">' + dec(curva.acumCap[i], 1) + '</td>' +
+          '<td class="num">' + dec(curva.acumCarga[i], 1) + '</td>' +
+          '<td class="num">' + dec(folga, 1) + '</td></tr>';
+      }
+      html += '</tbody></table>';
+    }
+    html += '</div>';
+    if (curva.excesso > 0) {
+      html += '<p class="note" style="margin-top:var(--s-3)">A carga que não cabe na janela: <strong>' +
+        dec(curva.excesso, 1) + ' h-h</strong> — nem um dia a mais de equipa a resolve: ou entra capacidade, ou sai trabalho da janela.</p>';
+    }
+    host.innerHTML = html;
   }
 
   /* --------- gráfico 2: linha de tempo da fila (gantt) ---------------------- */
@@ -471,6 +530,8 @@
     });
     if (state.desvio) itens.push({ cls: 'warn', t: 'Equipa reduzida', b: state.desvio + ' montador(es) alocado(s) a serviço externo — capacidade recalculada' });
     if (!itens.length) itens.push({ cls: 'ok', t: 'Nenhum bloqueador', b: 'A fila está elegível, dentro da janela e dentro do prazo prometido.' });
+    var badge = $('#badge-bloqueadores');
+    if (badge) badge.textContent = itens.length + (itens.length === 1 ? ' bloqueador' : ' bloqueadores');
     host.innerHTML = itens.map(function (i) {
       return '<div class="alert alert--' + i.cls + '"><div><div class="alert__title">' + esc(i.t) + '</div><div class="alert__body">' + esc(i.b) + '</div></div></div>';
     }).join('');
@@ -885,6 +946,7 @@
   function renderTudo() {
     renderKpis();
     renderCapacidade();
+    renderTabelaCapacidade();
     renderFilaChart();
     renderBloqueadores();
     renderDecisoes();

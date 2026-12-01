@@ -295,6 +295,20 @@ tbody tr:hover { background: var(--surface-2); }
 .legend__item { display: inline-flex; align-items: center; gap: 6px; }
 .legend__swatch { width: 11px; height: 11px; border-radius: 2px; }
 
+/* --- ledger: a tabela equivalente do grafico de capacidade ----------------
+   Regra do artefacto: cada grafico tem uma tabela equivalente. Aqui sao os
+   numeros do grafico de capacidade, dia a dia. */
+.ledger__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); }
+.ledger__table { font-size: var(--t-sm); }
+.ledger__table thead th { position: static; background: transparent; padding: var(--s-2) var(--s-3); }
+.ledger__table tbody td { padding: 5px var(--s-3); }
+
+/* --- faixa de bloqueadores: os alertas correm em colunas ------------------
+   A lista e longa; em vez de uma coluna estreita e alta, corre numa faixa
+   larga de varias colunas — o painel fica compacto sem esconder nada. */
+.alerts-flow { columns: 3; column-gap: var(--s-4); }
+.alerts-flow .alert { break-inside: avoid; margin: 0 0 var(--s-3); }
+
 .chart { width: 100%; height: auto; display: block; overflow: visible; }
 .chart text { font-family: var(--font-mono); fill: var(--ink-3); font-size: 11px; }
 .chart .axis { stroke: var(--line-strong); stroke-width: 1; }
@@ -358,8 +372,14 @@ tbody tr:hover { background: var(--surface-2); }
 }
 
 /* --- 5. Responsivo ------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .ledger__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alerts-flow { columns: 2; }
+}
 @media (max-width: 900px) {
   .grid--split { grid-template-columns: 1fr; }
+  .ledger__grid { grid-template-columns: 1fr; }
+  .alerts-flow { columns: 1; }
   .main { padding: var(--s-4) var(--s-3); }
   .topbar { padding: var(--s-2) var(--s-3); gap: var(--s-2); }
   .brand__sub { display: none; }
