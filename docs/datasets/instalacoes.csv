@@ -1,0 +1,12 @@
+# DADOS SINTÉTICOS — DEMO — não usar em produção
+cliente,uf,cidade,tipo_instalacao,equipamentos,skids,janela_instalacao_dias,equipa_instalacao,status_instalacao
+DEMO-SANEAMENTO-01,BA,DEMO-CIDADE-01,Estacao de bombeamento,Skid de bombeamento com quadro de comando,3,5,DEMO-EQUIPE-INST-01,concluida
+DEMO-MINERACAO-02,BA,DEMO-CIDADE-02,Planta de processo,Skid de transferencia e skid de dosagem,4,8,DEMO-EQUIPE-INST-02,em_execucao
+DEMO-AGRO-03,BA,DEMO-CIDADE-03,Unidade de dosagem,Skid de dosagem com painel remoto,1,4,DEMO-EQUIPE-INST-01,planejada
+DEMO-PETRO-04,SE,DEMO-CIDADE-04,Sistema de incendio,Skid de incendio e quadro de comando,2,6,DEMO-EQUIPE-INST-03,adiada
+DEMO-ALIMENTOS-05,BA,DEMO-CIDADE-05,Planta de refrigeracao,Skid de refrigeracao com quadro de comando,2,7,DEMO-EQUIPE-INST-02,em_execucao
+DEMO-EDIFICACOES-06,BA,DEMO-CIDADE-06,Estacao de bombeamento,Skid de booster para elevacao,1,3,DEMO-EQUIPE-INST-01,concluida
+DEMO-LATICINIOS-07,PE,DEMO-CIDADE-07,Galpao de expedicao,Skid de bombeamento e skid de refrigeracao,3,5,DEMO-EQUIPE-INST-03,planejada
+DEMO-CERAMICA-08,BA,DEMO-CIDADE-08,Planta de processo,Skid de transferencia com quadro de comando,2,4,DEMO-EQUIPE-INST-04,planejada
+DEMO-TEXTIL-09,MG,DEMO-CIDADE-09,Unidade de dosagem,Skid de dosagem com painel de comando,1,3,DEMO-EQUIPE-INST-02,concluida
+DEMO-QUIMICA-10,SP,DEMO-CIDADE-10,Sistema de incendio,Skid de incendio com quadro de comando,2,6,DEMO-EQUIPE-INST-03,planejada

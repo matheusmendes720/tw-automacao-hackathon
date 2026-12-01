@@ -1,0 +1,38 @@
+# DADOS SINTÉTICOS — DEMO — não usar em produção
+sku,descricao,fornecedor,lead_time_dias,estoque_atual,consumo_por_skid,criticidade,modelo
+ESTR-BASE-01,Bancada/base estrutural do skid,SINT-SUP-METAL,12,6,1,alta,TODOS
+ESTR-TUB-02,Estrutura tubular soldada do skid,SINT-SUP-METAL,12,4,2,alta,TODOS
+ESTR-SOP-03,Suportes e chumbadores de fixação,SINT-SUP-METAL,8,18,4,media,TODOS
+EQP-BOM-01,Bomba centrífuga de processo,SINT-EQ-BOM,30,3,1,critica,TODOS
+EQP-BOM-02,Bomba de processo API 610,SINT-EQ-BOM,35,2,1,critica,TODOS
+EQP-MOT-01,Motor elétrico trifásico,SINT-EQ-MOT,28,5,1,alta,TODOS
+EQP-CPL-01,Acoplamento elástico,SINT-EQ-MOT,10,7,2,media,TODOS
+EQP-BASE-02,Base de fixação do motor,SINT-SUP-METAL,18,4,1,media,TODOS
+EQP-VED-01,Kit de vedação mecânica da bomba,SINT-CONS-01,7,9,1,media,TODOS
+HID-TUB-01,Tubo de aço inoxidável,SINT-FER-HID,21,12,6,alta,TODOS
+HID-TUB-02,Tubo de aço carbono,SINT-FER-HID,14,20,8,media,TODOS
+HID-TUB-03,Tubo de PVC,SINT-FER-HID,9,2,4,baixa,TODOS
+HID-CON-01,Conexão de saída flangeada,SINT-FER-HID,45,0,2,critica,DEMO-SKID-BASE
+HID-VAL-01,Válvula de bola,SINT-HID-VAL,25,5,2,alta,TODOS
+HID-VAL-02,Válvula de gaveta,SINT-HID-VAL,30,2,1,media,TODOS
+HID-FLG-01,Flange normalizado,SINT-FER-HID,16,10,4,media,TODOS
+HID-GSK-01,Junta de flange,SINT-CONS-01,8,3,8,baixa,TODOS
+HID-ELB-01,Curva 90 graus,SINT-FER-HID,12,14,6,media,TODOS
+ELE-PAIN-01,Quadro de comando elétrico,SINT-ELE-PAIN,24,4,1,critica,TODOS
+ELE-CLP-01,CLP controlador da estação,SINT-ELE-AUT,30,3,1,alta,TODOS
+ELE-INV-01,Inversor de frequência,SINT-ELE-AUT,26,4,1,alta,TODOS
+ELE-IHM-01,IHM interface homem-máquina,SINT-ELE-AUT,22,3,1,media,TODOS
+ELE-CON-01,Contatores e proteções,SINT-ELE-AUT,11,10,3,media,TODOS
+ELE-CAB-01,Cabo de potência e comando,SINT-ELE-CAB,8,25,4,baixa,TODOS
+ELE-DIS-01,Disjuntor do quadro de distribuição,SINT-ELE-AUT,13,6,2,alta,TODOS
+INS-PRS-01,Transmissor de pressão,SINT-INS-01,19,4,2,alta,TODOS
+INS-FLX-01,Medidor de vazão,SINT-INS-01,32,1,1,alta,TODOS
+INS-VAL-01,Válvula de controle,SINT-INS-01,23,3,1,media,TODOS
+ACB-TIN-01,Tinta primer epóxi vermelha,SINT-ACA-01,6,9,3,media,TODOS
+ACB-CNS-01,Consumíveis de solda e montagem,SINT-CONS-01,5,15,2,baixa,TODOS
+EMB-EMP-01,Embalagem e proteção de transporte,SINT-ACA-01,4,0,1,baixa,TODOS
+ESP-INC-01,Conjunto de bomba de incêndio com ramal,SINT-EQ-BOM,40,0,1,critica,DEMO-SKID-INC
+ESP-DOS-01,Conjunto de dosagem com bomba injetora,SINT-EQ-BOM,38,1,1,alta,DEMO-SKID-DOS
+ESP-REC-01,Compressor de refrigeração,SINT-EQ-MOT,42,0,1,critica,DEMO-SKID-REC
+ESP-BST-01,Conjunto de booster de tres estagios,SINT-EQ-BOM,33,2,1,alta,DEMO-SKID-BST
+ESP-TRF-01,Conjunto de transferencia com acoplamento magnetico,SINT-EQ-BOM,36,1,1,alta,DEMO-SKID-TRF

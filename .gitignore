@@ -8,6 +8,11 @@ docs/privado/*
 
 # scratch local
 *.tmp
+*.log
+/v1/
+*.dom*.html
+*.prever.cjs
+docs/panorama/capturas/
 
 # segredo/config local
 *.env

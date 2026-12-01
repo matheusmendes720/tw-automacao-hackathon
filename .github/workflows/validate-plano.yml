@@ -1,0 +1,83 @@
+name: validate-plano
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'prototypes/plano/**'
+      - 'docs/datasets/**'
+      - '.github/workflows/validate-plano.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'prototypes/plano/**'
+      - 'docs/datasets/**'
+      - '.github/workflows/validate-plano.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  plano:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Ficheiros obrigatórios
+        run: |
+          set -euo pipefail
+          for f in prototypes/plano/index.html prototypes/plano/app.css prototypes/plano/app.js \
+                   prototypes/plano/data.js prototypes/plano/product.md prototypes/plano/gerar-data.mjs \
+                   docs/datasets/dataset-catalog.md docs/datasets/ordens.csv docs/datasets/capacidade.csv \
+                   docs/datasets/apontamentos.csv docs/datasets/tempos_padrao.csv docs/datasets/materiais.csv \
+                   docs/datasets/instalacoes.csv; do
+            test -f "$f" || { echo "FALTA: $f"; exit 1; }
+          done
+          echo 'ficheiros: OK'
+
+      - name: O protótipo é autossuficiente (sem rede)
+        run: |
+          set -euo pipefail
+          if grep -nE 'https?://|<link [^>]*href="(http|//)|<script [^>]*src="(http|//)|<img [^>]*src="(http|//)' \
+               --exclude=gerar-data.mjs prototypes/plano/index.html prototypes/plano/app.css prototypes/plano/app.js \
+               | grep -v 'www.w3.org'; then
+            echo 'FALHA: o protótipo referencia recursos externos'; exit 1
+          fi
+          echo 'sem referências externas: OK'
+
+      - name: O JavaScript faz parse
+        run: |
+          set -euo pipefail
+          node --check prototypes/plano/app.js
+          node --check prototypes/plano/gerar-data.mjs
+          echo 'script: OK'
+
+      - name: data.js está em sintonia com os CSV
+        run: |
+          set -euo pipefail
+          node prototypes/plano/gerar-data.mjs
+          if ! git diff --exit-code -- prototypes/plano/data.js; then
+            echo 'FALHA: data.js não corresponde aos CSV — correr node prototypes/plano/gerar-data.mjs'; exit 1
+          fi
+          echo 'data.js: OK'
+
+      - name: Os dados estão rotulados como sintéticos
+        run: |
+          set -euo pipefail
+          grep -q 'SINTETICOS' prototypes/plano/data.js || { echo 'FALHA: data.js sem aviso de dados sintéticos'; exit 1; }
+          for f in docs/datasets/*.csv; do
+            head -n 1 "$f" | grep -q 'DADOS SINT' || { echo "FALHA: $f sem aviso de dados sintéticos"; exit 1; }
+          done
+          echo 'rotulagem: OK'
+
+      - name: Nenhum segredo no repositório
+        run: |
+          set -euo pipefail
+          if grep -rInE '(ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|sk-[A-Za-z0-9]{32,})' \
+             --exclude-dir=.git --exclude='validate-*.yml' .; then
+            echo 'FALHA: padrão de segredo encontrado'; exit 1
+          fi
+          echo 'segredos: OK'

@@ -1,13 +1,13 @@
 # AGENTS.md
 
-Contrato operacional para agentes que trabalham neste repo: projeto do hackathon presencial da **TW Automação** (automação industrial, interoperabilidade multi-área). A stack de código ainda **não** está decidida — o repo está em fase de scaffold + pesquisa + análise do edital.
+Contrato operacional para agentes que trabalham neste repo: projeto do hackathon presencial da **TW Automação** (automação industrial, interoperabilidade multi-área). O repo passou da fase de pesquisa para a de produto: há knowledge-base, dossiês com fontes, datasets sintéticos e dois artefactos navegáveis. A stack do módulo de PCP já está decidida (React + Vite + TypeScript + Vitest + shadcn/ui, em `apps/pcp/`); o resto do repositório continua sem toolchain.
 
 ## Estado do repo — leia antes de agir
 
 - Repo **privado** e **fonte única**: `github.com/matheusmendes720/tw-automacao-hackathon`. Branch padrão: `main`.
-- Conteúdo atual: scaffold (`apps/` e `infra/` vazios de propósito), dossiês de pesquisa, pipeline do edital, brief do desafio (`docs/desafio/`), protótipo (`prototipo.html`) e resumo da solução (`docs/solucao/`).
-- **Se o repo voltar a ser público**, remover antes: `docs/desafio/`, `docs/prototipo/`, `docs/panorama/`, `docs/solucao/`, `docs/roadmap-lingbot.md` e `prototipo.html` (sigilo 5.1.f).
-- **Não invente a stack** (nem `package.json`, nem `pyproject.toml`, nem arquitetura cloud-native) antes do Passo 2 do `docs/edital/PROCEDIMENTO.md`. Cloud native é meio, não fim.
+- Conteúdo atual: knowledge-base (`docs/knowledge-base/`), dossiês de pesquisa, pipeline do edital, brief do desafio (`docs/desafio/`), protótipo de baixa fidelidade (`prototipo.html`) e o **protótipo do produto de dados** (`prototypes/plano/`), datasets sintéticos (`docs/datasets/`) e resumo da solução (`docs/solucao/`).
+- **Se o repo voltar a ser público**, remover antes: `docs/desafio/`, `docs/prototipo/`, `docs/panorama/`, `docs/solucao/`, `docs/knowledge-base/`, `docs/datasets/`, `docs/visita-tecnica/`, `docs/roadmap-lingbot.md`, `prototypes/` e `prototipo.html` (sigilo 5.1.f).
+- **Não invente a stack** (nem `package.json`, nem `pyproject.toml`, nem arquitetura cloud-native) fora do módulo já decidido. O módulo de PCP usa React + Vite + TypeScript + Vitest + shadcn/ui (`apps/pcp/`); **fora dele, não há toolchain** — não criar manifestos de outra stack sem o dono. Cloud native é meio, não fim.
 - **LICENSE**: o edital **não exige** licença específica — o regime é a cessão de PI das soluções à TW/SENAI (item 10). Ainda não escolhida: decisão do dono.
 - Edital recebido e digerido em 30/11/2026: `docs/edital/regras.md` (obrigações, IP, lacunas) e `docs/edital/avaliacao.md` (critérios da banca).
 - Fontes canónicas: `README.md` (visão e princípios), `docs/edital/PROCEDIMENTO.md` (pipeline do edital), `docs/pesquisa/*.md` (dossiês).
@@ -32,7 +32,7 @@ Em `.codex/agents/`: `implementador-atomico` (faz a mudança na worktree e pusha
 - **Kit de orquestração de worktrees:** `scripts/tw.sh {new|ls|sync|state|rm|gc}` —
   `tw.sh new <id> <slug>` substitui o passo manual de worktree (+ workspace herdr quando disponível).
 - **Instalar / Build / Test / Lint: indefinidos.** Não há manifesto nem toolchain até a arquitetura ser decidida; não criar ficheiros de toolchain só para preencher esta secção.
-- **Gate canónico:** `.github/workflows/validate-repo.yml` — presença de `README.md`, `docs/edital/PROCEDIMENTO.md`, `docs/edital/avaliacao.md` + grep de segredos. Complementos: `validate-commits.yml` (padrão `<tipo>: <desc>` do CONTRIBUTING §1).
+- **Gate canónico:** `.github/workflows/validate-repo.yml` — presença de `README.md`, `docs/edital/PROCEDIMENTO.md`, `docs/edital/avaliacao.md` + grep de segredos + varredura de caracteres corrompidos (CJK/cirílico). Complementos: `validate-commits.yml` (padrão `<tipo>: <desc>` do CONTRIBUTING §1), `validate-prototipo.yml`, `validate-pcp.yml`, `validate-plano.yml` (protótipo do produto de dados: autossuficiência, parse do JS, `data.js` em sintonia com os CSV).
 - Reproduzir localmente (Git Bash):
 
 ```bash
@@ -53,7 +53,11 @@ test -f README.md && test -f docs/edital/PROCEDIMENTO.md && test -f docs/edital/
 - `docs/prototipo/` — brief do artefacto, estados e validação, ao lado de `prototipo.html`
 - `docs/solucao/` — resumo da solução (Lean Canvas, business case, pitch)
 - `docs/panorama/` — direção de arte do pitch (mood board, wireframe, frames)
-- `prototipo.html` — protótipo autossuficiente; gate em `validate-prototipo.yml`
+- `docs/knowledge-base/` — conhecimento destilado: diagnóstico, anti-tese, proposições, evidência com citações, engenharia reversa e diagramas
+- `docs/datasets/` — conjuntos sintéticos rotulados DEMO + dicionário de dados; regeneráveis com `node prototypes/plano/gerar-data.mjs`
+- `docs/visita-tecnica/` — perguntas para a visita técnica (42 perguntas, 9 blocos)
+- `prototypes/plano/` — protótipo do produto de dados (6 vistas, offline, sem dependências) + `product.md`; gate em `validate-plano.yml`
+- `prototipo.html` — protótipo de baixa fidelidade autossuficiente; gate em `validate-prototipo.yml`
 - `apps/` — serviços da aplicação (vazio até a arquitetura)
 - `infra/` — Dockerfile / compose / manifests k8s (vazio até a arquitetura)
 - `.github/workflows/` — CI
