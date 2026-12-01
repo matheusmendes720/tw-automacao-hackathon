@@ -4,7 +4,7 @@
 > base do pitch de 5 minutos (6.f). Repo **privado**: material confidencial da TW.
 >
 > Documento canónico da solução. O protótipo é `prototipo.html`; o registo de design é
-> `docs/prototipo/` (brief · estados · validação); o brief da TW é `docs/desafio/brief.md`.
+> `docs/prototipo/` (brief · estados · validação); o brief da TW é `o brief do desafio (retirado do repositorio)`.
 
 ## TL;DR
 
@@ -302,7 +302,7 @@ janela, Livro de Garantia impresso na mão.
 ## 11. Referências
 
 Fontes públicas consultadas em **30/11/2026** (repo público `tw-automacao-hackathon`, dossiê
-`docs/pesquisa/tw-automacao-osint-v2.md`):
+`o dossie OSINT do cliente (retirado do repositorio)`):
 
 - TW Automação — site institucional (segmentos, contrato de manutenção, bancada de testes):
   https://twautomacao.com.br

@@ -1,7 +1,7 @@
 # Brief do artefacto — PAUTA (Pauta de Produção e Prazos)
 
 > Método `effective-html` (`plannotator/effective-html`). Este é o brief **do artefacto**,
-> não o brief do desafio: o brief da TW está em `docs/desafio/brief.md`.
+> não o brief do desafio: o brief da TW está em `o brief do desafio (retirado do repositorio)`.
 > Ficheiro de referência: `prototipo.html` (raiz do repo).
 
 ## 1. As cinco coisas (`skills/html/SKILL.md`)
@@ -21,7 +21,7 @@ tubulação e instrumentos. O vermelho do skid é a cor que vem do assunto — n
 escolhido de catálogo. O motivo dominante é a **linha de cota** do desenho técnico: é a régua
 que mede a obra, e na interface a linha de cota **é** o eixo de datas.
 
-Contraste com o panorama público (`docs/panorama/panorama.html` no repo público), que é um
+Contraste com o panorama público (`o painel de operacao noturno (retirado do repositorio)` no repo público), que é um
 painel de operação noturno: este artefacto tem de ser **outra coisa**.
 
 ## 3. Tokens (`design-artifact/SKILL.md`)
