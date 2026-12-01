@@ -12,7 +12,8 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 55 nós, 23 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
+**Números de hoje:** 57 nós, 27 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
+**Números de hoje:** 55 nós, 24 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -26,7 +27,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | saber o que a TW faz e onde perde dinheiro | `conhecimento/engenharia-reversa` | `conhecimento/evidencia` · `conhecimento/antitese` |
 | ver as duas peças entregues | `artefato/analise-cliente` · `artefato/produto-pauta` | `spec/product-ux` · `artefato/diagramas` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
-| defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `artefato/panorama` |
+| defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `artefato/panorama` |
 | saber o que sai se o repo voltar a público | `processo/publicacao` | `contrato/agents` · `edital/regras` |
 | continuar de onde o trabalho parou | `processo/progresso` | `edital/backlog` · `contrato/readme` |
 
@@ -82,6 +83,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/landing-3d` | pitch | `docs/pitch/landing-3d.html` | Landing page scroll-driven com cenário 3D do skid para introdução do pitch |
 | `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das plantas de serviço da TW |
 | `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em specs reais de equipamentos |
+| `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
 | `processo/progresso` | processo | `docs/PROGRESSO.md` | Linha do tempo append-only, com evidência por commit ou PR |
 | `processo/vsm` | processo | `docs/guia-vsm.md` | Guia de mapeamento do fluxo de valor (método, estado atual e futuro) |
 | `processo/perguntas-cliente` | processo | `docs/visita-tecnica/perguntas-cliente.md` | Perguntas da visita técnica, em blocos, em linguagem natural |
@@ -117,6 +119,7 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `processo/pacote` | publica | `artefato/diagramas` | o ZIP leva `diagramas.html` como entrada (a tabela do pacote lista-a) |
 | `processo/publicacao` | deriva-de | `edital/regras` | a fronteira que o documento guarda é a do 5.1.f, que ele cita |
 | `pitch/b-roll-5min` | deriva-de | `solucao/resumo` | o mapa do insert deriva do pitch de 7 slides que está no resumo §5 |
+| `pitch/video-batches` | deriva-de | `pitch/b-roll-5min` | o plano dos batches de vídeo nasce do roteiro e do storyboard do b-roll |
 | `artefato/b-roll-5min` | implementa | `pitch/b-roll-5min` | o previz implementa o roteiro e a ficha técnica do insert |
 | `pitch/landing-3d` | deriva-de | `pitch/b-roll-5min` | a narrativa e a direção de arte da landing vêm do roteiro do insert |
 | `pitch/landing-3d` | deriva-de | `solucao/resumo` | o copy e o argumento comercial da landing vêm do resumo da solução |
