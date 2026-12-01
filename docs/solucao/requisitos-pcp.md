@@ -30,6 +30,13 @@ O **primeiro incremento** usa ordens, kits, horas e datas fictícios. Ele demons
 | RNF-04 | Piloto | Restringir alterações conforme o papel, registrar o histórico e proteger dados da operação. Confirmações, apontamentos e revisões concorrentes devem preservar a consistência e a rastreabilidade da OS. |
 | RNF-05 | Piloto | Adotar data e hora de referência acordadas com a operação. Calibrar a navegação e o tempo de resposta com os dispositivos e o volume de ordens do piloto. |
 
+**Capacidade de referência (mock).** A janela simulada tem **5 dias úteis × 13,6 h/dia =
+68,0 h-homem** — a fórmula do modelo canónico: `montadores × 8 h × 0,85` (2 montadores
+= 13,6 h/dia), a mesma que o protótipo e o design (`docs/prototipo/states.md`,
+`docs/desafio/design.md`, `docs/solucao/resumo-solucao.md` §2.2). O mock usava 3 × 16 h,
+o que dispensava o factor de folga e divergia do modelo; as datas previstas da demonstração
+não mudam com esta correcção.
+
 ## Regras de negócio
 
 | ID | Regra |
