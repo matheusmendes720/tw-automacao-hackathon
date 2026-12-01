@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 55 nós, 40 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
+**Números de hoje:** 57 nós, 45 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -27,6 +27,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ver o produto e as peças entregues | `artefato/produto-pauta` · `artefato/plano-6vistas` | `spec/product-ux` · `artefato/diagramas` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
 | defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `pitch/landing-3d` |
+| decidir se um investimento compensa | `solucao/viabilidade` | `solucao/blueprint` · `solucao/lean-canvas` · `solucao/modelo` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | gerar as imagens e as cenas de vídeo | `pitch/cenarios` · `pitch/frames-nano` | `pitch/dreamina-video` |
 | saber o que é público e o que não sai | `processo/publicacao` | `contrato/agents` · `edital/regras` |
@@ -68,6 +69,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `solucao/business-case` | solucao | `docs/solucao/business-case.md` | Business case com âncoras externas verificadas e análise de sensibilidade |
 | `solucao/requisitos-pcp` | solucao | `docs/solucao/requisitos-pcp.md` | Requisitos do módulo de PCP: as regras RN-01 a RN-06 que a UI espelha |
 | `solucao/lean-canvas` | solucao | `docs/solucao/lean-canvas-pauta.md` | Lean Canvas de negócio da PAUTA reconstruído, com os requisitos VC-xx de cada bloco |
+| `solucao/viabilidade` | solucao | `docs/solucao/viabilidade-economica.md` | Estudo de viabilidade económica a 60 meses: reconciliação, cenários, sensibilidade, Monte Carlo e portões de investimento |
+| `solucao/blueprint` | solucao | `docs/solucao/blueprint-cadeia.md` | O dinheiro em cada elo da cadeia de valor: o que entra, o que sai, a alavanca e o portão |
 | `solucao/modelo` | solucao | `docs/solucao/modelo/` | O modelo de viabilidade: premissas com selo, motor de cálculo, resultados derivados e testes |
 | `pitch/deck` | pitch | `docs/pitch/deck.html` | Deck do pitch, 7 slides, um por critério — variante pública, com direitos reservados |
 | `pitch/guia` | pitch | `docs/pitch/README.md` | Como abrir o deck e o que fica de fora |
@@ -134,6 +137,11 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/frames-pitch` | implementa | `pitch/frames-nano` | os frames são a materialização da biblioteca de prompts |
 | `artefato/nano-prompts` | implementa | `pitch/frames-nano` | os pedidos e os recibos são a submissão que produziu os frames |
 | `solucao/lean-canvas` | deriva-de | `solucao/resumo` | o Lean Canvas reconstruído parte do canvas do resumo e acrescenta-lhe os requisitos por bloco |
+| `solucao/modelo` | alimenta | `solucao/viabilidade` | os números do estudo saem do modelo, não de memória |
+| `solucao/viabilidade` | deriva-de | `solucao/business-case` | o estudo reconcilia o business case e corrige o payback para um valor que se pode prometer |
+| `solucao/viabilidade` | deriva-de | `solucao/lean-canvas` | o estudo assenta nos nove blocos e nos requisitos VC-xx do canvas |
+| `solucao/blueprint` | implementa | `solucao/viabilidade` | o blueprint é a materialização elo a elo do estudo de viabilidade |
+| `solucao/blueprint` | deriva-de | `artefato/diagramas` | a cadeia de seis elos vem do mapa de processo da engenharia reversa |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -160,7 +168,8 @@ pesquisa      normas-sst · casos-skids · arquitetura-interop
                  ▼
 spec          design-system · product-ux · plano-product · prototipo-brief/states
                  │
-solucao       resumo · business-case · requisitos-pcp · lean-canvas · modelo
+solucao       resumo · business-case · requisitos-pcp · viabilidade
+               lean-canvas · blueprint · modelo
                  ▼
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
                  direcao-visual · wireframe-panorama · frames-pitch · nano-prompts
@@ -178,7 +187,7 @@ graph TD
   edital["edital (regras · avaliação · backlog)"] --> pesquisa
   pesquisa["pesquisa (normas · casos · arquitetura · lingbot)"] --> spec
   spec["spec (design system · UX · estados · spec do plano)"] --> solucao
-  solucao["solução (resumo · business case · requisitos · canvas)"] --> artefato
+  solucao["solução (resumo · business case · requisitos · viabilidade · canvas)"] --> artefato
   artefato["artefato (produto · 6 vistas · diagramas · b-roll · frames)"] --> entrega
   dataset["dataset (catálogo DEMO)"] --> artefato
   entrega["entrega (pitch · b-roll · animatic · cenários · prompts · pacote · publicação)"]
