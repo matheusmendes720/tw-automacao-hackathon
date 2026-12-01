@@ -68,6 +68,18 @@ export function br(n, casas = 2) {
   return (neg ? '-' : '') + inteiro + (casas > 0 ? ',' + partes[1] : '')
 }
 
+/**
+ * Converte uma taxa anual em taxa mensal equivalente (juro composto).
+ *
+ * As premissas de custo de capital sao declaradas em a.a. (hurdle_base,
+ * hurdle_min, hurdle_max). O fluxo de caixa e' mensal, entao a taxa tem de ser
+ * convertida antes de ser aplicada - usar a taxa anual como se fosse mensal
+ * desconta o fluxo a uma taxa implicita de ~545% a.a. e destroi o VPL.
+ */
+export function taxaMensal(anual) {
+  return Math.pow(1 + anual, 1 / 12) - 1
+}
+
 /** PRNG determinista (mulberry32): a semente fixa torna o Monte Carlo reproduzivel. */
 export function prng(semente) {
   let a = semente >>> 0
@@ -205,6 +217,7 @@ export function sustentacaoMensal(p, mes, valorHora) {
  *   adocao: 'rampa' | 'plena'          — a rampa de adopcao ou 100% desde o mes 1
  *   aplicarCustoMarginal: true | false  — o custo marginal por skid
  *   aplicarSustentacao: true | false    — a sustentacao do programa
+ *   discount: taxa anual (a.a.)           — convertida para mensal aqui dentro
  */
 export function fluxoMensal(p, opcoes) {
   const {
@@ -260,7 +273,7 @@ export function fluxoMensal(p, opcoes) {
 
     const liquido = a.valor + b.valor - cm.total - sus.valor
     acumulado += liquido
-    const df = Math.pow(1 + discount, -mes)
+    const df = Math.pow(1 + taxaMensal(discount), -mes)
     linhas.push({
       mes,
       rampa: r,
@@ -349,7 +362,7 @@ export function cenarios(p) {
   const defs = [
     { nome: 'conservador', volume: v(p, 'volume_conserv'), valorHora: v(p, 'valor_hora_min'), cenario: 'min', retrabalhoPct: v(p, 'retrabalho_pct_min'), retrabalhoCorte: v(p, 'retrabalho_corte_min') },
     { nome: 'base', volume: v(p, 'volume_base'), valorHora: v(p, 'valor_hora_base'), cenario: 'base', retrabalhoPct: v(p, 'retrabalho_pct_base'), retrabalhoCorte: v(p, 'retrabalho_corte_base') },
-    { nome: 'otimista', volume: v(p, 'volume_otim'), valorHora: v(p, 'valor_hora_max'), cenario: 'max', retrabalhoPct: v(p, 'retrabalho_pct_max'), retrabalhoCorte: v(p, 'retrabalho_corte_max') },
+    { nome: 'optimista', volume: v(p, 'volume_otim'), valorHora: v(p, 'valor_hora_max'), cenario: 'max', retrabalhoPct: v(p, 'retrabalho_pct_max'), retrabalhoCorte: v(p, 'retrabalho_corte_max') },
   ]
   const out = {}
   for (const d of defs) {
@@ -810,6 +823,38 @@ export function kpis(p) {
   ]
 }
 
+/* --------------------------------------------- teste de resistencia da lacuna M1 */
+
+/**
+ * O cenario que a lacuna M1 impoe: a cronometragem mostrar 8 h de poupanca por skid
+ * na montagem em vez das 11,3 h do modelo de tempo-padrao. E' o teste de
+ * resistencia do estudo - o primeiro trabalho a fazer decide o VPL, e este
+ * numero tem de vir do modelo, nunca de memoria.
+ */
+export function cenarioCronometragem(p) {
+  const horas = v(p, 'cronometragem_poupanca_min')
+  const p2 = {
+    ...p,
+    hh_skid_alvo: { ...p.hh_skid_alvo, valor: v(p, 'hh_skid_atual') - horas },
+  }
+  const f = fluxoMensal(p2, {
+    cenario: 'base',
+    volume: v(p, 'volume_base'),
+    valorHora: v(p, 'valor_hora_base'),
+    retrabalhoPct: v(p, 'retrabalho_pct_base'),
+    retrabalhoCorte: v(p, 'retrabalho_corte_base'),
+  })
+  const a = blocoA(p2, 1, 1, v(p, 'valor_hora_base'))
+  return {
+    horasPoupancaMontagem: horas,
+    poupancaHorasPorSkid: arred(a.hhPorSkid, 1),
+    tectoSkids: capacidade(p2).skidsMaxMesAlvo,
+    vpl: f.vpl,
+    paybackMeses: f.paybackMeses,
+    paybackDescontado: f.paybackDescontado,
+  }
+}
+
 /* ------------------------------------------------------------- orquestracao */
 
 export function correrModelo(p) {
@@ -823,6 +868,7 @@ export function correrModelo(p) {
     curvaVolume: curvaVolume(p),
     cadeia: cadeia(p),
     kpis: kpis(p),
+    cronometragem: cenarioCronometragem(p),
     sensibilidade: sensibilidade(p),
     monteCarlo: monteCarlo(p),
     portoes: portoes(p),

@@ -181,6 +181,30 @@
 - **Falta:** os 3 clipes. A Dreamina não tem via programática (sem connector, sem chave
   Ark/Volcengine), por isso a geração é manual; quando os MP4s chegarem, um comando monta o filme.
 
+## 2026-12-01 — Correcção da taxa de desconto do modelo (PR #84)
+
+- **O que estava errado**: o motor aplicava a premissa `hurdle_base` (18% **a.a.**) ao
+  fluxo de caixa **mensal** como se fosse uma taxa mensal — o programa era descontado a
+  18% ao mês (~545% ao ano), contra a própria premissa e contra o que o texto do
+  estudo descreve.
+- **O efeito**: o VPL do caso base saía **12× menor** — **R$ 14.233,31** em vez de
+  **R$ 168.315,17**. Não mudam o fluxo de caixa, o payback (2,0 meses), o acumulado em
+  60 meses, o tecto de capacidade nem os portões de investimento; muda a distribuição do
+  valor entre curto, médio e longo prazo.
+- **A correcção está no motor** (`taxaMensal`), não no texto: a conversão anual→mensal
+  mora no código e a premissa continua declarada em `a.a.`.
+- **O portão ficou mais apertado**: `verificar-estudo.mjs` passou de 63 para **69
+  números** verificados, deixou de usar `toLocaleString` (o ICU do runner pode não
+  trazer a separação de milhar em pt-BR) e deixou de citar as linhas do tornado por
+  índice — a ordem do ranking muda quando as premissas mudam, e o portão passava a
+  verificar a linha errada em silêncio. Três testes novos fixam a conversão, o VPL do
+  caso base e o cenário da cronometragem (lacuna M1), que o estudo citava de memória
+  por um número que não correspondia a nenhum cálculo do motor.
+- **Também corrigida** a chave do cenário optimista, escrita `otimista` desde o PR #82
+  de forma coerente no motor, no verificador e nos testes.
+- **A entrada do PR #82 fica intacta**: o PROGRESSO é append-only. A secção 3.1 do
+  estudo descreve a correcção.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

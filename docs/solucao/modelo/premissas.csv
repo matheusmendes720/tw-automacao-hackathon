@@ -86,3 +86,6 @@ alvo_payback_meses;24;meses;decisao;alvo de payback para investimento futuro;2 a
 alvo_payback_alto;36;meses;decisao;faixa aceitavel de payback;3 anos
 mc_iteracoes;10000;iteracoes;decisao;Monte Carlo;10 mil cenarios
 mc_seed;20261201;semente;decisao;PRNG determinista;reprodutibilidade do gate
+
+# --- teste de resistencia: o que a cronometragem (lacuna M1) pode dizer ---
+cronometragem_poupanca_min;8;h-homem;premissa;pior caso plausivel da cronometragem da montagem;8 h em vez das 11,3 h do modelo de tempo-padrao

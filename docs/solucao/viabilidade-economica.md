@@ -4,7 +4,7 @@
 
 **A objeção é real e o estudo não a contorna: R$ 280.000 de robô não se pagam nesta
 operação. O que se paga é o método.** O caso base, sobre 60 meses, dá **VPL de
-R$ 14.233,31**, payback de **2,0 meses** (descontado, 2,5 meses) e probabilidade de
+R$ 168.315,17**, payback de **2,0 meses** (descontado, 2,1 meses) e probabilidade de
 VPL positivo de **1,0** em 10.000 simulações. O investimento inicial é de
 **R$ 3.650** — menos do que o custo de um mês de retrabalho.
 
@@ -15,7 +15,7 @@ Três achados que mudam a conversa:
    adopção for instantânea, sem custo marginal e sem sustentação. Com as três peças que
    faltavam — rampa de adopção de 5 meses, custo marginal por skid e custo de sustentação
    do programa (R$ 180 por mês) — o payback honesto é **2,0 meses** e o VPL cai de
-   R$ 20.322,42 para R$ 14.233,31. **A conclusão não muda; o número muda, e muda para
+   R$ 190.414,37 para R$ 168.315,17. **A conclusão não muda; o número muda, e muda para
    um valor que se pode defender.**
 2. **O valor maior não está no custo, está no tecto de capacidade.** Com as mesmas
    285,6 horas por mês e as mesmas duas pessoas, o tempo-padrão leva a operação de
@@ -25,12 +25,13 @@ Três achados que mudam a conversa:
    a mesma gente. A resposta honesta ao "não há orçamento para robótica" é: *não há, e
    não devia haver agora; o que há é um tecto de 12 skids que se pode dobrar com
    R$ 3.650 e um método.*
-3. **O caso de longo prazo, descontado, é quase vazio — e isso é uma decisão, não uma
-   fraqueza.** Com a taxa de desconto base de 18% ao ano, **76,5% do valor do programa
-   nasce no primeiro ano** (R$ 10.885,05 de R$ 14.233,31). O médio prazo acrescenta
-   R$ 3.281,40 e o longo prazo R$ 66,86. Isto significa que **a robotização não se
-   justifica por fluxo de caixa descontado neste horizonte** — e, por isso, os
-   investimentos futuros são governados por portões com KPIs, não por uma previsão.
+3. **O valor do programa reparte-se pelos cinco anos — e a robotização fica de fora por
+   um motivo físico, não financeiro.** Com a taxa de desconto base de 18% ao ano, o VPL
+   reparte-se em **19,9% no primeiro ano** (R$ 33.477,44), **45,1% no médio**
+   (R$ 75.878,24) e **35,0% no longo** (R$ 58.959,49). A robotização não entra neste
+   horizonte porque exigiria **23 a 68 skids por mês contra um tecto de 12** — um
+   limite de fábrica, não de taxa. Por isso, os investimentos futuros são governados por
+   portões com KPIs medidos, não por uma previsão.
 
 **A conclusão executiva:** investir agora no **método e no registo** (R$ 3.650 e um
 piloto de 30 dias), **não** em robotização. O método liberta capacidade, mede o que
@@ -77,7 +78,7 @@ custo de sustentação do programa.
 | Custo marginal | R$ 16,50 por skid: R$ 3,00 de consumíveis e impressão mais 18 minutos de registo (9 etapas × 2 minutos) a R$ 45/h. |
 | Sustentação | R$ 180 por mês (4 h de manutenção do método) mais 12 h de re-cronometragem a cada 6 meses. **Esta linha não existia no business case anterior.** |
 | Custo da mão de obra | R$ 45 por hora-homem no caso base, dentro da banda SINAPI-BA 2026 (R$ 30,40 a R$ 53,93) [1], escalado pelo piso salarial de 2027 (+7,4%) [2] e pelo IPCA do Focus (5,17% em 2026, 5,19% em 2027) [3]. |
-| Taxa de desconto | 18% ao ano no caso base (Selic projetada de 13,75% mais spread de microempresa) [3]; piso de 13,75% e tecto de 25% na sensibilidade. |
+| Taxa de desconto | 18% ao ano no caso base (Selic projetada de 13,75% mais spread de microempresa) [3]; piso de 13,75% e tecto de 25% na sensibilidade. Aplicada ao fluxo mensal como **1,3888% a.m.** (18% a.a. compostos) — a conversão mora no motor, não no texto. |
 | Cenários | Conservador (4 skids/mês, R$ 30,40/h, investimento R$ 2.700), base (6, R$ 45, R$ 3.650) e optimista (8, R$ 53,93, R$ 4.600). |
 
 **Reprodutibilidade.** O motor é `docs/solucao/modelo/calcular.mjs` (Node puro, sem
@@ -89,6 +90,31 @@ números deste estudo saem todos desse ficheiro — nenhum foi arredondado de me
 ## 3. Reconciliação com o business case existente
 
 Esta secção é deliberadamente a mais dura do estudo: **corrige um número já publicado.**
+
+### 3.1 A taxa de desconto — uma correcção que muda o VPL
+
+*(Correcção de 01/12/2026. Aplica-se a todo o estudo, e o portão do CI verifica-a.)*
+
+A premissa `hurdle_base` é declarada em **a.a.** — 18% ao ano, e é assim que o texto
+deste estudo a descreve. O motor, porém, aplicava-a ao fluxo mensal como se fosse uma
+taxa mensal: descontava o programa a **18% ao mês**, o equivalente a 545% ao ano. O
+VPL saía cerca de **12× menor** do que a premissa manda.
+
+| | Taxa aplicada ao mês | VPL do caso base | Payback (descontado) |
+|---|---|---|---|
+| Antes (erro) | 18% a.m. | R$ 14.233,31 | 2,0 meses (2,5) |
+| Agora (18% a.a. = 1,3888% a.m.) | 1,3888% a.m. | **R$ 168.315,17** | 2,0 meses (2,1) |
+
+**O que não muda:** o fluxo de caixa, o payback, o acumulado em 60 meses, o tecto de
+capacidade e os portões de investimento da §9. **O que muda é a magnitude do valor** e,
+com ela, a distribuição entre curto, médio e longo prazo que a §4 a §6 descrevem — o
+longo prazo deixou de ser residual.
+
+**A regra que fica:** a taxa de desconto é **anual em todo o lado**, e a conversão para
+mensal vive no motor (`taxaMensal`), não no texto. Um número escrito à mão num
+documento é um número que ninguém revê.
+
+### 3.2 O business case
 
 O `docs/solucao/business-case.md` afirma uma poupança de 11,3 h por skid mais 6,0 h
 por quadro, o que dá **R$ 3.591 por mês** no caso central (6 skids/mês a R$ 45/h), e um
@@ -110,9 +136,9 @@ integral. O mundo real tem três desvios que o business case não contava:
 
 | Variante | VPL | Payback | O que muda |
 |---|---|---|---|
-| Tecto do business case (adoção plena, sem custo marginal, sem sustentação) | R$ 20.322,42 | 0,9 meses | o número que já foi publicado |
-| Estudo (rampa de 5 meses, custo marginal, sustentação) | R$ 14.233,31 | 2,0 meses | o número que se pode prometer |
-| Diferença | −R$ 6.089,11 | +1,1 meses | o preço da honestidade |
+| Tecto do business case (adoção plena, sem custo marginal, sem sustentação) | R$ 190.414,37 | 0,9 meses | o número que já foi publicado |
+| Estudo (rampa de 5 meses, custo marginal, sustentação) | R$ 168.315,17 | 2,0 meses | o número que se pode prometer |
+| Diferença | −R$ 22.099,20 | +1,1 meses | o preço da honestidade |
 
 **Regra adoptada:** o número a citar em proposta, painel e pitch passa a ser **2,0
 meses** no caso base (2,5 meses descontado). O número antigo deixa de ser o número
@@ -120,11 +146,13 @@ prometido e passa a ser o **tecto** — o que o programa faria se a adopção fo
 instantânea. Isto é uma correção, não um enfraquecimento: um número que se desfaz na
 primeira pergunta do cliente não sobrevive a uma banca.
 
+### 3.3 O caso sem o Bloco B
+
 **O caso sem o Bloco B.** O caso base acima **inclui** a recuperação de retrabalho
 (Bloco B), que é a parte mais frágil do argumento: depende de 40% do retrabalho ser
 recuperável por via de sistema, e não por via de método. Sem esse bloco, o VPL é
-**R$ 11.208,88** com payback de **2,3 meses**; no cenário conservador sem Bloco B, o VPL
-é **R$ 3.672,50** com payback de **3,2 meses**. **A recomendação é prometer o caso sem
+**R$ 139.350,96** com payback de **2,3 meses**; no cenário conservador sem Bloco B, o VPL
+é **R$ 58.801,58** com payback de **3,2 meses**. **A recomendação é prometer o caso sem
 Bloco B** — é o número mais defensável e o que sobrevive a qualquer revisão da premissa
 de retrabalho.
 
@@ -134,7 +162,7 @@ O curto prazo é onde este programa vive ou morre, e é onde a decisão é mais 
 
 | Métrica | Caso base |
 |---|---|
-| VPL acumulado (mês 12) | **R$ 10.885,05** |
+| VPL acumulado (mês 12) | **R$ 33.477,44** |
 | Benefício bruto no período | R$ 45.188,49 |
 | Custos no período (marginal + sustentação) | −R$ 4.294,35 |
 | Líquido do período | R$ 40.894,13 |
@@ -146,8 +174,10 @@ Três leituras:
 - **O programa paga-se dentro do primeiro trimestre**, mesmo com a rampa de adopção e
   com a sustentação a contar. É a resposta direta ao "não há orçamento": o desembolso é
   de R$ 3.650 e o retorno começa no mês 1.
-- **76,5% do valor do programa nasce aqui.** Não é um programa de longo prazo com
-  perspetivas; é um programa de curto prazo que, a partir do ano 2, vira rotina.
+- **O primeiro ano entrega R$ 33.477,44 — 19,9% do VPL.** O programa paga-se no primeiro
+  trimestre e a partir daí vira rotina; o valor maior está nos anos 2 a 5, onde o método
+  estabilizado acumula. A leitura honesta é esta: o desembolso é de dois meses e o
+  retorno é de cinco anos.
 - **O custo do período é de R$ 4.294,35**, dos quais **R$ 3.240,00 de sustentação**
   (4 h/mês mais as revisões semestrais) e R$ 1.054,35 de custo marginal. A
   sustentação é 7,2% do benefício do período: é a despesa que ninguém tinha orçado, e
@@ -165,7 +195,7 @@ projeto e passa a ser um método.
 
 | Métrica | Caso base |
 |---|---|
-| VPL do período (meses 13–36) | **R$ 3.281,40** |
+| VPL do período (meses 13–36) | **R$ 75.878,24** |
 | Benefício bruto no período | R$ 116.018,40 |
 | Custos no período | −R$ 10.029,30 |
 | Acumulado não descontado no mês 36 | R$ 143.233,16 |
@@ -186,13 +216,15 @@ efeitos que o modelo **não** conta, por serem de difícil atribuição:
 
 ## 6. Longo prazo — meses 37 a 60
 
-O longo prazo, no modelo descontado, vale **R$ 66,86**. Quase nada. E é um resultado
-correcto e útil, não um erro: com 18% ao ano, o dinheiro dos meses 37 a 60 vale pouco
-para quem investe hoje.
+O longo prazo, no modelo descontado, vale **R$ 58.959,49** — 35,0% do VPL. **A versão
+anterior deste estudo dizia que valia "quase nada" (R$ 66,86), e essa frase vinha do erro
+da taxa de desconto (§3.1).** Corrigido o erro, o terço final do programa deixa de ser
+residual: com 18% ao ano, o dinheiro dos meses 37 a 60 ainda vale um terço do valor para
+quem investe hoje.
 
 | Métrica | Caso base |
 |---|---|
-| VPL do período (meses 37–60) | **R$ 66,86** |
+| VPL do período (meses 37–60) | **R$ 58.959,49** |
 | Benefício bruto no período | R$ 125.485,44 |
 | Acumulado não descontado no mês 60 | R$ 257.906,14 |
 
@@ -208,7 +240,8 @@ para quem investe hoje.
 **A consequência prática:** um investimento grande (robô de 6 eixos, R$ 840.000) só
 se justifica no horizonte do **longo prazo**, e mesmo assim apenas se o volume passar
 de 68 skids por mês — 5,7 vezes o tecto actual. A conclusão de 60 meses é taxativa:
-**essa decisão não se toma agora, e o estudo diz porquê.**
+**essa decisão não se toma agora, e o estudo diz porquê.** E o travão não é o desconto:
+é o tecto físico de 12 skids por mês.
 
 ## 7. Sensibilidade e Monte Carlo
 
@@ -216,18 +249,18 @@ de 68 skids por mês — 5,7 vezes o tecto actual. A conclusão de 60 meses é t
 
 | Cenário | Volume | Valor-hora | Investimento | VPL | Payback | Acumulado em 60 meses |
 |---|---|---|---|---|---|---|
-| Conservador | 4 skids/mês | R$ 30,40 | R$ 2.700 | **R$ 4.645,45** | 3,0 meses | R$ 105.009,41 |
-| Base | 6 skids/mês | R$ 45,00 | R$ 3.650 | **R$ 14.233,31** | 2,0 meses | R$ 257.906,14 |
-| Optimista | 8 skids/mês | R$ 53,93 | R$ 4.600 | **R$ 26.604,44** | 1,6 meses | R$ 451.231,76 |
+| Conservador | 4 skids/mês | R$ 30,40 | R$ 2.700 | **R$ 68.119,15** | 3,0 meses | R$ 105.009,41 |
+| Base | 6 skids/mês | R$ 45,00 | R$ 3.650 | **R$ 168.315,17** | 2,0 meses | R$ 257.906,14 |
+| Optimista | 8 skids/mês | R$ 53,93 | R$ 4.600 | **R$ 295.086,81** | 1,6 meses | R$ 451.231,76 |
 
 **Sem o Bloco B** — a parte mais frágil do argumento, porque depende de 40% do
 retrabalho ser recuperável por via de sistema e não por via de método:
 
 | Cenário sem Bloco B | VPL | Payback |
 |---|---|---|
-| Conservador | R$ 3.672,50 | 3,2 meses |
-| Base | R$ 11.208,88 | 2,3 meses |
-| Optimista | R$ 19.700,36 | 1,9 meses |
+| Conservador | R$ 58.801,58 | 3,2 meses |
+| Base | R$ 139.350,96 | 2,3 meses |
+| Optimista | R$ 228.968,64 | 1,9 meses |
 
 **O que se vê:** em qualquer combinação — três cenários, com ou sem Bloco B — o VPL é
 positivo e o payback cabe no ano. A robustez do resultado não vem do otimismo das
@@ -237,24 +270,25 @@ premissas: vem de o investimento ser pequeno face ao benefício recorrente.
 
 | # | Premissa | VPL mínimo | VPL máximo | Amplitude |
 |---|---|---|---|---|
-| 1 | Volume (skids/mês) | R$ 7.825,54 | R$ 20.641,07 | **R$ 12.815,53** |
-| 2 | Taxa de desconto (a.a.) | R$ 21.024,73 | R$ 8.334,52 | **R$ 12.690,21** |
-| 3 | Valor-hora (R$/h) | R$ 8.404,64 | R$ 17.798,36 | R$ 9.393,72 |
-| 4 | Investimento inicial (R$) | R$ 15.183,31 | R$ 13.283,31 | R$ 1.900,00 |
-| 5 | Fatia de retrabalho recuperável | R$ 13.729,25 | R$ 14.989,46 | R$ 1.260,21 |
-| 6 | Retrabalho (% do HH) | R$ 13.801,28 | R$ 14.665,38 | R$ 864,10 |
+| 1 | Volume (skids/mês) | R$ 106.923,99 | R$ 229.706,29 | **R$ 122.782,30** |
+| 2 | Valor-hora (R$/h) | R$ 112.293,04 | R$ 202.580,73 | **R$ 90.287,69** |
+| 3 | Taxa de desconto (a.a.) | R$ 184.194,24 | R$ 146.821,45 | **R$ 37.372,79** |
+| 4 | Fatia de retrabalho recuperável | R$ 163.487,76 | R$ 175.556,23 | R$ 12.068,47 |
+| 5 | Retrabalho (% do HH) | R$ 164.177,42 | R$ 172.452,85 | R$ 8.275,43 |
+| 6 | Investimento inicial (R$) | R$ 169.265,17 | R$ 167.365,17 | R$ 1.900,00 |
 
 Três leituras que valem mais que o ranking:
 
 - **O resultado é robusto à taxa de desconto.** Mesmo a 25% ao ano (um custo de capital
-  que ninguém usaria para uma microempresa), o VPL é de R$ 8.334,52 e o payback
+  que ninguém usaria para uma microempresa), o VPL é de R$ 146.821,45 e o payback
   mantém-se em 2,0 meses.
 - **O resultado é muito sensível ao tempo-padrão.** O volume e o valor-hora dominam,
   e ambos são, em última instância, funções do HH por skid. Se a cronometragem (M1)
-  mostrar que a poupança é de 8 h por skid em vez de 11,3, o VPL desce para
-  R$ 10.100,50 e o payback sobe para 2,4 meses. **A cronometragem é o primeiro
+  mostrar que a poupança é de 8 h por skid em vez de 11,3, a poupança total por skid
+  cai para 10,0 h e o tecto de capacidade cai de 12 para 10 skids por mês: o VPL desce
+  para R$ 128.736,67 e o payback sobe para 2,4 meses. **A cronometragem é o primeiro
   trabalho, não o último.**
-- **O investimento inicial quase não importa.** A amplitude de R$ 1.900,00 é 14% da
+- **O investimento inicial quase não importa.** A amplitude de R$ 1.900,00 é 1,5% da
   amplitude do volume. Esta é a resposta direta ao argumento do orçamento: o que está
   em discussão não é o tamanho do cheque, é o tamanho do negócio.
 
@@ -262,9 +296,9 @@ Três leituras que valem mais que o ranking:
 
 | Métrica | Valor |
 |---|---|
-| VPL no percentil 5 | R$ 8.443,53 |
-| VPL mediano | R$ 13.420,07 |
-| VPL no percentil 95 | R$ 19.125,47 |
+| VPL no percentil 5 | R$ 112.797,92 |
+| VPL mediano | R$ 160.467,07 |
+| VPL no percentil 95 | R$ 215.220,50 |
 | Probabilidade de VPL positivo | **1,0** |
 | Probabilidade de payback até 12 meses | **1,0** |
 | Payback mediano | 2,1 meses |
@@ -281,12 +315,12 @@ ele não entregar?
 
 | Volume (skids/mês) | VPL | Payback | Utilização do tecto |
 |---|---|---|---|
-| 0 | −R$ 4.990,12 | sem retorno | 0% |
-| 2 | R$ 1.417,69 | 4,6 meses | 16,7% |
-| 4 | R$ 7.825,54 | 2,7 meses | 33,3% |
-| 6 | R$ 14.233,31 | 2,0 meses | 50% |
-| 8 | R$ 20.641,07 | 1,6 meses | 66,7% |
-| 12 | R$ 33.456,76 | 1,2 meses | 100% |
+| 0 | −R$ 15.858,34 | sem retorno | 0% |
+| 2 | R$ 45.532,77 | 4,6 meses | 16,7% |
+| 4 | R$ 106.923,99 | 2,7 meses | 33,3% |
+| 6 | R$ 168.315,17 | 2,0 meses | 50% |
+| 8 | R$ 229.706,29 | 1,6 meses | 66,7% |
+| 12 | R$ 352.488,64 | 1,2 meses | 100% |
 
 **Leitura de risco.** O programa só não se paga com o segmento âncora completamente
 parado. A 2 skids/mês — um terço do caso base — o VPL ainda é positivo e o payback
@@ -295,11 +329,12 @@ confirmar o volume: **o downside é limitado e o upside é a capacidade.**
 
 ### 7.5 A taxa interna de retorno, e porque não é a métrica
 
-O caso base tem uma TIR de 64,2% ao mês (mais de 380% ao ano). O número é matematicamente
-correcto e economicamente inútil: um investimento que se paga em dois meses tem uma taxa
-interna de retorno sem sentido para comparar com o custo de capital. **Este estudo
-decide por VPL e por payback**, e deixa a TIR como registo histórico do ficheiro de
-resultados. Quem citar a TIR sem explicar isto está a fazer um erro de leitura.
+O caso base tem uma TIR de 64,2% ao mês: **o capital multiplica-se por 383,32 num ano**.
+O número é matematicamente correcto e economicamente inútil: um investimento que se paga
+em dois meses tem uma taxa interna de retorno sem sentido para comparar com o custo de
+capital. **Este estudo decide por VPL e por payback**, e deixa a TIR como registo
+histórico do ficheiro de resultados. Quem citar a TIR sem explicar isto está a fazer um
+erro de leitura.
 
 ## 8. A resposta à objeção
 
@@ -408,11 +443,11 @@ o que muda a conclusão em cada um.
 
 | Se isto acontecer | O que muda | A conclusão muda? |
 |---|---|---|
-| A cronometragem mostrar 8 h/skid de poupança | VPL desce para R$ 10.100,50; payback 2,4 meses | **Não** — o payback continua a caber no ano |
-| O valor-hora real for R$ 30,40 | VPL desce para R$ 8.404,64 | **Não** — o VPL continua positivo |
-| A taxa de desconto for 25% a.a. | VPL desce para R$ 8.334,52 | **Não** |
-| O segmento âncora cair para 2 skids/mês | VPL desce para R$ 1.417,69 | **Não** — mas o portão de volume fecha-se |
-| O segmento âncora parar | VPL de −R$ 4.990,12 | **Sim** — o programa vira custo |
+| A cronometragem mostrar 8 h/skid de poupança | VPL desce para R$ 128.736,67; payback 2,4 meses | **Não** — o payback continua a caber no ano |
+| O valor-hora real for R$ 30,40 | VPL desce para R$ 112.293,04 | **Não** — o VPL continua positivo |
+| A taxa de desconto for 25% a.a. | VPL desce para R$ 146.821,45 | **Não** |
+| O segmento âncora cair para 2 skids/mês | VPL desce para R$ 45.532,77 | **Não** — mas o portão de volume fecha-se |
+| O segmento âncora parar | VPL de −R$ 15.858,34 | **Sim** — o programa vira custo |
 | A mão de obra poupada for recontratada | O VPL vai a zero | **Sim** — mas a capacidade liberada permanece |
 
 ## 11. Lacunas de coleta

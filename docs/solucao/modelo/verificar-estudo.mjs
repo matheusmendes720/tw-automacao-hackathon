@@ -16,6 +16,10 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+/* O formatador vem do motor: o mesmo que produz os numeros escritos nos
+ * documentos. Nao usar toLocaleString — o ICU do runner pode nao trazer a
+ * separacao de milhar em pt-BR e o portao passaria a correr em outra lingua. */
+import { br } from './calcular.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 
@@ -25,15 +29,22 @@ const FICHEIROS = {
   canvas: 'docs/solucao/lean-canvas-pauta.md',
 }
 
-const br = (n, casas) =>
-  n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas })
-
 const FORMATOS = {
   moeda: (n) => br(Math.abs(n), 2),
   moeda0: (n) => br(Math.abs(n), 0),
   num1: (n) => br(Math.abs(n), 1),
   num2: (n) => br(Math.abs(n), 2),
   int: (n) => br(Math.abs(n), 0),
+  pct1: (n) => br(Math.abs(n) * 100, 1),
+}
+
+/* A sensibilidade e' ordenada por amplitude, e a ordem muda quando as premissas
+ * mudam. Um portao que cite a linha por indice passa a verificar a linha
+ * errada em silencio — por isso, a linha e' procurada pelo nome da premissa. */
+function linhaSensibilidade(sen, nome) {
+  const l = sen.find((x) => x.premissa.startsWith(nome))
+  if (!l) throw new Error('sensibilidade sem a linha "' + nome + '"')
+  return l
 }
 
 /* Cada entrada diz o número que tem de estar no documento e o contexto literal
@@ -49,6 +60,7 @@ export function listaExigidos(r) {
   const cur = r.curvaVolume
   const sen = r.sensibilidade
   const mc = r.monteCarlo
+  const cr = r.cronometragem
   const po = r.portoes
   const ca = r.cadeia.resumo
   const f = c.base.fases
@@ -56,18 +68,18 @@ export function listaExigidos(r) {
   return [
     exigido('VPL do caso base', c.base.vpl, 'moeda', '', 'estudo'),
     exigido('VPL do caso conservador', c.conservador.vpl, 'moeda', '', 'estudo'),
-    exigido('VPL do caso optimista', c.otimista.vpl, 'moeda', '', 'estudo'),
+    exigido('VPL do caso optimista', c.optimista.vpl, 'moeda', '', 'estudo'),
     exigido('VPL do caso base sem Bloco B', c.base.semBlocoB.vpl, 'moeda', '', 'estudo'),
     exigido('VPL do caso conservador sem Bloco B', c.conservador.semBlocoB.vpl, 'moeda', '', 'estudo'),
-    exigido('VPL do caso optimista sem Bloco B', c.otimista.semBlocoB.vpl, 'moeda', '', 'estudo'),
+    exigido('VPL do caso optimista sem Bloco B', c.optimista.semBlocoB.vpl, 'moeda', '', 'estudo'),
     exigido('payback do caso base', c.base.paybackMeses, 'num1', ' meses', 'estudo'),
     exigido('payback do caso conservador', c.conservador.paybackMeses, 'num1', ' meses', 'estudo'),
-    exigido('payback do caso optimista', c.otimista.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('payback do caso optimista', c.optimista.paybackMeses, 'num1', ' meses', 'estudo'),
     exigido('payback descontado do caso base', c.base.paybackDescontado, 'num1', ' meses', 'estudo'),
     exigido('payback sem Bloco B do caso base', c.base.semBlocoB.paybackMeses, 'num1', ' meses', 'estudo'),
     exigido('acumulado em 60 meses do caso base', c.base.liquidoNoMes60, 'moeda', '', 'estudo'),
     exigido('acumulado em 60 meses do caso conservador', c.conservador.liquidoNoMes60, 'moeda', '', 'estudo'),
-    exigido('acumulado em 60 meses do caso optimista', c.otimista.liquidoNoMes60, 'moeda', '', 'estudo'),
+    exigido('acumulado em 60 meses do caso optimista', c.optimista.liquidoNoMes60, 'moeda', '', 'estudo'),
     exigido('Bloco A em regime', rec.blocoAEmRegime, 'moeda0', ' por m', 'estudo'),
     exigido('poupanca de horas por skid', rec.poupancaHorasPorSkid, 'num1', ' h', 'estudo'),
     exigido('VPL do tecto do business case', rec.businessCase.vpl, 'moeda', '', 'estudo'),
@@ -91,20 +103,26 @@ export function listaExigidos(r) {
     exigido('VPL com 4 skids por mes', cur[2].vpl, 'moeda', '', 'estudo'),
     exigido('VPL com 8 skids por mes', cur[4].vpl, 'moeda', '', 'estudo'),
     exigido('VPL com 12 skids por mes', cur[5].vpl, 'moeda', '', 'estudo'),
-    exigido('amplitude do volume', sen[0].amplitude, 'moeda', '', 'estudo'),
-    exigido('amplitude da taxa de desconto', sen[1].amplitude, 'moeda', '', 'estudo'),
-    exigido('amplitude do valor-hora', sen[2].amplitude, 'moeda', '', 'estudo'),
-    exigido('amplitude do investimento inicial', sen[3].amplitude, 'moeda', '', 'estudo'),
-    exigido('amplitude da fatia de retrabalho', sen[4].amplitude, 'moeda', '', 'estudo'),
-    exigido('amplitude do retrabalho', sen[5].amplitude, 'moeda', '', 'estudo'),
-    exigido('VPL minimo na taxa de desconto', sen[1].vplMin, 'moeda', '', 'estudo'),
-    exigido('VPL maximo na taxa de desconto', sen[1].vplMax, 'moeda', '', 'estudo'),
-    exigido('VPL minimo no valor-hora', sen[2].vplMin, 'moeda', '', 'estudo'),
-    exigido('VPL maximo no valor-hora', sen[2].vplMax, 'moeda', '', 'estudo'),
+    exigido('amplitude do volume', linhaSensibilidade(sen, 'Volume').amplitude, 'moeda', '', 'estudo'),
+    exigido('amplitude da taxa de desconto', linhaSensibilidade(sen, 'Taxa de desconto').amplitude, 'moeda', '', 'estudo'),
+    exigido('amplitude do valor-hora', linhaSensibilidade(sen, 'Valor-hora').amplitude, 'moeda', '', 'estudo'),
+    exigido('amplitude do investimento inicial', linhaSensibilidade(sen, 'Investimento inicial').amplitude, 'moeda', '', 'estudo'),
+    exigido('amplitude da fatia de retrabalho', linhaSensibilidade(sen, 'Fatia de retrabalho').amplitude, 'moeda', '', 'estudo'),
+    exigido('amplitude do retrabalho', linhaSensibilidade(sen, 'Retrabalho (%').amplitude, 'moeda', '', 'estudo'),
+    exigido('VPL minimo na taxa de desconto', linhaSensibilidade(sen, 'Taxa de desconto').vplMin, 'moeda', '', 'estudo'),
+    exigido('VPL maximo na taxa de desconto', linhaSensibilidade(sen, 'Taxa de desconto').vplMax, 'moeda', '', 'estudo'),
+    exigido('VPL minimo no valor-hora', linhaSensibilidade(sen, 'Valor-hora').vplMin, 'moeda', '', 'estudo'),
+    exigido('VPL maximo no valor-hora', linhaSensibilidade(sen, 'Valor-hora').vplMax, 'moeda', '', 'estudo'),
     exigido('VPL do percentil 5', mc.vplP5, 'moeda', '', 'estudo'),
     exigido('VPL mediano do Monte Carlo', mc.vplMediana, 'moeda', '', 'estudo'),
     exigido('VPL do percentil 95', mc.vplP95, 'moeda', '', 'estudo'),
     exigido('payback mediano do Monte Carlo', mc.paybackMedianoMeses, 'num1', ' meses', 'estudo'),
+    exigido('TIR mensal do caso base', c.base.tirMensal, 'pct1', '% ao mês', 'estudo'),
+    exigido('multiplicador anual do capital', Math.pow(1 + c.base.tirMensal, 12), 'num2', ' num ano', 'estudo'),
+    exigido('VPL com a cronometragem em 8 h por skid', cr.vpl, 'moeda', '', 'estudo'),
+    exigido('payback com a cronometragem em 8 h por skid', cr.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('poupanca por skid com a cronometragem em 8 h', cr.poupancaHorasPorSkid, 'num1', ' h', 'estudo'),
+    exigido('tecto de skids com a cronometragem em 8 h', cr.tectoSkids, 'int', ' skids', 'estudo'),
     exigido('preco da celula robotizada', po.candidatos[0].precoBrl, 'moeda0', '', 'estudo'),
     exigido('preco do robo de 6 eixos', po.candidatos[1].precoBrl, 'moeda0', '', 'estudo'),
     exigido('preco do ERP no primeiro ano', po.candidatos[2].precoBrl, 'moeda0', '', 'estudo'),
