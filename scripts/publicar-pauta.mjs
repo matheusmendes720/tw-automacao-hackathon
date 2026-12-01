@@ -1,9 +1,11 @@
 /* Constroi a variante publica do prototipo PAUTA.
  *
- * O repositorio e PRIVADO (sigilo 5.1.f do Regulamento GP SENAI). O que vai
- * para o GitHub Pages e um subconjunto: o prototipo com dados DEMO e os
- * diagramas, sem brief, sem dossies, sem paths internos e sem o nome do
- * cliente.
+ * O repositorio e PUBLICO (decisao do dono, 01/12/2026) e o que vai para o
+ * GitHub Pages e um subconjunto: o prototipo com dados DEMO e os diagramas, sem
+ * brief, sem dossies, sem paths internos e sem o nome do cliente.
+ *
+ * Os nomes de pessoas do cliente nao estao escritos neste ficheiro: o portao
+ * compara resumos criptograficos (ver PESSOAS).
  *
  * Este script e a unica fonte da variante publica. Nao ha copia mantida a mao:
  * o conteudo publico e sempre gerado a partir daqui, e o build falha se
@@ -12,6 +14,7 @@
  * Uso: node scripts/publicar-pauta.mjs <pasta-de-destino>
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { dirname, join, resolve, posix } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { carregarMeta, validar, versionados, ficheirosVersionados } from './manifesto.mjs'
@@ -102,10 +105,9 @@ const REGRAS = [
   [/\bsigilo\b/gi, 'reservado'],
   [/\bconfidencial\b/gi, 'reservado'],
   [/\bprivad[oa]s?\b/gi, 'reservados'],
-  /* pessoas e registos do cliente: sao dados, nao argumento */
-  [/a gerencia/gi, 'a gerencia'],
-  [/a gerencia/gi, 'a gerencia'],
-  [/o responsavel/gi, 'o acompanhamento tecnico'],
+  /* registos do cliente: sao dados, nao argumento. Os nomes de pessoas nao
+     podem estar escritos aqui (o repositorio e publico): vao por resumo
+     criptografico, ver PESSOAS. */
   [/JUCEB \x60?21\/7537421\x60?/gi, 'o codigo de registo societario'],
   [/JUCEB/gi, 'registo societario'],
   [/11\.609\.786\/0001-65/g, 'o CNPJ da empresa'],
@@ -143,6 +145,111 @@ const REGRAS = [
   /* generico: o mentor vira acompanhamento (vem depois das regras acima) */
   [/\bmentor(?:es)?\b/gi, 'acompanhamento'],
 ]
+
+/* ------------------------------------------------------------ 2.b pessoas
+ * O repositorio e publico: o nome de uma pessoa do cliente nao pode estar
+ * escrito neste ficheiro. O portao guarda o resumo criptografico (sha-256) do
+ * nome e compara-o com o resumo de cada janela de uma a tres palavras do
+ * texto. O nome nao esta no codigo, e o resumo nao se inverte sem uma lista de
+ * candidatos. */
+const PESSOAS = [
+  {
+    resumos: [
+      'a89445e71098a92c3ad433c89b2d96ce2429e3b92c2764de0e364017a8c20517',
+      '084575dc423e7d7e3d6fc15546526eeaf10c3cc16804838f5e64be4e9bf4af99',
+    ],
+    substituto: 'a gerencia',
+  },
+  {
+    resumos: [
+      'fa81189f65270bcb98a999d864fcc21669bac385ab2b06c8517d3f8f51c55f5d',
+      '819f3dcb7b90cb3140e8e35fd3f48143aa6a930fe38669d396dfc0c2d5972196',
+    ],
+    substituto: 'a gerencia',
+  },
+  {
+    resumos: ['92ef270f1c00e5a170d60abcc822b8060a95ec1b270db0e70223a79f12455929'],
+    substituto: 'o responsavel',
+  },
+  {
+    resumos: [
+      'bd01b0b648c2c64eb1bddd9361d9972ea684b344fedc4d166654a85e8919e7ad',
+      '01a2090773c6eab64781f552b3ae1f69963018201c905be0d595445d2e2ffbc8',
+    ],
+    substituto: 'o responsavel',
+  },
+]
+
+export function normalizar(texto) {
+  return texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function resumoDe(texto) {
+  return createHash('sha256').update(normalizar(texto), 'utf8').digest('hex')
+}
+
+/* Janelas de uma a quatro palavras a partir de cada posicao: cada uma e
+   candidata a nome. Nao pode ser uma regex gulosa — a janela de tres palavras
+   engoliria o par e o nome de duas palavras nunca alinharia. */
+function janelas(texto) {
+  const palavras = [...texto.matchAll(/[\p{L}\p{N}]+/gu)].map((m) => ({
+    inicio: m.index,
+    fim: m.index + m[0].length,
+  }))
+  const achados = []
+  for (let i = 0; i < palavras.length; i += 1) {
+    for (let l = 1; l <= 4 && i + l <= palavras.length; l += 1) {
+      achados.push({ inicio: palavras[i].inicio, fim: palavras[i + l - 1].fim })
+    }
+  }
+  return achados
+}
+
+/* Detector: recebe a lista de resumos e devolve as occorrencias. Fica
+   exportado e parametrizavel para o teste poder usar um nome ficticio — o
+   ficheiro nao pode escrever o nome de uma pessoa real. */
+export function criarDetector(entradas) {
+  return function detectar(texto) {
+    const candidatos = []
+    for (const j of janelas(texto)) {
+      const resumo = resumoDe(texto.slice(j.inicio, j.fim))
+      const pessoa = entradas.find((p) => p.resumos.includes(resumo))
+      if (pessoa) candidatos.push({ ...j, substituto: pessoa.substituto })
+    }
+    /* As occorrencias nao podem sobrepor-se: quando duas janelas batem, ganha a
+       mais longa (o nome inteiro antes do primeiro nome). */
+    candidatos.sort((a, b) => (b.fim - b.inicio) - (a.fim - a.inicio) || a.inicio - b.inicio)
+    const escolhidos = []
+    for (const c of candidatos) {
+      if (escolhidos.some((e) => c.inicio < e.fim && e.inicio < c.fim)) continue
+      escolhidos.push(c)
+    }
+    return escolhidos.sort((a, b) => a.inicio - b.inicio)
+  }
+}
+
+const detectarPessoas = criarDetector(PESSOAS)
+
+export const pessoasNoTexto = detectarPessoas
+
+/* Substituicao: o nome sai do texto e fica o rotulo neutro. */
+export function aplicarPessoas(texto) {
+  const achados = pessoasNoTexto(texto)
+  if (!achados.length) return texto
+  let saida = ''
+  let cursor = 0
+  for (const a of achados) {
+    saida += texto.slice(cursor, a.inicio) + a.substituto
+    cursor = a.fim
+  }
+  return saida + texto.slice(cursor)
+}
 
 /* Rede de seguranca: qualquer path interno que nao esteja no mapa acima
  * vira um rotulo generico. E o que garante que um path novo, escrito amanha
@@ -188,9 +295,6 @@ export const NEGADO = [
   /twautomacao/i,
   /\bmentor\b/i,
   /\bmentores\b/i,
-  /a gerencia/i,
-  /a gerencia/i,
-  /o responsavel/i,
   /JUCEB/i,
   /2731-7\/00/,
 ]
@@ -201,6 +305,8 @@ export function aplicarRegras(texto) {
   for (const [re, rep] of REGRAS) {
     s = s.replace(re, rep)
   }
+  /* nomes de pessoas: nunca escritos no repositorio, so o resumo */
+  s = aplicarPessoas(s)
   /* paths conhecidos primeiro (mais longo primeiro), depois a rede de seguranca */
   const paths = Object.keys(MAPA).sort((a, b) => b.length - a.length)
   for (const p of paths) {
@@ -429,6 +535,11 @@ function principal(base = destino) {
         const i = Math.max(0, m.index - 70)
         console.error('NEGADO em ' + ficheiro.slice(base.length + 1) + ': ' + re + ' -> ' + JSON.stringify(texto.slice(i, m.index + 70)))
       }
+    }
+    /* nomes de pessoas do cliente: comparados por resumo, nunca por texto */
+    for (const achado of pessoasNoTexto(texto)) {
+      falhou = true
+      console.error('NEGADO em ' + ficheiro.slice(base.length + 1) + ': nome de pessoa do cliente -> ' + JSON.stringify(texto.slice(Math.max(0, achado.inicio - 70), achado.fim + 70)))
     }
     /* uma ligacao citada (fonte) e texto que o leitor segue; um recurso
        carregado (script, folha, imagem) e rede — o site abre offline. */
