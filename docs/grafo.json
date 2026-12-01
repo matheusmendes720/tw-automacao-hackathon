@@ -57,6 +57,12 @@
       "o_que_e": "Protótipo de baixa fidelidade do PAUTA, autossuficiente, na raiz"
     },
     {
+      "id": "artefato/video-story",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/video-story/",
+      "o_que_e": "Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta"
+    },
+    {
       "id": "artefato/wireframe",
       "tipo": "artefato",
       "caminho": "docs/panorama/wireframe.html",
@@ -255,6 +261,12 @@
       "o_que_e": "Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos"
     },
     {
+      "id": "pitch/video-story",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/video-story.md",
+      "o_que_e": "O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento"
+    },
+    {
       "id": "processo/pacote",
       "tipo": "processo",
       "caminho": "docs/prototipo/pacote.md",
@@ -383,6 +395,12 @@
       "porque": "as abas espelham RN-01, RN-02 e RN-03 (fila, FIFO, capacidade)"
     },
     {
+      "de": "artefato/video-story",
+      "tipo": "implementa",
+      "para": "pitch/video-story",
+      "porque": "o pacote (MP4, legendas, falas, pipeline) é a materialização do guia do animatic"
+    },
+    {
       "de": "contrato/agents",
       "tipo": "documenta",
       "para": "contrato/contributing",
@@ -459,6 +477,18 @@
       "tipo": "deriva-de",
       "para": "pitch/b-roll-5min",
       "porque": "o plano dos batches de vídeo nasce do roteiro e do storyboard do b-roll"
+    },
+    {
+      "de": "pitch/video-story",
+      "tipo": "deriva-de",
+      "para": "pitch/b-roll-5min",
+      "porque": "o corte do animatic tira os beats, os quadros e os guardrails do roteiro do insert"
+    },
+    {
+      "de": "pitch/video-story",
+      "tipo": "deriva-de",
+      "para": "pitch/video-batches",
+      "porque": "os prompts I2VA por segmento vêm do plano de batches e das mesmas regras de prompt"
     },
     {
       "de": "processo/pacote",
@@ -1117,6 +1147,42 @@
       "mencoes": 1
     },
     {
+      "de": "pitch/video-story",
+      "para": "edital/regras",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-story",
+      "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/video-story",
+      "para": "pitch/video-batches",
+      "tipo": "cita",
+      "mencoes": 5
+    },
+    {
+      "de": "pitch/video-story",
+      "para": "processo/publicacao",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-story",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-story",
+      "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
       "de": "processo/pacote",
       "para": "artefato/analise-cliente",
       "tipo": "cita",
@@ -1348,9 +1414,9 @@
     }
   ],
   "resumo": {
-    "nos": 57,
-    "arestas_declaradas": 27,
-    "citacoes": 133,
+    "nos": 59,
+    "arestas_declaradas": 30,
+    "citacoes": 139,
     "isolados": [
       "protegido/privado",
       "spec/design-system"
