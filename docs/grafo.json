@@ -291,6 +291,12 @@
       "o_que_e": "Landing page scroll-driven com cenário 3D do skid para introdução do pitch"
     },
     {
+      "id": "pitch/narrativa-ciclo",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/narrativa-ciclo-os.md",
+      "o_que_e": "A narrativa do pitch depois da visita: a abertura, os slides, a demo e o Q&A com o ciclo da OS no centro"
+    },
+    {
       "id": "pitch/requisitos-simulacao-3d",
       "tipo": "pitch",
       "caminho": "docs/pitch/requisitos-simulacao-3d.md",
@@ -711,6 +717,18 @@
       "tipo": "deriva-de",
       "para": "solucao/resumo",
       "porque": "o copy e o argumento comercial da landing vêm do resumo da solução"
+    },
+    {
+      "de": "pitch/narrativa-ciclo",
+      "tipo": "implementa",
+      "para": "artefato/ciclo-os",
+      "porque": "a narrativa ensaia o wireframe do ciclo: a demo de 2 minutos é o clique que abre o portão seguinte com data"
+    },
+    {
+      "de": "pitch/narrativa-ciclo",
+      "tipo": "implementa",
+      "para": "pitch/deck",
+      "porque": "reescreve o que se diz em cada um dos 7 slides, sem mudar a estrutura do deck"
     },
     {
       "de": "pitch/requisitos-simulacao-3d",
@@ -1333,6 +1351,24 @@
       "mencoes": 1
     },
     {
+      "de": "pitch/narrativa-ciclo",
+      "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/narrativa-ciclo",
+      "para": "pitch/slide6",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/narrativa-ciclo",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
       "de": "pitch/requisitos-simulacao-3d",
       "para": "dataset/catalogo",
       "tipo": "cita",
@@ -1930,9 +1966,9 @@
     }
   ],
   "resumo": {
-    "nos": 75,
-    "arestas_declaradas": 79,
-    "citacoes": 156,
+    "nos": 76,
+    "arestas_declaradas": 81,
+    "citacoes": 159,
     "isolados": [
       "protegido/privado"
     ],

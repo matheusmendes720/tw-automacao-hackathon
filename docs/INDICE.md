@@ -71,6 +71,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/wireframe-panorama` | artefato | `docs/panorama/wireframe.html` | Wireframe estrutural do panorama: três direções de layout para a mesma informação (cópia pública curada) |
 | `artefato/plano-6vistas` | artefato | `prototypes/plano/index.html` | Protótipo do produto de dados em seis vistas, offline |
 | `artefato/ciclo-os` | artefato | `prototypes/ciclo-os/index.html` | Wireframe do cockpit do ciclo administrativo da OS, em PC e telemóvel, offline |
+| `pitch/narrativa-ciclo` | pitch | `docs/pitch/narrativa-ciclo-os.md` | A narrativa do pitch depois da visita: a abertura, os slides, a demo e o Q&A com o ciclo da OS no centro |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
 | `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
 | `artefato/frames-pitch` | artefato | `docs/pitch/frames/` | Os frames em imagem do pitch: o storyboard de 10 dos slides e a série nova de 21 rotinas de cliente |
@@ -130,6 +131,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/plano-6vistas` | implementa | `solucao/requisitos-pcp` | as seis vistas do plano de produção implementam as mesmas regras |
 | `artefato/ciclo-os` | implementa | `spec/ciclo-os` | o wireframe é a materialização da spec: sete portões, três vistas e as quatro acções carregadas |
 | `spec/ciclo-os` | deriva-de | `solucao/requisitos-pcp` | o ciclo herda RN-04 (a data só muda com revisão explícita) e acrescenta o portão como unidade de registo |
+| `pitch/narrativa-ciclo` | implementa | `artefato/ciclo-os` | a narrativa ensaia o wireframe do ciclo: a demo de 2 minutos é o clique que abre o portão seguinte com data |
+| `pitch/narrativa-ciclo` | implementa | `pitch/deck` | reescreve o que se diz em cada um dos 7 slides, sem mudar a estrutura do deck |
 | `dataset/catalogo` | alimenta | `app/pcp` | o catálogo diz que os CSV alimentam `forecastOrders` em `apps/pcp` |
 | `solucao/business-case` | deriva-de | `solucao/resumo` | o bloco B do business case segue os números do resumo §3 |
 | `pitch/deck` | deriva-de | `solucao/business-case` | os números do slide 6 vêm do business case, com premissa declarada |
