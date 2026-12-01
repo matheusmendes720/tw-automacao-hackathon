@@ -1,0 +1,166 @@
+#!/usr/bin/env node
+/** verificar-estudo.mjs — o portão que liga o estudo ao modelo.
+ *
+ * O estudo de viabilidade cita números. Este script garante que esses números são
+ * os que o modelo produz: se as premissas mudarem e o estudo não mudar com eles,
+ * o CI falha. É o inverso do "número de memória" — a regra é que nenhum número
+ * escrito à mão sobrevive a uma mudança no modelo.
+ *
+ * Uso:
+ *   node docs/solucao/modelo/verificar-estudo.mjs
+ *
+ * Sai com 0 quando todos os números exigidos estão nos documentos, e com 1 caso
+ * contrário, nomeando o que falta.
+ */
+
+import { readFileSync, existsSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const aqui = dirname(fileURLToPath(import.meta.url))
+
+const FICHEIROS = {
+  estudo: 'docs/solucao/viabilidade-economica.md',
+  blueprint: 'docs/solucao/blueprint-cadeia.md',
+  canvas: 'docs/solucao/lean-canvas-pauta.md',
+}
+
+const br = (n, casas) =>
+  n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas })
+
+const FORMATOS = {
+  moeda: (n) => br(Math.abs(n), 2),
+  moeda0: (n) => br(Math.abs(n), 0),
+  num1: (n) => br(Math.abs(n), 1),
+  num2: (n) => br(Math.abs(n), 2),
+  int: (n) => br(Math.abs(n), 0),
+}
+
+/* Cada entrada diz o número que tem de estar no documento e o contexto literal
+ * que o acompanha, para que "280.000" não passe por estar noutro sítio. */
+function exigido(rotulo, valor, fmt, ctx, doc) {
+  return { rotulo, texto: FORMATOS[fmt](valor) + (ctx || ''), doc }
+}
+
+export function listaExigidos(r) {
+  const c = r.cenarios
+  const rec = r.reconciliacao
+  const cap = r.capacidade
+  const cur = r.curvaVolume
+  const sen = r.sensibilidade
+  const mc = r.monteCarlo
+  const po = r.portoes
+  const ca = r.cadeia.resumo
+  const f = c.base.fases
+
+  return [
+    exigido('VPL do caso base', c.base.vpl, 'moeda', '', 'estudo'),
+    exigido('VPL do caso conservador', c.conservador.vpl, 'moeda', '', 'estudo'),
+    exigido('VPL do caso optimista', c.otimista.vpl, 'moeda', '', 'estudo'),
+    exigido('VPL do caso base sem Bloco B', c.base.semBlocoB.vpl, 'moeda', '', 'estudo'),
+    exigido('VPL do caso conservador sem Bloco B', c.conservador.semBlocoB.vpl, 'moeda', '', 'estudo'),
+    exigido('VPL do caso optimista sem Bloco B', c.otimista.semBlocoB.vpl, 'moeda', '', 'estudo'),
+    exigido('payback do caso base', c.base.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('payback do caso conservador', c.conservador.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('payback do caso optimista', c.otimista.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('payback descontado do caso base', c.base.paybackDescontado, 'num1', ' meses', 'estudo'),
+    exigido('payback sem Bloco B do caso base', c.base.semBlocoB.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('acumulado em 60 meses do caso base', c.base.liquidoNoMes60, 'moeda', '', 'estudo'),
+    exigido('acumulado em 60 meses do caso conservador', c.conservador.liquidoNoMes60, 'moeda', '', 'estudo'),
+    exigido('acumulado em 60 meses do caso optimista', c.otimista.liquidoNoMes60, 'moeda', '', 'estudo'),
+    exigido('Bloco A em regime', rec.blocoAEmRegime, 'moeda0', ' por m', 'estudo'),
+    exigido('poupanca de horas por skid', rec.poupancaHorasPorSkid, 'num1', ' h', 'estudo'),
+    exigido('VPL do tecto do business case', rec.businessCase.vpl, 'moeda', '', 'estudo'),
+    exigido('payback do tecto do business case', rec.businessCase.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('payback do pacote minimo', rec.paybacksDoPacote.min.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('payback do pacote central', rec.paybacksDoPacote.base.paybackMeses, 'num1', ' mês', 'estudo'),
+    exigido('payback do pacote maximo', rec.paybacksDoPacote.max.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('capacidade em horas por mes', cap.horasMes, 'num1', ' h', 'estudo'),
+    exigido('tecto de skids no alvo', cap.skidsMaxMesAlvo, 'int', ' skids', 'estudo'),
+    exigido('ganho de tecto', cap.ganhoPct, 'int', '%', 'estudo'),
+    exigido('VPL da fase curta', f.curto.vpl, 'moeda', '', 'estudo'),
+    exigido('VPL da fase media', f.medio.vpl, 'moeda', '', 'estudo'),
+    exigido('VPL da fase longa', f.longo.vpl, 'moeda', '', 'estudo'),
+    exigido('acumulado no fim do periodo curto', f.curto.acumulado, 'moeda', '', 'estudo'),
+    exigido('acumulado no fim do periodo medio', f.medio.acumulado, 'moeda', '', 'estudo'),
+    exigido('beneficio bruto da fase curta', f.curto.beneficio, 'moeda', '', 'estudo'),
+    exigido('custo da fase curta', f.curto.custo, 'moeda', '', 'estudo'),
+    exigido('beneficio do mes 1', c.base.beneficioMes1, 'moeda', '', 'estudo'),
+    exigido('VPL sem demanda', cur[0].vpl, 'moeda', '', 'estudo'),
+    exigido('VPL com 2 skids por mes', cur[1].vpl, 'moeda', '', 'estudo'),
+    exigido('VPL com 4 skids por mes', cur[2].vpl, 'moeda', '', 'estudo'),
+    exigido('VPL com 8 skids por mes', cur[4].vpl, 'moeda', '', 'estudo'),
+    exigido('VPL com 12 skids por mes', cur[5].vpl, 'moeda', '', 'estudo'),
+    exigido('amplitude do volume', sen[0].amplitude, 'moeda', '', 'estudo'),
+    exigido('amplitude da taxa de desconto', sen[1].amplitude, 'moeda', '', 'estudo'),
+    exigido('amplitude do valor-hora', sen[2].amplitude, 'moeda', '', 'estudo'),
+    exigido('amplitude do investimento inicial', sen[3].amplitude, 'moeda', '', 'estudo'),
+    exigido('amplitude da fatia de retrabalho', sen[4].amplitude, 'moeda', '', 'estudo'),
+    exigido('amplitude do retrabalho', sen[5].amplitude, 'moeda', '', 'estudo'),
+    exigido('VPL minimo na taxa de desconto', sen[1].vplMin, 'moeda', '', 'estudo'),
+    exigido('VPL maximo na taxa de desconto', sen[1].vplMax, 'moeda', '', 'estudo'),
+    exigido('VPL minimo no valor-hora', sen[2].vplMin, 'moeda', '', 'estudo'),
+    exigido('VPL maximo no valor-hora', sen[2].vplMax, 'moeda', '', 'estudo'),
+    exigido('VPL do percentil 5', mc.vplP5, 'moeda', '', 'estudo'),
+    exigido('VPL mediano do Monte Carlo', mc.vplMediana, 'moeda', '', 'estudo'),
+    exigido('VPL do percentil 95', mc.vplP95, 'moeda', '', 'estudo'),
+    exigido('payback mediano do Monte Carlo', mc.paybackMedianoMeses, 'num1', ' meses', 'estudo'),
+    exigido('preco da celula robotizada', po.candidatos[0].precoBrl, 'moeda0', '', 'estudo'),
+    exigido('preco do robo de 6 eixos', po.candidatos[1].precoBrl, 'moeda0', '', 'estudo'),
+    exigido('preco do ERP no primeiro ano', po.candidatos[2].precoBrl, 'moeda0', '', 'estudo'),
+    exigido('preco anual do servidor', po.candidatos[3].precoBrl, 'moeda0', '', 'estudo'),
+    exigido('preco anual da assinatura de ERP', po.candidatos[4].precoBrl, 'moeda0', '', 'estudo'),
+    exigido('volume exigido pela celula robotizada', po.candidatos[0].volumeExigido, 'int', ' skids', 'estudo'),
+    exigido('volume exigido pelo robo de 6 eixos', po.candidatos[1].volumeExigido, 'int', ' skids', 'estudo'),
+    exigido('custo de mao de obra por skid', ca.custoMaoObraPorSkid, 'moeda', '', 'blueprint'),
+    exigido('poupanca por skid', ca.poupancaPorSkid, 'moeda', '', 'blueprint'),
+    exigido('custo de nao conformidade por skid', ca.copqPorSkid, 'moeda', '', 'blueprint'),
+    exigido('fatia recuperavel por skid', ca.copqRecuperavelPorSkid, 'moeda', '', 'blueprint'),
+    exigido('custo mensal de sustentacao', ca.custoMensalSustentacao, 'moeda0', ' por mês', 'blueprint'),
+  ]
+}
+
+export function verificar(raiz, r) {
+  const textos = {}
+  for (const [chave, caminho] of Object.entries(FICHEIROS)) {
+    const p = join(raiz, caminho)
+    /* A enfase markdown nao muda o numero: "R$ **180** por mes" e "R$ 180 por mes"
+     * sao o mesmo numero. Por isso a comparacao corre sobre o texto sem marcas. */
+    textos[chave] = existsSync(p) ? readFileSync(p, 'utf8').replace(/[*\x60]/g, '') : null
+  }
+  const problemas = []
+  for (const e of listaExigidos(r)) {
+    if (textos[e.doc] === null) {
+      problemas.push(`${e.rotulo}: o ficheiro ${FICHEIROS[e.doc]} não existe`)
+      continue
+    }
+    if (!textos[e.doc].includes(e.texto)) {
+      problemas.push(`${e.rotulo}: o documento não contém "${e.texto}"`)
+    }
+  }
+  return problemas
+}
+
+function principal() {
+  const raiz = resolve(aqui, '..', '..', '..')
+  const resultados = join(aqui, 'resultados.json')
+  if (!existsSync(resultados)) {
+    console.error('FALHA: falta resultados.json — correr o modelo')
+    process.exit(1)
+  }
+  const r = JSON.parse(readFileSync(resultados, 'utf8'))
+  const problemas = verificar(raiz, r)
+  const total = listaExigidos(r).length
+  if (problemas.length) {
+    console.error(`ESTUDO: FALHA — ${problemas.length} de ${total} número(s) não batem com o modelo:`)
+    for (const p of problemas) console.error('  · ' + p)
+    console.error('\nO estudo cita números que o modelo não produz. Ou o modelo mudou e o')
+    console.error('estudo não, ou o número escrito está errado.')
+    process.exit(1)
+  }
+  console.log(`ESTUDO: OK — ${total} número(s) do estudo batem com o modelo.`)
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
+  principal()
+}
