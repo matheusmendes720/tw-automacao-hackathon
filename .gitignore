@@ -10,7 +10,7 @@ docs/privado/*
 *.tmp
 *.log
 /v1/
-*.dom.html
+*.dom*.html
 *.prever.cjs
 docs/panorama/capturas/
 
