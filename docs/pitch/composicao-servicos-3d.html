@@ -420,7 +420,12 @@
         desc: 'Motor elétrico, acoplamento flexível e bomba centrífuga sobre base comum — a geometria auditada da Fig 1, com as quatro camadas de abertura.',
         ref: 'Conjunto auditado · Fig 1 do kit Anatomy · BOM PNCP SAAE Amparo · ~860 kg',
         alt: 'Conjunto motobomba acoplado sobre base metálica, desenhado com a geometria auditada da Fig 1: à esquerda a chapa da base com as suas duas vigas e os quatro pés, sobre ela o corpo do motor cinzento com a caixa de terminais por cima e a ventoinha atrás; ao centro o acoplamento de três cubos, e à direita a bomba azul com o pedestal, a carcaça, a tampa aparafusada, o recalque vertical com o flange e o manómetro por cima. A vedação mecânica está dentro do mancal, a dourado. Role dentro desta cena para separar os quatro conjuntos, abrir a bomba e retirar a vedação do mancal.',
-        tag: 'Ref. Fig 1 · PNCP SAAE Amparo' }
+        tag: 'Ref. Fig 1 · PNCP SAAE Amparo' },
+      { title: 'Plano geral da linha',
+        desc: 'Os seis skids alinhados em perspectiva, vistos de lado: a linha inteira da fábrica numa só imagem.',
+        ref: 'Composição do modelo · seis skids a 35 m de espaçamento',
+        alt: 'Vista geral da linha de seis skids em perspectiva, vista de lado e ligeiramente de cima: à frente e à esquerda o skid de processo com a sua bomba azul, atrás dele o conjunto de incêndio de base vermelha, o skid de dosagem com o tanque branco, o booster com as três bombas cinzentas, o painel de comando e, ao fundo e à direita, a motobomba acoplada sobre a sua base. A fila recua da esquerda para a direita do quadro.',
+        tag: 'Cena ilustrativa · composição do modelo' }
     ];
 
     const container = document.getElementById('canvas-container');
@@ -448,9 +453,15 @@
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(palette.bg);
-    /* Nevoa mais fechada: a estacao seguinte, ainda por montar, ficava a
-     * flutuar no fundo como destroco. Agora e um fantasma ao fundo. */
-    scene.fog = new THREE.FogExp2(palette.bg, 0.024);
+    /* A nevoa tem duas densidades, e nao uma so. Nas cenas e fechada: a
+     * estacao seguinte, ainda por montar, flutuava no fundo como destroco e
+     * agora e um fantasma. No pull-back geral a fila inteira tem de se ver
+     * de uma vez, a 200 m: esconder a estacao a 48 m e mostrar a fila a
+     * 200 m sao exigencias opostas da mesma nevoa, por isso ela muda com a
+     * camara em vez de ser um numero unico. */
+    const NEVOA_CENA = 0.024;
+    const NEVOA_PULLBACK = 0.0025;
+    scene.fog = new THREE.FogExp2(palette.bg, NEVOA_CENA);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 300);
     camera.position.set(0, 8, 22);
@@ -973,7 +984,12 @@
     function nivelAnatomia(progresso) {
       const [inicio, fim] = BANDA_ANATOMIA;
       if (progresso <= inicio) return 0;
-      if (progresso >= fim) return 3;
+      /* Fim da banda e comeco do pull-back: o conjunto volta a estar
+       * montado. Deixalo desmontado no plano geral punha a bomba a
+       * flutuar ao fundo, que e o mesmo destroco que a nevoa esconde nas
+       * cenas. O botao de explodir mantem-se: se o premio exploded, o
+       * conjunto fica aberto. */
+      if (progresso >= fim) return 0;
       return ((progresso - inicio) / (fim - inicio)) * 3;
     }
 
@@ -1172,7 +1188,11 @@
           scrollHint.style.opacity = self.progress > 0.08 ? '0' : '1';
           /* O indice segue as bandas de 15% do contrato, nao sextos, e antecipa
            * a chegada da camara: o titulo muda quando o skid entra no plano. */
-          const idx = Math.max(0, Math.min(Math.floor((self.progress - VIA) / BANDA), scenes.length - 1));
+          /* O pull-back e um estado proprio: no fim do scroll a cena passa a
+           * ser o plano geral da linha, nao a moto-bomba. */
+          const idx = self.progress >= PULLBACK.inicio
+            ? scenes.length - 1
+            : Math.max(0, Math.min(Math.floor((self.progress - VIA) / BANDA), scenes.length - 2));
           updateSceneLabel(idx);
           updateStatusPill(idx);
         }
@@ -1193,12 +1213,37 @@
         x: p.x, y: p.y, z: estacoes[i] + (i === 5 ? ENQUADRAMENTO_MOTOBOMBA : ENQUADRAMENTO), duration: VIA
       }, i * BANDA);
     });
-    /* O ultimo decimo e o pull-back: a camara recua e sobe. A fila completa
-     * fica atras da camara e a nevoa nao deixa ver os seis skids de uma
-     * vez, por isso o alvo e um recuo curto em torno da moto-bomba. */
+    /* ---- o pull-back geral: a fila inteira num so quadro ---- */
+    /* O ultimo decimo e o plano geral dos seis skids que o contrato pede na
+     * secao 3.2: a camara sobe sobre a moto-bomba e recua ate ao inicio da
+     * fila, de lado, olhando a linha em perspectiva. Sao duas etapas porque
+     * recuar em linha recta passava por cima das estacoes: primeiro sobe
+     * acima delas, so depois recua. A nevoa abre ao mesmo tempo - e o que
+     * deixa a fila de 175 m aparecer toda. */
+    const PULLBACK = {
+      inicio: 0.9,
+      subida: { x: 0.6, y: 10, z: estacoes[5] + ENQUADRAMENTO_MOTOBOMBA },
+      final: { x: 38, y: 10, z: 35 },
+      rotacaoSubida: { x: -0.50, y: 0 },
+      rotacao: { x: -0.062, y: 0.347 },
+      nevoa: NEVOA_PULLBACK
+    };
+    /* A subida e curta (2% do scroll): a moto-bomba fica no quadro ate a
+     * camara passar dos 10 m de altura, e o recuo comeca logo. */
     cameraTimeline.to(camera.position, {
-      x: 0, y: 11, z: estacoes[5] + 30, duration: 0.1
-    }, 0.9);
+      x: PULLBACK.subida.x, y: PULLBACK.subida.y, z: PULLBACK.subida.z,
+      duration: 0.02, ease: 'power1.inOut'
+    }, PULLBACK.inicio);
+    cameraTimeline.to(camera.position, {
+      x: PULLBACK.final.x, y: PULLBACK.final.y, z: PULLBACK.final.z,
+      duration: 0.08, ease: 'power1.inOut'
+    }, PULLBACK.inicio + 0.02);
+    /* A nevoa abre depressa e fecha outra vez quando o scroll volta para
+     * tras: as cenas de estacao precisam da nevoa fechada para esconder a
+     * estacao seguinte, ainda por montar. */
+    cameraTimeline.to(scene.fog, {
+      density: PULLBACK.nevoa, duration: 0.1, ease: 'power1.out'
+    }, PULLBACK.inicio);
 
     /* As rotacoes seguem a secao 3.2 do contrato: a do incendio e a
      * rotacao de 20 graus (0,35 rad), o booster fica com a camara baixa. */
@@ -1208,15 +1253,22 @@
       { x: -0.18, y: -0.20 },
       { x: -0.10, y: 0.22 },
       { x: -0.14, y: -0.12 },
-      { x: -0.17, y: 0 },
-      /* O pull-back olha para baixo: a moto-bomba fica no centro do plano. */
-      { x: -0.30, y: 0 }
+      { x: -0.17, y: 0 }
     ];
     rotacoes.forEach((r, i) => {
-      const pos = i < 6 ? i * BANDA : 0.9;
-      const dur = i < 6 ? VIA : 0.1;
-      cameraTimeline.to(camera.rotation, { x: r.x, y: r.y, z: 0, duration: dur }, pos);
+      cameraTimeline.to(camera.rotation, { x: r.x, y: r.y, z: 0, duration: VIA }, i * BANDA);
     });
+    /* A rotacao do pull-back tambem e duas etapas: na subida a camara olha
+     * para baixo, para a moto-bomba nao sair do quadro, e no recuo levanta-se
+     * e vira para a fila, que entra pela esquerda do quadro. */
+    cameraTimeline.to(camera.rotation, {
+      x: PULLBACK.rotacaoSubida.x, y: PULLBACK.rotacaoSubida.y, z: 0,
+      duration: 0.02, ease: 'power1.inOut'
+    }, PULLBACK.inicio);
+    cameraTimeline.to(camera.rotation, {
+      x: PULLBACK.rotacao.x, y: PULLBACK.rotacao.y, z: 0,
+      duration: 0.08, ease: 'power1.inOut'
+    }, PULLBACK.inicio + 0.02);
 
     /* ---- movimento: pausa, velocidade e preferencia do sistema ---- */
     /* A cena tem movimento proprio (particulas, pulsos, LED, rotacao) e um

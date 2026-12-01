@@ -152,10 +152,18 @@ estação durante 40% da sua banda e fica lá o resto, a 13,5 m (o espaço entre
 por isso a estação seguinte nunca entra no mesmo plano); o *scrub* do scroll é 0,5 s e a
 rotação do incêndio são os 20° pedidos. A moto-bomba é a exceção: vem num plano mais perto
 (10,5 m contra 13,5 m) e com a câmara mais baixa, porque é o conjunto auditado e o herói do
-pitch — medido no browser, ocupa 43% da largura do quadro em vez de 23%. **Um desvio registado:**
-o pull-back final é um recuo curto em torno da moto-bomba, não o plano geral dos seis skids — a
-câmara olha no sentido do scroll, a fila fica atrás dela e a névoa não deixa ver tudo de uma vez.
-Fechar esse desvio exige mexer na névoa e vale uma decisão própria.
+pitch — medido no browser, ocupa 43% da largura do quadro em vez de 23%. **O pull-back geral
+está implementado** (decisão do dono, 01/12/2026): no último décimo a câmara sobe sobre a
+moto-bomba (2% do scroll) e recua até ao início da fila, de lado, olhando a linha em
+perspectiva — 38 m do eixo, 35 m à frente do primeiro skid, 10 m de altura, 20° de guinada.
+Os seis skids cabem no quadro: no autoteste, o primeiro fica a −27,3° do eixo e o último a
++9,6°, dentro dos ±36,4° da lente a 16:9. **A névoa tem duas densidades** — a das cenas
+(0,024) esconde a estação seguinte, ainda por montar; a do pull-back (0,0025) deixa ver a
+fila inteira a 200 m, com o skid mais longe com 25% de névoa em vez de 100%. A moto-bomba
+volta a estar montada à entrada do pull-back, para não ficar a flutuar ao fundo.
+
+**Limite registado.** O plano geral é um plano 16:9. Num ecrã vertical a fila (175 m) não
+cabe no quadro sem distorção: mostra-se a parte da linha que cabe. O demoday é em 16:9.
 
 ### 3.3 Micro-animações contínuas
 
