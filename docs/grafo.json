@@ -249,6 +249,12 @@
       "o_que_e": "Roteiro do slide 6, \"os números\", para o critério V"
     },
     {
+      "id": "pitch/video-batches",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/video-plano.md",
+      "o_que_e": "Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos"
+    },
+    {
       "id": "processo/pacote",
       "tipo": "processo",
       "caminho": "docs/prototipo/pacote.md",
@@ -447,6 +453,12 @@
       "tipo": "deriva-de",
       "para": "solucao/business-case",
       "porque": "o roteiro declara a fonte dos números"
+    },
+    {
+      "de": "pitch/video-batches",
+      "tipo": "deriva-de",
+      "para": "pitch/b-roll-5min",
+      "porque": "o plano dos batches de vídeo nasce do roteiro e do storyboard do b-roll"
     },
     {
       "de": "processo/pacote",
@@ -1081,6 +1093,30 @@
       "mencoes": 1
     },
     {
+      "de": "pitch/video-batches",
+      "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/video-batches",
+      "para": "processo/publicacao",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-batches",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-batches",
+      "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "processo/pacote",
       "para": "artefato/analise-cliente",
       "tipo": "cita",
@@ -1294,9 +1330,9 @@
     }
   ],
   "resumo": {
-    "nos": 56,
-    "arestas_declaradas": 26,
-    "citacoes": 126,
+    "nos": 57,
+    "arestas_declaradas": 27,
+    "citacoes": 130,
     "isolados": [
       "protegido/privado",
       "spec/design-system"
