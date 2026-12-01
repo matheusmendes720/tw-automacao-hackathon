@@ -8,6 +8,7 @@ on:
       - 'docs/solucao/viabilidade-sistema.md'
       - 'docs/solucao/observabilidade.md'
       - 'docs/solucao/mercado-e-crescimento.md'
+      - 'docs/solucao/design-system-study.md'
       - 'docs/solucao/lean-canvas-pauta.md'
       - 'docs/solucao/blueprint-cadeia.md'
       - '.github/workflows/validate-viabilidade.yml'
@@ -19,6 +20,7 @@ on:
       - 'docs/solucao/viabilidade-sistema.md'
       - 'docs/solucao/observabilidade.md'
       - 'docs/solucao/mercado-e-crescimento.md'
+      - 'docs/solucao/design-system-study.md'
       - 'docs/solucao/lean-canvas-pauta.md'
       - 'docs/solucao/blueprint-cadeia.md'
       - '.github/workflows/validate-viabilidade.yml'
@@ -44,7 +46,7 @@ jobs:
                    docs/solucao/modelo/testes/modelo.test.mjs \
                    docs/solucao/viabilidade-economica.md docs/solucao/viabilidade-sistema.md \
                    docs/solucao/observabilidade.md docs/solucao/mercado-e-crescimento.md \
-                   docs/solucao/lean-canvas-pauta.md \
+                   docs/solucao/design-system-study.md docs/solucao/lean-canvas-pauta.md \
                    docs/solucao/blueprint-cadeia.md; do
             test -f "$f" || { echo "FALTA: $f"; exit 1; }
           done
