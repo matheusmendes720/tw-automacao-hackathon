@@ -10,7 +10,7 @@ import { readFileSync, existsSync, mkdtempSync, rmSync, mkdirSync, writeFileSync
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
-import { aplicarRegras, NEGADO, FICHEIROS, injetarSha, injetarMetas, SITE_NAME, construirSite, refsLocais, caminhoDoAsset, assetsDoArtefacto, semLigacoesInternas, criarDetector, resumoDe } from '../publicar-pauta.mjs'
+import { aplicarRegras, NEGADO, FICHEIROS, injetarSha, injetarMetas, marcarSha, SITE_NAME, construirSite, refsLocais, caminhoDoAsset, assetsDoArtefacto, semLigacoesInternas, criarDetector, resumoDe } from '../publicar-pauta.mjs'
 import { ficheirosVersionados } from '../manifesto.mjs'
 import { gerarHub } from '../hub.mjs'
 
@@ -72,9 +72,15 @@ test('a ordem medida esta escrita no codigo: REGRAS -> MAPA -> CATCHALL', () => 
 
 test('a verificacao NEGADO corre depois da construcao, nao antes', () => {
   const iConstrucao = fonte.indexOf('function principal(')
-  const iVerificacao = fonte.indexOf('for (const ficheiro of percorrer(base, []))')
-  assert.ok(iConstrucao > 0 && iVerificacao > 0)
-  assert.ok(iConstrucao < iVerificacao, 'a verificacao tem de olhar para a arvore ja escrita')
+  assert.ok(iConstrucao > 0, 'a construcao esta no codigo')
+  /* A verificacao vive dentro da construcao: e a arvore ja escrita que ela olha.
+   * A busca e feita no corpo da funcao, e nao no ficheiro inteiro: um helper
+   * com um ciclo parecido nao pode mudar o que a verificacao garante. */
+  const corpo = fonte.slice(iConstrucao)
+  const iVerificacao = corpo.indexOf('for (const ficheiro of percorrer(base, []))')
+  assert.ok(iVerificacao > 0, 'a verificacao esta dentro da construcao')
+  const iEscritas = corpo.indexOf('escrever(base,')
+  assert.ok(iEscritas > -1 && iEscritas < iVerificacao, 'a verificacao tem de olhar para a arvore ja escrita')
 })
 
 test('o build-sha entra antes do fim do head', () => {
@@ -367,6 +373,31 @@ test('a media da pasta do artefacto e copiada e indexada', () => {
     assert.equal(itens.length, 2, 'a media fica indexada por artefacto')
     assert.ok(itens.some((m) => m.url === 'artefactos/foto.jpg'), 'a media indexada tem o endereco publico, relativo a raiz do site')
     assert.ok(existsSync(join(dir, 'artefactos', 'foto.jpg')), 'a media fica ao lado do artefacto')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('o produto leva o marcador do commit que o produziu', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'produto-'))
+  try {
+    writeFileSync(join(dir, 'index.html'), '<html><head><title>PAUTA</title></head><body></body></html>')
+    writeFileSync(join(dir, 'app.css'), 'body{color:#000}')
+    const marcados = marcarSha(dir, 'abc1234')
+    assert.equal(marcados, 1, 'so as paginas HTML levam o marcador')
+    assert.match(readFileSync(join(dir, 'index.html'), 'utf8'), /<meta name="build-sha" content="abc1234">/)
+    assert.doesNotMatch(readFileSync(join(dir, 'app.css'), 'utf8'), /build-sha/, 'o CSS nao leva marcador')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('sem SHA nao ha marcador: o build legado continua sem ele', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'produto-'))
+  try {
+    writeFileSync(join(dir, 'index.html'), '<html><head></head><body></body></html>')
+    assert.equal(marcarSha(dir, ''), 0, 'sem SHA nao se marca nada')
+    assert.doesNotMatch(readFileSync(join(dir, 'index.html'), 'utf8'), /build-sha/)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

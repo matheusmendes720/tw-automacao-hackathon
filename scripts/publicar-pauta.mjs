@@ -506,9 +506,23 @@ function percorrer(dir, acc) {
   return acc
 }
 
+/* Cada pagina do produto leva o SHA do commit que a produziu. Sem marcador, um
+ * 200 pode ser uma pagina de ontem — e o job que publica tem de poder dizer se o
+ * que esta no ar e o que acabou de sair, e nao uma versao anterior. */
+export function marcarSha(base, sha) {
+  if (!sha) return 0
+  let marcados = 0
+  for (const ficheiro of percorrer(base, [])) {
+    if (!ficheiro.endsWith('.html')) continue
+    writeFileSync(ficheiro, injetarSha(readFileSync(ficheiro, 'utf8'), sha), 'utf8')
+    marcados++
+  }
+  return marcados
+}
+
 /* A construcao so corre quando este ficheiro e o programa, nunca quando e importado:
  * o autoteste importa as regras e nao pode disparar nem um build nem um process.exit. */
-function principal(base = destino) {
+function principal(base = destino, sha = '') {
   mkdirSync(base, { recursive: true })
 
   for (const [origem, alvoRel] of FICHEIROS) {
@@ -527,6 +541,10 @@ function principal(base = destino) {
     const bruto = readFileSync(join(raiz, 'scripts', 'publico', nome), 'utf8')
     escrever(base, nome, bruto)
   }
+
+  /* o marcador do commit entra depois de tudo estar escrito: e o build final
+     que vai para o ar que tem de dizer de que commit veio */
+  marcarSha(base, sha)
 
   let falhou = false
   for (const ficheiro of percorrer(base, [])) {
@@ -633,7 +651,7 @@ function modoBuild(siteDir) {
   }
   const nAssets = doSite.escritos.filter((f) => !f.endsWith('.html')).length
   console.log(`site: ${doSite.escritos.length - nAssets + 1} artefacto(s) + ${nAssets} asset(s) em build/site (build-sha ${sha})`)
-  principal(join(dest, 'produto'))
+  principal(join(dest, 'produto'), sha)
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
