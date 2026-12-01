@@ -18,7 +18,7 @@ nada que identifique o cliente:
 | `prototypes/plano/` (o protótipo) | `docs/desafio/` (brief do desafio) |
 | `docs/knowledge-base/diagramas.html` (os diagramas) | `docs/knowledge-base/` (dossiês, anti-tese, evidência) |
 | `docs/datasets/*.csv` (dados DEMO) | `docs/solucao/`, `docs/visita-tecnica/` |
-| `docs/panorama/mood-board.html` (identidade) | `docs/privado/` (notas internas), `docs/edital/` |
+| `docs/panorama/mood-board.html` (identidade) | `docs/privado/` (notas internas), `docs/edital/`, `docs/pitch/` (material de pitch: roteiro e quadros do insert) |
 
 O nome do cliente, o CNPJ, a cidade, as perguntas da visita, as regras do
 concurso e os paths internos do repositório **não** aparecem na variante
