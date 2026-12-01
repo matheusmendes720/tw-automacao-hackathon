@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
-const datasets = resolve(aqui, '..', '..', 'docs', 'datasets')
+/* Os CSV sao a fonte. Por omissao vivem em docs/datasets/ (repo); com argumento,
+   o caminho e resolvido a partir da pasta do script (pacote de entrega: dados/). */
+const datasets = process.argv[2] ? resolve(aqui, process.argv[2]) : resolve(aqui, '..', '..', 'docs', 'datasets')
 
 function csv(nome) {
   const bruto = readFileSync(resolve(datasets, nome), 'utf8')
