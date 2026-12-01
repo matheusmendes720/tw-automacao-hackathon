@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 53 nós, 39 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
+**Números de hoje:** 55 nós, 40 arestas declaradas, as derivadas contadas pelo portão; 6 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -67,6 +67,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `solucao/resumo` | solucao | `docs/solucao/resumo-solucao.md` | Documento canónico da solução: Lean Canvas, business case e pitch |
 | `solucao/business-case` | solucao | `docs/solucao/business-case.md` | Business case com âncoras externas verificadas e análise de sensibilidade |
 | `solucao/requisitos-pcp` | solucao | `docs/solucao/requisitos-pcp.md` | Requisitos do módulo de PCP: as regras RN-01 a RN-06 que a UI espelha |
+| `solucao/lean-canvas` | solucao | `docs/solucao/lean-canvas-pauta.md` | Lean Canvas de negócio da PAUTA reconstruído, com os requisitos VC-xx de cada bloco |
+| `solucao/modelo` | solucao | `docs/solucao/modelo/` | O modelo de viabilidade: premissas com selo, motor de cálculo, resultados derivados e testes |
 | `pitch/deck` | pitch | `docs/pitch/deck.html` | Deck do pitch, 7 slides, um por critério — variante pública, com direitos reservados |
 | `pitch/guia` | pitch | `docs/pitch/README.md` | Como abrir o deck e o que fica de fora |
 | `pitch/aviso` | pitch | `docs/pitch/NOTICE.md` | Aviso de direitos reservados do pitch (sem licença open-source) |
@@ -131,6 +133,7 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/dreamina-video` | deriva-de | `artefato/frames-pitch` | as 3 cenas de vídeo usam as imagens da série como referência de few-shot |
 | `artefato/frames-pitch` | implementa | `pitch/frames-nano` | os frames são a materialização da biblioteca de prompts |
 | `artefato/nano-prompts` | implementa | `pitch/frames-nano` | os pedidos e os recibos são a submissão que produziu os frames |
+| `solucao/lean-canvas` | deriva-de | `solucao/resumo` | o Lean Canvas reconstruído parte do canvas do resumo e acrescenta-lhe os requisitos por bloco |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -157,7 +160,7 @@ pesquisa      normas-sst · casos-skids · arquitetura-interop
                  ▼
 spec          design-system · product-ux · plano-product · prototipo-brief/states
                  │
-solucao       resumo · business-case · requisitos-pcp
+solucao       resumo · business-case · requisitos-pcp · lean-canvas · modelo
                  ▼
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
                  direcao-visual · wireframe-panorama · frames-pitch · nano-prompts
@@ -175,7 +178,7 @@ graph TD
   edital["edital (regras · avaliação · backlog)"] --> pesquisa
   pesquisa["pesquisa (normas · casos · arquitetura · lingbot)"] --> spec
   spec["spec (design system · UX · estados · spec do plano)"] --> solucao
-  solucao["solução (resumo · business case · requisitos)"] --> artefato
+  solucao["solução (resumo · business case · requisitos · canvas)"] --> artefato
   artefato["artefato (produto · 6 vistas · diagramas · b-roll · frames)"] --> entrega
   dataset["dataset (catálogo DEMO)"] --> artefato
   entrega["entrega (pitch · b-roll · animatic · cenários · prompts · pacote · publicação)"]
@@ -218,6 +221,7 @@ referenciar, não a definir.
 | família | dono |
 |---|---|
 | `RN-xx` | `solucao/requisitos-pcp` |
+| `VC-xx` | `solucao/lean-canvas` |
 
 A classe `divergencia` do §6 não tem verificação automática: o portão transporta-a para o grafo e nada mais.
 

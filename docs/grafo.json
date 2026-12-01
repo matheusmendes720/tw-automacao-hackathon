@@ -279,6 +279,18 @@
       "o_que_e": "Business case com âncoras externas verificadas e análise de sensibilidade"
     },
     {
+      "id": "solucao/lean-canvas",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/lean-canvas-pauta.md",
+      "o_que_e": "Lean Canvas de negócio da PAUTA reconstruído, com os requisitos VC-xx de cada bloco"
+    },
+    {
+      "id": "solucao/modelo",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/modelo/",
+      "o_que_e": "O modelo de viabilidade: premissas com selo, motor de cálculo, resultados derivados e testes"
+    },
+    {
       "id": "solucao/requisitos-pcp",
       "tipo": "solucao",
       "caminho": "docs/solucao/requisitos-pcp.md",
@@ -543,6 +555,12 @@
       "tipo": "deriva-de",
       "para": "solucao/resumo",
       "porque": "o bloco B do business case segue os números do resumo §3"
+    },
+    {
+      "de": "solucao/lean-canvas",
+      "tipo": "deriva-de",
+      "para": "solucao/resumo",
+      "porque": "o Lean Canvas reconstruído parte do canvas do resumo e acrescenta-lhe os requisitos por bloco"
     },
     {
       "de": "spec/product-ux",
@@ -1069,6 +1087,36 @@
       "mencoes": 2
     },
     {
+      "de": "solucao/lean-canvas",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/lean-canvas",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/lean-canvas",
+      "para": "solucao/modelo",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "solucao/lean-canvas",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/lean-canvas",
+      "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "solucao/requisitos-pcp",
       "para": "solucao/resumo",
       "tipo": "cita",
@@ -1162,9 +1210,9 @@
     }
   ],
   "resumo": {
-    "nos": 53,
-    "arestas_declaradas": 39,
-    "citacoes": 93,
+    "nos": 55,
+    "arestas_declaradas": 40,
+    "citacoes": 98,
     "isolados": [
       "pesquisa/arquitetura-interop",
       "processo/vsm",
@@ -1177,7 +1225,35 @@
       "RN-03",
       "RN-04",
       "RN-05",
-      "RN-06"
+      "RN-06",
+      "VC-01",
+      "VC-02",
+      "VC-03",
+      "VC-04",
+      "VC-05",
+      "VC-06",
+      "VC-07",
+      "VC-08",
+      "VC-09",
+      "VC-10",
+      "VC-11",
+      "VC-12",
+      "VC-13",
+      "VC-14",
+      "VC-15",
+      "VC-16",
+      "VC-17",
+      "VC-18",
+      "VC-19",
+      "VC-20",
+      "VC-21",
+      "VC-22",
+      "VC-23",
+      "VC-24",
+      "VC-25",
+      "VC-26",
+      "VC-27",
+      "VC-28"
     ],
     "regras_citadas": [
       "RN-01",
