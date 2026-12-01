@@ -700,19 +700,19 @@
       "de": "processo/pacote",
       "para": "artefato/diagramas",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 2
     },
     {
       "de": "processo/pacote",
       "para": "artefato/produto-pauta",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 2
     },
     {
       "de": "processo/pacote",
       "para": "spec/product-ux",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 2
     },
     {
       "de": "processo/progresso",
