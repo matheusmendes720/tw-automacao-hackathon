@@ -1,8 +1,17 @@
 name: publicar-pauta
 
-# Constroi a variante publica do prototipo (sem sigilo) e publica-a no
-# repositorio publico, que tem o GitHub Pages ligado. Cada merge em main
-# actualiza o sitio.
+# Constroi a variante publica (quatro pecas, sem sigilo) e publica-a no
+# repositorio publico, que tem o GitHub Pages ligado.
+#
+# Dispara:
+#   - em cada merge em main que toque as pecas publicadas;
+#   - de meia em meia hora, para apanhar alteracoes feitas noutro
+#     repositorio (as pecas de design vivem no repo do desafio);
+#   - a pedido, pelo botao "Run workflow".
+#
+# O segredo PAUTA_PUBLIC_TOKEN e um token de acesso fino com:
+#   contents: write  no repositorio publico
+#   contents: read   no repositorio do desafio (fonte das pecas de design)
 
 on:
   push:
@@ -14,6 +23,8 @@ on:
       - 'scripts/publicar-pauta.mjs'
       - 'scripts/publico/**'
       - '.github/workflows/publicar-pauta.yml'
+  schedule:
+    - cron: '23,53 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,41 +43,72 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Construir a variante publica
-        run: node scripts/publicar-pauta.mjs build/publico
-
-      - name: O site publico nao depende da rede
-        run: |
-          set -euo pipefail
-          if grep -rnE 'https?://' build/publico --include='*.html' --include='*.css' --include='*.js' \
-             | grep -v 'www.w3.org'; then
-            echo 'FALHA: o site publico referencia recursos externos'; exit 1
-          fi
-          echo 'sem rede: OK'
-
-      - name: Publicar no repositorio publico
+      - name: O token de publicacao esta disponivel
+        id: token
         env:
           GH_TOKEN: ${{ secrets.PAUTA_PUBLIC_TOKEN }}
-          ORIGEM: ${{ github.sha }}
         run: |
           set -euo pipefail
           if [ -z "${GH_TOKEN}" ]; then
             echo "::warning::PAUTA_PUBLIC_TOKEN nao esta configurado: a variante publica nao foi sincronizada. O site publico mantem a ultima versao publicada."
             echo "Para activar o sync automatico: gh secret set PAUTA_PUBLIC_TOKEN --repo matheusmendes720/tw-automacao-hackathon < token.txt"
-            exit 0
+            echo "tem_token=nao" >> "$GITHUB_OUTPUT"
+          else
+            echo "tem_token=sim" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Repositorio do desafio (fonte das pecas de design)
+        if: steps.token.outputs.tem_token == 'sim'
+        env:
+          GH_TOKEN: ${{ secrets.PAUTA_PUBLIC_TOKEN }}
+        run: |
+          set -euo pipefail
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/matheusmendes720/tw-automacao-desafio.git" desafio
+
+      - name: Construir a variante publica
+        if: steps.token.outputs.tem_token == 'sim'
+        env:
+          DESAFIO_DIR: ${{ github.workspace }}/desafio
+        run: node scripts/publicar-pauta.mjs build/publico
+
+      - name: O site publico nao depende da rede
+        if: steps.token.outputs.tem_token == 'sim'
+        run: |
+          set -euo pipefail
+          if grep -rnE 'https?://' build/publico --include='*.html' --include='*.css' \
+               --include='*.js' --include='*.md' --include='*.txt' \
+             | grep -v 'www.w3.org' | grep -v 'matheusmendes720.github.io/pauta'; then
+            echo 'FALHA: o site publico referencia recursos externos'; exit 1
+          fi
+          echo 'sem rede: OK'
+
+      - name: Publicar no repositorio publico
+        if: steps.token.outputs.tem_token == 'sim'
+        env:
+          GH_TOKEN: ${{ secrets.PAUTA_PUBLIC_TOKEN }}
+          ORIGEM: ${{ github.sha }}
+        run: |
+          set -euo pipefail
           git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/matheusmendes720/pauta.git" publica
           cd publica
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          rm -rf dados
-          rm -f index.html app.css app.js data.js product.md diagramas.html gerar-data.mjs README.md LEIA-ME.txt
+          # o que a publicacao anterior geriu e esta ja nao gera sai
+          git show HEAD:MANIFESTO.txt 2>/dev/null | sed -n 's/^\* //p' | sort > /tmp/antes.txt || true
+          sed -n 's/^\* //p' ../build/publico/MANIFESTO.txt | sort > /tmp/depois.txt
+          comm -23 /tmp/antes.txt /tmp/depois.txt > /tmp/remover.txt || true
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            echo "a remover: $f"
+            rm -f -- "$f"
+          done < /tmp/remover.txt
+          find . -mindepth 1 -type d -empty -not -path './.git*' -delete
           cp -r ../build/publico/. .
           git add -A
           if git diff --cached --quiet; then
             echo 'a variante publica ja estava em sintonia: nada a publicar'
           else
-            git commit -m "publicado: variante publica do prototipo PAUTA (${ORIGEM:0:7})"
+            git commit -m "publicado: variante publica das quatro pecas (${ORIGEM:0:7})"
             git push
             echo 'publicado no repositorio publico'
           fi
