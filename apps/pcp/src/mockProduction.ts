@@ -20,8 +20,13 @@ export const readyOrder: RoutedOrder = {
   kitConfirmed: true,
 }
 
+// Capacidade da janela: 5 dias uteis x 13,6 h/dia = 68,0 h-homem.
+// Mesma formula do prototipo e do modelo canonico: montadores x 8 h x 0,85
+// (docs/prototipo/states.md, docs/desafio/design.md, docs/solucao/resumo-solucao.md 2.2).
 export const mockCapacity: readonly CapacityDay[] = [
-  { date: '2027-01-04', availableHours: 16 },
-  { date: '2027-01-05', availableHours: 16 },
-  { date: '2027-01-06', availableHours: 16 },
+  { date: '2027-01-04', availableHours: 13.6 },
+  { date: '2027-01-05', availableHours: 13.6 },
+  { date: '2027-01-06', availableHours: 13.6 },
+  { date: '2027-01-07', availableHours: 13.6 },
+  { date: '2027-01-08', availableHours: 13.6 },
 ]
