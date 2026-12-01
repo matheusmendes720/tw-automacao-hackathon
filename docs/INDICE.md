@@ -1,7 +1,8 @@
 # Índice central — grafo de conhecimento (TW Automação · GP SENAI 2026)
 
-> **Repo privado e fonte única.** Este índice descreve o conhecimento do repositório; não copia
-> conteúdo do brief. `docs/privado/` fica **fora** do grafo (5.1.f) — existe um nó que o declara, e mais nada.
+> **Repositório público e fonte única.** Este índice descreve o conhecimento do repositório; não copia
+> conteúdo do brief — que foi retirado para `docs/privado/arquivo/`, fora do git. `docs/privado/`
+> fica **fora** do grafo (5.1.f) — existe um nó que o declara, e mais nada.
 > Data: 01/12/2026 · Base: `main` · Portão: `scripts/validar-indice.mjs`.
 
 ## TL;DR
@@ -12,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 40 nós, 20 arestas declaradas, as derivadas contadas pelo portão; 2 pendências de
+**Números de hoje:** 44 nós, 26 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -25,7 +26,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | entender o desafio e o que a banca mede | `edital/regras` · `edital/avaliacao` | `edital/backlog` |
 | ver o produto e as peças entregues | `artefato/produto-pauta` · `artefato/plano-6vistas` | `spec/product-ux` · `artefato/diagramas` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
-| defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` |
+| defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `pitch/landing-3d` |
 | saber o que é público e o que não sai | `processo/publicacao` | `contrato/agents` · `edital/regras` |
 | continuar de onde o trabalho parou | `processo/progresso` | `edital/backlog` · `contrato/readme` |
 
@@ -64,11 +65,15 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/aviso` | pitch | `docs/pitch/NOTICE.md` | Aviso de direitos reservados do pitch (sem licença open-source) |
 | `pitch/slide6` | pitch | `docs/solucao/slide6-roteiro.md` | Roteiro do slide 6, "os números", para o critério V |
 | `pitch/b-roll-5min` | pitch | `docs/pitch/b-roll-pauta-5min.md` | Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts |
+| `pitch/landing-3d` | pitch | `docs/pitch/landing-3d.html` | Landing page scroll-driven com cenário 3D do skid para introdução do pitch |
+| `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das seis linhas de serviço: skid, incêndio, dosagem, booster, painel e moto-bomba |
+| `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos |
+| `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
 | `processo/progresso` | processo | `docs/PROGRESSO.md` | Linha do tempo append-only, com evidência por commit ou PR |
 | `processo/vsm` | processo | `docs/guia-vsm.md` | Guia de mapeamento do fluxo de valor (método, estado atual e futuro) |
 | `processo/prototipo-validacao` | processo | `docs/prototipo/validation.md` | O que foi medido em browser e os defeitos fechados no artefacto |
 | `processo/pacote` | processo | `docs/prototipo/pacote.md` | Pacote de entrega dos artefactos: o ZIP e as instruções de abertura |
-| `processo/publicacao` | processo | `docs/prototipo/publicacao.md` | O que sai e o que fica antes de o repo voltar a ser público |
+| `processo/publicacao` | processo | `docs/prototipo/publicacao.md` | A fronteira da publicação: o que é público, o que o site serve e o que nunca sai |
 | `app/pcp` | app | `apps/pcp/README.md` | Módulo de PCP (React + Vite + TS + Vitest) — a única toolchain do repo |
 | `protegido/privado` | protegido | `docs/privado/` | Notas internas sigilosas (5.1.f): fora do git e fora deste grafo |
 
@@ -95,7 +100,13 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `processo/pacote` | publica | `artefato/diagramas` | o ZIP leva `diagramas.html` como entrada (a tabela do pacote lista-a) |
 | `processo/publicacao` | deriva-de | `edital/regras` | a fronteira que o documento guarda é a do 5.1.f, que ele cita |
 | `pitch/b-roll-5min` | deriva-de | `solucao/resumo` | o mapa do insert deriva do pitch de 7 slides que está no resumo §5 |
+| `pitch/video-batches` | deriva-de | `pitch/b-roll-5min` | o plano dos batches de vídeo nasce do roteiro e do storyboard do b-roll |
 | `artefato/b-roll-5min` | implementa | `pitch/b-roll-5min` | o previz implementa o roteiro e a ficha técnica do insert |
+| `pitch/landing-3d` | deriva-de | `pitch/b-roll-5min` | a narrativa e a direção de arte da landing vêm do roteiro do insert |
+| `pitch/landing-3d` | deriva-de | `solucao/resumo` | o copy e o argumento comercial da landing vêm do resumo da solução |
+| `pitch/composicao-servicos-3d` | implementa | `pitch/requisitos-simulacao-3d` | a cena 3D executa os cenários e comportamentos definidos nos requisitos |
+| `pitch/requisitos-simulacao-3d` | deriva-de | `pesquisa/casos-skids` | as specs dimensionais e os cenários vêm dos casos de instalação de skid no Brasil |
+| `pitch/requisitos-simulacao-3d` | deriva-de | `pitch/landing-3d` | a direção de arte, a paleta e o padrão scroll-driven são herdados da landing |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -126,7 +137,9 @@ solucao       resumo · business-case · requisitos-pcp
                  ▼
 artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · b-roll
                  ▼
-entrega       pitch/deck · pitch/slide6 · b-roll-5min · processo/pacote · processo/publicacao
+entrega       pitch/deck · pitch/slide6 · b-roll-5min · pitch/landing-3d
+                 pitch/composicao-servicos-3d · pitch/video-batches
+                 processo/pacote · processo/publicacao
 dataset/catalogo ──────────────────────────────────────────► artefacto
 ```
 
@@ -146,8 +159,9 @@ O que o grafo diz hoje, em três leituras:
 
 1. **A espinha é curta.** Edital → pesquisa → spec → solução → artefato → entrega. Tudo o que não se liga a
    esta cadeia é apoio (processo, contrato).
-2. **Isolados:** dois, e o portão nomeia-os — `protegido/privado` por desenho (o conteúdo dele não se lê
-   daqui) e `spec/design-system`, que é genérico e não documenta aquela peça em particular.
+2. **Isolados:** quatro, e o portão nomeia-os — `protegido/privado` por desenho (o conteúdo dele não se lê
+   daqui), `spec/design-system` (genérico, não documenta aquela peça em particular) e
+   `pesquisa/arquitetura-interop` e `processo/vsm` (dossiês de método sem citação mútua).
 3. **A árvore é menor do que era.** O material do cliente saiu da árvore pública — ficou no arquivo
    privado, fora do git. O que o grafo conta agora é o método e o produto: a spec, a solução, as peças
    e o pitch.
@@ -208,7 +222,7 @@ dela mesma: as menções aos ficheiros dentro dela resolvem por contenção.
 
 - Estrutura e regras do repo: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`.
 - Regulamento: `docs/edital/regras.md` (digest do `GJUR26006685`, 12 páginas).
-- Medição do grafo (39 documentos, 76 arestas, 3 menções mortas): feita em 01/12/2026 sobre `main` em
-  `3aedc43`, com o próprio `scripts/validar-indice.mjs`.
+- Medição do grafo (35 documentos, 44 nós, 26 arestas declaradas, 66 citações, 4 isolados): feita em
+  01/12/2026 sobre a árvore pública, com o próprio `scripts/validar-indice.mjs`.
 - Convenção de forma (TL;DR → secções numeradas → Sources) e de sigilo: `docs/AGENTS.md` do repo privado
   e a cláusula 5.1.f do edital.

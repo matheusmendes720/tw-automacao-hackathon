@@ -912,8 +912,8 @@
         'existem para mostrar o raciocinio, nao para decidir preco. Substituem-se pela linha de base ' +
         'medida na visita tecnica.</p>' +
         '<h3>Quem continua</h3><p>A equipa do GP SENAI 2026 fecha as 12 perguntas de ' +
-        'docs/visita-tecnica/perguntas-cliente.md e converte a linha de base em dado. ' +
-        'O mentor da TW valida o processo real contra o roteiro R1/R2.</p>';
+        'o guião da visita técnica (retirado do repositório) e converte a linha de base em dado. ' +
+        'undefined da TW valida o processo real contra o roteiro R1/R2.</p>';
     }
 
     var fontes = [
@@ -921,7 +921,7 @@
       ['apps/pcp/src/mockRouting.ts', 'Roteiro R1/R2 do skid de incêndio (8 etapas, 24 h) e R1 do painel de comando (3 etapas, 12 h)'],
       ['apps/pcp/src/routing.ts', 'Tipos do modelo de roteiro: revisão, etapas, materiais, checklist, passagem'],
       ['docs/solucao/requisitos-pcp.md', 'RF-01 a RF-09, RNF-01 a RNF-05, RN-01 a RN-06'],
-      ['docs/diagnostico-fluxo-montagem.md', 'VSM do estado atual, o que observar na visita técnica'],
+      ['docs/guia-vsm.md', 'VSM do estado atual, o que observar na visita técnica'],
       ['docs/datasets/dataset-catalog.md', 'Dicionário de dados dos conjuntos sintéticos usados aqui']
     ];
     $('#fontes').innerHTML = '<table><tbody>' + fontes.map(function (f) {

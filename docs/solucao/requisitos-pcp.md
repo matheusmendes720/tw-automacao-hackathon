@@ -58,4 +58,4 @@ não mudam com esta correcção.
 
 Na visita, levantar uma OS em andamento e uma entrega recente. Confirmar quem prepara, altera e confere a lista de insumos, quais dados já existem, como a oficina organiza a fila e quem revisa uma data. Medir tempos por etapa, horas de espera, disponibilidade da equipe e quantidade de ordens comparáveis antes de fixar metas. As regras de prioridade, as janelas de planejamento e os tempos-padrão permanecem parâmetros de demonstração até essa validação.
 
-Referências do projeto: [diagnóstico do fluxo](../diagnostico-fluxo-montagem.md), [resumo da PAUTA](resumo-solucao.md), [estados da demonstração](../prototipo/states.md) e [guia de VSM](../guia-vsm.md).
+Referências do projeto: [resumo da PAUTA](resumo-solucao.md), [estados da demonstração](../prototipo/states.md) e [guia de VSM](../guia-vsm.md).

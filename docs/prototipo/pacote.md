@@ -71,8 +71,8 @@ o `ESPERADO` do `validate-plano.yml` e a reconstrução do ZIP. A §2 é o contr
 `ESPERADO` é a cópia que o CI executa — o CI **não** lê a §2, por isso os dois mudam à mão, no
 mesmo commit.
 
-## 5. Sigilo
+## 5. Direitos e publicação
 
-O ZIP leva o aviso de sigilo do §5.1.f (ver `docs/prototipo/LEIA-ME.txt`). A
+O ZIP leva o aviso de direitos reservados e a nota de que os dados são sintéticos (ver `docs/prototipo/LEIA-ME.txt`). A
 variante pública do protótipo — a que vai para GitHub Pages — é outra peça, com
 outro LEIA-ME, e nunca é este ZIP.

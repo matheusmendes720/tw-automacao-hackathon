@@ -54,7 +54,7 @@ test -f README.md && test -f docs/edital/PROCEDIMENTO.md && test -f docs/edital/
 - `docs/pesquisa/` — dossiês de arquitetura e de fontes abertas (padrões, casos de instalação, interoperabilidade)
 - `docs/prototipo/` — brief do artefacto, estados e validação, ao lado de `prototipo.html`
 - `docs/solucao/` — resumo da solução (Lean Canvas, business case, pitch)
-- `docs/pitch/` — o pitch: o b-roll do insert e o deck público de 7 slides, com o aviso de direitos reservados
+- `docs/pitch/` — o pitch: o b-roll do insert, o deck público de 7 slides (com aviso de direitos reservados), a landing e a composição 3D e o plano de batches de vídeo
 - `docs/knowledge-base/` — conhecimento destilado publicável: design system, UX do protótipo e diagramas
 - `docs/datasets/` — conjuntos sintéticos rotulados DEMO + dicionário de dados; regeneráveis com `node prototypes/plano/gerar-data.mjs`
 - `prototypes/plano/` — protótipo do produto de dados (6 vistas, offline, sem dependências) + `product.md`; gate em `validate-plano.yml`

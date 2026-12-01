@@ -30,12 +30,12 @@ b-roll não muda um tempo de slide: ele **ocupa o silêncio dentro do slide 3** 
 | Slide | Tempo | O que o ecrã mostra | Vídeo | Fala do apresentador |
 |---|---|---|---|---|
 | 1 | 0:00 | as 5 dores da TW | **sting** BN-01 (2 s) | «A gente monta skid, sistema de bombeamento e quadro sem saber em quantos dias entrega.» |
-| 2 | 0:40 | proposta de valor | **sting** BN-05 (2 s) | «Um padrão de montagem com tempo-padrão: o roteiro nasce com o mentor…» |
+| 2 | 0:40 | proposta de valor | **sting** BN-05 (2 s) | «Um padrão de montagem com tempo-padrão: o roteiro nasce com undefined…» |
 | 3 | 1:05 | Pauta + Painel | **INSERT 45 s** (00:00–00:45 do filme) | 3 frases sobre o filme (§4) |
 | 4 | 1:50 | standard / adaptação / novo | **sting** BN-06 (2,5 s) | «Kanban e ERP existem há 40 anos… o que ninguém tem é o tempo-padrão da montagem da TW.» |
 | 5 | 2:30 | custo, por skid, offline, margem | **sting** BN-07 (2,5 s) | «Cada skid novo é só um roteiro novo. Nenhum servidor novo, nenhuma licença.» |
 | 6 | 3:05 | business case | **sting** BN-08 (3 s) | «R$ 0 de software, 11,3 horas devolvidas por montagem, prazo auditável.» |
-| 7 | 3:55 | os 3 pedidos | **sting** BN-10 (2,5 s) | «Precisamos de um skid, duas semanas e o mentor no início.» |
+| 7 | 3:55 | os 3 pedidos | **sting** BN-10 (2,5 s) | «Precisamos de um skid, duas semanas e undefined no início.» |
 
 Tempo total de vídeo: **59,5 s em 5 min** (≈ 20 % do pitch em imagem, ≈ 8 % do tempo do apresentador).
 
@@ -93,7 +93,7 @@ sobre carrinhos. Lâmpadas de trabalho quentes em fila. Janelas altas com luz az
 fundo, desfocados, a trabalhar. A câmara não se move: **é o chão real que a banca não está a ver.**
 
 **VOZ DO APRESENTADOR (sobre a imagem):**
-> «Semana 1 o mentor dita o roteiro de um skid real.»
+> «Semana 1 undefined dita o roteiro de um skid real.»
 
 **CENA 2 · INT. ESCRITÓRIO DA FÁBRICA — NOITE — 00:05–00:08 — OVER-SHOULDER**
 
@@ -225,7 +225,7 @@ for refinada, regerar os dez no mesmo motor — os prompts acima bastam para iss
 ## 8. Lacunas abertas
 
 1. **Gravação real.** Até à visita técnica, os quadros são sintéticos. Na TW, filmar **os mesmos
-   enquadramentos** de BN-01, BN-03, BN-06, BN-07 e BN-10 com o mentor e substituir os quadros.
+   enquadramentos** de BN-01, BN-03, BN-06, BN-07 e BN-10 com undefined e substituir os quadros.
 2. **Tempos-padrão ainda são estimativa.** O filme não escreve números; a voz também não deve
    prometer 23,2 h-homem sem o selo de [estimativa] (`docs/solucao/resumo-solucao.md` §2.1).
 3. **Complementaridade com o documentário.** Existe um documento-irmão com 8 cenas (formato

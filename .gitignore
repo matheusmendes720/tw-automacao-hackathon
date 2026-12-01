@@ -8,6 +8,8 @@ docs/privado/*
 
 # scratch local
 *.tmp
+.tmp/
+.tmp-prompts.json
 *.log
 *.log4
 /v1/
