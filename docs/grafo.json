@@ -141,6 +141,12 @@
       "o_que_e": "Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts"
     },
     {
+      "id": "pitch/composicao-servicos-3d",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/composicao-servicos-3d.html",
+      "o_que_e": "Composição 3D scroll-driven das seis linhas de serviço: skid, incêndio, dosagem, booster, painel e moto-bomba"
+    },
+    {
       "id": "pitch/deck",
       "tipo": "pitch",
       "caminho": "docs/pitch/deck.html",
@@ -153,10 +159,28 @@
       "o_que_e": "Como abrir o deck e o que fica de fora"
     },
     {
+      "id": "pitch/landing-3d",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/landing-3d.html",
+      "o_que_e": "Landing page scroll-driven com cenário 3D do skid para introdução do pitch"
+    },
+    {
+      "id": "pitch/requisitos-simulacao-3d",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/requisitos-simulacao-3d.md",
+      "o_que_e": "Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos"
+    },
+    {
       "id": "pitch/slide6",
       "tipo": "pitch",
       "caminho": "docs/solucao/slide6-roteiro.md",
       "o_que_e": "Roteiro do slide 6, \"os números\", para o critério V"
+    },
+    {
+      "id": "pitch/video-batches",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/video-plano.md",
+      "o_que_e": "Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos"
     },
     {
       "id": "processo/pacote",
@@ -180,7 +204,7 @@
       "id": "processo/publicacao",
       "tipo": "processo",
       "caminho": "docs/prototipo/publicacao.md",
-      "o_que_e": "O que sai e o que fica antes de o repo voltar a ser público"
+      "o_que_e": "A fronteira da publicação: o que é público, o que o site serve e o que nunca sai"
     },
     {
       "id": "processo/vsm",
@@ -305,6 +329,12 @@
       "porque": "o mapa do insert deriva do pitch de 7 slides que está no resumo §5"
     },
     {
+      "de": "pitch/composicao-servicos-3d",
+      "tipo": "implementa",
+      "para": "pitch/requisitos-simulacao-3d",
+      "porque": "a cena 3D executa os cenários e comportamentos definidos nos requisitos"
+    },
+    {
       "de": "pitch/deck",
       "tipo": "deriva-de",
       "para": "solucao/business-case",
@@ -317,10 +347,40 @@
       "porque": "o guia diz como abrir o deck e o que fica de fora"
     },
     {
+      "de": "pitch/landing-3d",
+      "tipo": "deriva-de",
+      "para": "pitch/b-roll-5min",
+      "porque": "a narrativa e a direção de arte da landing vêm do roteiro do insert"
+    },
+    {
+      "de": "pitch/landing-3d",
+      "tipo": "deriva-de",
+      "para": "solucao/resumo",
+      "porque": "o copy e o argumento comercial da landing vêm do resumo da solução"
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "tipo": "deriva-de",
+      "para": "pesquisa/casos-skids",
+      "porque": "as specs dimensionais e os cenários vêm dos casos de instalação de skid no Brasil"
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "tipo": "deriva-de",
+      "para": "pitch/landing-3d",
+      "porque": "a direção de arte, a paleta e o padrão scroll-driven são herdados da landing"
+    },
+    {
       "de": "pitch/slide6",
       "tipo": "deriva-de",
       "para": "solucao/business-case",
       "porque": "o roteiro declara a fonte dos números"
+    },
+    {
+      "de": "pitch/video-batches",
+      "tipo": "deriva-de",
+      "para": "pitch/b-roll-5min",
+      "porque": "o plano dos batches de vídeo nasce do roteiro e do storyboard do b-roll"
     },
     {
       "de": "processo/pacote",
@@ -470,12 +530,6 @@
     },
     {
       "de": "edital/backlog",
-      "para": "processo/vsm",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "edital/backlog",
       "para": "solucao/business-case",
       "tipo": "cita",
       "mencoes": 1
@@ -589,8 +643,56 @@
       "mencoes": 1
     },
     {
+      "de": "pitch/landing-3d",
+      "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "para": "pesquisa/casos-skids",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/requisitos-simulacao-3d",
+      "para": "pitch/composicao-servicos-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "pitch/slide6",
       "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-batches",
+      "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/video-batches",
+      "para": "processo/publicacao",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-batches",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-batches",
+      "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -614,13 +716,37 @@
     },
     {
       "de": "processo/progresso",
+      "para": "artefato/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "edital/backlog",
       "tipo": "cita",
       "mencoes": 2
     },
     {
       "de": "processo/progresso",
+      "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "pitch/slide6",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "pitch/video-batches",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "processo/publicacao",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -742,12 +868,12 @@
     }
   ],
   "resumo": {
-    "nos": 40,
-    "arestas_declaradas": 20,
-    "citacoes": 56,
+    "nos": 44,
+    "arestas_declaradas": 26,
+    "citacoes": 67,
     "isolados": [
       "pesquisa/arquitetura-interop",
-      "pesquisa/casos-skids",
+      "processo/vsm",
       "protegido/privado",
       "spec/design-system"
     ],

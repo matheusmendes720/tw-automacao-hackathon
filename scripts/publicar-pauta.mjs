@@ -12,9 +12,9 @@
  * Uso: node scripts/publicar-pauta.mjs <pasta-de-destino>
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, resolve, posix } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { carregarMeta, validar, versionados } from './manifesto.mjs'
+import { carregarMeta, validar, versionados, ficheirosVersionados } from './manifesto.mjs'
 import { gerarHub } from './hub.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
@@ -255,16 +255,81 @@ function escSHA(v) {
 }
 
 /* Injeta build-sha em cada artefacto do host pages (chamada por construirSite).
- * O conteudo nao e sanitizado: sao os artefactos do deck, servidos como estao. */
-export function construirSite(artefactos, destinoSite, sha, ler) {
+ * O conteudo nao e sanitizado: sao os artefactos do deck, servidos como estao.
+ * Leva tambem os ficheiros de que cada pagina precisa para desenhar — imagens, css,
+ * fontes — mas so os versionados e so de extensoes de asset: uma ligacao para um .md
+ * interno (o panorama.html tem tres) nao pode ir parar ao site. */
+export function construirSite(artefactos, destinoSite, sha, ler, opcoes = {}) {
+  const versionados = opcoes.versionados || new Set()
+  const escreverAsset = opcoes.escreverAsset || null
   const escritos = []
   for (const a of artefactos.filter((x) => x.host === 'pages')) {
+    const html = ler(a.caminho)
     const alvo = join(destinoSite, a.caminho)
     mkdirSync(dirname(alvo), { recursive: true })
-    writeFileSync(alvo, injetarSha(ler(a.caminho), sha), 'utf8')
+    writeFileSync(alvo, injetarSha(html, sha), 'utf8')
     escritos.push(a.caminho)
+    if (escreverAsset) {
+      for (const asset of assetsDoArtefacto(a.caminho, html, versionados)) {
+        const destino = join(destinoSite, asset)
+        mkdirSync(dirname(destino), { recursive: true })
+        escreverAsset(destino, asset)
+        escritos.push(asset)
+      }
+    }
   }
   return escritos
+}
+
+/* Extensoes que o browser descarrega para desenhar a pagina. Tudo o resto —
+ * .md, .csv, .json, .html — fica de fora: um .md interno e documentacao privada,
+ * e um .html ja entra pelo manifesto. */
+export const EXTENSOES_ASSET = new Set([
+  '.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif', '.svg',
+  '.css', '.js', '.woff', '.woff2', '.ttf', '.otf', '.mp4', '.webm', '.mp3',
+])
+
+/** Referencias locais de um HTML: src, href, poster e url(...) em CSS inline. */
+export function refsLocais(html) {
+  const refs = new Set()
+  const aceitar = (u) => {
+    const v = String(u || '').trim()
+    if (!v) return
+    if (/^(https?:|\/\/|data:|mailto:|tel:|javascript:|#|\/)/i.test(v)) return
+    refs.add(v.split('#')[0].split('?')[0])
+  }
+  for (const m of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) aceitar(m[1])
+  for (const m of html.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) aceitar(m[1])
+  return [...refs].filter(Boolean)
+}
+
+/* Uma ligacao para um documento interno (.md) nao tem destino no site: o ficheiro nao e
+ * publicado e o caminho nao deve andar a vista. Fica o texto, sai a ligacao. */
+export function semLigacoesInternas(html) {
+  return html.replace(/<a\b[^>]*href="([^"]+\.md(?:#[^"]*)?)"[^>]*>([\s\S]*?)<\/a>/gi, '$2')
+}
+
+/** Caminho, relativo a raiz do repo, de uma referencia dentro de um artefacto. */
+export function caminhoDoAsset(caminhoDoArtefacto, ref) {
+  const r = String(ref || '').trim()
+  if (!r || r.startsWith('/')) return null
+  const alvo = posix.normalize(posix.join(posix.dirname(caminhoDoArtefacto), r))
+  if (alvo.startsWith('..') || alvo.startsWith('/')) return null
+  return alvo
+}
+
+/** Assets que um artefacto precisa: versionado e com extensao de asset. */
+export function assetsDoArtefacto(caminhoDoArtefacto, html, versionados) {
+  const tem = (p) => (versionados instanceof Set ? versionados.has(p) : versionados.includes(p))
+  const out = []
+  for (const ref of refsLocais(html)) {
+    const alvo = caminhoDoAsset(caminhoDoArtefacto, ref)
+    if (!alvo) continue
+    if (!EXTENSOES_ASSET.has(posix.extname(alvo).toLowerCase())) continue
+    if (!tem(alvo)) continue
+    if (!out.includes(alvo)) out.push(alvo)
+  }
+  return out
 }
 
 function escrever(base, destinoRel, conteudo) {
@@ -378,17 +443,25 @@ function modoBuild(siteDir) {
   /* Artefactos do deck — host pages apenas. Injeta build-sha via construirSite.
    * Depois, garante que TODOS os .html sobem as duas metas. */
   const dirSite = join(dest, 'site')
-  const doSite = construirSite(entradas, dirSite, sha, (p) => readFileSync(join(raiz, p), 'utf8'))
+  const vers = new Set(ficheirosVersionados())
+  const doSite = construirSite(entradas, dirSite, sha, (p) => readFileSync(join(raiz, p), 'utf8'), {
+    versionados: vers,
+    escreverAsset: (destino, caminho) => writeFileSync(destino, readFileSync(join(raiz, caminho))),
+  })
 
   /* Post-processamento: todas as paginas geradas pelo construtor so tem build-sha.
    * injetarMetas adiciona robots:noindex sem desfazer o que ja existe. */
+  /* Post-processamento: so as paginas geradas pelo construtor. Um asset e binario:
+   * le-lo como texto e reescreve-lo corrompia o ficheiro. */
   for (const f of doSite) {
+    if (!f.endsWith('.html')) continue
     const caminho = join(dirSite, f)
     if (existsSync(caminho)) {
-      escrever(dest, join('site', f), injetarMetas(readFileSync(caminho, 'utf8'), sha))
+      escrever(dest, join('site', f), injetarMetas(semLigacoesInternas(readFileSync(caminho, 'utf8')), sha))
     }
   }
-  console.log(`site: ${doSite.length + 1} artefacto(s) em build/site (build-sha ${sha})`)
+  const nAssets = doSite.filter((f) => !f.endsWith('.html')).length
+  console.log(`site: ${doSite.length - nAssets + 1} artefacto(s) + ${nAssets} asset(s) em build/site (build-sha ${sha})`)
   principal(join(dest, 'produto'))
 }
 

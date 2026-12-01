@@ -30,6 +30,13 @@ export function versionados(dir = raiz) {
   return saida.split('\n').map((l) => l.trim()).filter(Boolean).sort()
 }
 
+/** Todos os ficheiros versionados. Serve para saber o que pode entrar no site:
+ * uma imagem referida por um artefacto tem de estar no git para poder ser publicada. */
+export function ficheirosVersionados(dir = raiz) {
+  const saida = execFileSync('git', ['ls-files'], { cwd: dir, encoding: 'utf8' })
+  return saida.split('\n').map((l) => l.trim()).filter(Boolean)
+}
+
 /** Hash estavel entre plataformas: CRLF e LF do mesmo ficheiro sao o mesmo ficheiro. */
 export function hashConteudo(texto) {
   return createHash('sha256').update(texto.replace(/\r\n/g, '\n'), 'utf8').digest('hex').slice(0, 12)

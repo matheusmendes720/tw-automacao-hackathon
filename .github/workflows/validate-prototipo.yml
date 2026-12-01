@@ -15,7 +15,7 @@ jobs:
       - name: Ficheiros obrigatórios
         run: |
           set -euo pipefail
-          for f in README.md AGENTS.md prototipo.html docs/desafio/brief.md docs/desafio/design.md \
+          for f in README.md AGENTS.md prototipo.html \
                    docs/prototipo/brief.md docs/prototipo/states.md docs/prototipo/validation.md \
                    docs/solucao/resumo-solucao.md; do
             test -f "$f" || { echo "FALTA: $f"; exit 1; }

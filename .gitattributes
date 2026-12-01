@@ -16,8 +16,7 @@ docs/datasets/*.csv text eol=lf
 # plataforma, como o data.js, para o portao poder comparar o conteudo.
 docs/grafo.json text eol=lf
 
-# As duas peças novas e a spec de UX também entram no pacote de entrega (pacote.md §2):
+# A peça do cockpit e a spec de UX também entram no pacote de entrega (pacote.md §2):
 # LF em qualquer plataforma, pela mesma razão dos ficheiros acima.
-docs/artifacts/analise-deep-cliente.html text eol=lf
 docs/artifacts/produto-pauta.html text eol=lf
 docs/knowledge-base/product-ux.md text eol=lf

@@ -1,25 +1,22 @@
 PAUTA — Plano de Producao e Prazos
 Pacote de entrega dos artefactos (GP SENAI de Inovacao 2026 — TW Automacao)
 
-AS QUATRO PECAS DO DESAFIO
-  1. diagramas.html             A engenharia reversa: cadeia de valor, processo por
-                                area, arvore de causas e curva de capacidade — o "porque".
-  2. index.html                 O prototipo do produto de dados, seis vistas, com os CSV
-                                a vista — o "como funciona".
-  3. analise-deep-cliente.html  O dossie de diagnostico: OSINT, numeros do negocio,
-                                knowledge graph causa -> efeito e casos — o "onde doi".
-  4. produto-pauta.html         O cockpit do PAUTA, seis abas, com a regra do kit e o
-                                medidor de capacidade — a demonstracao do mesmo produto.
-  As pecas 2 e 4 sao o mesmo produto em dois momentos: a 2 le os CSV do pacote, a 4 e a
-  versao de demonstracao do cockpit.
+AS TRES PECAS DO DESAFIO
+  1. diagramas.html     A engenharia reversa: cadeia de valor, processo por
+                        area, arvore de causas e curva de capacidade — o "porque".
+  2. index.html         O prototipo do produto de dados, seis vistas, com os CSV
+                        a vista — o "como funciona".
+  3. produto-pauta.html O cockpit do PAUTA, seis abas, com a regra do kit e o
+                        medidor de capacidade — a demonstracao do mesmo produto.
+  As pecas 2 e 3 sao o mesmo produto em dois momentos: a 2 le os CSV do pacote,
+  a 3 e a versao de demonstracao do cockpit.
 
 COMO ABRIR
   1. Descompacte este ZIP numa pasta (a pasta de origem basta).
   2. Abra "index.html" com duplo clique. Nao precisa de internet, nem de servidor,
      nem de instalar nada: e HTML + CSS + JavaScript local.
   3. "diagramas.html" tambem se abre sozinho, com duplo clique.
-  4. "analise-deep-cliente.html" e "produto-pauta.html" sao as duas pecas
-     navegaveis novas: abrem do mesmo modo, sem rede.
+  4. "produto-pauta.html" abre do mesmo modo, sem rede.
 
 O QUE ESTA AQUI
   index.html    Prototipo do produto de dados PAUTA (peca 2). Seis vistas:
@@ -36,29 +33,25 @@ O QUE ESTA AQUI
                 acessibilidade, limites e riscos).
   diagramas.html  Diagrama da cadeia de valor, mapa de processo por area,
                 arvore de causas e curva de capacidade/gap (peca 1).
-  analise-deep-cliente.html
-                Dossie de diagnostico (peca 3): anamnese OSINT, engenharia
-                reversa do negocio, knowledge graph causa -> efeito, datasets
-                sinteticos DEMO e estudos de caso por tipo de instalacao.
   produto-pauta.html
-                Cockpit do PAUTA (peca 4): seis abas (visao geral, ordens,
+                Cockpit do PAUTA (peca 3): seis abas (visao geral, ordens,
                 capacidade, estoque, instalacao, a jornada), poka-yoke do kit
                 (RN-01), medidor de capacidade e checklist de expedicao.
   product-ux.md Especificacao de UX e tokens do cockpit: abas, widgets, as
                 regras que a UI espelha e a divergencia de tokens registada.
   LEIA-ME.txt   Este ficheiro.
 
-AVISO DE SIGILO
-  Este material e do desafio da TW Automacao e esta coberto pela clausula 5.1.f
-  do Regulamento do Grand Prix SENAI de Inovacao. Nao sair do evento, nao ir
-  para repositorio publico e nao ir para material de pitch partilhado fora da
-  visita tecnica.
+DIREITOS E PUBLICACAO
+  Este pacote e publicado sob direitos reservados: leitura, execucao e
+  prototipagem sao permitidas; republicacao e uso comercial, nao.
+  Os dados que aqui vao sao SINTETICOS (ver a secao seguinte). O pacote nao
+  contem dados da operacao do cliente nem a demanda do desafio.
 
 O QUE E REAL E O QUE NAO E
   Metodo (verificavel no repositorio): motor de previsao FIFO por capacidade
   acumulada, roteiro por etapa com areas, materiais e passagens, regras RN-01 a
   RN-06.
   Premissa (numero sintetico): horas de referencia, valor da hora, lead times,
-  estoque, prazos prometidos e valores de encomenda. Substituem-se pela linha
-  de base medida na visita tecnica. A vista "Limites" do prototipo diz o mesmo
+  estoque, prazos prometidos e valores de encomenda. Substituem-se pela linha de
+  base medida na visita tecnica. A vista "Limites" do prototipo diz o mesmo
   dentro do artefacto.

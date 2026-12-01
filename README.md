@@ -27,7 +27,7 @@ docs/
   pesquisa/    -> dossiês com fontes (padrões técnicos, casos, interoperabilidade)
   prototipo/   -> brief do artefacto, estados, validação e o contrato da publicação
   solucao/     -> resumo da solução: Lean Canvas, business case, pitch
-  pitch/       -> o pitch: b-roll do insert e o deck público de 7 slides
+  pitch/       -> o pitch: b-roll do insert, deck público de 7 slides, landing e composição 3D e batches de vídeo
   knowledge-base/ -> design system, UX do protótipo e diagramas
   datasets/    -> conjuntos sintéticos DEMO + dicionário de dados
   privado/     -> material sigiloso e arquivo do material retirado (fora do git)

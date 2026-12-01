@@ -9,7 +9,8 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync, mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
-import { aplicarRegras, NEGADO, FICHEIROS, injetarSha, construirSite, injetarMetas, SITE_NAME } from '../publicar-pauta.mjs'
+import { aplicarRegras, NEGADO, FICHEIROS, injetarSha, injetarMetas, SITE_NAME, construirSite, refsLocais, caminhoDoAsset, assetsDoArtefacto, semLigacoesInternas } from '../publicar-pauta.mjs'
+import { ficheirosVersionados } from '../manifesto.mjs'
 import { gerarHub } from '../hub.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
@@ -256,4 +257,41 @@ test('pipeline completo: gerarHub + injetarMetas para index + construirSite + po
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('refsLocais apanha src, href, poster e url(), e ignora o que nao e local', () => {
+  const html = '<img src="a.jpg"><a href="./b.html">x</a><video poster="c.png"></video>'
+    + '<div style="background:url(\'d/f.jpg\')"></div>'
+    + '<a href="https://x/y">z</a><img src="data:image/png;base64,AAA"><a href="#topo">t</a><a href="/abs">a</a>'
+  const refs = refsLocais(html).sort()
+  assert.deepEqual(refs, ['a.jpg', './b.html', 'c.png', 'd/f.jpg'].sort())
+})
+
+test('caminhoDoAsset resolve relativos e recusa sair do repo', () => {
+  assert.equal(caminhoDoAsset('docs/panorama/mood-board.html', 'frames/f1.jpg'), 'docs/panorama/frames/f1.jpg')
+  assert.equal(caminhoDoAsset('docs/panorama/mood-board.html', './frames/f1.jpg'), 'docs/panorama/frames/f1.jpg')
+  assert.equal(caminhoDoAsset('docs/panorama/x.html', '../pesquisa/y.md'), 'docs/pesquisa/y.md')
+  assert.equal(caminhoDoAsset('docs/a.html', '../../fora.jpg'), null)
+  assert.equal(caminhoDoAsset('docs/a.html', '/abs.jpg'), null)
+})
+
+test('assetsDoArtefacto copia media versionada e nunca um .md', () => {
+  const html = '<img src="frames/f1.jpg"><a href="../pesquisa/dossie.md">d</a><img src="frames/nao-existe.jpg">'
+  const versionados = new Set(['docs/panorama/frames/f1.jpg', 'docs/pesquisa/dossie.md'])
+  assert.deepEqual(assetsDoArtefacto('docs/panorama/mood-board.html', html, versionados), ['docs/panorama/frames/f1.jpg'])
+})
+
+test('as imagens reais do deck sao todas versionadas e reconhecidas', () => {
+  const html = readFileSync(join(raiz, 'docs/pitch/deck.html'), 'utf8')
+  const assets = assetsDoArtefacto('docs/pitch/deck.html', html, new Set(ficheirosVersionados()))
+  assert.equal(assets.length, 5, 'cinco ilustracoes, veio ' + assets.length)
+  assert.ok(assets.every((a) => a.endsWith('.jpg')), 'todas .jpg')
+})
+
+test('semLigacoesInternas tira a ligacao e deixa o texto', () => {
+  const html = '<p><a class="z" href="../pesquisa/dossie.md">o dossie</a> e mais</p>'
+  const saida = semLigacoesInternas(html)
+  assert.ok(!saida.includes('.md'), 'sem href para .md')
+  assert.ok(saida.includes('o dossie'), 'o texto fica')
+  assert.ok(!/<a\b/.test(saida), 'o <a> desaparece')
 })

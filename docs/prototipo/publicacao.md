@@ -33,6 +33,12 @@ Dois portões impedem que isso volte:
 - `scripts/manifesto-meta.json` — os ficheiros removidos estão declarados em
   `foraDoGit`, com a razão. O site diz o que ficou de fora e porquê.
 
+O **pitch** é público, com direitos reservados: o deck de 7 slides, o guia, o aviso, o
+b-roll do insert (quadros gerados, não fotografias da fábrica), a landing e a composição 3D
+e o plano de batches de vídeo. Onde esses documentos traziam dado interno do cliente — a
+bancada de testes, os códigos de registo, o nome de uma pessoa — passou a trazer catálogo
+público de fabricante ou ficou de fora. O registo visual é o mesmo; a fonte é pública.
+
 O que **fica** no repositório é o raciocínio: método e premissa separados, dados rotulados
 como sintéticos, e as fontes externas com URL e data. A identidade do cliente (nome, CNPJ,
 cidade) não é o segredo; a **demanda** e os **dados internos da operação** são — e esses
