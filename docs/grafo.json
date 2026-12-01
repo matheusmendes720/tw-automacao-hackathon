@@ -285,6 +285,12 @@
       "o_que_e": "Business case com âncoras externas verificadas e análise de sensibilidade"
     },
     {
+      "id": "solucao/design",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/design-system-study.md",
+      "o_que_e": "O modelo lógico, o desenho do sistema e o orçamento por arquitectura: o que se sabe, que módulos e arestas, e o retorno de A1, A2 e A3"
+    },
+    {
       "id": "solucao/lean-canvas",
       "tipo": "solucao",
       "caminho": "docs/solucao/lean-canvas-pauta.md",
@@ -599,6 +605,24 @@
       "porque": "o bloco B do business case segue os números do resumo §3"
     },
     {
+      "de": "solucao/design",
+      "tipo": "deriva-de",
+      "para": "solucao/requisitos-pcp",
+      "porque": "as seis regras RN-01 a RN-06 são a norma que o desenho não pode violar"
+    },
+    {
+      "de": "solucao/design",
+      "tipo": "deriva-de",
+      "para": "solucao/viabilidade-sistema",
+      "porque": "a arquitectura compra os escopos do estudo, com o custo da própria construção por cima"
+    },
+    {
+      "de": "solucao/design",
+      "tipo": "implementa",
+      "para": "solucao/observabilidade",
+      "porque": "o desenho do registo é o que torna medíveis os pontos de tensão do plano"
+    },
+    {
       "de": "solucao/lean-canvas",
       "tipo": "deriva-de",
       "para": "solucao/resumo",
@@ -615,6 +639,12 @@
       "tipo": "implementa",
       "para": "solucao/observabilidade",
       "porque": "o roadmap de cinco anos é a sequência dos portões de medição do plano de observabilidade"
+    },
+    {
+      "de": "solucao/modelo",
+      "tipo": "alimenta",
+      "para": "solucao/design",
+      "porque": "o orçamento e o retorno de cada arquitectura saem do mesmo motor, não de memória"
     },
     {
       "de": "solucao/modelo",
@@ -1196,6 +1226,12 @@
     },
     {
       "de": "processo/progresso",
+      "para": "solucao/design",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "processo/progresso",
       "para": "solucao/lean-canvas",
       "tipo": "cita",
       "mencoes": 1
@@ -1205,6 +1241,12 @@
       "para": "solucao/mercado",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "processo/progresso",
+      "para": "solucao/modelo",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "processo/progresso",
@@ -1271,6 +1313,30 @@
       "para": "processo/prototipo-validacao",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "solucao/design",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/design",
+      "para": "pesquisa/arquitetura-interop",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "solucao/design",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/design",
+      "para": "spec/design-system",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "solucao/lean-canvas",
@@ -1504,13 +1570,11 @@
     }
   ],
   "resumo": {
-    "nos": 60,
-    "arestas_declaradas": 54,
-    "citacoes": 128,
+    "nos": 61,
+    "arestas_declaradas": 58,
+    "citacoes": 134,
     "isolados": [
-      "pesquisa/arquitetura-interop",
-      "protegido/privado",
-      "spec/design-system"
+      "protegido/privado"
     ],
     "regras_definidas": [
       "RN-01",

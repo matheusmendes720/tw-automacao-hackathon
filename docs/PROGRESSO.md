@@ -266,6 +266,29 @@
   clientes por ano; e a receita e a margem do cliente âncora, que não são versionadas
   (sigilo 5.1.f).
 
+## 2026-12-01 — O modelo lógico, o desenho do sistema e o orçamento por arquitectura (PR #87)
+- **O que**: a passagem do **número ao desenho**. `docs/solucao/design-system-study.md` fecha o
+  modelo lógico (as entidades, as chaves e as seis regras RN-01 a RN-06), o modelo conceptual
+  (quatro módulos, um por decisão, e as cinco arestas de informação que custam um dia cada
+  uma), a stack de melhor ajuste e o **orçamento com retorno de três arquitecturas**.
+- **O resultado que decide**: **A2** é o ponto de equilíbrio — R$ 5.400 de construção própria,
+  VPL de R$ 157.335,43 e payback de 6,5 meses. De A1 para A2, cada real investido traz
+  **1,266** de valor esperado; de A2 para A3 o retorno em caixa é **negativo**
+  (−R$ 41.356,63), e A3 só se paga com o preço por skid fechado (R$ 140,10 em E3) ou com uma
+  segunda unidade a integrar.
+- **A reconciliação**: A1 é o escopo E0 do estudo de sistema (R$ 144.152,05) menos as 40 horas
+  de arquitectura própria — a prova de que a arquitectura não inventa valor, desconta-o.
+- **As peças**: `docs/solucao/design-system-study.md` · `docs/solucao/modelo/calcular.mjs` (a
+  função `arquitetura`, com o `capexExtra` do fluxo) · `docs/solucao/modelo/premissas.csv`
+  (as horas que a própria arquitectura consome).
+- **O portão**: o `validate-viabilidade.yml` passa a verificar **316 números** contra o modelo
+  (eram 279) e a exigir o novo documento; **31 testes** (eram 28). Índice: 61 nós, 58 arestas
+  declaradas.
+- **Em aberto**: as **views** — as quatro leituras visuais do modelo (mercado, risco ×
+  retorno, preço e arquitectura) — são o passo seguinte e ficam para o PR seguinte; saem do
+  mesmo `resultados.json`, sem número novo. O preço por skid (M2), as quatro esperas sem
+  baseline e o custo real de servir um segundo cliente continuam abertos.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
