@@ -102,7 +102,7 @@ Os sete lacunas pendentes ao mentor (L1-L7 do mapeamento B1) mais quatro pergunt
 | L1 | Volume real de skids/mes | Calula ROI de padronizacao (Bloco A) | #1-#4 |
 | L2 | Tempos cronometrados por etapa | Alimenta standard_times.csv | #9 |
 | L3 | Taxa de variabilidade inter-modelo | Define se padronizacao vale a pena | #3 |
-| L4 | Custo real de retrabalho (#retrabalhos/skid) | Valida Bloco B (15-25% é真实的?) | #36 |
+| L4 | Custo real de retrabalho (#retrabalhos/skid) | Valida Bloco B (15-25% e real?) | #36 |
 | L5 | Turnover anual da equipa montadora | Avalia adesao ao sistema de marcacao | #20-#24 |
 | L6 | Valor-hora bruto do montador | Converte HH devolvidas em R$ (R$ 508,50/skid) | #34 |
 | L7 | Condieões reais do posto (luz, espaco, EPIs) | Dispositivo adequado (tablet vs papel) | #32 |
