@@ -97,7 +97,7 @@
   para «mede o tempo de cada etapa».
 - 4 prompts I2VA por segmento prontos para quando a cota repor; índice com 2 nós novos e o grafo reemitido.
 
-## 2026-12-01 — Filme real do insert: 3 clipes Hailuo-2.3, 18 s
+## 2026-12-01 — Filme real do insert: 3 clipes Hailuo-2.3, 18 s (PR #76)
 - `docs/pitch/video-story/`: o insert em **vídeo gerado por IA** — 3 clipes de 6 s com movimento de
   câmara real, ancorados em BN-01 (chão), BN-06 (dado vivo) e BN-10 (skid herói), montados num filme
   de **18,000 s** (1920×1080, 25 fps, H.264, AAC estéreo 48 kHz, −16,5 LUFS) com a locução PT-BR e
@@ -120,7 +120,7 @@
 | Pré-banca: capturar feedback → arquitetura | equipe | 03/12, 8h |
 | Demoday: pitch 5+3 min | equipe | 03/12, 14h |
 | Batch 1 do b-roll em vídeo (3 clips MiniMax-H3 · 2K · 15 s) | dono | quando a cota de vídeo repor |
-| Clips reais no lugar dos stills do animatic (4 × 6 s) | dono | quando a cota de vídeo repor |
+| Clips reais no lugar dos stills do animatic (4 × 6 s) | dono | 3 de 4 prontos (BN-01, BN-06, BN-10); falta BN-03 |
 | Chave Pay-as-you-go para o H3 (o Token Plan não paga H3) | dono | quando quiser 2K + som ambiente nativo |
 | Locução gravada pelo apresentador no lugar da voz sintética | dono | antes do demoday (03/12) |
 | LICENSE + política de publicação do repo | dono | antes de tornar público |
