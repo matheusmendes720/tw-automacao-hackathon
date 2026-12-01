@@ -17,7 +17,10 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Nao cancelar o run anterior: o site tem de servir o SHA do ultimo commit
+  # publicado, e um deploy cancelado a meio deixa o site num commit anterior
+  # sem ninguem avisado. O Pages ja garante que a troca e atomica.
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -35,12 +38,38 @@ jobs:
       - name: Construir o site com o SHA do commit
         run: node scripts/publicar-pauta.mjs build --sha "${{ github.sha }}"
 
+      # enablement: o workflow recria o site do Pages se ele for apagado ou
+      # desactivado. Sem isto, um Pages desligado rebenta o deploy com um
+      # "Get Pages site failed" e o site fica parado sem o workflow se recuperar.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Enviar o artefacto do Pages
         uses: actions/upload-pages-artifact@v3
         with:
           path: build/site
+
+      # O artefacto do Pages pode levar dezenas de segundos a ficar visivel na API
+      # (a media do pitch sao ~37 MB). Sem esta espera, o deploy-pages corre
+      # antes do upload estar publicado e falha com "No artifacts named
+      # github-pages were found" — o site fica parado sem o workflow se recuperar.
+      - name: Esperar que o artefacto do Pages fique visivel
+        env:
+          GH_TOKEN: ¤{{ github.token }}
+        run: |
+          set -euo pipefail
+          for tentativa in $(seq 1 24); do
+            total=$(gh api "repos/¤{GITHUB_REPOSITORY}/actions/runs/¤{GITHUB_RUN_ID}/artifacts" --jq '.total_count' 2>/dev/null || echo 0)
+            if [ "¤total" -gt 0 ]; then
+              echo "artefacto visivel na API (tentativa ¤tentativa)"
+              exit 0
+            fi
+            echo "tentativa ¤tentativa/24 — artefacto ainda nao visivel; a aguardar 5s"
+            sleep 5
+          done
+          echo "FALHA: o artefacto do Pages nao apareceu na API."
+          exit 1
 
       - name: Publicar no GitHub Pages
         id: deployment
