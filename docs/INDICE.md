@@ -293,7 +293,7 @@ dela mesma: as menções aos ficheiros dentro dela resolvem por contenção.
 
 - Estrutura e regras do repo: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`.
 - Regulamento: `docs/edital/regras.md` (digest do `GJUR26006685`, 12 páginas).
-- Medição do grafo (49/49 documentos, 62 nós, 61 arestas declaradas, 135 citações, 1 isolado): feita em
+- Medição do grafo (49/49 documentos, 62 nós, 61 arestas declaradas, 136 citações, 1 isolado): feita em
   01/12/2026 sobre a árvore pública, com o próprio `scripts/validar-indice.mjs`.
 - Convenção de forma (TL;DR → secções numeradas → Sources) e de sigilo: o `AGENTS.md` deste
   repositório e a cláusula 5.1.f do edital.

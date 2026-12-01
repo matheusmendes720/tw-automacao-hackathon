@@ -9,6 +9,8 @@ on:
       - 'docs/solucao/observabilidade.md'
       - 'docs/solucao/mercado-e-crescimento.md'
       - 'docs/solucao/design-system-study.md'
+      - 'docs/solucao/vistas-modelo.html'
+      - 'scripts/gerar-vistas.mjs'
       - 'docs/solucao/lean-canvas-pauta.md'
       - 'docs/solucao/blueprint-cadeia.md'
       - '.github/workflows/validate-viabilidade.yml'
@@ -21,6 +23,8 @@ on:
       - 'docs/solucao/observabilidade.md'
       - 'docs/solucao/mercado-e-crescimento.md'
       - 'docs/solucao/design-system-study.md'
+      - 'docs/solucao/vistas-modelo.html'
+      - 'scripts/gerar-vistas.mjs'
       - 'docs/solucao/lean-canvas-pauta.md'
       - 'docs/solucao/blueprint-cadeia.md'
       - '.github/workflows/validate-viabilidade.yml'
@@ -46,7 +50,9 @@ jobs:
                    docs/solucao/modelo/testes/modelo.test.mjs \
                    docs/solucao/viabilidade-economica.md docs/solucao/viabilidade-sistema.md \
                    docs/solucao/observabilidade.md docs/solucao/mercado-e-crescimento.md \
-                   docs/solucao/design-system-study.md docs/solucao/lean-canvas-pauta.md \
+                   docs/solucao/design-system-study.md docs/solucao/vistas-modelo.html \
+                   scripts/gerar-vistas.mjs \
+                   docs/solucao/lean-canvas-pauta.md \
                    docs/solucao/blueprint-cadeia.md; do
             test -f "$f" || { echo "FALTA: $f"; exit 1; }
           done
@@ -59,6 +65,7 @@ jobs:
           node --check docs/solucao/modelo/nucleo.mjs
           node --check docs/solucao/modelo/mercado.mjs
           node --check docs/solucao/modelo/verificar-estudo.mjs
+          node --check scripts/gerar-vistas.mjs
           echo 'motor: OK'
 
       - name: O modelo é reprodutível (os resultados estão em sintonia)
@@ -69,6 +76,12 @@ jobs:
 
       - name: O modelo passa nos seus testes
         run: node --test docs/solucao/modelo/testes/modelo.test.mjs
+
+      - name: As vistas estão em sintonia com o modelo
+        run: |
+          set -euo pipefail
+          node scripts/gerar-vistas.mjs --check
+          echo 'vistas: em sintonia com o modelo'
 
       - name: O estudo não diverge do modelo
         run: node docs/solucao/modelo/verificar-estudo.mjs

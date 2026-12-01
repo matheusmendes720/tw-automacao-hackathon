@@ -1190,6 +1190,12 @@
     },
     {
       "de": "processo/progresso",
+      "para": "artefato/vistas-modelo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "edital/backlog",
       "tipo": "cita",
       "mencoes": 2
@@ -1276,7 +1282,7 @@
       "de": "processo/progresso",
       "para": "solucao/modelo",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "processo/progresso",
@@ -1602,7 +1608,7 @@
   "resumo": {
     "nos": 62,
     "arestas_declaradas": 61,
-    "citacoes": 135,
+    "citacoes": 136,
     "isolados": [
       "protegido/privado"
     ],
