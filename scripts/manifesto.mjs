@@ -22,7 +22,7 @@ const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..')
 const META = join(aqui, 'manifesto-meta.json')
 
-export const HOSTS = ['pages', 'netlify']
+export const HOSTS = ['pages', 'publico']
 
 /** HTML versionados, ordenados. E a fonte de verdade do conjunto. */
 export function versionados(dir = raiz) {

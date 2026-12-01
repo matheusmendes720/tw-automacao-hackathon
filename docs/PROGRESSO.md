@@ -333,6 +333,41 @@
   regeneráveis (`node scripts/gerar-vistas.mjs --check`), prontas para quando a fronteira de
   publicação mudar. O ficheiro é `docs/solucao/vistas-modelo.html`.
 
+## 2026-12-01 — Os dois HTML de pitch saem da quarentena (PR #92)
+- **O que**: os dois HTML que viviam só nesta cópia do checkout — `docs/artifacts/roteiro-cinematico-pauta.html`
+  e `docs/artifacts/storyboard-broll-pauta.html` — entram no índice como `artefato/roteiro-cinematico` e
+  `artefato/storyboard-broll`, com os 15 frames web (JPEG de 1280 px) como `artefato/frames-storyboard`.
+- **Porque indexar e não remover**: os dois ficheiros não existiam em nenhuma branch (`git log --all` não
+  devolve nada) — eram rascunhos únicos. Removê-los apagava trabalho que não voltava; indexá-los obriga a
+  versioná-los, que é o preço: o repo passa a contar o que existe e o portão do índice volta a fechar no
+  checkout principal.
+- **A fronteira de publicação**: ficam **internos** — exclusão no `scripts/manifesto-meta.json`, fora do site
+  público e do pacote de entrega. Publicar material novo é decisão do dono; promover passa a ser uma mudança
+  explícita no manifesto, não um esquecimento.
+- **O que fica pendente**: (1) o dono decide se estas duas peças entram no site antes do demoday; (2) a regra
+  da data prometida contra a estimada é citada por três documentos — a spec de UX, o novo roteiro e o novo
+  storyboard — e continua sem definição no documento dono da numeração (`solucao/requisitos-pcp`, que define
+  RN-01 a RN-06); (3) o card de sincronia do storyboard põe «slide 4 (O Caos) → slide 5 (A Descoberta)» e o
+  deck de 7 slides tem no 4 «A Solução» e no 5 «O Protótipo»: a divergência fica registada no §6 do índice,
+  para o dono fechar.
+
+## 2026-12-01 — O Netlify sai e o produto passa a ter SHA (PR #94)
+- **A decisão**: o dono decide tirar o publicar-netlify.yml e injectar o SHA na cópia
+  pública do produto. O Netlify nunca chegou a ter site, credenciais, variável nem release;
+  desde o PR #93 o catálogo já ligava o produto ao repositório público.
+- **O que muda**: no manifesto, o host do produto passa de 
+etlify para publico (o
+  repositório público matheusmendes720/pauta, com o seu próprio Pages); a variável
+  URL_NETLIFY passa a URL_PUBLICO; e a variante pública passa a levar o uild-sha do
+  commit que a produziu, como o site do catálogo.
+- **A prova**: o publicar-pauta.yml passa a verificar ao vivo que a URL pública carrega o
+  SHA deste run. Sem isso, um run verde não prova que o que está no ar é o que saiu — e é
+  por isso que o SHA está lá.
+- **O custo**: como o SHA entra no conteúdo, cada merge que toca o produto gera um commit no
+  repositório público (antes, só quando o conteúdo mudava).
+- **O que fica pendente**: nenhum. A decisão está fechada; o que muda é o que passa a ser
+  verificável — o produto no ar passa a dizer de que commit veio.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

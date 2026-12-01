@@ -36,6 +36,11 @@ jobs:
           node-version: '24'
 
       - name: Construir o site com o SHA do commit
+        env:
+          # Onde vive o produto de dados: o repositorio publico `pauta`, com o
+          # seu proprio Pages. Sem esta variavel o catalogo nao inventa um host
+          # e a entrada do produto fica sem ligacao, a dizer por que.
+          URL_PUBLICO: https://matheusmendes720.github.io/pauta/
         run: node scripts/publicar-pauta.mjs build --sha "${{ github.sha }}"
 
       # enablement: o workflow recria o site do Pages se ele for apagado ou

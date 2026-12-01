@@ -1,0 +1,422 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>O Método Não Escrito</title>
+<style>
+  :root {
+    color-scheme: dark;
+    /* Cinematic single-dark: um roteiro lê-se no escuro. Paleta "noite petrol" + cyan blueprint + âmbar Excel. */
+    --bg:        oklch(0.13 0.015 250);
+    --bg-deep:   oklch(0.105 0.014 250);
+    --panel:     oklch(0.175 0.018 250);
+    --panel-2:   oklch(0.21 0.02 250);
+    --ink:       oklch(0.92 0.011 250);
+    --ink-soft:  oklch(0.68 0.02 250);
+    --ink-faint: oklch(0.48 0.02 250);
+    --line:      oklch(0.29 0.02 250);
+    --line-soft: oklch(0.22 0.016 250);
+
+    --accent:      oklch(0.64 0.13 245);
+    --accent-soft: oklch(0.30 0.06 245);
+    --accent-dim:  oklch(0.24 0.04 245);
+
+    --warn:   oklch(0.79 0.15 80);
+    --ok:     oklch(0.70 0.15 150);
+    --danger: oklch(0.63 0.20 25);
+
+    --display: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+    --body:    "Segoe UI", system-ui, sans-serif;
+    --mono:    ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    padding-block: 0 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* linha de progresso do filme */
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    z-index: 50;
+    transition: width .08s linear;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  /* ===== HERO / cartaz ===== */
+  .hero {
+    position: relative;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+    padding-bottom: 3.5rem;
+    text-align: left;
+    background:
+      radial-gradient(120% 90% at 18% 0%, var(--accent-dim) 0%, transparent 55%),
+      var(--bg-deep);
+    margin-left: calc(-1 * max(20px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px)));
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .hero-inner { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); max-width: 760px; margin: 0 auto; }
+
+  .brand {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .brand .mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border: 1px solid var(--accent);
+    color: var(--accent); font-weight: 700; letter-spacing: 0; font-size: 11px;
+  }
+  .logo-row { display: flex; align-items: center; gap: .5rem; }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 6vw, 4rem);
+    line-height: 1.0;
+    letter-spacing: .01em;
+    margin: 1.5rem 0 1rem;
+    text-wrap: balance;
+  }
+  h1 .thin { font-weight: 300; color: var(--ink-soft); }
+
+  .logline {
+    max-width: 48ch;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    text-wrap: pretty;
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+  }
+
+  .meta-strip {
+    display: flex; flex-wrap: wrap; gap: .6rem 1.5rem;
+    margin-top: 1.75rem;
+    font-family: var(--mono);
+    font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .meta-strip b { color: var(--ink); font-weight: 600; }
+
+  /* ===== elenco ===== */
+  .cast {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: .75rem;
+    margin: 2.5rem 0;
+  }
+  .cast .who {
+    background: var(--panel);
+    border: 1px solid var(--line-soft);
+    padding: .8rem 1rem;
+    border-radius: 6px;
+  }
+  .cast .who .role { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .cast .who .nm { font-family: var(--display); font-size: 1.05rem; margin-top: .2rem; }
+  .cast .who .desc { font-size: .85rem; color: var(--ink-soft); margin-top: .2rem; }
+
+  /* ===== atos ===== */
+  .act { margin: 4.5rem 0 1.5rem; }
+  .act-head {
+    display: flex; align-items: baseline; gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: .75rem;
+    margin-bottom: 1.5rem;
+  }
+  .act-head .num {
+    font-family: var(--display); font-weight: 300;
+    font-size: 2.6rem; line-height: 1; color: var(--ink-faint);
+    letter-spacing: .02em;
+  }
+  .act-head .titles h2 {
+    font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin: 0;
+    text-transform: uppercase; letter-spacing: .14em;
+  }
+  .act-head .titles .sub { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ===== cenas ===== */
+  .scene {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    padding: 1.6rem 1.5rem 1.5rem;
+    margin: 1.25rem 0;
+    overflow: hidden;
+  }
+  .scene::after { /* número fantasma */
+    content: attr(data-n);
+    position: absolute; right: .4rem; top: -.4rem;
+    font-family: var(--display); font-weight: 700;
+    font-size: 9rem; line-height: 1;
+    color: var(--panel-2);
+    z-index: 0; pointer-events: none; user-select: none;
+  }
+  .scene > * { position: relative; z-index: 1; }
+
+  .slug {
+    font-family: var(--mono);
+    font-size: 14px; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: baseline; gap: .6rem;
+    margin-bottom: .9rem;
+  }
+  .slug .sc { color: var(--ink-faint); font-weight: 400; }
+
+  .action { color: var(--ink); text-wrap: pretty; }
+  .action .shot {
+    display: inline-block;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--warn);
+    margin-bottom: .2rem;
+  }
+  .action p { margin: .35rem 0 0; }
+
+  .vo {
+    margin-top: 1.1rem;
+    padding: .9rem 1rem;
+    background: var(--bg-deep);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .vo .speaker {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: .25rem;
+  }
+  .vo .line { font-style: italic; color: var(--ink-soft); }
+
+  .ucrow {
+    margin-top: 1.1rem; padding-top: .9rem;
+    border-top: 1px dashed var(--line-soft);
+    display: flex; flex-wrap: wrap; gap: .45rem .75rem;
+    align-items: center;
+  }
+  .chip {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
+    padding: .22rem .6rem; border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+  .chip.uc  { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-dim); }
+  .chip.rn  { color: var(--warn); border-color: oklch(0.40 0.08 80); }
+  .chip.mac { color: var(--ok); border-color: oklch(0.34 0.08 150); }
+
+  /* ===== fecho ===== */
+  .close {
+    text-align: center;
+    margin: 5rem 0 4rem;
+    padding: 3rem 1.5rem;
+    background: var(--bg-deep);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+  }
+  .close .line1 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.05;
+    text-transform: uppercase; letter-spacing: .04em; text-wrap: balance;
+  }
+  .close .line1 span { color: var(--accent); }
+  .close .line2 { margin-top: .9rem; color: var(--ink-soft); max-width: 46ch; margin-left: auto; margin-right: auto; }
+  .close .mark-big {
+    display: inline-block; margin-top: 1.5rem;
+    font-family: var(--mono); font-weight: 700; font-size: 15px; letter-spacing: .3em;
+    color: var(--accent);
+  }
+
+  footer {
+    border-top: 1px solid var(--line-soft);
+    padding: 1.5rem 0 3rem;
+    font-family: var(--mono); font-size: 12px; color: var(--ink-faint);
+    display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between;
+  }
+</style>
+
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <span class="logo-row"><span class="mark">TW</span></span>
+      <span>PAUTA &middot; roteiro de casos de uso</span>
+    </div>
+    <h1><span class="thin">O Método</span><br>Não Escrito</h1>
+    <div class="logline">
+      Uma fábrica que monta skids de bombeamento promete prazos no achismo.
+      O método que ainda não foi escrito é a raiz do caos. O PAUTA escreve esse método em tempo real —
+      e transforma prazo em garantia.
+    </div>
+    <div class="meta-strip">
+      <span><b>Formato</b> documentário</span>
+      <span><b>Cenas</b> 08 + fecho</span>
+      <span><b>Dados</b> 100% sintéticos</span>
+      <span><b>RUN</b> 00:00 &ndash; 08:00</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="cast">
+    <div class="who"><div class="role">Protagonista</div><div class="nm">O PAUTA</div><div class="desc">o dispositivo que mede, prevê e garante o prazo.</div></div>
+    <div class="who"><div class="role">Herói silencioso</div><div class="nm">O MONTADOR</div><div class="desc">mãos na bancada; o tempo dele é o bem mais escasso.</div></div>
+    <div class="who"><div class="role">Decisor</div><div class="nm">O GESTOR</div><div class="desc">dono da pauta; hoje, decide prazo numa célula de Excel.</div></div>
+    <div class="who"><div class="role">Quem espera</div><div class="nm">O CLIENTE</div><div class="desc">recebe o equipamento; antes, cobra a data que não existe.</div></div>
+  </section>
+
+  <!-- ATO I -->
+  <section class="act">
+    <div class="act-head">
+      <div class="num">I</div>
+      <div class="titles"><h2>O Caos</h2><div class="sub">a dor do prazo adivinhado</div></div>
+    </div>
+
+    <article class="scene" data-n="01">
+      <div class="slug"><span class="sc">CENA 01</span> INT. ESCRITÓRIO DA FÁBRICA &mdash; DIA</div>
+      <div class="action">
+        <span class="shot">CLOSE ON &mdash; uma planilha</span>
+        <p>Coluna "PRAZO" preenchida com "?". O gestor digita uma fórmula, apaga, refaz. O telefone toca. Ele não atende — fica olhando a célula, como se a resposta estivesse nela.</p>
+      </div>
+      <div class="vo"><div class="speaker">Narração (V.O.)</div><div class="line">Todo prazo começa aqui: numa célula. Entre o que o cliente pediu e o que a bancada consegue, existe só uma fórmula — e uma memória que falha.</div></div>
+      <div class="ucrow"><span class="chip uc">UC-01</span><span class="chip">prazo marcado à mão</span><span class="chip rn">onde entra: previsão auditável</span></div>
+    </article>
+
+    <article class="scene" data-n="02">
+      <div class="slug"><span class="sc">CENA 02</span> INT. BANCADA DE MONTAGEM &mdash; DIA</div>
+      <div class="action">
+        <span class="shot">WIDE &mdash; um skid pela metade</span>
+        <p>Ferramentas abertas. O montador para de repente, segura uma conexão no ar, revira a caixa. "Cadê o parafuso M8?" A câmera fica no relógio de parede. Um minuto. Dois.</p>
+      </div>
+      <div class="vo"><div class="speaker">Narração (V.O.)</div><div class="line">Não é a montagem que atrasa. É a espera no meio dela — a hora que some porque ninguém conferiu o kit antes de começar.</div></div>
+      <div class="ucrow"><span class="chip uc">UC-02</span><span class="chip">conferência de kit ausente</span><span class="chip rn">RN-01 &middot; kit pendente = fora da fila</span></div>
+    </article>
+  </section>
+
+  <!-- ATO II -->
+  <section class="act">
+    <div class="act-head">
+      <div class="num">II</div>
+      <div class="titles"><h2>A Descoberta</h2><div class="sub">o diagnóstico que revela o mecanismo</div></div>
+    </div>
+
+    <article class="scene" data-n="03">
+      <div class="slug"><span class="sc">CENA 03</span> INT. SALA DE REUNIÃO &mdash; DIA</div>
+      <div class="action">
+        <span class="shot">O.C. &mdash; a equipe em volta da mesa</span>
+        <p>O facilitador escreve na lousa: <em>"Quanto tempo leva este skid?"</em> A sala responde em silêncio. Cada montador tem a resposta na cabeça. Ninguém tem no papel.</p>
+      </div>
+      <div class="vo"><div class="speaker">Narração (V.O.)</div><div class="line">A raiz não é falta de gente, de espaço, de dinheiro. É que o método nunca foi escrito. Cada pedido nasce do zero.</div></div>
+      <div class="ucrow"><span class="chip uc">UC-03</span><span class="chip">diagnóstico: método não escrito</span><span class="chip rn">sinaliza o mecanismo</span></div>
+    </article>
+
+    <article class="scene" data-n="04">
+      <div class="slug"><span class="sc">CENA 04</span> INT. TELA &mdash; O MECANISMO</div>
+      <div class="action">
+        <span class="shot">CLOSE ON &mdash; dígitos que se ordenam</span>
+        <p>As ordens entram em ordem de chegada. A capacidade é consumida dia a dia. A data prometida deixa de ser chute — vira a saída de uma conta pura: <code>forecastOrders</code>.</p>
+      </div>
+      <div class="vo"><div class="speaker">Narração (V.O.)</div><div class="line">Se cada etapa tem um tempo-padrão, e cada dia uma capacidade finita, a data deixa de ser palpite. Vira conta. O PAUTA é essa conta.</div></div>
+      <div class="ucrow"><span class="chip uc">UC-04</span><span class="chip">motor de previsão FIFO</span><span class="chip rn">RN-02 FIFO</span><span class="chip rn">RN-03 fora da janela</span></div>
+    </article>
+  </section>
+
+  <!-- ATO III -->
+  <section class="act">
+    <div class="act-head">
+      <div class="num">III</div>
+      <div class="titles"><h2>O Dado Vivo</h2><div class="sub">mensuração ponta a ponta</div></div>
+    </div>
+
+    <article class="scene" data-n="05">
+      <div class="slug"><span class="sc">CENA 05</span> INT. BANCADA &mdash; O PAUTA NA MÃO &mdash; DIA</div>
+      <div class="action">
+        <span class="shot">CLOSE ON &mdash; um dedo toca "iniciar etapa"</span>
+        <p>O cronômetro roda. O montador trabalha. Ao concluir, um toque — e o número entra: medido, não lembrado. Camada a camada, o tempo real vira padrão.</p>
+      </div>
+      <div class="vo"><div class="speaker">Narração (V.O.)</div><div class="line">Medir não é burocracia. É ver o tempo como ele é — não como a memória conta. Essa é a mensuração viva, de ponta a ponta.</div></div>
+      <div class="ucrow"><span class="chip uc">UC-05</span><span class="chip">cronometragem por etapa</span><span class="chip mac">MAC L1&ndash;L5</span></div>
+    </article>
+
+    <article class="scene" data-n="06">
+      <div class="slug"><span class="sc">CENA 06</span> INT. EXPEDIÇÃO &mdash; DIA</div>
+      <div class="action">
+        <span class="shot">WIDE &mdash; uma alavanca vira verde</span>
+        <p>Antes da montagem, o poka-yoke confirma o kit completo — só então a ordem entra na fila. No fim, o livro de garantia digital fecha a entrega. Duas pontas presas: a entrada e a saída.</p>
+      </div>
+      <div class="vo"><div class="speaker">Narração (V.O.)</div><div class="line">A qualidade começa antes da montagem e termina depois da entrega. O PAUTA segura as duas pontas.</div></div>
+      <div class="ucrow"><span class="chip uc">UC-06</span><span class="chip">conferência poka-yoke + garantia</span><span class="chip rn">RN-08 prometida vs estimada</span></div>
+    </article>
+  </section>
+
+  <!-- ATO IV -->
+  <section class="act">
+    <div class="act-head">
+      <div class="num">IV</div>
+      <div class="titles"><h2>Qualidade &amp; Escala</h2><div class="sub">da bancada à cadeia de valor</div></div>
+    </div>
+
+    <article class="scene" data-n="07">
+      <div class="slug"><span class="sc">CENA 07</span> INT. SALA DO CLIENTE &mdash; DIA</div>
+      <div class="action">
+        <span class="shot">CLOSE ON &mdash; uma data na tela</span>
+        <p>Prometida acima, estimada embaixo. O cliente abre a previsão e vê a conta por trás da data, dia a dia. Não precisa confiar — basta conferir.</p>
+      </div>
+      <div class="vo"><div class="speaker">Narração (V.O.)</div><div class="line">Quando a data tem conta por trás, o cliente para de cobrar o prazo. Ele confere o prazo.</div></div>
+      <div class="ucrow"><span class="chip uc">UC-07</span><span class="chip">prazo auditável</span><span class="chip rn">RN-08</span></div>
+    </article>
+
+    <article class="scene" data-n="08">
+      <div class="slug"><span class="sc">CENA 08</span> EXT. CADEIA DE VALOR &mdash; ANOITECER</div>
+      <div class="action">
+        <span class="shot">CRANE UP &mdash; a fábrica encolhe</span>
+        <p>Ao redor, os setores aparecem: água, óleo &amp; gás, indústria, energia. Cada projeto sob demanda recebe o mesmo roteiro versionado. R0 vira R1. O método escrito vira uma biblioteca de modelos — com design specs reutilizáveis.</p>
+      </div>
+      <div class="vo"><div class="speaker">Narração (V.O.)</div><div class="line">Um método escrito escala. O mesmo roteiro vira o padrão de projeto — do primeiro skid ao centésimo, do galpão à cadeia de valor inteira.</div></div>
+      <div class="ucrow"><span class="chip uc">UC-08</span><span class="chip">biblioteca versionada R0&rarr;R1</span><span class="chip">design specs</span><span class="chip mac">escala na indústria</span></div>
+    </article>
+  </section>
+
+  <!-- FECHO -->
+  <section class="close">
+    <div class="line1">Pare de <span>adivinhar</span>.<br>Comece a medir.</div>
+    <div class="line2">O PAUTA escreve o método que ainda não estava escrito — e transforma prazo em garantia.</div>
+    <div class="mark-big">PAUTA</div>
+  </section>
+
+  <footer>
+    <span>Dados 100% sintéticos &middot; sem conteúdo confidencial (5.1.f)</span>
+    <span>TW Automação &middot; roteiro de casos de uso do PAUTA</span>
+  </footer>
+</div>
+
+<script>
+  var bar = document.getElementById('progress');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) : 0;
+    bar.style.width = (p * 100) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

@@ -11,7 +11,7 @@
  * o conteudo publico e sempre gerado a partir daqui, e o build falha se
  * sobrar algo que nao devia.
  *
- * Uso: node scripts/publicar-pauta.mjs <pasta-de-destino>
+ * Uso: node scripts/publicar-pauta.mjs <pasta-de-destino> [--sha <sha-do-commit>]
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -23,6 +23,12 @@ import { gerarHub, publicoDe, relativoDe } from './hub.mjs'
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..')
 const destino = resolve(process.argv[2] || join(raiz, 'build', 'publico'))
+
+/** O SHA do commit, quando vem no argv (--sha <sha>). */
+function shaDoArgv() {
+  const i = process.argv.indexOf('--sha')
+  return i > -1 ? String(process.argv[i + 1] || '').trim() : ''
+}
 
 /** Nome do sítio de catálogo de artefactos. */
 export const SITE_NAME = 'prancheta'
@@ -506,9 +512,23 @@ function percorrer(dir, acc) {
   return acc
 }
 
+/* Cada pagina do produto leva o SHA do commit que a produziu. Sem marcador, um
+ * 200 pode ser uma pagina de ontem — e o job que publica tem de poder dizer se o
+ * que esta no ar e o que acabou de sair, e nao uma versao anterior. */
+export function marcarSha(base, sha) {
+  if (!sha) return 0
+  let marcados = 0
+  for (const ficheiro of percorrer(base, [])) {
+    if (!ficheiro.endsWith('.html')) continue
+    writeFileSync(ficheiro, injetarSha(readFileSync(ficheiro, 'utf8'), sha), 'utf8')
+    marcados++
+  }
+  return marcados
+}
+
 /* A construcao so corre quando este ficheiro e o programa, nunca quando e importado:
  * o autoteste importa as regras e nao pode disparar nem um build nem um process.exit. */
-function principal(base = destino) {
+function principal(base = destino, sha = '') {
   mkdirSync(base, { recursive: true })
 
   for (const [origem, alvoRel] of FICHEIROS) {
@@ -527,6 +547,10 @@ function principal(base = destino) {
     const bruto = readFileSync(join(raiz, 'scripts', 'publico', nome), 'utf8')
     escrever(base, nome, bruto)
   }
+
+  /* o marcador do commit entra depois de tudo estar escrito: e o build final
+     que vai para o ar que tem de dizer de que commit veio */
+  marcarSha(base, sha)
 
   let falhou = false
   for (const ficheiro of percorrer(base, [])) {
@@ -575,8 +599,7 @@ function principal(base = destino) {
  * Alem disso, gera `build/site/index.html` — o catalogo hub dos artefactos publicaveis. */
 function modoBuild(siteDir) {
   const dest = siteDir ?? join(raiz, 'build')
-  const i = process.argv.indexOf('--sha')
-  const sha = i > -1 ? String(process.argv[i + 1] || '').trim() : ''
+  const sha = shaDoArgv()
   if (!sha) {
     console.error('FALHA: build exige --sha <sha-do-commit>.')
     process.exit(1)
@@ -606,16 +629,16 @@ function modoBuild(siteDir) {
   })
 
   /* Catalogo hub: index.html com build-sha + noindex, declarando tudo o que foi publicado. */
-  /* Sem URL_NETLIFY o hub NAO inventa um host: um default apontava para pauta.netlify.app,
-   * que e o site de outra pessoa. Sem host configurado, a entrada do produto fica sem
-   * ligacao e diz por que. */
-  const urlNetlify = (process.env.URL_NETLIFY || '').trim()
+  /* Sem URL_PUBLICO o hub NAO inventa um host: um default apontava para um site que
+   * e de outra pessoa. Sem host configurado, a entrada do produto fica sem ligacao
+   * e diz por que. */
+  const urlPublico = (process.env.URL_PUBLICO || '').trim()
   const htmlHub = gerarHub(entradas, {
     nome: SITE_NAME,
     sha,
     exclusoes,
     foraDoGit: meta.foraDoGit,
-    urlNetlify,
+    urlPublico,
     media: doSite.media,
   })
   escrever(dest, join('site', 'index.html'), injetarMetas(htmlHub, sha))
@@ -633,10 +656,10 @@ function modoBuild(siteDir) {
   }
   const nAssets = doSite.escritos.filter((f) => !f.endsWith('.html')).length
   console.log(`site: ${doSite.escritos.length - nAssets + 1} artefacto(s) + ${nAssets} asset(s) em build/site (build-sha ${sha})`)
-  principal(join(dest, 'produto'))
+  principal(join(dest, 'produto'), sha)
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   if (process.argv[2] === 'build') modoBuild()
-  else principal()
+  else principal(destino, shaDoArgv())
 }

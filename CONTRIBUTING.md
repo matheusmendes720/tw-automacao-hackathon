@@ -15,7 +15,7 @@ sem ponto final. Tipos aceites (o CI reprova os outros):
 | `edital:` | tudo de `docs/edital/` | `edital: checklist de submissão` |
 | `scaffold:` | estrutura do repo, scripts, docs de processo | `scaffold: kit de worktrees` |
 | `ci:` | workflows e gates | `ci: lint de commit` |
-| `deploy:` | config/pipeline do Netlify e afins | `deploy: publish do deck` |
+| `deploy:` | config/pipeline de publicação | `deploy: publish do deck` |
 | `docs:` | prosa de docs que não é pesquisa/edital | `docs: corrigir cronograma` |
 | `desafio:` | brief e conteúdo do desafio em `docs/desafio/` | `desafio: brief da TW` |
 | `design:` | plano de design do artefacto | `design: reconciliar plano e construção` |
