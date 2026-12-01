@@ -19,7 +19,7 @@ test('a uniao do manifesto bate certo com o git', () => {
   assert.deepEqual(problemas, [], 'o manifesto versionado tem de estar em sintonia com git ls-files')
   assert.ok(entradas.length >= 6, `esperava >= 6 artefactos, veio ${entradas.length}`)
   assert.equal(entradas[0].caminho, 'docs/knowledge-base/diagramas.html', 'a ordem narrativa comeca no porque')
-  assert.equal(entradas[entradas.length - 1].host, 'netlify', 'o produto e o ultimo e vive fora do Pages')
+  assert.equal(entradas[entradas.length - 1].host, 'publico', 'o produto e o ultimo e vive no repositorio publico')
 })
 
 test('HTML novo sem classificacao falha com o caminho no aviso', () => {

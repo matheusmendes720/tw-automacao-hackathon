@@ -66,9 +66,9 @@
     },
     "prototypes/plano/index.html": {
       "ordem": 90,
-      "host": "netlify",
+      "host": "publico",
       "titulo": "Produto de dados PAUTA",
-      "descricao": "O protótipo de seis vistas com os CSV à vista — servido fora do Pages, por decisão."
+      "descricao": "O protótipo de seis vistas com os CSV à vista — servido no repositório público, com o seu próprio Pages."
     }
   },
   "exclusoes": {

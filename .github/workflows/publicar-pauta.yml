@@ -33,7 +33,7 @@ jobs:
           node-version: '24'
 
       - name: Construir a variante publica
-        run: node scripts/publicar-pauta.mjs build/publico
+        run: node scripts/publicar-pauta.mjs build/publico --sha "${{ github.sha }}"
 
       - name: O site publico nao depende da rede
         run: |
@@ -69,4 +69,25 @@ jobs:
             git commit -m "publicado: variante publica do prototipo PAUTA (${ORIGEM:0:7})"
             git push
             echo 'publicado no repositorio publico'
+
+      - name: A URL publicada carrega este SHA
+        run: |
+          set -euo pipefail
+          # O repositorio publico tem o seu proprio Pages: o deploy corre la e
+          # pode demorar. Sem este passo um run verde nao prova que o que esta
+          # no ar e o que acabou de sair — e a razao de o SHA estar la.
+          URL="https://matheusmendes720.github.io/pauta/"
+          SHA="${{ github.sha }}"
+          echo "a verificar $URL por content=\"$SHA\""
+          for tentativa in $(seq 1 24); do
+            if curl -fsS --retry 2 --retry-delay 3 "$URL" -o pagina-publica.html \
+               && grep -q "$SHA" pagina-publica.html; then
+              echo "site publico: OK (SHA confirmado ao vivo na tentativa $tentativa)"
+              exit 0
+            fi
+            echo "tentativa $tentativa/24 - o SHA ainda nao esta no ar; a aguardar 10s"
+            sleep 10
+          done
+          echo "::error::O site publico em $URL nao serve o SHA $SHA: o deploy nao chegou ao ar."
+          exit 1
           fi

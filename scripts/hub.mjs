@@ -10,7 +10,7 @@
  *
  * Autossuficiencia: so <style> interno. Nenhuma referencia externa — sem <link>,
  * sem <script src>, sem webfont, sem SVG com xmlns da w3.org. A unica URL
- * absoluta permitida e o link do host netlify. O gate do site (e o teste
+ * absoluta permitida e o link do host do produto (o repositorio publico). O gate do site (e o teste
  * `scripts/testes/hub.test.mjs`) confirmam isso.
  *
  * Uso normal via publicar-pauta; gerarHub e puro e nao toca no disco.
@@ -73,14 +73,14 @@ export function relativoDe(de, para) {
   return rel === '' ? para : rel
 }
 
-/** Pre-visualizacao: iframe para pages, frase + link para netlify. */
-function previa(e, urlNetlify) {
-  if (e.host === 'netlify') {
-    const url = urlNetlify ? esc(urlNetlify) : ''
+/** Pre-visualizacao: iframe para pages, frase + link para o host do produto. */
+function previa(e, urlPublico) {
+  if (e.host === 'publico') {
+    const url = urlPublico ? esc(urlPublico) : ''
     return (
       '      <div class="previa-host">\n' +
-      '        <p class="nota-host">Este artefato vive num host próprio, fora do Pages — por decisão.</p>\n' +
-      (url ? `        <p><a class="abrir-host" href="${url}">abrir no host dedicado</a></p>\n` : '') +
+      '        <p class="nota-host">Este artefato vive no repositório público, com o seu próprio Pages — fora do catálogo, por decisão.</p>\n' +
+      (url ? `        <p><a class="abrir-host" href="${url}">abrir no repositório público</a></p>\n` : '') +
       '      </div>'
     )
   }
@@ -94,10 +94,10 @@ function previa(e, urlNetlify) {
 }
 
 /** Um <article> do catalogo, na ordem dada. */
-function artigo(e, i, urlNetlify, media) {
+function artigo(e, i, urlPublico, media) {
   const posicao = numPt(i + 1)
   /* Só o que é servido no próprio sitio ganha ligação interna. Um artefacto de host
-   * proprio (netlify) liga-se pelo host dele em `previa`; uma ligação para /<caminho>
+   * proprio (o repositorio publico) liga-se pelo host dele em `previa`; uma ligação para /<caminho>
    * daria 404 no site publicado — foi o que aconteceu na primeira publicacao. */
   const ligacaoLocal = e.host === 'pages'
     ? `      <a class="abrir" href="${esc(publicoDe(e))}">abrir artefato</a>\n`
@@ -120,7 +120,7 @@ function artigo(e, i, urlNetlify, media) {
     `      <p class="caminho"><span class="rotulo">fonte</span><code>${esc(e.caminho)}</code></p>\n` +
     ligacaoLocal +
     blocoMedia +
-    previa(e, urlNetlify) + '\n' +
+    previa(e, urlPublico) + '\n' +
     '    </article>'
   )
 }
@@ -204,7 +204,7 @@ const ESTILO = [
  * Devolve a pagina HTML completa do catalogo, como string.
  *
  * @param entradas  array do manifesto: [{ caminho, ordem, host, titulo, descricao }] (ordem respeitada)
- * @param opcoes    { nome, sha, exclusoes, foraDoGit, urlNetlify }
+ * @param opcoes    { nome, sha, exclusoes, foraDoGit, urlPublico }
  */
 export function gerarHub(entradas, opcoes) {
   const o = opcoes || {}
@@ -214,7 +214,7 @@ export function gerarHub(entradas, opcoes) {
   const excl = pares(o.exclusoes)
   const fora = pares(o.foraDoGit)
 
-  const artigos = lista.map((e, i) => artigo(e, i, o.urlNetlify, o.media)).join('\n    <hr class="cota">\n')
+  const artigos = lista.map((e, i) => artigo(e, i, o.urlPublico, o.media)).join('\n    <hr class="cota">\n')
 
   const naoPublicados = []
   for (const item of fora) naoPublicados.push(linhaNaoPublicado(item, 'fora do git · '))

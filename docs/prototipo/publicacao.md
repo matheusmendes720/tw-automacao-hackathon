@@ -12,7 +12,7 @@ Três camadas, e a ordem importa: a mais restrita nunca entra na mais aberta.
 | --- | --- | --- |
 | **Restrito** | `docs/privado/` — **fora do git** | o brief do desafio, o guião da visita, as perguntas e respostas do cliente, a engenharia reversa do negócio, a evidência da operação, a direção de arte e as fotografias da fábrica |
 | **Source** | este repositório, **público** | o método e o produto: índice do conhecimento, análise do edital, pesquisa de fontes abertas, design system, UX, diagramas, protótipos, datasets DEMO, narrativa da solução, contrato do artefacto e o pitch |
-| **Publicado** | o site (GitHub Pages) e o produto de dados (Netlify) | a variante gerada: os artefactos com o vocabulário do cliente neutralizado, sem paths internos e com o SHA do commit que os produziu |
+| **Publicado** | o site (GitHub Pages) e o produto de dados (o repositório público `pauta`, com o seu próprio Pages) | a variante gerada: os artefactos com o vocabulário do cliente neutralizado, sem paths internos e com o SHA do commit que os produziu |
 
 O que saiu da árvore do repositório, e onde está agora:
 
@@ -93,13 +93,15 @@ Dois alvos, a partir da mesma fonte:
   final é a garantia de que este workflow funciona: um deploy verde pode, na prática,
   servir o conteúdo de um commit anterior. A verificação confirma que a URL publicada
   contém o SHA deste run no meta `build-sha`.
-- **Netlify** (`publicar-netlify.yml`) — o produto de dados, para a banca ver no telemóvel
-  sem login no GitHub. O gatilho é a **tag de release**, nunca o merge: o plano Free do
-  Netlify consome 15 créditos por deploy de produção.
+- **O repositório público** (`publicar-pauta.yml`) — o produto de dados, para a banca ver
+  no telemóvel sem login no GitHub. O workflow constrói a variante sanitizada, grava nela
+  o SHA do commit e publica no repositório público `matheusmendes720/pauta`, que tem o seu
+  próprio Pages. O segredo é o `PAUTA_PUBLIC_TOKEN` (acesso fino, `contents: write` só no
+  repositório público) e o passo final confirma que a URL publicada carrega o SHA deste
+  run — o mesmo contrato do site do catálogo.
 
-O produto de dados também é publicado no repositório público `matheusmendes720/pauta`
-pelo workflow `publicar-pauta.yml`, com o segredo `PAUTA_PUBLIC_TOKEN` (acesso fino,
-`contents: write` só no repositório público).
+O Netlify saiu: nunca chegou a ter site, credenciais nem release, e o catálogo já ligava
+o produto ao repositório público (decisão do dono, 01/12/2026).
 
 ## 5. O que o CI garante
 
@@ -109,7 +111,7 @@ pelo workflow `publicar-pauta.yml`, com o segredo `PAUTA_PUBLIC_TOKEN` (acesso f
 | `validate-repo.yml` | segredo no repositório; **caractere corrompido** (CJK/cirílico); ficheiros obrigatórios em falta; índice fora de sintonia; **material do cliente de volta na árvore**; manifesto fora de sintonia |
 | `validate-prototipo.yml` | ficheiros obrigatórios em falta; protótipo com recursos externos; segredo |
 | `publicar-site.yml` | o site publicado não serve o SHA deste commit |
-| `publicar-pauta.yml` | material que não deve sair na variante publicada; recurso externo |
+| `publicar-pauta.yml` | material que não deve sair na variante publicada; recurso externo; **o site publicado não serve o SHA deste commit** |
 
 ## 6. Decisões
 
@@ -128,3 +130,10 @@ pelo workflow `publicar-pauta.yml`, com o segredo `PAUTA_PUBLIC_TOKEN` (acesso f
   curada — a peça de identidade visual e o esqueleto estrutural. A original continua em
   `docs/privado/arquivo/`, fora do git; a pública não leva razão social, CNPJ, domínio,
   cidade nem a infraestrutura da equipa.
+
+- **O produto de dados vive no repositório público** (decidido pelo dono, 01/12/2026): o
+  `publicar-netlify.yml` saiu do repo. O Netlify nunca chegou a ter site, credenciais nem
+  release, e desde o PR #93 o catálogo já ligava o produto a `matheusmendes720/pauta`, que
+  tem o seu próprio Pages. A variante publicada passa a levar o SHA do commit que a produziu,
+  como o site do catálogo — um 200 sem marcador não prova que o que está no ar é o que
+  acabou de sair.
