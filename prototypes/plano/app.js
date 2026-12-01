@@ -201,6 +201,18 @@
     return out;
   }
 
+  /* rótulos legíveis das etapas (o dataset usa códigos) */
+  var ETAPAS = {
+    preparacao: 'Preparação e conferência de materiais',
+    montagem_mecanica: 'Montagem mecânica',
+    montagem_hidraulica: 'Montagem hidráulica',
+    montagem_eletrica: 'Montagem elétrica',
+    acabamento_testes: 'Acabamento e testes'
+  };
+  function rotuloEtapa(codigo) {
+    return ETAPAS[codigo] || codigo;
+  }
+
   /* etapas (tempos-padrão) de um modelo */
   function etapasDoModelo(codigo) {
     return standardTimes.filter(function (t) { return t.modelo === codigo; });
@@ -496,7 +508,7 @@
     html += '<div class="table-wrap"><table><thead><tr><th scope="col">Etapa</th><th scope="col" class="num">Min. padrão</th>' +
       '<th scope="col" class="num">H</th><th scope="col" class="num">Amostras</th><th scope="col">Faixa observada</th></tr></thead><tbody>';
     etapas.forEach(function (t) {
-      html += '<tr><td>' + esc(t.etapa) + '</td><td class="num">' + dec(t.minutos_padrao) + '</td><td class="num">' + dec(t.minutos_padrao / 60, 1) + '</td>' +
+      html += '<tr><td>' + esc(rotuloEtapa(t.etapa)) + '</td><td class="num">' + dec(t.minutos_padrao) + '</td><td class="num">' + dec(t.minutos_padrao / 60, 1) + '</td>' +
         '<td class="num">' + dec(t.n_amostras) + '</td><td class="mono">' + dec(t.min) + '–' + dec(t.max) + ' min</td></tr>';
     });
     html += '</tbody></table></div>';
@@ -693,7 +705,7 @@
       var yy = MT2 + i * rowH2;
       var h = x.minutos_padrao / 60;
       var w = (h / maxH) * (W2 - ML2 - 56);
-      s2 += '<text x="' + (ML2 - 8) + '" y="' + (yy + 13) + '" text-anchor="end" class="label-mono">' + esc(x.etapa.slice(0, 12)) + '</text>';
+      s2 += '<text x="' + (ML2 - 8) + '" y="' + (yy + 13) + '" text-anchor="end" class="label-mono">' + esc(rotuloEtapa(x.etapa).slice(0, 15)) + '</text>';
       s2 += '<rect x="' + ML2 + '" y="' + (yy + 2) + '" width="' + Math.max(2, w) + '" height="12" rx="3" fill="var(--s2)" opacity="0.9"/>';
       s2 += '<text x="' + (ML2 + w + 6) + '" y="' + (yy + 13) + '" class="label-strong">' + dec(h, 1) + ' h</text>';
     });
@@ -797,6 +809,9 @@
     $$('.view').forEach(function (v) { v.hidden = v.id !== 'view-' + vista; });
     var alvo = $('#view-' + vista);
     if (alvo) alvo.focus({ preventScroll: true });
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', '#' + vista);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     renderTudo();
   }
@@ -890,4 +905,11 @@
   /* arranque */
   renderNarrativa();
   renderTudo();
+
+  /* deep-link: prototypes/plano/index.html#materiais abre essa vista */
+  (function () {
+    var h = (window.location.hash || '').replace('#', '');
+    var validas = ['painel', 'fila', 'materiais', 'instalacoes', 'custo', 'limites'];
+    if (h && validas.indexOf(h) >= 0) irPara(h);
+  })();
 })();
