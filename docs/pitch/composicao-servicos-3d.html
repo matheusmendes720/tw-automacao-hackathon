@@ -435,7 +435,9 @@
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(palette.bg);
-    scene.fog = new THREE.FogExp2(palette.bg, 0.018);
+    /* Nevoa mais fechada: a estacao seguinte, ainda por montar, ficava a
+     * flutuar no fundo como destroco. Agora e um fantasma ao fundo. */
+    scene.fog = new THREE.FogExp2(palette.bg, 0.024);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 300);
     camera.position.set(0, 8, 22);
@@ -939,41 +941,75 @@
     document.getElementById('btn-rotate').addEventListener('click', toggleRotate);
     document.getElementById('btn-autoplay').addEventListener('click', toggleAutoplay);
 
+    /* ---- a camara enquadra cada skid ---- */
+    /* A cena e uma estacao de cada vez: a camara viaja ate ela e fica. Antes
+     * a camara passava a 33,5 m de cada skid (metade do espaco entre
+     * estacoes) e atravessava o plano; agora enquadra a estacao a 13,5 m e
+     * para. A distancia e menor que o espaco entre estacoes, por isso a
+     * estacao seguinte nunca entra no mesmo plano. */
+    const ENQUADRAMENTO = 13.5;
+    const BANDA = 0.15;          /* 15% de scroll por cena (secao 3.2 do contrato) */
+    const VIA = 0.06;            /* a viagem ocupa 40% da banda; o resto e paragem */
+    const estacoes = stations.map(s => s.position.z);
     const totalScroll = -stationSpacing * 5;
     const cameraTimeline = anim.timeline({
       scrollTrigger: {
         trigger: '#scroll-track',
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 1,
+        /* Scrub curto: com 1 s a camara chega atras um segundo ao scroll. */
+        scrub: 0.5,
         onUpdate: self => {
           scrollProgress = self.progress;
           progressFill.style.width = `${self.progress * 100}%`;
           scrollHint.style.opacity = self.progress > 0.08 ? '0' : '1';
-          const idx = Math.min(Math.floor(self.progress * scenes.length), scenes.length - 1);
+          /* O indice segue as bandas de 15% do contrato, nao sextos, e antecipa
+           * a chegada da camara: o titulo muda quando o skid entra no plano. */
+          const idx = Math.max(0, Math.min(Math.floor((self.progress - VIA) / BANDA), scenes.length - 1));
           updateSceneLabel(idx);
           updateStatusPill(idx);
         }
       }
     });
 
-    cameraTimeline
-      .to(camera.position, { x: 0, y: 7, z: 22, duration: 0.16 })
-      .to(camera.position, { x: 3, y: 6.5, z: -stationSpacing * 0.5 + 16, duration: 0.14 }, '-=0.02')
-      .to(camera.position, { x: -3, y: 7.5, z: -stationSpacing * 1.5 + 16, duration: 0.14 })
-      .to(camera.position, { x: 2.5, y: 6, z: -stationSpacing * 2.5 + 16, duration: 0.14 })
-      .to(camera.position, { x: -2, y: 7, z: -stationSpacing * 3.5 + 16, duration: 0.14 })
-      .to(camera.position, { x: 0, y: 6.5, z: -stationSpacing * 4.5 + 16, duration: 0.14 })
-      .to(camera.position, { x: 4, y: 5.5, z: -stationSpacing * 5 + 14, duration: 0.14 });
+    /* Cada cena: a camara viaja ate a estacao e fica la. */
+    const posicoes = [
+      { x: 0, y: 7.0 },
+      { x: 2.4, y: 6.2 },
+      { x: -2.4, y: 7.2 },
+      { x: 2.0, y: 5.8 },
+      { x: -2.0, y: 6.8 },
+      { x: 0, y: 6.2 }
+    ];
+    posicoes.forEach((p, i) => {
+      cameraTimeline.to(camera.position, {
+        x: p.x, y: p.y, z: estacoes[i] + ENQUADRAMENTO, duration: VIA
+      }, i * BANDA);
+    });
+    /* O ultimo decimo e o pull-back: a camara recua e sobe. A fila completa
+     * fica atras da camara e a nevoa nao deixa ver os seis skids de uma
+     * vez, por isso o alvo e um recuo curto em torno da moto-bomba. */
+    cameraTimeline.to(camera.position, {
+      x: 0, y: 11, z: estacoes[5] + 30, duration: 0.1
+    }, 0.9);
 
-    cameraTimeline
-      .to(camera.rotation, { x: -0.15, y: 0, z: 0, duration: 0.16 }, 0)
-      .to(camera.rotation, { x: -0.12, y: 0.25, z: 0, duration: 0.14 }, 0.14)
-      .to(camera.rotation, { x: -0.18, y: -0.2, z: 0, duration: 0.14 }, 0.28)
-      .to(camera.rotation, { x: -0.1, y: 0.15, z: 0, duration: 0.14 }, 0.42)
-      .to(camera.rotation, { x: -0.14, y: -0.12, z: 0, duration: 0.14 }, 0.56)
-      .to(camera.rotation, { x: -0.08, y: 0, z: 0, duration: 0.14 }, 0.70)
-      .to(camera.rotation, { x: -0.2, y: 0.3, z: 0, duration: 0.14 }, 0.84);
+    /* As rotacoes seguem a secao 3.2 do contrato: a do incendio e a
+     * rotacao de 20 graus (0,35 rad), o booster fica com a camara baixa. */
+    const rotacoes = [
+      { x: -0.15, y: 0 },
+      { x: -0.12, y: 0.35 },
+      { x: -0.18, y: -0.20 },
+      { x: -0.10, y: 0.22 },
+      { x: -0.14, y: -0.12 },
+      { x: -0.08, y: 0 },
+      /* O pull-back olha para baixo: a moto-bomba fica no centro do plano. */
+      { x: -0.30, y: 0 }
+    ];
+    rotacoes.forEach((r, i) => {
+      const pos = i < 6 ? i * BANDA : 0.9;
+      const dur = i < 6 ? VIA : 0.1;
+      cameraTimeline.to(camera.rotation, { x: r.x, y: r.y, z: 0, duration: dur }, pos);
+    });
 
     /* ---- movimento: pausa, velocidade e preferencia do sistema ---- */
     /* A cena tem movimento proprio (particulas, pulsos, LED, rotacao) e um
@@ -1067,13 +1103,15 @@
       const passo = motion.paused ? 0 : motion.speed;
       time += 0.005 * passo;
 
+      /* As bandas de montagem seguem as bandas de cena: a estacao i monta-se
+       * durante a sua faixa de 15%. */
       const mountBands = [
-        [0.00, 0.14],
-        [0.14, 0.28],
-        [0.28, 0.42],
-        [0.42, 0.56],
-        [0.56, 0.70],
-        [0.70, 0.88]
+        [0.00, 0.15],
+        [0.15, 0.30],
+        [0.30, 0.45],
+        [0.45, 0.60],
+        [0.60, 0.75],
+        [0.75, 0.90]
       ];
       stations.forEach((station, i) => {
         const [start, end] = mountBands[i];

@@ -452,6 +452,28 @@ etlify para publico (o
   página vazia), logo o número mediria o ambiente e não a cena. O que é estável: **120 chamadas
   de desenho por frame** e **0,66 ms de submissão GL por frame** a 1920×1080. Fecha-se com uma
   captura com contador de fps no portátil do demoday.
+## 2026-12-01 — A câmara enquadra cada skid em vez de o atravessar
+
+- **O problema medido**: a coreografia da câmara passava a 33,5 m de cada skid (metade do
+  espaço entre estações) e seguia viagem — o skid ocupava um terço do enquadramento e a
+  câmara atravessava-o a meio da cena. As bandas de cena também não seguiam o §3.2 do
+  contrato (15% por cena): o código usava sextos.
+- **O que muda**: a câmara viaja até cada estação durante 40% da sua banda e **fica lá** o
+  resto, a 13,5 m — como o espaço entre estações é 35 m, a estação seguinte nunca entra no
+  mesmo plano. As bandas passam a ser as de 15% do contrato, o título muda quando o skid
+  entra no plano (não antes), o *scrub* desce de 1 s para 0,5 s (com 1 s a câmara chegava
+  atras um segundo ao scroll) e a rotação do incêndio passa a ser os 20° pedidos.
+- **A Reads**: o pull-back final é um recuo curto em torno da moto-bomba. O plano geral dos
+  seis skids que o contrato pede não é possível: a câmara olha no sentido do scroll, a fila
+  fica atrás dela e a névoa (0,024) não deixa ver tudo de uma vez. Fica registado como
+  desvio no §3.2 dos requisitos — fechá-lo é mexer na névoa e é uma decisão própria.
+- **A névoa**: de 0,018 para 0,024 — a estação seguinte, ainda por montar, flutuava ao fundo
+  como destroço; agora é um fantasma. O skid em foco leva 10% de névoa, o que lhe dá
+  profundidade sem o esconder.
+- **A prova**: quatro capturas com a câmara assentada (cena, dosagem, booster, pull-back) —
+  o skid ocupa agora quase meia altura de ecrã. Autoteste: 16/16 nas páginas 3D (1 caso
+  novo: a distância de enquadramento tem de ser menor que o espaço entre estações) e 83/83 no
+  conjunto do repo.
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

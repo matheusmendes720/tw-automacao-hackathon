@@ -140,6 +140,14 @@ Cada cenário deve ter um *modo explodido* e um *modo montado*, controlado por s
 - **Scroll 75–90%:** moto-bomba, vista lateral de perfil.
 - **Scroll 90–100%:** pull-back geral mostrando todos os skids alinhados em perspectiva.
 
+**Estado (2026-12-01).** As bandas de 15% estão implementadas: a câmara viaja até cada
+estação durante 40% da sua banda e fica lá o resto, a 13,5 m (o espaço entre estações é 35 m,
+por isso a estação seguinte nunca entra no mesmo plano); o *scrub* do scroll é 0,5 s e a
+rotação do incêndio são os 20° pedidos. **Um desvio registado:** o pull-back final é um recuo
+curto em torno da moto-bomba, não o plano geral dos seis skids — a câmara olha no sentido do
+scroll, a fila fica atrás dela e a névoa não deixa ver tudo de uma vez. Fechar esse desvio
+exige mexer na névoa e vale uma decisão própria.
+
 ### 3.3 Micro-animações contínuas
 
 - **Partículas de fluxo** na tubulação: bolinhas movendo-se de sucção para recalque, velocidade
