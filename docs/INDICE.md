@@ -12,7 +12,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 51 nós, 19 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
+**Números de hoje:** 53 nós, 21 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -26,7 +26,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | saber o que a TW faz e onde perde dinheiro | `conhecimento/engenharia-reversa` | `conhecimento/evidencia` · `conhecimento/antitese` |
 | ver as duas peças entregues | `artefato/analise-cliente` · `artefato/produto-pauta` | `spec/product-ux` · `artefato/diagramas` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
-| defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `artefato/panorama` |
+| defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `artefato/panorama` |
 | saber o que sai se o repo voltar a público | `processo/publicacao` | `contrato/agents` · `edital/regras` |
 | continuar de onde o trabalho parou | `processo/progresso` | `edital/backlog` · `contrato/readme` |
 
@@ -71,12 +71,14 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/panorama` | artefato | `docs/panorama/panorama.html` | Painel de operação noturno: a direção de arte do pitch |
 | `artefato/mood-board` | artefato | `docs/panorama/mood-board.html` | Mood board da direção de arte |
 | `artefato/wireframe` | artefato | `docs/panorama/wireframe.html` | Wireframe de três direções de interface |
+| `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
 | `dataset/catalogo` | dataset | `docs/datasets/dataset-catalog.md` | Catálogo dos seis CSV sintéticos DEMO e as suas convenções |
 | `dataset/csv` | dataset | `docs/datasets/` | Os seis CSV DEMO: ordens, capacidade, apontamentos, tempos-padrão, materiais, instalações |
 | `solucao/resumo` | solucao | `docs/solucao/resumo-solucao.md` | Documento canónico da solução: Lean Canvas, business case e pitch |
 | `solucao/business-case` | solucao | `docs/solucao/business-case.md` | Business case com âncoras externas verificadas e análise de sensibilidade |
 | `solucao/requisitos-pcp` | solucao | `docs/solucao/requisitos-pcp.md` | Requisitos do módulo de PCP: as regras RN-01 a RN-06 que a UI espelha |
 | `pitch/slide6` | pitch | `docs/solucao/slide6-roteiro.md` | Roteiro do slide 6, "os números", para o critério V |
+| `pitch/b-roll-5min` | pitch | `docs/pitch/b-roll-pauta-5min.md` | Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts |
 | `processo/progresso` | processo | `docs/PROGRESSO.md` | Linha do tempo append-only, com evidência por commit ou PR |
 | `processo/vsm` | processo | `docs/guia-vsm.md` | Guia de mapeamento do fluxo de valor (método, estado atual e futuro) |
 | `processo/perguntas-cliente` | processo | `docs/visita-tecnica/perguntas-cliente.md` | Perguntas da visita técnica, em blocos, em linguagem natural |
@@ -111,6 +113,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `processo/prototipo-validacao` | documenta | `artefato/prototipo-baixa` | o registo de validação mede esse artefacto em browser |
 | `processo/pacote` | publica | `artefato/diagramas` | o ZIP leva `diagramas.html` como entrada (a tabela do pacote lista-a) |
 | `processo/publicacao` | deriva-de | `edital/regras` | a fronteira que o documento guarda é a do 5.1.f, que ele cita |
+| `pitch/b-roll-5min` | deriva-de | `solucao/resumo` | o mapa do insert deriva do pitch de 7 slides que está no resumo §5 |
+| `artefato/b-roll-5min` | implementa | `pitch/b-roll-5min` | o previz implementa o roteiro e a ficha técnica do insert |
 
 ## 4. Arestas derivadas (`cita`)
 
@@ -142,7 +146,7 @@ solucao       resumo · business-case · requisitos-pcp        spec  design-syst
 artefato      analise-cliente · produto-pauta · diagramas · plano-6vistas      │
                  │        prototipo-baixa · panorama · mood-board · wireframe   │
                  ▼                                                    ▼
-entrega       pitch/slide6 · processo/pacote · processo/publicacao   dataset/catalogo
+entrega       pitch/slide6 · b-roll · processo/pacote · processo/publicacao  dataset/catalogo
 ```
 
 ```mermaid
@@ -153,9 +157,9 @@ graph TD
   conhecimento["conhecimento (5 documentos destilados)"] --> solucao
   solucao["solução (resumo · business case · requisitos)"] --> artefato
   spec["spec (design system · UX · estados)"] --> artefato
-  artefato["artefato (8 peças navegáveis)"] --> entrega
+  artefato["artefato (9 peças navegáveis)"] --> entrega
   dataset["dataset (catálogo DEMO)"] --> artefato
-  entrega["entrega (pitch · pacote · publicação)"]
+  entrega["entrega (pitch · b-roll · pacote · publicação)"]
 ```
 
 O que o grafo diz hoje, em três leituras:
