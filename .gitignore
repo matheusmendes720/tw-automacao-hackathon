@@ -6,6 +6,9 @@ docs/edital/originals/*
 docs/privado/*
 !docs/privado/.gitkeep
 
+# transcript da sessão de design do desafio: sai do git (5.1.f), vive no repo privado
+/tw-automacao-desafio.md
+
 # scratch local
 # pastas-temporarias de execucoes de teste antigas (o destino certo e o TMP do sistema)
 site-teste-*/
