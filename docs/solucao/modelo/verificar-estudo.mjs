@@ -7,7 +7,7 @@
  * escrito à mão sobrevive a uma mudança no modelo.
  *
  * Uso:
- *   node docs/solucao/modelo/verificar-estudo.mjs
+ *   node docs/solução/modelo/verificar-estudo.mjs
  *
  * Sai com 0 quando todos os números exigidos estão nos documentos, e com 1 caso
  * contrário, nomeando o que falta.
@@ -16,9 +16,9 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-/* O formatador vem do motor: o mesmo que produz os numeros escritos nos
- * documentos. Nao usar toLocaleString — o ICU do runner pode nao trazer a
- * separacao de milhar em pt-BR e o portao passaria a correr em outra lingua. */
+/* O formatador vem do motor: o mesmo que produz os números escritos nos
+ * documentos. Não usar toLocaleString — o ICU do runner pode não trazer a
+ * separacao de milhar em pt-BR e o portão passaria a correr em outra lingua. */
 import { br } from './calcular.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
@@ -47,9 +47,9 @@ const FORMATOS = {
   texto: (s) => s,
 }
 
-/* A sensibilidade e' ordenada por amplitude, e a ordem muda quando as premissas
- * mudam. Um portao que cite a linha por indice passa a verificar a linha
- * errada em silencio — por isso, a linha e' procurada pelo nome da premissa. */
+/* A sensibilidade é ordenada por amplitude, e a ordem muda quando as premissas
+ * mudam. Um portão que cite a linha por índice passa a verificar a linha
+ * errada em silêncio — por isso, a linha é procurada pelo nome da premissa. */
 function linhaSensibilidade(sen, nome) {
   const l = sen.find((x) => x.premissa.startsWith(nome))
   if (!l) throw new Error('sensibilidade sem a linha "' + nome + '"')
@@ -66,11 +66,11 @@ function exigido(rotulo, valor, fmt, ctx, doc) {
 /* ------------------------------------------- o estudo do sistema e o plano */
 
 /**
- * Os numeros do estudo do sistema (escopos, fase zero, risco x retorno,
+ * Os números do estudo do sistema (escopos, fase zero, risco x retorno,
  * limiares de equilibrio e infraestrutura) e do plano de observabilidade
- * (pontos de tensao e pontos de optimizacao). Vemem do mesmo motor, portanto
- * a mesma regra se aplica: se o modelo mudar e o documento nao mudar com ele,
- * o portao falha.
+ * (pontos de tensão e pontos de otimização). Vemem do mesmo motor, portanto
+ * a mesma regra se aplica: se o modelo mudar e o documento não mudar com ele,
+ * o portão falha.
  */
 export function listaExigidosSistema(r) {
   const ex = []
@@ -106,14 +106,14 @@ export function listaExigidosSistema(r) {
 
   for (const q of qe) {
     if (q.precoEquilibrio !== null) {
-      ex.push(exigido('preco de equilibrio de ' + q.escopo, q.precoEquilibrio, 'moeda', '', 'sistema'))
+      ex.push(exigido('preço de equilibrio de ' + q.escopo, q.precoEquilibrio, 'moeda', '', 'sistema'))
       ex.push(exigido('capacidade liberada de ' + q.escopo, q.capacidadeDescontada, 'num2', ' skids', 'sistema'))
     }
     ex.push(exigido('custo descontado de ' + q.escopo, q.custoDescontado, 'moeda', '', 'sistema'))
   }
 
   for (const i of infra) {
-    ex.push(exigido('preco mensal de ' + i.id, i.vpsMensal, 'moeda', '', 'sistema'))
+    ex.push(exigido('preço mensal de ' + i.id, i.vpsMensal, 'moeda', '', 'sistema'))
     ex.push(exigido('custo anual de ' + i.id, i.custoAno, 'moeda0', '', 'sistema'))
     ex.push(exigido('custo em 60 meses de ' + i.id, i.custo60Meses, 'moeda0', '', 'sistema'))
     ex.push(exigido('custo descontado de ' + i.id, i.custoDescontado60Meses, 'moeda', '', 'sistema'))
@@ -123,20 +123,20 @@ export function listaExigidosSistema(r) {
   for (const t of r.tensao) {
     ex.push(exigido('KPI de ' + t.id, t.kpi, 'texto', '', 'observabilidade'))
     ex.push(exigido('limiar de ' + t.id, t.limiar, 'texto', '', 'observabilidade'))
-    ex.push(exigido('cadencia de ' + t.id, t.cadencia, 'texto', '', 'observabilidade'))
+    ex.push(exigido('cadência de ' + t.id, t.cadencia, 'texto', '', 'observabilidade'))
   }
   for (const o of r.pontosOptimizacao) {
     ex.push(exigido('KPI de ' + o.id, o.kpi, 'texto', '', 'observabilidade'))
-    ex.push(exigido('esforco de ' + o.id, o.esforco, 'texto', '', 'observabilidade'))
+    ex.push(exigido('esforço de ' + o.id, o.esforco, 'texto', '', 'observabilidade'))
   }
   return ex
 }
 
 
 /**
- * Os numeros do estudo de mercado e crescimento (TAM, SAM, SOM, projecao de
- * cinco anos e o optimo bayesiano). Mesma regra: se o modelo mudar e o
- * documento nao mudar com ele, o portao falha.
+ * Os números do estudo de mercado e crescimento (TAM, SAM, SOM, projeção de
+ * cinco anos e o ótimo bayesiano). Mesma regra: se o modelo mudar e o
+ * documento não mudar com ele, o portão falha.
  */
 export function listaExigidosMercado(r) {
   const ex = []
@@ -165,44 +165,44 @@ export function listaExigidosMercado(r) {
     ex.push(exigido('mercado ' + t.id + ' em reais', t.brlMilhoes, 'moeda', '', 'mercado'))
     ex.push(exigido('CAGR de ' + t.id, t.cagr, 'pct1', '%', 'mercado'))
   }
-  ex.push(exigido('industrias com uma tecnologia digital', m.penetracaoDigital.peloMenosUma, 'pct0', '%', 'mercado'))
-  ex.push(exigido('industrias com dez tecnologias', m.penetracaoDigital.dezOuMais, 'pct0', '%', 'mercado'))
-  ex.push(exigido('melhoria media dos farois', m.referenciaOperacional.melhoriaLighthouse, 'pct0', '%', 'mercado'))
+  ex.push(exigido('indústrias com uma tecnologia digital', m.penetracaoDigital.peloMenosUma, 'pct0', '%', 'mercado'))
+  ex.push(exigido('indústrias com dez tecnologias', m.penetracaoDigital.dezOuMais, 'pct0', '%', 'mercado'))
+  ex.push(exigido('melhoria média dos faróis', m.referenciaOperacional.melhoriaLighthouse, 'pct0', '%', 'mercado'))
 
   ex.push(exigido('clientes previstos no plano', p.clientesPrevistos, 'int', ' clientes', 'mercado'))
   ex.push(exigido('valor criado no ano 5', p.valorCriadoNoAno5, 'moeda0', '', 'mercado'))
   ex.push(exigido('receita no ano 5 com a captura do dono', p.receitaNoAno5, 'moeda', '', 'mercado'))
   ex.push(exigido('valor presente da receita em cinco anos', p.pvReceitaCincoAnos, 'moeda', '', 'mercado'))
   ex.push(exigido('parte do SAM no ano 5', p.parteDoSamNoAno5, 'pct4', '%', 'mercado'))
-  ex.push(exigido('receita no ano 5 com a captura do optimo', po.receitaNoAno5, 'moeda', '', 'mercado'))
-  ex.push(exigido('valor presente da receita com a captura do optimo', po.pvReceitaCincoAnos, 'moeda', '', 'mercado'))
+  ex.push(exigido('receita no ano 5 com a captura do ótimo', po.receitaNoAno5, 'moeda', '', 'mercado'))
+  ex.push(exigido('valor presente da receita com a captura do ótimo', po.pvReceitaCincoAnos, 'moeda', '', 'mercado'))
 
   ex.push(exigido('candidatos da procura', b.candidatos, 'int', ' candidatos', 'mercado'))
-  ex.push(exigido('simulacoes por candidato', b.simulacoesPorCandidato, 'int', ' simulacoes', 'mercado'))
-  ex.push(exigido('passos da aquisicao', b.iteracoesAquisicao, 'int', ' passos', 'mercado'))
-  ex.push(exigido('preco do optimo por skid', b.optimo.precoSkid, 'moeda', '', 'mercado'))
-  ex.push(exigido('valor esperado do optimo', b.optimo.valorEsperado, 'moeda', '', 'mercado'))
-  ex.push(exigido('probabilidade de sobrevivencia do optimo', b.optimo.pSobrevivencia, 'pct2', '%', 'mercado'))
-  ex.push(exigido('payback do cliente no optimo', b.optimo.paybackMedio, 'num1', ' meses', 'mercado'))
-  ex.push(exigido('VPL medio do cliente no optimo', b.optimo.vplMedio, 'moeda', '', 'mercado'))
+  ex.push(exigido('simulações por candidato', b.simulacoesPorCandidato, 'int', ' simulações', 'mercado'))
+  ex.push(exigido('passos da aquisição', b.iteracoesAquisicao, 'int', ' passos', 'mercado'))
+  ex.push(exigido('preço do ótimo por skid', b.optimo.precoSkid, 'moeda', '', 'mercado'))
+  ex.push(exigido('valor esperado do ótimo', b.optimo.valorEsperado, 'moeda', '', 'mercado'))
+  ex.push(exigido('probabilidade de sobrevivência do ótimo', b.optimo.pSobrevivencia, 'pct2', '%', 'mercado'))
+  ex.push(exigido('payback do cliente no ótimo', b.optimo.paybackMedio, 'num1', ' meses', 'mercado'))
+  ex.push(exigido('VPL medio do cliente no ótimo', b.optimo.vplMedio, 'moeda', '', 'mercado'))
 
   for (const c of b.curvaPreco) {
-    ex.push(exigido('preco ' + c.preco + ' por skid', c.precoSkid, 'moeda', '', 'mercado'))
-    ex.push(exigido('valor esperado no preco ' + c.preco, c.valorEsperado, 'moeda', '', 'mercado'))
-    ex.push(exigido('probabilidade de sobrevivencia no preco ' + c.preco, c.pSobrevivencia, 'pct2', '%', 'mercado'))
+    ex.push(exigido('preço ' + c.preco + ' por skid', c.precoSkid, 'moeda', '', 'mercado'))
+    ex.push(exigido('valor esperado no preço ' + c.preco, c.valorEsperado, 'moeda', '', 'mercado'))
+    ex.push(exigido('probabilidade de sobrevivência no preço ' + c.preco, c.pSobrevivencia, 'pct2', '%', 'mercado'))
   }
   for (const x of d.porEscopo) {
     ex.push(exigido('valor esperado do escopo ' + x.escopo, x.valorEsperado, 'moeda', '', 'mercado'))
-    ex.push(exigido('probabilidade de sobrevivencia do escopo ' + x.escopo, x.pSobrevivencia, 'pct2', '%', 'mercado'))
+    ex.push(exigido('probabilidade de sobrevivência do escopo ' + x.escopo, x.pSobrevivencia, 'pct2', '%', 'mercado'))
   }
-  ex.push(exigido('amplitude do eixo preco', d.amplitudePreco, 'moeda', '', 'mercado'))
+  ex.push(exigido('amplitude do eixo preço', d.amplitudePreco, 'moeda', '', 'mercado'))
   ex.push(exigido('amplitude do eixo escopo', d.amplitudeEscopo, 'moeda', '', 'mercado'))
   ex.push(exigido('amplitude do top-5', d.amplitudeTop5, 'moeda', '', 'mercado'))
   ex.push(exigido('separacao do top-5', d.separacaoTop5Pct, 'pct2', '%', 'mercado'))
-  ex.push(exigido('amplitude dos tres melhores escopos', d.amplitudeTop3Escopo, 'moeda', '', 'mercado'))
+  ex.push(exigido('amplitude dos três melhores escopos', d.amplitudeTop3Escopo, 'moeda', '', 'mercado'))
 
   for (const ano of r.roadmapMercado) {
-    ex.push(exigido('portao do ano ' + ano.ano, ano.portao, 'texto', '', 'mercado'))
+    ex.push(exigido('portão do ano ' + ano.ano, ano.portao, 'texto', '', 'mercado'))
     ex.push(exigido('objetivo do ano ' + ano.ano, ano.objetivo, 'texto', '', 'mercado'))
   }
   return ex
@@ -210,7 +210,7 @@ export function listaExigidosMercado(r) {
 
 
 /**
- * Os numeros do estudo do design system: o orcamento de cada arquitectura e o
+ * Os números do estudo do design system: o orçamento de cada arquitectura e o
  * que cada uma devolve. Mesma regra — se o modelo mudar, o documento tem de
  * mudar com ele.
  */
@@ -226,7 +226,7 @@ export function listaExigidosDesign(r) {
     ex.push(exigido('payback descontado de ' + c.id, c.paybackDescontado, 'num1', '', 'design'))
     ex.push(exigido('custo descontado de ' + c.id, c.custoDescontado, 'moeda', '', 'design'))
     ex.push(exigido('capacidade liberada por ' + c.id, c.capacidadeDescontada, 'num2', ' skids', 'design'))
-    ex.push(exigido('decisao habilitada por ' + c.id, c.decisao, 'texto', '', 'design'))
+    ex.push(exigido('decisão habilitada por ' + c.id, c.decisao, 'texto', '', 'design'))
   }
   ex.push(exigido('infraestrutura de A3 em 60 meses', a.cenarios[2].infra60Meses, 'moeda0', '', 'design'))
   for (const i of a.incremental) {
@@ -237,7 +237,7 @@ export function listaExigidosDesign(r) {
   ex.push(exigido('retorno por real de A1 para A2', a.incremental[0].roiIncremental, 'num3', '', 'design'))
   ex.push(exigido('VPL do escopo E0 no estudo de sistema', r.fluxosEscopo.E0.realista.vpl, 'moeda', '', 'design'))
   const e3 = r.quebraEven.find((x) => x.escopo === 'E3')
-  ex.push(exigido('preco de equilibrio de E3', e3.precoEquilibrio, 'moeda', '', 'design'))
+  ex.push(exigido('preço de equilibrio de E3', e3.precoEquilibrio, 'moeda', '', 'design'))
   return ex
 }
 
@@ -272,17 +272,17 @@ export function listaExigidos(r) {
     exigido('poupanca de horas por skid', rec.poupancaHorasPorSkid, 'num1', ' h', 'estudo'),
     exigido('VPL do tecto do business case', rec.businessCase.vpl, 'moeda', '', 'estudo'),
     exigido('payback do tecto do business case', rec.businessCase.paybackMeses, 'num1', ' meses', 'estudo'),
-    exigido('payback do pacote minimo', rec.paybacksDoPacote.min.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('payback do pacote mínimo', rec.paybacksDoPacote.min.paybackMeses, 'num1', ' meses', 'estudo'),
     exigido('payback do pacote central', rec.paybacksDoPacote.base.paybackMeses, 'num1', ' mês', 'estudo'),
-    exigido('payback do pacote maximo', rec.paybacksDoPacote.max.paybackMeses, 'num1', ' meses', 'estudo'),
+    exigido('payback do pacote máximo', rec.paybacksDoPacote.max.paybackMeses, 'num1', ' meses', 'estudo'),
     exigido('capacidade em horas por mes', cap.horasMes, 'num1', ' h', 'estudo'),
     exigido('tecto de skids no alvo', cap.skidsMaxMesAlvo, 'int', ' skids', 'estudo'),
     exigido('ganho de tecto', cap.ganhoPct, 'int', '%', 'estudo'),
     exigido('VPL da fase curta', f.curto.vpl, 'moeda', '', 'estudo'),
-    exigido('VPL da fase media', f.medio.vpl, 'moeda', '', 'estudo'),
+    exigido('VPL da fase média', f.medio.vpl, 'moeda', '', 'estudo'),
     exigido('VPL da fase longa', f.longo.vpl, 'moeda', '', 'estudo'),
-    exigido('acumulado no fim do periodo curto', f.curto.acumulado, 'moeda', '', 'estudo'),
-    exigido('acumulado no fim do periodo medio', f.medio.acumulado, 'moeda', '', 'estudo'),
+    exigido('acumulado no fim do período curto', f.curto.acumulado, 'moeda', '', 'estudo'),
+    exigido('acumulado no fim do período medio', f.medio.acumulado, 'moeda', '', 'estudo'),
     exigido('beneficio bruto da fase curta', f.curto.beneficio, 'moeda', '', 'estudo'),
     exigido('custo da fase curta', f.curto.custo, 'moeda', '', 'estudo'),
     exigido('beneficio do mes 1', c.base.beneficioMes1, 'moeda', '', 'estudo'),
@@ -297,10 +297,10 @@ export function listaExigidos(r) {
     exigido('amplitude do investimento inicial', linhaSensibilidade(sen, 'Investimento inicial').amplitude, 'moeda', '', 'estudo'),
     exigido('amplitude da fatia de retrabalho', linhaSensibilidade(sen, 'Fatia de retrabalho').amplitude, 'moeda', '', 'estudo'),
     exigido('amplitude do retrabalho', linhaSensibilidade(sen, 'Retrabalho (%').amplitude, 'moeda', '', 'estudo'),
-    exigido('VPL minimo na taxa de desconto', linhaSensibilidade(sen, 'Taxa de desconto').vplMin, 'moeda', '', 'estudo'),
-    exigido('VPL maximo na taxa de desconto', linhaSensibilidade(sen, 'Taxa de desconto').vplMax, 'moeda', '', 'estudo'),
-    exigido('VPL minimo no valor-hora', linhaSensibilidade(sen, 'Valor-hora').vplMin, 'moeda', '', 'estudo'),
-    exigido('VPL maximo no valor-hora', linhaSensibilidade(sen, 'Valor-hora').vplMax, 'moeda', '', 'estudo'),
+    exigido('VPL mínimo na taxa de desconto', linhaSensibilidade(sen, 'Taxa de desconto').vplMin, 'moeda', '', 'estudo'),
+    exigido('VPL máximo na taxa de desconto', linhaSensibilidade(sen, 'Taxa de desconto').vplMax, 'moeda', '', 'estudo'),
+    exigido('VPL mínimo no valor-hora', linhaSensibilidade(sen, 'Valor-hora').vplMin, 'moeda', '', 'estudo'),
+    exigido('VPL máximo no valor-hora', linhaSensibilidade(sen, 'Valor-hora').vplMax, 'moeda', '', 'estudo'),
     exigido('VPL do percentil 5', mc.vplP5, 'moeda', '', 'estudo'),
     exigido('VPL mediano do Monte Carlo', mc.vplMediana, 'moeda', '', 'estudo'),
     exigido('VPL do percentil 95', mc.vplP95, 'moeda', '', 'estudo'),
@@ -311,18 +311,18 @@ export function listaExigidos(r) {
     exigido('payback com a cronometragem em 8 h por skid', cr.paybackMeses, 'num1', ' meses', 'estudo'),
     exigido('poupanca por skid com a cronometragem em 8 h', cr.poupancaHorasPorSkid, 'num1', ' h', 'estudo'),
     exigido('tecto de skids com a cronometragem em 8 h', cr.tectoSkids, 'int', ' skids', 'estudo'),
-    exigido('preco da celula robotizada', po.candidatos[0].precoBrl, 'moeda0', '', 'estudo'),
-    exigido('preco do robo de 6 eixos', po.candidatos[1].precoBrl, 'moeda0', '', 'estudo'),
-    exigido('preco do ERP no primeiro ano', po.candidatos[2].precoBrl, 'moeda0', '', 'estudo'),
-    exigido('preco anual do servidor', po.candidatos[3].precoBrl, 'moeda0', '', 'estudo'),
-    exigido('preco anual da assinatura de ERP', po.candidatos[4].precoBrl, 'moeda0', '', 'estudo'),
-    exigido('volume exigido pela celula robotizada', po.candidatos[0].volumeExigido, 'int', ' skids', 'estudo'),
+    exigido('preço da célula robotizada', po.candidatos[0].precoBrl, 'moeda0', '', 'estudo'),
+    exigido('preço do robo de 6 eixos', po.candidatos[1].precoBrl, 'moeda0', '', 'estudo'),
+    exigido('preço do ERP no primeiro ano', po.candidatos[2].precoBrl, 'moeda0', '', 'estudo'),
+    exigido('preço anual do servidor', po.candidatos[3].precoBrl, 'moeda0', '', 'estudo'),
+    exigido('preço anual da assinatura de ERP', po.candidatos[4].precoBrl, 'moeda0', '', 'estudo'),
+    exigido('volume exigido pela célula robotizada', po.candidatos[0].volumeExigido, 'int', ' skids', 'estudo'),
     exigido('volume exigido pelo robo de 6 eixos', po.candidatos[1].volumeExigido, 'int', ' skids', 'estudo'),
     exigido('custo de mao de obra por skid', ca.custoMaoObraPorSkid, 'moeda', '', 'blueprint'),
     exigido('poupanca por skid', ca.poupancaPorSkid, 'moeda', '', 'blueprint'),
-    exigido('custo de nao conformidade por skid', ca.copqPorSkid, 'moeda', '', 'blueprint'),
-    exigido('fatia recuperavel por skid', ca.copqRecuperavelPorSkid, 'moeda', '', 'blueprint'),
-    exigido('custo mensal de sustentacao', ca.custoMensalSustentacao, 'moeda0', ' por mês', 'blueprint'),
+    exigido('custo de não conformidade por skid', ca.copqPorSkid, 'moeda', '', 'blueprint'),
+    exigido('fatia recuperável por skid', ca.copqRecuperavelPorSkid, 'moeda', '', 'blueprint'),
+    exigido('custo mensal de sustentação', ca.custoMensalSustentacao, 'moeda0', ' por mês', 'blueprint'),
   ]
 }
 
@@ -330,18 +330,18 @@ export function verificar(raiz, r) {
   const textos = {}
   for (const [chave, caminho] of Object.entries(FICHEIROS)) {
     const p = join(raiz, caminho)
-    /* A enfase markdown nao muda o numero: "R$ **180** por mes" e "R$ 180 por mes"
-     * sao o mesmo numero. Por isso a comparacao corre sobre o texto sem marcas. */
+    /* A enfase markdown não muda o número: "R$ **180** por mes" e "R$ 180 por mes"
+     * são o mesmo número. Por isso a comparacao corre sobre o texto sem marcas. */
     textos[chave] = existsSync(p) ? readFileSync(p, 'utf8').replace(/[*\x60]/g, '') : null
   }
   const problemas = []
   for (const e of listaExigidos(r).concat(listaExigidosSistema(r), listaExigidosMercado(r), listaExigidosDesign(r))) {
     if (textos[e.doc] === null) {
-      problemas.push(`${e.rotulo}: o ficheiro ${FICHEIROS[e.doc]} não existe`)
+      problemas.push(`${e.rótulo}: o ficheiro ${FICHEIROS[e.doc]} não existe`)
       continue
     }
     if (!textos[e.doc].includes(e.texto)) {
-      problemas.push(`${e.rotulo}: o documento não contém "${e.texto}"`)
+      problemas.push(`${e.rótulo}: o documento não contém "${e.texto}"`)
     }
   }
   return problemas

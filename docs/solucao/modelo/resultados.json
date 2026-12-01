@@ -194,13 +194,13 @@
     "businessCase": {
       "vpl": 190414.37,
       "paybackMeses": 0.9,
-      "nota": "adocao plena, sem custo marginal e sem sustentacao — o que o business case promete"
+      "nota": "adoção plena, sem custo marginal e sem sustentação — o que o business case promete"
     },
     "estudo": {
       "vpl": 168315.17,
       "paybackMeses": 2,
       "paybackDescontado": 2.1,
-      "nota": "com rampa de adopcao, custo marginal e sustentacao — o que se pode prometer"
+      "nota": "com rampa de adoção, custo marginal e sustentação — o que se pode prometer"
     },
     "custoMensalSustentacao": 180
   },
@@ -246,27 +246,27 @@
     "elos": [
       {
         "id": "E1",
-        "nome": "Demanda — o segmento ancora",
-        "entra": "pedido de integracao com escopo",
+        "nome": "Demanda — o segmento âncora",
+        "entra": "pedido de integração com escopo",
         "sai": "demanda confirmada e encaminhada",
         "dinheiro": null,
-        "dinheiroNota": "o preco do skid nao esta confirmado (lacuna M2): o valor deste elo e a receita da operacao, que o modelo nao mede — mede o custo de servir",
+        "dinheiroNota": "o preço do skid não esta confirmado (lacuna M2): o valor deste elo e a receita da operacao, que o modelo não mede — mede o custo de servir",
         "custo": null,
-        "alavanca": "nenhuma directa: a PAUTA nao cria demanda, reduz o custo de servir a demanda que ja existe",
+        "alavanca": "nenhuma directa: a PAUTA não cria demanda, reduz o custo de servir a demanda que já existe",
         "kpi": "pedidos confirmados por mes, medidos por 3 meses seguidos",
-        "portao": "a concentracao da demanda e o risco nº1: o caso base assume toda a demanda modelada no segmento ancora"
+        "portao": "a concentracao da demanda e o risco nº1: o caso base assume toda a demanda modelada no segmento âncora"
       },
       {
         "id": "E2",
-        "nome": "Encaminhamento — da demanda a especificacao",
+        "nome": "Encaminhamento — da demanda a especificação",
         "entra": "demanda confirmada",
-        "sai": "escopo, specs e prazo de fabricacao",
+        "sai": "escopo, specs e prazo de fabricação",
         "dinheiro": null,
-        "dinheiroNota": "as horas de triagem e especificacao nao estao cronometradas (lacuna M4): e o primeiro ponto onde a demanda se perde antes de chegar ao modelo",
+        "dinheiroNota": "as horas de triagem e especificação não estão cronometradas (lacuna M4): e o primeiro ponto onde a demanda se perde antes de chegar ao modelo",
         "custo": null,
-        "alavanca": "nenhuma directa: a PAUTA comeca na execucao; o encaminhamento e o elo que responde pela qualidade do que entra",
-        "kpi": "% de pedidos com escopo completo na entrada da fabricacao",
-        "portao": "sem escopo completo, o tempo-padrao nao se aplica e a poupanca do Bloco A nao se realiza"
+        "alavanca": "nenhuma directa: a PAUTA comeca na execução; o encaminhamento e o elo que responde pela qualidade do que entra",
+        "kpi": "% de pedidos com escopo completo na entrada da fabricação",
+        "portao": "sem escopo completo, o tempo-padrão não se aplica e a poupanca do Bloco A não se realiza"
       },
       {
         "id": "E3",
@@ -278,43 +278,43 @@
         "custo": 10935,
         "alavanca": "a PAUTA retira 13,30 h por skid (32,8% do custo de mao de obra do elo): 598,50 R$ por skid",
         "kpi": "horas-homem por skid, cronometradas e actualizadas a cada revisao",
-        "portao": "e este elo que abre o portao da robotizacao: o HH medido diz o que uma celula robotizada teria de substituir"
+        "portao": "e este elo que abre o portão da robotização: o HH medido diz o que uma célula robotizada teria de substituir"
       },
       {
         "id": "E4",
-        "nome": "Logistica — expedicao, transporte e instalacao",
+        "nome": "Logística — expedição, transporte e instalação",
         "entra": "skid montado",
         "sai": "skid instalado e aceite pelo cliente",
         "dinheiro": 271.69,
-        "dinheiroNota": "custo de nao conformidade que chega a este elo, por skid, com 17,5% de retrabalho sobre as horas de montagem",
+        "dinheiroNota": "custo de não conformidade que chega a este elo, por skid, com 17,5% de retrabalho sobre as horas de montagem",
         "custo": 1630.13,
-        "alavanca": "a fatia recuperavel (40,0% do retrabalho) e o que o checklist de expedicao recupera: 108,67 R$ por skid",
-        "kpi": "% de skids expedidos sem pendencia, e horas de retrabalho registadas na expedicao",
-        "portao": "expedicao sem pendencia e pre-requisito do upgrade do contrato de manutencao"
+        "alavanca": "a fatia recuperável (40,0% do retrabalho) e o que o checklist de expedição recupera: 108,67 R$ por skid",
+        "kpi": "% de skids expedidos sem pendencia, e horas de retrabalho registadas na expedição",
+        "portao": "expedição sem pendencia e pre-requisito do upgrade do contrato de manutenção"
       },
       {
         "id": "E5",
-        "nome": "Manutencao — pos-venda",
-        "entra": "instalacao aceite e garantia",
-        "sai": "renovacao do contrato de manutencao",
+        "nome": "Manutenção — pos-venda",
+        "entra": "instalação aceite e garantia",
+        "sai": "renovação do contrato de manutenção",
         "dinheiro": null,
-        "dinheiroNota": "o custo da qualidade nao conformidade situa-se entre 15% e 20% das vendas (regra ASQ); sem o preco do skid, o modelo nao converte esta faixa em R$ por skid",
+        "dinheiroNota": "o custo da qualidade não conformidade situa-se entre 15% e 20% das vendas (regra ASQ); sem o preço do skid, o modelo não converte esta faixa em R$ por skid",
         "custo": null,
-        "alavanca": "e aqui que o programa e pago: e a bolsa de upgrade do contrato de manutencao, em vez de corte de folha ou piloto gratuito",
-        "kpi": "chamadas de manutencao por skid instalado e horas gastas por chamada",
-        "portao": "o upgrade do contrato so se sustenta se as horas de manutencao por skid cairem de forma mensuravel"
+        "alavanca": "e aqui que o programa e pago: e a bolsa de upgrade do contrato de manutenção, em vez de corte de folha ou piloto gratuito",
+        "kpi": "chamadas de manutenção por skid instalado e horas gastas por chamada",
+        "portao": "o upgrade do contrato só se sustenta se as horas de manutenção por skid cairem de forma mensurável"
       },
       {
         "id": "E6",
-        "nome": "Retorno da medicao ao metodo",
-        "entra": "tempo-padrao medido, retrabalho registado, capacidade ocupada",
+        "nome": "Retorno da medição ao método",
+        "entra": "tempo-padrão medido, retrabalho registado, capacidade ocupada",
         "sai": "revisao do roteiro (R1) e do plano",
         "dinheiro": null,
         "dinheiroNota": "o valor deste elo e a composicao: cada retrabalho evitado alimenta a revisao seguinte, e o custo do programa nunca para de ser medido",
         "custo": 180,
-        "alavanca": "e o unico elo que cresce com o tempo em vez de se gastar: e o que distingue um metodo de uma folha de Excel",
-        "kpi": "horas de sustentacao gastas e numero de revisoes do roteiro por ano",
-        "portao": "sem este elo, o ganho de hoje desfaz-se em dois anos sem que ninguem perceba"
+        "alavanca": "e o único elo que cresce com o tempo em vez de se gastar: e o que distingue um método de uma folha de Excel",
+        "kpi": "horas de sustentação gastas e número de revisoes do roteiro por ano",
+        "portao": "sem este elo, o ganho de hoje desfaz-se em dois anos sem que ninguém perceba"
       }
     ],
     "resumo": {
@@ -335,7 +335,7 @@
       "linhaDeBase": 34.5,
       "alvo": 23.2,
       "selo": "estimativa",
-      "portaoQueAbre": "celula robotizada: diz o trabalho que a celula teria de substituir"
+      "portaoQueAbre": "célula robotizada: diz o trabalho que a célula teria de substituir"
     },
     {
       "id": "K2",
@@ -345,17 +345,17 @@
       "linhaDeBase": 6,
       "alvo": 8,
       "selo": "premissa",
-      "portaoQueAbre": "ERP e robotizacao: o preco so se paga acima de um volume que a capacidade tem de sustains"
+      "portaoQueAbre": "ERP e robotização: o preço só se paga acima de um volume que a capacidade tem de sustains"
     },
     {
       "id": "K3",
-      "kpi": "Utilizacao da capacidade",
+      "kpi": "Utilização da capacidade",
       "unidade": "%",
       "onde": "medidor de capacidade do Painel de Oficina",
       "linhaDeBase": 50,
       "alvo": 100,
       "selo": "medido",
-      "portaoQueAbre": "capacidade extra ou robotizacao: so faz sentido acima de 100% de ocupacao"
+      "portaoQueAbre": "capacidade extra ou robotização: só faz sentido acima de 100% de ocupação"
     },
     {
       "id": "K4",
@@ -365,13 +365,13 @@
       "linhaDeBase": 17.5,
       "alvo": 15,
       "selo": "benchmark",
-      "portaoQueAbre": "upgrade do contrato de manutencao: o custo da qualidade tem de cair de forma visivel"
+      "portaoQueAbre": "upgrade do contrato de manutenção: o custo da qualidade tem de cair de forma visivel"
     },
     {
       "id": "K5",
-      "kpi": "Custo de sustentacao do programa",
+      "kpi": "Custo de sustentação do programa",
       "unidade": "R$/mes",
-      "onde": "registo de horas do metodo",
+      "onde": "registo de horas do método",
       "linhaDeBase": 180,
       "alvo": null,
       "selo": "estimativa",
@@ -385,7 +385,7 @@
       "linhaDeBase": null,
       "alvo": null,
       "selo": "lacuna",
-      "portaoQueAbre": "ERP: a licenca por utilizador so se justifica quando o registo sai da officina"
+      "portaoQueAbre": "ERP: a licença por utilizador só se justifica quando o registo sai da officina"
     }
   ],
   "escopos": [
@@ -9331,17 +9331,17 @@
     "cenarios": [
       {
         "id": "A1",
-        "nome": "Oficina offline: metodo escrito e registo na bancada",
+        "nome": "Oficina offline: método escrito e registo na bancada",
         "escopos": [
           "E0"
         ],
         "stack": [
-          "fichas e checklists reutilizaveis",
+          "fichas e checklists reutilizáveis",
           "registo local por ordem",
-          "exportacao CSV para analise",
+          "exportação CSV para análise",
           "sem servidor"
         ],
-        "compra": "o tempo-padrao medido e o registo do que se faz (E0)",
+        "compra": "o tempo-padrão medido e o registo do que se faz (E0)",
         "resolve": "M01 lista de insumos, M02 retrabalho por falta de material",
         "decisao": "quanto tempo leva um skid — medido, não estimado",
         "extraHoras": 40,
@@ -9366,12 +9366,12 @@
         "stack": [
           "registo offline-first",
           "fila por capacidade (RN-01 a RN-06)",
-          "calendario de capacidade",
+          "calendário de capacidade",
           "data prometida com causa",
-          "servidor so quando K6 > 1"
+          "servidor só quando K6 > 1"
         ],
-        "compra": "a promessa de data com base em capacidade, e a alocacao visivel (E0 + E1)",
-        "resolve": "M03 alocacao externa, M06 promessa sem base de capacidade",
+        "compra": "a promessa de data com base em capacidade, e a alocação visivel (E0 + E1)",
+        "resolve": "M03 alocação externa, M06 promessa sem base de capacidade",
         "decisao": "que data prometer, a que cliente, e com que risco",
         "extraHoras": 120,
         "extraCusto": 5400,
@@ -9387,7 +9387,7 @@
       },
       {
         "id": "A3",
-        "nome": "Multiplas unidades: qualidade, fluxo fisico, servidor e interoperabilidade",
+        "nome": "Múltiplas unidades: qualidade, fluxo físico, servidor e interoperabilidade",
         "escopos": [
           "E0",
           "E1",
@@ -9398,13 +9398,13 @@
         "stack": [
           "base relacional por unidade",
           "aceite por etapa e NCR",
-          "medicao das quatro esperas",
+          "medição das quatro esperas",
           "servidor com backup e telemetria",
           "OPC UA na borda e MQTT/Sparkplug B como namespace unificado",
-          "pontes para ERP (nivel L4 da ISA-95)"
+          "pontes para ERP (nível L4 da ISA-95)"
         ],
-        "compra": "o historico que sustenta a garantia, o fluxo fisico e a ponte com o ERP (E0 a E4)",
-        "resolve": "M04 nao conformidade com causa, M05 expedicao sem historico, E1 a E4 esperas",
+        "compra": "o histórico que sustenta a garantia, o fluxo físico e a ponte com o ERP (E0 a E4)",
+        "resolve": "M04 não conformidade com causa, M05 expedição sem histórico, E1 a E4 esperas",
         "decisao": "onde re-layout e onde automatizar, com o custo do registo",
         "extraHoras": 240,
         "extraCusto": 10800,
@@ -9451,7 +9451,7 @@
     },
     "referenciaOperacional": {
       "melhoriaLighthouse": 0.5,
-      "nota": "melhoria media em custo de conversao, tempos de ciclo e taxas de defeito nos farois (WEF GLN 2025)"
+      "nota": "melhoria média em custo de conversão, tempos de ciclo e taxas de defeito nos faróis (WEF GLN 2025)"
     },
     "valorPorClienteAno": {
       "pessimista": 30066.82,
@@ -9461,7 +9461,7 @@
     "tam": {
       "clientes": 213300,
       "valorPorAno": 13630061970,
-      "leitura": "tecto aritmetico: toda a base industrial com 5+ pessoas a correr o programa ao valor medido no ancora"
+      "leitura": "tecto aritmético: toda a base industrial com 5+ pessoas a correr o programa ao valor medido no âncora"
     },
     "sam": {
       "clientes": 42660,
@@ -9489,7 +9489,7 @@
     "topDown": [
       {
         "id": "automacao-br",
-        "nome": "Controlo industrial e automacao de fabrica no Brasil",
+        "nome": "Controlo industrial e automação de fabrica no Brasil",
         "usdMilhoes": 521.8,
         "brlMilhoes": 2922.08,
         "cagr": 0.079,
@@ -9507,7 +9507,7 @@
       },
       {
         "id": "aps-global",
-        "nome": "Advanced Planning & Scheduling (referencia global)",
+        "nome": "Advanced Planning & Scheduling (referência global)",
         "usdMilhoes": 2280,
         "brlMilhoes": 12768,
         "cagr": 0.1049,
@@ -9629,15 +9629,15 @@
   "roadmapMercado": [
     {
       "ano": 1,
-      "objetivo": "Provar o programa num segundo sitio e fechar o preco",
+      "objetivo": "Provar o programa num segundo sítio e fechar o preço",
       "escopo": "E0",
       "oQueMedir": [
         "M01 lista de insumos",
         "M02 retrabalho por falta de material",
-        "horas reais por skid contra o tempo-padrao"
+        "horas reais por skid contra o tempo-padrão"
       ],
-      "portao": "tempo real por skid medido em dois sites antes de vender a terceiros",
-      "desbloqueia": "E1, se a medicao confirmar a poupanca de horas",
+      "portao": "tempo real por skid medido em dois sítios antes de vender a terceiros",
+      "desbloqueia": "E1, se a medição confirmar a poupanca de horas",
       "clientesPrevistos": 2
     },
     {
@@ -9645,7 +9645,7 @@
       "objetivo": "Tornar o registo parte do dia a dia e mostrar a data prometida",
       "escopo": "E1",
       "oQueMedir": [
-        "M03 alocacao externa",
+        "M03 alocação externa",
         "M06 promessa com base de capacidade",
         "K6 pessoas a marcar registo"
       ],
@@ -9655,41 +9655,41 @@
     },
     {
       "ano": 3,
-      "objetivo": "Sustentar a garantia com historico e recuperar retrabalho",
+      "objetivo": "Sustentar a garantia com histórico e recuperar retrabalho",
       "escopo": "E2",
       "oQueMedir": [
-        "M04 nao conformidade com causa",
-        "M05 expedicao com historico completo",
-        "esperas E1 a E4 (primeira medicao)"
+        "M04 não conformidade com causa",
+        "M05 expedição com histórico completo",
+        "esperas E1 a E4 (primeira medição)"
       ],
-      "portao": "media das quatro esperas por area — o dado que decide o re-layout (E3)",
-      "desbloqueia": "E3 ou o investimento em automacao, conforme o que a espera mostrar",
+      "portao": "média das quatro esperas por área — o dado que decide o re-layout (E3)",
+      "desbloqueia": "E3 ou o investimento em automação, conforme o que a espera mostrar",
       "clientesPrevistos": 4
     },
     {
       "ano": 4,
-      "objetivo": "Medir o layout fisico e escolher a proxima tecnologia",
+      "objetivo": "Medir o layout físico e escolher a próxima tecnologia",
       "escopo": "E3",
       "oQueMedir": [
-        "O6 decomposicao da folga de 15%",
-        "tempo-distancia entre areas",
-        "ocupacao util por area"
+        "O6 decomposição da folga de 15%",
+        "tempo-distância entre áreas",
+        "ocupação útil por área"
       ],
-      "portao": "volume sustentado acima do tecto atual justifica a celula robotizada",
-      "desbloqueia": "celula robotizada ou ERP, pelo portao de volume do modelo",
+      "portao": "volume sustentado acima do tecto atual justifica a célula robotizada",
+      "desbloqueia": "célula robotizada ou ERP, pelo portão de volume do modelo",
       "clientesPrevistos": 5
     },
     {
       "ano": 5,
-      "objetivo": "Escalar o produto: multiplas unidades, infra e reinvestimento",
+      "objetivo": "Escalar o produto: múltiplas unidades, infra e reinvestimento",
       "escopo": "E4",
       "oQueMedir": [
-        "K6 acima de 1 em tres clientes seguidos",
+        "K6 acima de 1 em três clientes seguidos",
         "tempo de resposta do registo",
         "custo de servir por cliente por ano"
       ],
-      "portao": "margem por cliente acima do custo de servir em tres clientes seguidos",
-      "desbloqueia": "reinvestimento no proprio produto (o que se mede e o que se replica)",
+      "portao": "margem por cliente acima do custo de servir em três clientes seguidos",
+      "desbloqueia": "reinvestimento no próprio produto (o que se mede é o que se replica)",
       "clientesPrevistos": 6
     }
   ],
@@ -11253,7 +11253,7 @@
       "vplBase": 168315.17
     },
     {
-      "premissa": "Fatia de retrabalho recuperavel",
+      "premissa": "Fatia de retrabalho recuperável",
       "vplMin": 163487.76,
       "vplMax": 175556.23,
       "amplitude": 12068.47,
@@ -11292,33 +11292,33 @@
     "candidatos": [
       {
         "id": "cobot-solda",
-        "nome": "Celula robotizada de solda (cobot)",
+        "nome": "Célula robotizada de solda (cobot)",
         "precoBrl": 280000,
         "precoFonte": "faixa de mercado US$ 36k-73k (EVS/Lemaqui) x cambio Focus 5,60",
         "alvoMeses": 24,
         "volumeExigido": 23,
         "kpiQueSustenta": "HH por skid medido + volume mensal observado por 3 meses seguidos",
-        "veredito": "exige volume acima da capacidade atual — so com mais mao de obra ou com pedido maior"
+        "veredito": "exige volume acima da capacidade atual — só com mais mao de obra ou com pedido maior"
       },
       {
         "id": "robo-6eixos",
         "nome": "Robo de 6 eixos + sistema implantado",
         "precoBrl": 840000,
-        "precoFonte": "US$ 40k-150k (EVS 2026) x cambio Focus 5,60",
+        "precoFonte": "US$ 40k-150k (EVS 2026) x câmbio Focus 5,60",
         "alvoMeses": 24,
         "volumeExigido": 68,
-        "kpiQueSustenta": "mesmo KPI, com o preco 3x maior",
-        "veredito": "preco 3x maior exige volume 3x maior — fora de alcance no horizonte do estudo"
+        "kpiQueSustenta": "mesmo KPI, com o preço 3x maior",
+        "veredito": "preço 3x maior exige volume 3x maior — fora de alcance no horizonte do estudo"
       },
       {
         "id": "erp-mais-pessoas",
-        "nome": "ERP com mais gente, ou licenca por utilizador",
+        "nome": "ERP com mais gente, ou licença por utilizador",
         "precoBrl": 16500,
-        "precoFonte": "faixa de implantacao de ERP para PME (Confirp): R$ 3 mil-30 mil no primeiro ano",
+        "precoFonte": "faixa de implantação de ERP para PME (Confirp): R$ 3 mil-30 mil no primeiro ano",
         "alvoMeses": 36,
         "volumeExigido": null,
-        "kpiQueSustenta": "volume de pedidos e numero de pessoas a marcar, medidos no Painel de Oficina",
-        "veredito": "custo cresce com o numero de pessoas; a PAUTA nao cresce (offline, sem licenca) — o ERP so se justifica quando o registo sai da officina"
+        "kpiQueSustenta": "volume de pedidos e número de pessoas a marcar, medidos no Painel de Oficina",
+        "veredito": "custo cresce com o número de pessoas; a PAUTA não cresce (offline, sem licença) — o ERP só se justifica quando o registo sai da officina"
       },
       {
         "id": "servidor-nuvem",
@@ -11327,8 +11327,8 @@
         "precoFonte": "plano gerenciado 1 vCPU / 2 GB a partir de R$ 139/mes (Digilink) x 12",
         "alvoMeses": 36,
         "volumeExigido": null,
-        "kpiQueSustenta": "necessidade real de acesso multi-utilizador e backup fora da maquina",
-        "veredito": "custo anual de infra ja e o preco de um ergonomico — irrelevante ao lado do problema de prazo"
+        "kpiQueSustenta": "necessidade real de acesso multi-utilizador e backup fora da máquina",
+        "veredito": "custo anual de infra já e o preço de um ergonomico — irrelevante ao lado do problema de prazo"
       },
       {
         "id": "erp-mensal",
@@ -11337,8 +11337,8 @@
         "precoFonte": "assinatura de ERP para PME (Confirp): R$ 60-1.100/mes",
         "alvoMeses": 36,
         "volumeExigido": null,
-        "kpiQueSustenta": "numero de transacoes por mes que hoje vive em planilha",
-        "veredito": "recorrente e sem lastro de medicao no estudo — fica como pergunta de dados, nao como numero"
+        "kpiQueSustenta": "número de transações por mes que hoje vive em planilha",
+        "veredito": "recorrente e sem lastro de medição no estudo — fica como pergunta de dados, não como número"
       }
     ]
   },
