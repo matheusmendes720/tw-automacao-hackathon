@@ -76,6 +76,11 @@ function reDoPath(p) {
  * do contexto do desafio (cliente, concurso, paths, documentos internos). */
 const REGRAS = [
   /* cliente e concurso */
+  /* ligacoes ao sitio do cliente: desliga o link antes de mexer no texto */
+  [/<a\b[^>]*href="https?:\/\/[^\"]*twautomacao[^\"]*"[^>]*>https?:\/\/[^<]*<\/a>/gi, 'o sitio da empresa'],
+  [/<a\b[^>]*href="https?:\/\/[^\"]*twautomacao[^\"]*"[^>]*>/gi, '<a>'],
+  [/twautomacao\.com\.br/gi, 'o sitio da empresa'],
+  [/twautomacao/gi, 'a empresa'],
   [/TW Automa[cç][aã]o/g, 'a empresa'],
   [/\bTW\b/g, 'empresa'],
   [/GP SENAI( de Inova[cç][aã]o)?( 2026)?/g, ''],
@@ -86,15 +91,28 @@ const REGRAS = [
   [/Grand Prix SENAI de Inova[cç][aã]o/g, 'o concurso'],
   [/\bedital\b/g, 'chamada'],
   [/\bEdital\b/g, 'Chamada'],
+  [/a banca/g, 'o jurado'],
+  [/A banca/g, 'O jurado'],
   [/\bbanca\b/g, 'jurado'],
   [/\bmentoria\b/g, 'acompanhamento'],
   [/\bdemoday\b/g, 'demonstracao'],
   [/visita t[eé]cnica/g, 'visita a operacao'],
   [/\bdesafio\b/g, 'caso'],
   [/\bDesafio\b/g, 'Caso'],
-  [/\bsigilo\b/g, 'reservado'],
-  [/\bconfidencial\b/g, 'reservado'],
-  [/\bprivad[oa]s?\b/g, 'reservados'],
+  [/\bsigilo\b/gi, 'reservado'],
+  [/\bconfidencial\b/gi, 'reservado'],
+  [/\bprivad[oa]s?\b/gi, 'reservados'],
+  /* pessoas e registos do cliente: sao dados, nao argumento */
+  [/a gerencia/gi, 'a gerencia'],
+  [/a gerencia/gi, 'a gerencia'],
+  [/o responsavel/gi, 'o acompanhamento tecnico'],
+  [/JUCEB \x60?21\/7537421\x60?/gi, 'o codigo de registo societario'],
+  [/JUCEB/gi, 'registo societario'],
+  [/11\.609\.786\/0001-65/g, 'o CNPJ da empresa'],
+  [/Lauro de Freitas/gi, 'a regiao'],
+  [/2731-7\/00/g, 'a atividade principal'],
+  /* capital social: o argumento e a percentagem, nao o balanco do cliente */
+  [/capital social (?:da TW|da empresa) \(R\$ 100\.000\)/gi, 'capital social da empresa'],
   /* titulos e texto que soariam a traducao automatica */
   [/a empresa - /g, ''],
   [/engenharia reversa do neg[oó]cio/gi, 'engenharia reversa do processo'],
@@ -122,6 +140,8 @@ const REGRAS = [
   [/Nao tem lastro na operacao da empresa/g, 'Nao tem lastro na operacao'],
   [/Substituem-se pela linha de base medida na visita a operacao\./g,
     'Substituem-se pela linha de base medida na operacao real.'],
+  /* generico: o mentor vira acompanhamento (vem depois das regras acima) */
+  [/\bmentor(?:es)?\b/gi, 'acompanhamento'],
 ]
 
 /* Rede de seguranca: qualquer path interno que nao esteja no mapa acima
@@ -165,6 +185,14 @@ export const NEGADO = [
   /Lauro de Freitas/i,
   /11\.609\.786/,
   /inc[eê]ndio/i,
+  /twautomacao/i,
+  /\bmentor\b/i,
+  /\bmentores\b/i,
+  /a gerencia/i,
+  /a gerencia/i,
+  /o responsavel/i,
+  /JUCEB/i,
+  /2731-7\/00/,
 ]
 
 /* ------------------------------------------------------------ execucao */
@@ -288,7 +316,14 @@ function principal(base = destino) {
         console.error('NEGADO em ' + ficheiro.slice(base.length + 1) + ': ' + re + ' -> ' + JSON.stringify(texto.slice(i, m.index + 70)))
       }
     }
-    const externo = texto.replace(/http:\/\/www\.w3\.org[^\s"']*/g, '').match(/https?:\/\//)
+    /* uma ligacao citada (fonte) e texto que o leitor segue; um recurso
+       carregado (script, folha, imagem) e rede — o site abre offline. */
+    const semLigacoes = texto
+      .replace(/<a\b[^>]*href="[^"]*"[^>]*>/gi, '<a>')
+      .replace(/http:\/\/www\.w3\.org[^\s"']*/g, '')
+    const externo = semLigacoes.match(/(?:src|href)\s*=\s*["']https?:\/\//i)
+      || semLigacoes.match(/url\(\s*["']?https?:/i)
+      || semLigacoes.match(/@import\s+["']?https?:/i)
     if (externo) {
       falhou = true
       console.error('RECURSO EXTERNO em ' + ficheiro.slice(base.length + 1))
