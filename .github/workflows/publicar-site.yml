@@ -50,7 +50,7 @@ jobs:
         with:
           path: build/site
 
-      # O artefacto do Pages pode levar几十 segundos a ficar visivel na API
+      # O artefacto do Pages pode levar dezenas de segundos a ficar visivel na API
       # (a media do pitch sao ~37 MB). Sem esta espera, o deploy-pages corre
       # antes do upload estar publicado e falha com "No artifacts named
       # github-pages were found" — o site fica parado sem o workflow se recuperar.
