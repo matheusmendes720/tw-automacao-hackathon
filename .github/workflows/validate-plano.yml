@@ -6,12 +6,16 @@ on:
     paths:
       - 'prototypes/plano/**'
       - 'docs/datasets/**'
+      - 'docs/prototipo/**'
+      - 'docs/knowledge-base/diagramas.html'
       - '.github/workflows/validate-plano.yml'
   push:
     branches: [main]
     paths:
       - 'prototypes/plano/**'
       - 'docs/datasets/**'
+      - 'docs/prototipo/**'
+      - 'docs/knowledge-base/diagramas.html'
       - '.github/workflows/validate-plano.yml'
 
 permissions:
@@ -72,6 +76,45 @@ jobs:
             head -n 1 "$f" | grep -q 'DADOS SINT' || { echo "FALHA: $f sem aviso de dados sintéticos"; exit 1; }
           done
           echo 'rotulagem: OK'
+
+      - name: O pacote de entrega está em sintonia com a origem
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import zipfile, pathlib, sys
+
+          ESPERADO = {
+              'index.html': 'prototypes/plano/index.html',
+              'app.css': 'prototypes/plano/app.css',
+              'app.js': 'prototypes/plano/app.js',
+              'data.js': 'prototypes/plano/data.js',
+              'product.md': 'prototypes/plano/product.md',
+              'gerar-data.mjs': 'prototypes/plano/gerar-data.mjs',
+              'diagramas.html': 'docs/knowledge-base/diagramas.html',
+              'LEIA-ME.txt': 'docs/prototipo/LEIA-ME.txt',
+              'dados/ordens.csv': 'docs/datasets/ordens.csv',
+              'dados/capacidade.csv': 'docs/datasets/capacidade.csv',
+              'dados/apontamentos.csv': 'docs/datasets/apontamentos.csv',
+              'dados/tempos_padrao.csv': 'docs/datasets/tempos_padrao.csv',
+              'dados/materiais.csv': 'docs/datasets/materiais.csv',
+              'dados/instalacoes.csv': 'docs/datasets/instalacoes.csv',
+          }
+          ZIP = pathlib.Path('docs/prototipo/pacote-artefactos.zip')
+          if not ZIP.exists():
+              print('FALHA: o pacote de entrega nao existe'); sys.exit(1)
+          with zipfile.ZipFile(ZIP) as z:
+              nomes = sorted(n for n in z.namelist() if not n.endswith('/'))
+              if set(nomes) != set(ESPERADO):
+                  print('FALHA: o conteudo do pacote nao e o esperado')
+                  print('  a mais:  ', sorted(set(nomes) - set(ESPERADO)))
+                  print('  a menos: ', sorted(set(ESPERADO) - set(nomes)))
+                  sys.exit(1)
+              for entrada, origem in ESPERADO.items():
+                  if z.read(entrada) != pathlib.Path(origem).read_bytes():
+                      print('FALHA: %s esta desatualizado face a %s' % (entrada, origem))
+                      sys.exit(1)
+          print('pacote: OK (%d entradas em sintonia com a origem)' % len(ESPERADO))
+          PY
 
       - name: Nenhum segredo no repositório
         run: |
