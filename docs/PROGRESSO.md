@@ -67,6 +67,20 @@
   cota repor (as âncoras serão recarregadas na altura — o upload é grátis). Nenhum vídeo foi gerado,
   nenhuma cobrança ocorreu.
 
+## 2026-12-01 — Animatic do insert: 24 s com locução PT-BR (PR #70)
+- `docs/pitch/video-story.md` + `docs/pitch/video-story/` (PR #70): o insert do slide 3 em 4 beats de 6 s
+  (chão → a peça que falta → o dado vivo → o skid herói), com locução PT-BR sintetizada, legendas queimadas
+  e `.srt`, montado a partir dos 10 quadros que já existiam.
+- **É um animatic, não vídeo gerado por IA**: stills com movimento Ken Burns (ffmpeg 9.0.1). Medido:
+  24,000 s, 1920×1080, H.264, AAC estéreo 48 kHz, −16,5 LUFS; falas de 4,88 / 5,07 / 5,12 / 5,41 s,
+  todas dentro do slot de 6 s.
+- **Motivo:** a cota de vídeo do Bailian esgotou (429 `Throttling.AllocationQuota`, repõe 23/12) e a cota
+  de 3 vídeos do MiniMax continua reservada para o batch H3 2K. O animatic fixa corte, locução e legendas
+  sem gastar nada, e cada clip real substitui o still no mesmo ponto de corte.
+- **Correção de honestidade:** a fala 03 dizia «tempo real» (erro n.º 2 do pitch) e foi re-sintetizada
+  para «mede o tempo de cada etapa».
+- 4 prompts I2VA por segmento prontos para quando a cota repor; índice com 2 nós novos e o grafo reemitido.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
@@ -77,4 +91,6 @@
 | Pré-banca: capturar feedback → arquitetura | equipe | 03/12, 8h |
 | Demoday: pitch 5+3 min | equipe | 03/12, 14h |
 | Batch 1 do b-roll em vídeo (3 clips MiniMax-H3 · 2K · 15 s) | dono | quando a cota de vídeo repor |
+| Clips reais no lugar dos stills do animatic (4 × 6 s) | dono | quando a cota de vídeo repor |
+| Locução gravada pelo apresentador no lugar da voz sintética | dono | antes do demoday (03/12) |
 | LICENSE + política de publicação do repo | dono | antes de tornar público |

@@ -12,8 +12,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 57 nós, 27 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
-**Números de hoje:** 55 nós, 24 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
+**Números de hoje:** 59 nós, 30 arestas declaradas, as derivadas contadas pelo portão; 5 pendências de
 referência e 1 divergência registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -28,6 +27,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ver as duas peças entregues | `artefato/analise-cliente` · `artefato/produto-pauta` | `spec/product-ux` · `artefato/diagramas` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
 | defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `artefato/panorama` |
+| ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | saber o que sai se o repo voltar a público | `processo/publicacao` | `contrato/agents` · `edital/regras` |
 | continuar de onde o trabalho parou | `processo/progresso` | `edital/backlog` · `contrato/readme` |
 
@@ -73,6 +73,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/mood-board` | artefato | `docs/panorama/mood-board.html` | Mood board da direção de arte |
 | `artefato/wireframe` | artefato | `docs/panorama/wireframe.html` | Wireframe de três direções de interface |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
+| `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
 | `dataset/catalogo` | dataset | `docs/datasets/dataset-catalog.md` | Catálogo dos seis CSV sintéticos DEMO e as suas convenções |
 | `dataset/csv` | dataset | `docs/datasets/` | Os seis CSV DEMO: ordens, capacidade, apontamentos, tempos-padrão, materiais, instalações |
 | `solucao/resumo` | solucao | `docs/solucao/resumo-solucao.md` | Documento canónico da solução: Lean Canvas, business case e pitch |
@@ -84,6 +85,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das plantas de serviço da TW |
 | `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em specs reais de equipamentos |
 | `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
+| `pitch/video-story` | pitch | `docs/pitch/video-story.md` | O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento |
 | `processo/progresso` | processo | `docs/PROGRESSO.md` | Linha do tempo append-only, com evidência por commit ou PR |
 | `processo/vsm` | processo | `docs/guia-vsm.md` | Guia de mapeamento do fluxo de valor (método, estado atual e futuro) |
 | `processo/perguntas-cliente` | processo | `docs/visita-tecnica/perguntas-cliente.md` | Perguntas da visita técnica, em blocos, em linguagem natural |
@@ -120,6 +122,9 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `processo/publicacao` | deriva-de | `edital/regras` | a fronteira que o documento guarda é a do 5.1.f, que ele cita |
 | `pitch/b-roll-5min` | deriva-de | `solucao/resumo` | o mapa do insert deriva do pitch de 7 slides que está no resumo §5 |
 | `pitch/video-batches` | deriva-de | `pitch/b-roll-5min` | o plano dos batches de vídeo nasce do roteiro e do storyboard do b-roll |
+| `pitch/video-story` | deriva-de | `pitch/b-roll-5min` | o corte do animatic tira os beats, os quadros e os guardrails do roteiro do insert |
+| `pitch/video-story` | deriva-de | `pitch/video-batches` | os prompts I2VA por segmento vêm do plano de batches e das mesmas regras de prompt |
+| `artefato/video-story` | implementa | `pitch/video-story` | o pacote (MP4, legendas, falas, pipeline) é a materialização do guia do animatic |
 | `artefato/b-roll-5min` | implementa | `pitch/b-roll-5min` | o previz implementa o roteiro e a ficha técnica do insert |
 | `pitch/landing-3d` | deriva-de | `pitch/b-roll-5min` | a narrativa e a direção de arte da landing vêm do roteiro do insert |
 | `pitch/landing-3d` | deriva-de | `solucao/resumo` | o copy e o argumento comercial da landing vêm do resumo da solução |
@@ -157,7 +162,7 @@ solucao       resumo · business-case · requisitos-pcp        spec  design-syst
 artefato      analise-cliente · produto-pauta · diagramas · plano-6vistas      │
                  │        prototipo-baixa · panorama · mood-board · wireframe   │
                  ▼                                                    ▼
-entrega       pitch/slide6 · b-roll · processo/pacote · processo/publicacao  dataset/catalogo
+entrega       pitch/slide6 · b-roll · video-story · processo/pacote · processo/publicacao  dataset/catalogo
 ```
 
 ```mermaid
@@ -170,7 +175,7 @@ graph TD
   spec["spec (design system · UX · estados)"] --> artefato
   artefato["artefato (9 peças navegáveis)"] --> entrega
   dataset["dataset (catálogo DEMO)"] --> artefato
-  entrega["entrega (pitch · b-roll · pacote · publicação)"]
+  entrega["entrega (pitch · b-roll · animatic · pacote · publicação)"]
 ```
 
 O que o grafo diz hoje, em três leituras:
