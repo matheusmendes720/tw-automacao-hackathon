@@ -1,22 +1,24 @@
 /* Autoteste do publicador — o portao que falha fechado nao pode apodrecer.
  *
- * Duas coisas aqui: o invariante (tudo o que as REGRAS reescrevem tem de passar
- * a lista NEGADO — a saida do sanitizador nunca pode ser, ela propria, material
- * proibido) e a ordem medida (REGRAS antes de MAPA antes de CATCHALL antes da
- * verificacao NEGADO). A ordem e o que impede um PR bem-intencionado de publicar
- * um path interno cru.
+ * Invariantes do sanitizador (reutilizados) + novos testes de injetarMetas
+ * e integracao minima (gerarHub + injetarMetas).
  */
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync, mkdtempSync } from 'node:fs'
+import { readFileSync, existsSync, mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
-import { aplicarRegras, NEGADO, FICHEIROS, injetarSha, construirSite } from '../publicar-pauta.mjs'
+import { aplicarRegras, NEGADO, FICHEIROS, injetarSha, construirSite, injetarMetas, SITE_NAME } from '../publicar-pauta.mjs'
+import { gerarHub } from '../hub.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..', '..')
 const fonte = readFileSync(join(raiz, 'scripts', 'publicar-pauta.mjs'), 'utf8')
+
+/* -----------------------------------------------------------------------
+   Invariantes existentes (reutilizados do original)
+   ----------------------------------------------------------------------- */
 
 test('a lista de negacao nao esta vazia e apanha o cliente cru', () => {
   assert.ok(NEGADO.length >= 15, `esperava >= 15 regras, veio ${NEGADO.length}`)
@@ -99,10 +101,159 @@ test('construirSite so copia o host pages e marca todos', () => {
   const texto = readFileSync(join(dir, 'a.html'), 'utf8')
   assert.match(texto, /content="shaX"/)
   assert.equal(existsSync(join(dir, 'produto/index.html')), false, 'o produto nao entra na arvore do site')
+  rmSync(dir, { recursive: true, force: true })
 })
 
 test('importar o modulo nao dispara um build', () => {
-  // Se o guard de "e o programa" desaparecer, este ficheiro e escrito no import
-  // e o teste seguinte falharia de forma confusa; aqui basta provar que passou.
   assert.ok(typeof aplicarRegras === 'function')
+})
+
+/* -----------------------------------------------------------------------
+   Novos testes: injetarMetas + noindex
+   ----------------------------------------------------------------------- */
+
+test('SITE_NAME foi exportado como constante', () => {
+  assert.strictEqual(SITE_NAME, 'prancheta')
+})
+
+test('injetarMetas insere build-sha e robots:noindex quando faltam ambos', () => {
+  const html = '<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"></head><body></body></html>'
+  const resultado = injetarMetas(html, 'sha123')
+  assert.match(resultado, /<meta name="build-sha" content="sha123">/)
+  assert.match(resultado, /<meta name="robots" content="noindex">/)
+  assert.equal((resultado.match(/name="build-sha"/g) || []).length, 1)
+  assert.equal((resultado.match(/name="robots"/g) || []).length, 1)
+})
+
+test('injetarMetas nao duplica quando a pagina já tem ambos os metas', () => {
+  const html = `<!doctype html>\n<html><head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="build-sha" content="shaAntigo">
+</head><body></body></html>`
+  const resultado = injetarMetas(html, 'novaSha')
+  assert.equal((resultado.match(/name="build-sha"/g) || []).length, 1)
+  assert.equal((resultado.match(/name="robots"/g) || []).length, 1)
+  // O SHA antigo não é substituído: injectarMetas só adiciona o que falta
+  assert.match(resultado, /content="shaAntigo"/)
+})
+
+test('injetarMetas adiciona o que falta quando só ha um dos metas — valor existente preservado', () => {
+  /* so build-sha presente — nao altera o valor existente */
+  let r = injetarMetas('<html><head><meta name="build-sha" content="x"></head><body></body></html>', 'y')
+  assert.equal((r.match(/name="build-sha"/g) || []).length, 1)
+  assert.match(r, /content="x">/)          // SHA antigo preservado
+  assert.match(r, /<meta name="robots" content="noindex">/)
+
+  /* so robots noindex presente — nao altera o valor existente */
+  r = injetarMetas('<html><head><meta name="robots" content="noindex"></head><body></body></html>', 'z')
+  assert.match(r, /<meta name="build-sha" content="z">/)
+  assert.equal((r.match(/name="robots"/g) || []).length, 1)
+})
+
+test('injetarMetas funciona sem </head> — prepend ao documento', () => {
+  const resultado = injetarMetas('<p>corpo</p>', 'abc')
+  // Prepend: primeiro robots (adicionado primeiro), depois build-sha
+  assert.match(resultado, /<meta name="robots" content="noindex">/)
+  assert.match(resultado, /<meta name="build-sha" content="abc">/)
+  assert.match(resultado, /<p>corpo<\/p>/)
+})
+
+test('injetarMetas com pagina gerada por gerarHub nao duplica', () => {
+  const htmlHub = gerarHub([{
+    caminho: 'docs/a.html', host: 'pages', titulo: 'Doc A', descricao: 'Desc A', ordem: 1
+  }], { nome: 'prancheta', sha: 'hub123', exclusoes: [], foraDoGit: [] })
+  const resultado = injetarMetas(htmlHub, 'novoSha')
+  assert.equal((resultado.match(/name="build-sha"/g) || []).length, 1)
+  assert.equal((resultado.match(/name="robots"/g) || []).length, 1)
+  // Conteúdo preservado — o título real do hub inclui sufixo
+  assert.match(resultado, /<title>Catálogo de artefactos/)
+})
+
+/* -----------------------------------------------------------------------
+   Integracao: gerarHub → injetarMetas → verificar .htmls
+   ----------------------------------------------------------------------- */
+
+test('gerarHub + injetarMetas produzem index.html com ambas as metas', () => {
+  const entradas = [
+    { caminho: 'docs/a.html', host: 'pages', titulo: 'Doc A', descricao: 'Primeiro', ordem: 1 },
+    { caminho: 'docs/b.html', host: 'pages', titulo: 'Doc B', descricao: 'Segundo', ordem: 2 },
+  ]
+  const html = gerarHub(entradas, { nome: 'prancheta', sha: 'abc1234', exclusoes: [], foraDoGit: [] })
+  const comMetas = injetarMetas(html, 'abc1234')
+
+  // Ambas as metas presentes
+  assert.match(comMetas, /<meta name="build-sha" content="abc1234">/)
+  assert.match(comMetas, /<meta name="robots" content="noindex">/)
+
+  // Sem duplicados
+  assert.equal((comMetas.match(/name="build-sha"/g) || []).length, 1)
+  assert.equal((comMetas.match(/name="robots"/g) || []).length, 1)
+})
+
+test('construirSite gera varios arquivos e cada um leva build-sha', () => {
+  const dir = mkdtempSync(join(process.env.TMPDIR || '.', 'site-build-'))
+  try {
+    const artefactos = [
+      { caminho: 'a.html', host: 'pages' },
+      { caminho: 'sub/b.html', host: 'pages' },
+      { caminho: 'c.netlify', host: 'netlify' },
+    ]
+    const feitos = construirSite(artefactos, dir, 'shaABCD', (p) => `<html><head></head><body>${p}</body></html>`)
+    assert.deepEqual(feitos, ['a.html', 'sub/b.html'])
+
+    // Cada arquivo construido tem o build-sha
+    for (const f of feitos) {
+      const texto = readFileSync(join(dir, f), 'utf8')
+      assert.match(texto, /content="shaABCD"/)
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('pipeline completo: gerarHub + injetarMetas para index + construirSite + post-proc para artefactos', () => {
+  const dir = mkdtempSync(join(process.env.TMPDIR || '.', 'site-full-'))
+  try {
+    const entradas = [
+      { caminho: 'relatorio.html', host: 'pages', titulo: 'Relatório', descricao: 'Analise completa', ordem: 1 },
+    ]
+
+    /* 1. Hub index.html via gerarHub + injetarMetas */
+    const indexRaw = gerarHub(entradas, { nome: 'prancheta', sha: 'fullSHA', exclusoes: [], foraDoGit: [] })
+    const indexComMetas = injetarMetas(indexRaw, 'fullSHA')
+    assert.match(indexComMetas, /<meta name="build-sha" content="fullSHA">/)
+    assert.match(indexComMetas, /<meta name="robots" content="noindex">/)
+
+    /* 2. Artefactos via construirSite */
+    mkdirSync(dir, { recursive: true })
+    const feitos = construirSite(entradas, dir, 'fullSHA', (p) => `<html><head><title>${p}</title></head><body> conteudo </body></html>`)
+
+    assert.deepEqual(feitos, ['relatorio.html'])
+
+    /* 3. Post-processamento igual ao modoBuild: injetarMetas em cada arquivo construido.
+     * construirSite injeta build-sha; injetarMetas adiciona robots:noindex sem desfazer. */
+    for (const f of feitos) {
+      const caminho = join(dir, f)
+      if (existsSync(caminho)) {
+        writeFileSync(caminho, injetarMetas(readFileSync(caminho, 'utf8'), 'fullSHA'), 'utf8')
+      }
+    }
+
+    /* 4. Verificar ambos os .html sobem ambas as metas */
+    const files = [join(dir, 'index.html'), join(dir, 'relatorio.html')]
+    writeFileSync(files[0], indexComMetas, 'utf8')
+    let totalHtml = 0
+    let comAmbas = 0
+    for (const f of files.filter(existsSync)) {
+      totalHtml++
+      const t = readFileSync(f, 'utf8')
+      if (/<meta name="build-sha"[^>]*>/.test(t) && /<meta name="robots"[^>]*noindex[^>]*>/.test(t)) {
+        comAmbas++
+      }
+    }
+    assert.equal(comAmbas, totalHtml, `${comAmbas}/${totalHtml} HTML tem ambas as metas`)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
