@@ -24,10 +24,12 @@
 > demandas, item 5.1.f do edital).
 >
 > **O que está versionado e o que não está.** A pesquisa normativa setorial
-> (`docs/pesquisa/`) não descreve a demanda de nenhuma empresa e é segura. Mas o repositório
-> guarda também **material derivado da demanda** — `docs/desafio/`, `docs/diagnostico-fluxo-montagem.md`, `docs/guia-vsm.md`, `docs/panorama/`, `docs/prototipo/`, `docs/solucao/`, `prototipo.html` —,
-> que o `AGENTS.md` manda remover **antes** de o repositório passar a público. enquanto isso,
-> o repositório tem de continuar privado.
+> (`docs/pesquisa/`) não descreve a demanda de nenhuma empresa e é segura. O repositório
+> passou a **público** em 01/12/2026: o material derivado da demanda — `docs/desafio/`, o
+> diagnóstico do fluxo de montagem, `docs/panorama/`, os dossiês do cliente em `docs/pesquisa/`
+> e o dossiê de diagnóstico em `docs/artifacts/` — saiu da árvore e vive em
+> `docs/privado/arquivo/` (fora do git). O que fica versionado é o raciocínio: método,
+> premissas declaradas e fontes externas com URL e data.
 >
 > A escuderia tem nome — **CADEIA** —; a composição das áreas continua a confirmar com o dono.
 

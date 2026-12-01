@@ -1,7 +1,8 @@
 # Animatic do insert — 24 s em 4 beats (PAUTA)
 
-> Peça de pitch: material de demonstração do **PAUTA** (TW Automação). Repo **privado**: não sai do
-> perímetro do desafio (item 5.1.f do Regulamento).
+> Peça de pitch: material de demonstração do **PAUTA** (TW Automação). Repo **público** com
+> direitos reservados: o material do cliente — a demanda e os dados internos da operação —
+> não está aqui (item 5.1.f do Regulamento).
 > Complemento de `docs/pitch/b-roll-pauta-5min.md` (o roteiro de 45 s) e de `docs/pitch/video-plano.md`
 > (os batches de vídeo quando a cota repor).
 

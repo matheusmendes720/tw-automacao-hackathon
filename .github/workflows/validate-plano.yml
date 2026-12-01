@@ -95,7 +95,6 @@ jobs:
               'product.md': 'prototypes/plano/product.md',
               'gerar-data.mjs': 'prototypes/plano/gerar-data.mjs',
               'diagramas.html': 'docs/knowledge-base/diagramas.html',
-              'analise-deep-cliente.html': 'docs/artifacts/analise-deep-cliente.html',
               'produto-pauta.html': 'docs/artifacts/produto-pauta.html',
               'product-ux.md': 'docs/knowledge-base/product-ux.md',
               'LEIA-ME.txt': 'docs/prototipo/LEIA-ME.txt',

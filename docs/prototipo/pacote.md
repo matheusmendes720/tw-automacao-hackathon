@@ -6,9 +6,8 @@
 ## 1. Para que serve
 
 O ZIP é a **cópia de entrega** do protótipo PAUTA (`prototypes/plano/`), dos
-diagramas da engenharia reversa (`docs/knowledge-base/diagramas.html`) e das duas peças
-navegáveis novas — o dossiê de diagnóstico (`docs/artifacts/analise-deep-cliente.html`) e o
-cockpit do PAUTA (`docs/artifacts/produto-pauta.html`) — com a spec de UX que documenta o
+diagramas (`docs/knowledge-base/diagramas.html`) e do cockpit do PAUTA
+(`docs/artifacts/produto-pauta.html`) — com a spec de UX que documenta o
 cockpit (`docs/knowledge-base/product-ux.md`), para abrir com duplo clique na visita técnica,
 sem rede e sem instalação.
 
@@ -26,7 +25,6 @@ fonte muda, o ZIP tem de ser reconstruído — e o CI falha se ficarem dessincro
 | `product.md` | `prototypes/plano/product.md` |
 | `gerar-data.mjs` | `prototypes/plano/gerar-data.mjs` |
 | `diagramas.html` | `docs/knowledge-base/diagramas.html` |
-| `analise-deep-cliente.html` | `docs/artifacts/analise-deep-cliente.html` |
 | `produto-pauta.html` | `docs/artifacts/produto-pauta.html` |
 | `product-ux.md` | `docs/knowledge-base/product-ux.md` |
 | `LEIA-ME.txt` | `docs/prototipo/LEIA-ME.txt` |
@@ -41,29 +39,22 @@ caminho dos datasets como argumento; sem argumento usa `docs/datasets/`).
 ```powershell
 # da raiz do repositório, com o worktree limpo
 node prototypes/plano/gerar-data.mjs      # garante que data.js bate certo com os CSV
-$stage = Join-Path $env:TEMP 'pauta-pkg'
-New-Item -ItemType Directory -Force -Path $stage | Out-Null
-New-Item -ItemType Directory -Force -Path (Join-Path $stage 'dados') | Out-Null
-Copy-Item prototypes/plano/index.html,prototypes/plano/app.css,prototypes/plano/app.js,prototypes/plano/data.js,prototypes/plano/product.md,prototypes/plano/gerar-data.mjs $stage
-Copy-Item docs/knowledge-base/diagramas.html $stage
-Copy-Item docs/artifacts/analise-deep-cliente.html, docs/artifacts/produto-pauta.html $stage
-Copy-Item docs/knowledge-base/product-ux.md $stage
-Copy-Item docs/prototipo/LEIA-ME.txt $stage
-Copy-Item docs/datasets/*.csv (Join-Path $stage 'dados')
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-[System.IO.Compression.ZipFile]::CreateFromDirectory($stage, 'docs/prototipo/pacote-artefactos.zip', 'Optimal', $false)
+python scripts/gerar-pacote.py            # reconstrói o ZIP e verifica-o byte a byte
 ```
 
-> Os ficheiros do pacote estão com **LF garantido** por `.gitattributes` (`eol=lf`). Sem
-> isso, um clone num Windows traria CRLF, o ZIP reconstruído nesse Windows não bateria
-> certo com o checkout do CI (Linux, LF) e o gate falharia sem que nada estivesse errado.
+> O construtor normaliza **CRLF para LF** ao ler cada ficheiro: é o que o filtro de
+> limpeza do git faz com um ficheiro de texto, e é o que o checkout do CI (Linux) tem.
+> Sem essa normalização, um ficheiro reescrito à mão num Windows traria CRLF, o ZIP
+> reconstruído nesse Windows não bateria certo com o checkout do CI e o gate falharia
+> sem que nada estivesse errado. O `.gitattributes` (`eol=lf`) cobre o checkout, não o
+> que se escreve por cima depois.
 
 ## 4. O que o CI garante
 
 - `validate-plano.yml` regenera `data.js` e falha se deixar de bater certo com os CSV;
 - `validate-plano.yml` abre o ZIP e compara **byte a byte** cada entrada com a
   sua origem na tabela da §2 — e falha se o ZIP tiver entradas a mais ou a menos
-  (hoje são **17**).
+  (hoje são **16**).
 
 Portanto: depois do merge em `main`, o pacote de entrega nunca fica a falar de
 uma versão antiga do protótipo.
@@ -73,8 +64,8 @@ o `ESPERADO` do `validate-plano.yml` e a reconstrução do ZIP. A §2 é o contr
 `ESPERADO` é a cópia que o CI executa — o CI **não** lê a §2, por isso os dois mudam à mão, no
 mesmo commit.
 
-## 5. Sigilo
+## 5. Direitos e publicação
 
-O ZIP leva o aviso de sigilo do §5.1.f (ver `docs/prototipo/LEIA-ME.txt`). A
+O ZIP leva o aviso de direitos reservados e a nota de que os dados são sintéticos (ver `docs/prototipo/LEIA-ME.txt`). A
 variante pública do protótipo — a que vai para GitHub Pages — é outra peça, com
 outro LEIA-ME, e nunca é este ZIP.

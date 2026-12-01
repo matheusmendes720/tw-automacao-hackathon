@@ -1,9 +1,11 @@
 # Requisitos de simulação 3D — cenários de serviço TW Automação
 
-> **Data:** 2026-12-01. Este documento consolida o OSINT interno do repo
-> (`docs/pesquisa/tw-automacao-osint-v2.md`, `docs/pesquisa/casos-instalacao-skids-brasil.md`,
-> `docs/desafio/brief.md`, `docs/datasets/dataset-catalog.md`) com specs técnicas públicas de
-> fabricantes para enriquecer a modelagem 3D do pitch. Nada aqui é dado confidencial da TW.
+> **Data:** 2026-12-01. Este documento junta specs técnicas públicas de fabricantes
+> (catálogos) com os casos de instalação de skids no Brasil
+> (`docs/pesquisa/casos-instalacao-skids-brasil.md`) e os datasets DEMO
+> (`docs/datasets/dataset-catalog.md`) para enriquecer a modelagem 3D do pitch.
+> É um briefing de modelagem: descreve equipamentos de catálogo e serviços do sector,
+> não a operação de nenhum cliente.
 >
 > **Propósito:** servir de briefing para a próxima versão da cena 3D scroll-driven
 > (`docs/pitch/composicao-servicos-3d.html`), garantindo que as formas, proporções e
@@ -11,7 +13,7 @@
 
 ## TL;DR
 
-1. **Seis cenários cobrem ~90% do escopo declarado da TW:** skid de processo/base, sistema de
+1. **Seis cenários cobrem os serviços principais do sector:** skid de processo/base, sistema de
    combate a incêndio (NFPA 20 + NBR 16704), skid de dosagem química, booster de pressão
    (Hydro MPC-like), painel de comando CLP/inversor/IHM e conjunto moto-bomba acoplado.
 2. **As proporções 3D devem respeitar ordens de grandeza reais:** motor 125 cv (carcaça 280 S/M
@@ -38,11 +40,11 @@ os mais representativos para uma simulação 3D de pitch:
 | # | Cenário | Porque entra primeiro | Cor dominante | Dados/fluxo a ilustrar |
 |---|---|---|---|---|
 | 1 | **Skid de processo/base** | É a forma genérica da "industrialização de sistemas" da TW — base metálica + bomba + tubulação + instrumentação [39][52] | Azul (#6fb3d2) | Vazão, pressão, setpoint |
-| 2 | **Combate a incêndio** | CNAE 4322-3/03, banner do site "testado e operando?", governo/licitações [51][52] | Vermelho (#c65f5f) | Sequência de teste NFPA 20 |
+| 2 | **Combate a incêndio** | O standard do sector (NFPA 20, NBR 16704) e a procura vinda das licitações públicas de bombeamento de incêndio [52] | Vermelho (#c65f5f) | Sequência de teste NFPA 20 |
 | 3 | **Dosagem química** | Aparece em ETA, tratamento de água e processos industriais [3][52] | Verde (#8a9b6a) | Taxa de injeção, nível de tanque |
-| 4 | **Booster de pressão** | Condomínios, indústria, pressurização — escala recorrente [52][53] | Azul claro/cinza | Pressão constante, VFD |
-| 5 | **Painel de comando** | Core business da TW (CNAE principal 2731-7/00) [51] | Cinza/dourado (#a8b2c1 / #e0a458) | Sinais elétricos, IHM, CLP |
-| 6 | **Moto-bomba acoplada** | Serviço básico de manutenção + Energy Check [52][54] | Cinza/azul | Torque, vibração, alinhamento |
+| 4 | **Booster de pressão** | Condomínios, indústria, pressurização — escala recorrente [52] | Azul claro/cinza | Pressão constante, VFD |
+| 5 | **Painel de comando** | Onde a industrialização se decide: CLP, inversor e IHM no mesmo rack [51] | Cinza/dourado (#a8b2c1 / #e0a458) | Sinais elétricos, IHM, CLP |
+| 6 | **Moto-bomba acoplada** | Serviço básico de manutenção + Energy Check [52] | Cinza/azul | Torque, vibração, alinhamento |
 
 ## 2. Specs dimensionais de referência por componente
 
@@ -158,7 +160,7 @@ o protótipo de PCP trata:
 | Etapas de montagem | Sequência de montagem animada (base → bomba → tubulação → painel → teste) |
 | Capacidade vs carga | Ícones de "horas-homem" flutuando sobre cada skid |
 | Prazo de entrega | Timeline 2D sobreposta, sincronizada com scroll |
-| Teste de fábrica / laudo | Cena de bancada de testes (150 m³/h, 30 bar) — opcional |
+| Teste de fábrica / laudo | Cena de bancada de testes — opcional |
 | Telemetria / Energy Check | Partículas de dados saindo do painel para a nuvem (linhas ascendentes) |
 
 ## 5. Requisitos não-funcionais
@@ -166,19 +168,19 @@ o protótipo de PCP trata:
 - **Performance:** 60 fps em 1920×1080, sem GLBs pesados; modelagem procedimental com
   primitivos Three.js.
 - **Autossuficiência:** arquivo único `.html`, CDN para Three.js + GSAP, nenhum build.
-- **Estilo:** paleta herdada de `docs/panorama/panorama.html` (`#0e1116`, `#6fb3d2`, `#e0a458`,
+- **Estilo:** paleta do registo visual do pitch (`#0e1116`, `#6fb3d2`, `#e0a458`,
   `#c65f5f`, `#8a9b6a`, `#a8b2c1`).
 - **Integração com vídeo:** a cena deve poder ser gravada via ffmpeg ou screen-capture para
   compor o B-roll do pitch.
 - **Acessibilidade:** texto alternativo por cena, controles de play/pause e velocidade.
 
-## 6. Lacunas a confirmar com mentor/TW
+## 6. Lacunas a confirmar com a empresa
 
 | # | Pergunta | Porque importa para o 3D |
 |---|---|---|
-| 1 | Quais são os 3 modelos de skid que mais saem hoje? | Define prioridade de detalhamento |
+| 1 | Quais são os 3 modelos de skid mais representativos? | Define prioridade de detalhamento |
 | 2 | A base metálica costuma ser pintada de vermelho em todos os skids ou só incêndio? | Cor da base |
-| 3 | A bancada de testes (150 m³/h, 30 bar) entra no pitch? | Adiciona ou remove uma cena |
+| 3 | A bancada de testes da oficina entra no pitch? | Adiciona ou remove uma cena |
 | 4 | Qual a marca predominante de CLP/inversor nos painéis atuais? | Forma do rack |
 | 5 | Os skids saem com IHM touchscreen no painel ou só no painel remoto? | Elemento visual |
 | 6 | Há fotos/renderes de skids entregues que possamos usar de referência visual? | Aumenta fidelidade sem violar sigilo |
@@ -187,11 +189,9 @@ o protótipo de PCP trata:
 
 Todas as fontes externas acessadas em **2026-12-01**.
 
-- [39] Site institucional TW Automação — `https://twautomacao.com.br/`
-- [51] Dados cadastrais / CNAEs — via `docs/pesquisa/tw-automacao-osint-v2.md`
-- [52] Site TW Automação — linhas de serviço, Energy Check, Garantia — via `docs/pesquisa/tw-automacao-osint-v2.md`
-- [53] LinkedIn TW Automação — via `docs/pesquisa/tw-automacao-osint-v2.md`
-- [54] Perfil Olimpio Furquim — via `docs/pesquisa/tw-automacao-osint-v2.md`
+- [39] Site institucional da empresa — `https://twautomacao.com.br/`
+- [51] Página da empresa no LinkedIn — `https://www.linkedin.com/company/twautomacao`
+- [52] Site da empresa — linhas de serviço, Energy Check e garantia — `https://twautomacao.com.br/`
 - [3] PNCP — SAAE Amparo/SP, especificações técnicas de ETA, motobombas e telemetria — `https://pncp.gov.br/pncp-api/v1/orgaos/43465459000173/compras/2026/333/arquivos/5`
 - [9] VIBROPAC — definição de skid e BOM típica — `https://fluidos.vibropac.com.br/skids-para-bombas`
 - Grundfos CR/CRE — dimensões e aplicações — `https://www.tokopedia.com/rpjpump/pompa-grundfos-cr-5-10-vertical-multistage-centrifugal` e `https://www.sines-export.com/surface-pump/Grundfos-cr-10.html`

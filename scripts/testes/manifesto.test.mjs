@@ -17,7 +17,7 @@ function copia() { return JSON.parse(JSON.stringify(meta)) }
 test('a uniao do manifesto bate certo com o git', () => {
   const { entradas, problemas } = validar(meta, reais)
   assert.deepEqual(problemas, [], 'o manifesto versionado tem de estar em sintonia com git ls-files')
-  assert.ok(entradas.length >= 9, `esperava >= 9 artefactos, veio ${entradas.length}`)
+  assert.ok(entradas.length >= 6, `esperava >= 6 artefactos, veio ${entradas.length}`)
   assert.equal(entradas[0].caminho, 'docs/knowledge-base/diagramas.html', 'a ordem narrativa comeca no porque')
   assert.equal(entradas[entradas.length - 1].host, 'netlify', 'o produto e o ultimo e vive fora do Pages')
 })

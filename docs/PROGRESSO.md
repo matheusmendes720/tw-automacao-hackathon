@@ -67,6 +67,22 @@
   cota repor (as âncoras serão recarregadas na altura — o upload é grátis). Nenhum vídeo foi gerado,
   nenhuma cobrança ocorreu.
 
+## 2026-12-01 (tarde) — Repositório público, material do cliente fora da árvore
+
+- Decisão do dono: o repositório passa a **público**, com **direitos reservados** (sem licença
+  open-source), e **todos os artefactos** passam a ser publicados — excepto o panorama
+  (direcção de arte e fotografias da fábrica), que fica de fora por decisão do dono.
+- O material do cliente — brief, guião da visita, engenharia reversa do negócio, evidência da
+  operação, dossiês do cliente e panorama — saiu da árvore e vive em `docs/privado/arquivo/`
+  (fora do git). Portão novo em `validate-repo.yml` impede a volta.
+- O pitch (deck de 7 slides, guia, aviso, b-roll, landing e composição 3D, plano de batches)
+  foi publicado e saneado: os artefactos que chegaram do `main` trouxeram spec interna da
+  bancada, códigos de registo e o nome de uma pessoa — foram substituídos por catálogo
+  público ou ficaram de fora.
+- Contrato de publicação reescrito (`docs/prototipo/publicacao.md`), pacote de entrega
+  reconstruído (16 entradas, sem o dossiê do cliente) e portões corrigidos: o do protótipo já
+  não exige o brief, o manifesto já não tem ordens repetidas e o índice foi reemitido.
+
 ## 2026-12-01 — Animatic do insert: 24 s com locução PT-BR (PR #70)
 - `docs/pitch/video-story.md` + `docs/pitch/video-story/` (PR #70): o insert do slide 3 em 4 beats de 6 s
   (chão → a peça que falta → o dado vivo → o skid herói), com locução PT-BR sintetizada, legendas queimadas

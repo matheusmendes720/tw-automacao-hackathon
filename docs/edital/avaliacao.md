@@ -21,7 +21,7 @@
 
 | Critério | Evidência que a banca espera | Ponto de alavancagem (nosso jogo) | Custo | Quando |
 |----------|------------------------------|-----------------------------------|-------|--------|
-| I. Aderência | Ver que a solução responde ao desafio real da TW, não a um problema genérico | Abrir o pitch nomeando o desafio da TW na primeira frase; um slide "problema → solução → valor" com o vocabulário da TW (bombas/CLP/manutenção — dossiê em `docs/pesquisa/tw-automacao-patrocinadora.md`) | Baixo | 30/11, após a largada |
+| I. Aderência | Ver que a solução responde ao desafio real da TW, não a um problema genérico | Abrir o pitch nomeando o desafio da TW na primeira frase; um slide "problema → solução → valor" com o vocabulário da TW (bombas/CLP/manutenção — dossiê em `o dossie da patrocinadora (retirado do repositorio)`) | Baixo | 30/11, após a largada |
 | II. Inovação | Um diferencial que as outras escuderias não terão | **Interoperabilidade sem driver proprietário**: do CLP à nuvem por padrões abertos (Unified Namespace/Sparkplug B, MQTT, OPC UA). O dossiê de arquitetura (38 fontes) já sustenta a tese; o protótipo mostra dados de uma área chegando a outra sem integração proprietária | Médio | 01–02/12 |
 | III. Escalabilidade e Sustentabilidade | Que a solução cresce e se sustenta economicamente | Stack open-source + custo marginal por cliente + padrões abertos: "cresce sem licença por cliente"; números de custo de operação na edge/nuvem | Baixo | 02/12 |
 | IV. Apresentação (Pitch) | Clareza, objetividade e aderência do pitch à solução | Storyboard de 7 slides para 5 min cronometrados, **um slide por critério (I–V)** para a banca ver a nota que está a dar; ensaio com cronómetro 3× | Baixo | 02–03/12 |

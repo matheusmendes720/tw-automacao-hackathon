@@ -81,7 +81,7 @@ const casos = [
     nome: 'menção a caminho morto',
     tipo: 'mencao-pendurada',
     muta: (dir) => {
-      const p = join(dir, 'docs/knowledge-base/antitese.md');
+      const p = join(dir, 'docs/knowledge-base/product-ux.md');
       writeFileSync(p, readFileSync(p, 'utf8') + '\n\nVer `docs/nao-existe.md` para o resto.\n', 'utf8');
     },
   },
