@@ -351,6 +351,23 @@
   deck de 7 slides tem no 4 «A Solução» e no 5 «O Protótipo»: a divergência fica registada no §6 do índice,
   para o dono fechar.
 
+## 2026-12-01 — O Netlify sai e o produto passa a ter SHA (PR #94)
+- **A decisão**: o dono decide tirar o publicar-netlify.yml e injectar o SHA na cópia
+  pública do produto. O Netlify nunca chegou a ter site, credenciais, variável nem release;
+  desde o PR #93 o catálogo já ligava o produto ao repositório público.
+- **O que muda**: no manifesto, o host do produto passa de 
+etlify para publico (o
+  repositório público matheusmendes720/pauta, com o seu próprio Pages); a variável
+  URL_NETLIFY passa a URL_PUBLICO; e a variante pública passa a levar o uild-sha do
+  commit que a produziu, como o site do catálogo.
+- **A prova**: o publicar-pauta.yml passa a verificar ao vivo que a URL pública carrega o
+  SHA deste run. Sem isso, um run verde não prova que o que está no ar é o que saiu — e é
+  por isso que o SHA está lá.
+- **O custo**: como o SHA entra no conteúdo, cada merge que toca o produto gera um commit no
+  repositório público (antes, só quando o conteúdo mudava).
+- **O que fica pendente**: nenhum. A decisão está fechada; o que muda é o que passa a ser
+  verificável — o produto no ar passa a dizer de que commit veio.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

@@ -103,7 +103,7 @@ test('sem head, o build-sha vai a frente e a pagina nao se perde', () => {
 
 test('construirSite so copia o host pages e marca todos', () => {
   const dir = mkdtempSync(join(tmpdir(), 'site-teste-'))
-  const artefactos = [{ caminho: 'a.html', host: 'pages' }, { caminho: 'produto/index.html', host: 'netlify' }]
+  const artefactos = [{ caminho: 'a.html', host: 'pages' }, { caminho: 'produto/index.html', host: 'publico' }]
   const { escritos: feitos } = construirSite(artefactos, dir, 'shaX', () => '<html><head></head></html>')
   assert.deepEqual(feitos, ['a.html'])
   const texto = readFileSync(join(dir, 'a.html'), 'utf8')
@@ -205,7 +205,7 @@ test('construirSite gera varios arquivos e cada um leva build-sha', () => {
     const artefactos = [
       { caminho: 'a.html', host: 'pages' },
       { caminho: 'sub/b.html', host: 'pages' },
-      { caminho: 'c.netlify', host: 'netlify' },
+      { caminho: 'c.publico', host: 'publico' },
     ]
     const { escritos: feitos } = construirSite(artefactos, dir, 'shaABCD', (p) => `<html><head></head><body>${p}</body></html>`)
     assert.deepEqual(feitos, ['a.html', 'sub/b.html'])

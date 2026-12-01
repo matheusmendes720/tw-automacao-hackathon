@@ -4,13 +4,13 @@
  *
  * Cobre o contrato do entregavel: um link por entrada, iframe so para host
  * pages, a linha da razao de cada exclusao, as duas metas, o nome do sitio uma
- * unica vez e a autossuficiencia (nenhuma URL absoluta fora do netlify).
+ * unica vez e a autossuficiencia (nenhuma URL absoluta fora do link do produto).
  */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { gerarHub } from '../hub.mjs'
 
-const URL_NETLIFY = 'https://pauta-produto.netlify.app/'
+const URL_PUBLICO = 'https://matheusmendes720.github.io/pauta/'
 
 /* Uma sentinela que nao colide com nenhum titulo/descricao/caminho: assim o
  * teste "o nome aparece uma vez" mede mesmo o nome do sitio, nao um substring. */
@@ -19,13 +19,13 @@ const NOME = 'SENTINELA-HUB-9X'
 const ENTRADAS = [
   { caminho: 'docs/knowledge-base/diagramas.html', ordem: 10, host: 'pages', titulo: 'Engenharia reversa do processo', descricao: 'Cadeia de valor e curva de capacidade.' },
   { caminho: 'prototipo.html', ordem: 20, host: 'pages', titulo: 'Prototipo de baixa fidelidade', descricao: 'Os seis estados navegaveis sem rede.' },
-  { caminho: 'prototypes/plano/index.html', ordem: 30, host: 'netlify', titulo: 'Produto de dados', descricao: 'Seis vistas com os CSV a vista.' },
+  { caminho: 'prototypes/plano/index.html', ordem: 30, host: 'publico', titulo: 'Produto de dados', descricao: 'Seis vistas com os CSV a vista.' },
 ]
 
 const OPCOES = {
   nome: NOME,
   sha: 'a9af154',
-  urlNetlify: URL_NETLIFY,
+  urlPublico: URL_PUBLICO,
   exclusoes: {
     'apps/pcp/index.html': 'shell do Vite: sem build os assets dao 404',
   },
@@ -66,9 +66,9 @@ test('iframe so para host pages, com lazy, title e propocao fixa', () => {
     if (e.host === 'pages') {
       assert.ok(h.includes(`<iframe src="${e.caminho}" loading="lazy" title="${e.titulo}"`), `iframe de ${e.caminho}`)
     } else {
-      // o host netlify nao leva iframe, leva a frase de host proprio
-      assert.ok(!h.includes(`iframe src="/${e.caminho}"`), `netlify nao deve iframear ${e.caminho}`)
-      assert.match(h, /vive num host próprio/, 'frase de host dedicado para netlify')
+      // o host do produto nao leva iframe, leva a frase de host proprio
+      assert.ok(!h.includes(`iframe src="/${e.caminho}"`), `o produto nao deve ser iframeado ${e.caminho}`)
+      assert.match(h, /vive no repositório público/, 'frase de host do produto')
     }
   }
   assert.match(h, /iframe\{[\s\S]*?aspect-ratio:16\/9/, 'propocao 16/9 fixa no iframe')
@@ -105,12 +105,12 @@ test('o nome do sitio aparece exactamente uma vez', () => {
   assert.ok(h.includes(`<h1 class="nome">${NOME}</h1>`), 'o nome esta no h1 do cabecalho')
 })
 
-test('autossuficiente: nenhuma URL absoluta fora do link netlify', () => {
+test('autossuficiente: nenhuma URL absoluta fora do link do produto', () => {
   const h = gerarHub(ENTRADAS, OPCOES)
-  assert.equal(contagem(h, new RegExp(URL_NETLIFY.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')), 1, 'o link netlify aparece (uma vez)')
-  const semNetlify = h.split(URL_NETLIFY).join('')
-  assert.ok(!semNetlify.includes('http://'), 'sem http:// alem do netlify')
-  assert.ok(!semNetlify.includes('https://'), 'sem https:// alem do netlify')
+  assert.equal(contagem(h, new RegExp(URL_PUBLICO.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')), 1, 'o link do produto aparece (uma vez)')
+  const semProduto = h.split(URL_PUBLICO).join('')
+  assert.ok(!semProduto.includes('http://'), 'sem http:// alem do produto')
+  assert.ok(!semProduto.includes('https://'), 'sem https:// alem do produto')
   // sem recursos externos de qualquer tipo
   assert.ok(!/<link\b/i.test(h), 'sem <link>')
   assert.ok(!/<script\b/i.test(h), 'sem <script>')
@@ -168,14 +168,14 @@ test('nenhuma ligacao interna aponta para um artefacto que o site nao serve', ()
 
 test('o artefacto de host proprio liga-se pelo host dele, nao por um caminho local', () => {
   const h = gerarHub(ENTRADAS, OPCOES)
-  const produto = ENTRADAS.find((e) => e.host === 'netlify')
+  const produto = ENTRADAS.find((e) => e.host === 'publico')
   assert.ok(!h.includes('href="' + produto.caminho + '"'), 'nao pode haver ligacao local para o produto')
-  assert.ok(h.includes('href="' + URL_NETLIFY + '"'), 'tem de haver ligacao para o host do produto')
+  assert.ok(h.includes('href="' + URL_PUBLICO + '"'), 'tem de haver ligacao para o host do produto')
 })
 
 test('sem host configurado o produto nao ganha ligacao nenhuma', () => {
-  const h = gerarHub(ENTRADAS, { nome: NOME, sha: 'abc', urlNetlify: '' })
-  const produto = ENTRADAS.find((e) => e.host === 'netlify')
+  const h = gerarHub(ENTRADAS, { nome: NOME, sha: 'abc', urlPublico: '' })
+  const produto = ENTRADAS.find((e) => e.host === 'publico')
   assert.ok(!h.includes('href="' + produto.caminho + '"'), 'sem caminho local')
   assert.ok(!h.includes('class="abrir-host"'), 'sem ligacao para host nenhum')
   const externas = (h.match(/https?:\/\/[^"'\s>]+/g) || [])

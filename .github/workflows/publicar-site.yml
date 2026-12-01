@@ -40,9 +40,7 @@ jobs:
           # Onde vive o produto de dados: o repositorio publico `pauta`, com o
           # seu proprio Pages. Sem esta variavel o catalogo nao inventa um host
           # e a entrada do produto fica sem ligacao, a dizer por que.
-          # (O nome `URL_NETLIFY` e historico — o host dedicado nunca chegou a
-          # ser o Netlify — mas e o parametro que `publicar-pauta.mjs` le.)
-          URL_NETLIFY: https://matheusmendes720.github.io/pauta/
+          URL_PUBLICO: https://matheusmendes720.github.io/pauta/
         run: node scripts/publicar-pauta.mjs build --sha "${{ github.sha }}"
 
       # enablement: o workflow recria o site do Pages se ele for apagado ou
