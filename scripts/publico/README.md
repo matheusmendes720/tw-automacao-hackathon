@@ -1,30 +1,40 @@
 # PAUTA — plano de produção e prazos
 
-Protótipo de um produto de dados para o sector da montagem industrial: uma folha
-de planeamento que responde a uma pergunta — **quando é que esta encomenda entra
+Protótipo de um produto de dados para a montagem industrial: uma folha de
+planeamento que responde a uma pergunta — **quando é que esta encomenda entra
 na fábrica?**
 
-Este repositório é a variante pública do protótipo. Corre sem rede, sem servidor
-e sem dependências: é HTML + CSS + JavaScript local.
+Este repositório é a variante pública. Corre sem rede, sem servidor e sem
+dependências: é HTML + CSS + JavaScript local.
 
 ## Abrir
 
 1. Descompacta ou clona o repositório.
-2. Abre `index.html` com duplo clique.
-3. `diagramas.html` abre-se do mesmo modo.
+2. Abre `artefactos.html` — o índice das quatro peças.
+3. Cada peça abre-se do mesmo modo, sem servidor.
 
-## O que há aqui
+## As quatro peças
 
 | Ficheiro | O que é |
 | --- | --- |
-| `index.html` | o protótipo: seis vistas (painel, fila & prazos, materiais, instalações, custo & orçamento, limites) |
+| `artefactos.html` | índice das quatro peças (esta página de entrada do site) |
+| `index.html` | o produto de dados: seis vistas (painel, fila & prazos, materiais, instalações, custo & orçamento, limites) |
+| `diagramas.html` | cadeia de valor, mapa de processo por área, árvore de causas e curva de capacidade |
+| `prototipo.html` | o protótipo de produto desenhado com a identidade final |
+| `mood-board.html` | direção visual: paleta, tipografia, luz, câmera, composição, ritmo e frames de referência |
+
+## O resto do que há aqui
+
+| Ficheiro | O que é |
+| --- | --- |
 | `app.css` | tokens de design: cores, gradientes, escalas de espaço e de tipo |
 | `app.js` | motor de previsão FIFO por capacidade acumulada, regra do kit, custo e simulações |
 | `data.js` | dados sintéticos, gerados a partir de `dados/*.csv` |
 | `gerar-data.mjs` | gerador dos dados (`node gerar-data.mjs`) |
 | `dados/*.csv` | os seis CSV de origem |
 | `product.md` | especificação de UX e de produto: widgets, tokens, estados, acessibilidade, limites e riscos |
-| `diagramas.html` | cadeia de valor, mapa de processo por área, árvore de causas e curva de capacidade |
+| `MANIFESTO.txt` | a lista do que a publicação gerou (escrita pelo gerador) |
+| `scripts/verificar-publicacao.mjs` | a verificação que corre antes de cada publicação |
 
 ## O que é método e o que é premissa
 
@@ -59,8 +69,8 @@ usada como único canal — o estado é sempre texto + marca + cor.
 
 Esta variante é gerada a partir do código-fonte e republicada automaticamente a
 cada alteração: o que está aqui é sempre a última versão validada. A publicação
-é bloqueada se a verificação automática detectar material interno que não devia
-sair.
+é bloqueada se a verificação detectar material interno que não devia sair — o
+deploy só avança quando o conteúdo publicado passa o portão.
 
 ## Licença
 

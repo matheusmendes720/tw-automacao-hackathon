@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAUTA · quatro peças</title>
+<meta name="description" content="Índice das quatro peças públicas: o produto de dados, a cadeia de valor, o protótipo de produto e a direção visual.">
+<style>
+/* PAUTA - indice das pecas publicas
+   Mesma linguagem visual do mood board: grafite profundo, laranja como
+   acento unico, grelha tecnica de fundo, monoespacado nos rotulos.
+   Sem rede, sem dependencias: HTML + CSS. */
+:root{
+  color-scheme: dark;
+  --bg:#0b0d10;
+  --bg2:#13161b;
+  --bg3:#1a1e25;
+  --line:#262b34;
+  --ink:#efece5;
+  --ink-dim:#99a1ad;
+  --ink-faint:#5d6673;
+  --accent:#f57f26;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.55;
+  background-image:
+    linear-gradient(rgba(245,127,38,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,127,38,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.wrap{max-width:960px;margin:0 auto;padding:64px 24px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:40px}
+.kicker{
+  font:600 .72rem/1.4 var(--mono);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  margin:0 0 14px;
+}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.1;margin:0 0 14px;font-weight:700;letter-spacing:-.015em}
+.sub{color:var(--ink-dim);margin:0;max-width:62ch}
+h2{
+  font:600 .78rem/1.4 var(--mono);
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);
+  margin:0 0 18px;
+}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.cartao{
+  display:flex;flex-direction:column;gap:10px;
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-top:3px solid var(--accent);
+  padding:20px 20px 22px;
+  text-decoration:none;color:inherit;
+  transition:border-color .14s,background .14s,transform .14s;
+}
+.cartao:hover,.cartao:focus-visible{background:var(--bg3);border-color:var(--accent);transform:translateY(-2px)}
+.cartao:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cartao .n{font:700 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.cartao h3{margin:0;font-size:1.12rem;font-weight:650;letter-spacing:-.01em}
+.cartao p{margin:0;color:var(--ink-dim);font-size:.92rem}
+.cartao .go{
+  margin-top:auto;padding-top:12px;
+  font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  border-top:1px solid var(--line);
+}
+.cartao:hover .go{color:var(--accent)}
+.nota{
+  margin:44px 0 0;
+  border-left:3px solid var(--accent);
+  background:var(--bg2);
+  padding:18px 20px;
+}
+.nota p{margin:0 0 10px;font-size:.92rem;color:var(--ink-dim)}
+.nota p:last-child{margin:0}
+.nota b{color:var(--ink)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+footer p{margin:0;font:400 .78rem/1.6 var(--mono);color:var(--ink-faint)}
+@media (prefers-reduced-motion:reduce){.cartao{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="kicker">PAUTA · plano de produção e prazos</p>
+    <h1>Quatro peças, um raciocínio</h1>
+    <p class="sub">
+      Um produto de dados para a montagem industrial e as peças que o sustentam:
+      o protótipo com dados, a cadeia de valor, o protótipo desenhado com a
+      identidade final e a direção visual de onde ela vem.
+    </p>
+  </header>
+
+  <section aria-labelledby="titulo-pecas">
+    <h2 id="titulo-pecas">As peças</h2>
+    <div class="grid">
+      <a class="cartao" href="index.html">
+        <span class="n">01 · produto de dados</span>
+        <h3>Folha de planeamento</h3>
+        <p>Seis vistas sobre uma ordem de serviço: fila e prazos, materiais, instalações, custo e orçamento, e os limites do que o motor não sabe.</p>
+        <span class="go">Abrir →</span>
+      </a>
+      <a class="cartao" href="diagramas.html">
+        <span class="n">02 · cadeia de valor</span>
+        <h3>Cadeia de valor e processo</h3>
+        <p>Onde o tempo se perde: cadeia de valor, mapa de processo por área, árvore de causas e curva de capacidade.</p>
+        <span class="go">Abrir →</span>
+      </a>
+      <a class="cartao" href="prototipo.html">
+        <span class="n">03 · protótipo de produto</span>
+        <h3>A mesma folha, desenhada</h3>
+        <p>O protótipo de produto com a identidade final: grafite, metal e uma luz de sinal em vez de uma tela colada sobre a imagem.</p>
+        <span class="go">Abrir →</span>
+      </a>
+      <a class="cartao" href="mood-board.html">
+        <span class="n">04 · direção visual</span>
+        <h3>Paleta, luz e frames</h3>
+        <p>A direção de arte: paleta, tipografia, luz, câmera, composição, ritmo e os frames de referência da fábrica filmada como painel.</p>
+        <span class="go">Abrir →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="nota" aria-labelledby="titulo-nota">
+    <h2 id="titulo-nota">Método e premissa</h2>
+    <p><b>Método</b> — o motor de previsão (FIFO por capacidade acumulada), o modelo de roteiro por etapa com áreas, materiais e passagens, e as regras de negócio.</p>
+    <p><b>Premissa</b> — todos os números: horas de referência, valor da hora, prazos prometidos, estoque e valores de encomenda são <b>sintéticos</b>. Existem para mostrar o raciocínio, não para decidir preço. Substituem-se pela linha de base medida na operação real.</p>
+  </section>
+
+  <footer>
+    <p>Peças públicas. Corre sem rede, sem servidor e sem dependências: HTML + CSS + JavaScript local.</p>
+    <p>Esta variante é gerada a partir do código-fonte e republicada a cada alteração validada.</p>
+  </footer>
+</main>
+</body>
+</html>
