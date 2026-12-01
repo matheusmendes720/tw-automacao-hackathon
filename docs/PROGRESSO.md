@@ -205,6 +205,37 @@
 - **A entrada do PR #82 fica intacta**: o PROGRESSO é append-only. A secção 3.1 do
   estudo descreve a correcção.
 
+## 2026-12-01 — A viabilidade do sistema de apoio à decisão e o plano de observabilidade (PR #85)
+
+- **A pergunta**: que stack de sistema compensa — apoio à decisão, planejamento de
+  recursos, expedição, controlo de qualidade das implantações, optimização do layout
+  físico de manufatura — a partir de **zero medição actual**?
+- **A resposta, em uma linha**: **E0 e E1 têm valor esperado claramente positivo**
+  (R$ 149.661,75 e R$ 14.093,69 no perfil equilibrado); **E2 é marginal** (R$ 1.329,94,
+  e depende de uma premissa que ninguém mediu); **E3 e E4 têm valor esperado
+  negativo** — porque o benefício deles é *capacidade*, e capacidade sem preço não
+  paga a própria manutenção.
+- **A reconciliação**: com a **fase zero** (2 meses e 80 h a instrumentar antes de
+  medir), o payback de E0 passa de 2,0 para **4,1 meses**. A empresa hoje não mede
+  nada; pagar o primeiro skid antes de cronometrar é comprar a resposta errada.
+- **A lacuna M2 deixa de ser um buraco e passa a ser um limiar**: **R$ 91,19** por skid
+  em E0, **R$ 227,43** em E1, **R$ 140,10** em E3. O modelo não inventa o preço — diz a
+  condição que o preço tem de satisfazer.
+- **A infraestrutura dedicada deixa de ser uma decisão financeira**: um plano gerido de
+  1 vCPU / 2 GB custa **R$ 139,00 por mês** e já inclui backup completo diário,
+  CloudFirewall e monitorização. O gatilho é **K6 (pessoas a marcar registo) > 1**.
+- **O plano de observabilidade** traduz o diagrama em **dez pontos de tensão
+  observáveis** (M01–M06 e as quatro esperas E1–E4), **seis pontos de optimização**
+  (O1–O6) e o ciclo **medir → aprender → padronizar → reviser → crescer**
+  (CI-01 a CI-05), com portões de crescimento que ligam a medição ao próximo escopo.
+- **As peças**: `docs/solucao/viabilidade-sistema.md` · `docs/solucao/observabilidade.md` ·
+  `docs/solucao/modelo/` (motor estendido, **106 premissas**, 20 testes).
+- **O portão**: o `validate-viabilidade.yml` passa a verificar **191 números** contra
+  o modelo (eram 69). Índice: 59 nós, 51 arestas declaradas, 46/46 documentos.
+- **Em aberto**: os limiares do plano são propostos, não medidos; as quatro esperas
+  ainda não têm baseline; o factor 0,85 da ocupação útil continua por decompor; e o
+  preço por skid (M2) continua aberto — quando se fechar, o veredicto de E3 pode mudar.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|
