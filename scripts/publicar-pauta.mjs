@@ -11,14 +11,18 @@
  *
  * Uso: node scripts/publicar-pauta.mjs <pasta-de-destino>
  */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { carregarMeta, validar, versionados } from './manifesto.mjs'
+import { gerarHub } from './hub.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..')
 const destino = resolve(process.argv[2] || join(raiz, 'build', 'publico'))
+
+/** Nome do sítio de catálogo de artefactos. */
+export const SITE_NAME = 'prancheta'
 
 /* ------------------------------------------------------------ 1. lista branca */
 export const FICHEIROS = [
@@ -189,7 +193,40 @@ export function injetarSha(html, sha) {
   return tag + '\n' + html
 }
 
-/* Copia os artefactos do host pages para uma arvore, com o build-sha injectado.
+/* Insere <meta build-sha> e <meta robots="noindex"> antes de </head>, sem duplicar.
+ * Se a pagina ja tiver ambos, nao muda nada. Se ja tiver um só, so insere o outro. */
+export function injetarMetas(html, sha) {
+  let result = html
+
+  /* build-sha */
+  if (!/<meta name="build-sha"\s*content=/i.test(result)) {
+    const tag = `  <meta name="build-sha" content="${escSHA(sha)}">`
+    if (/<\/head>/i.test(result)) {
+      result = result.replace(/<\/head>/i, `${tag}\n</head>`)
+    } else {
+      result = `${tag}\n${result}`
+    }
+  }
+
+  /* robots noindex */
+  if (!/<meta name="robots"\s*content=[^>]*noindex/i.test(result)) {
+    const tag = `  <meta name="robots" content="noindex">`
+    if (/<\/head>/i.test(result)) {
+      result = result.replace(/<\/head>/i, `${tag}\n</head>`)
+    } else {
+      result = `${tag}\n${result}`
+    }
+  }
+
+  return result
+}
+
+/* Escapar o SHA para meta attribute: só caracteres seguros sao esperados. */
+function escSHA(v) {
+  return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+/* Injeta build-sha em cada artefacto do host pages (chamada por construirSite).
  * O conteudo nao e sanitizado: sao os artefactos do deck, servidos como estao. */
 export function construirSite(artefactos, destinoSite, sha, ler) {
   const escritos = []
@@ -270,7 +307,11 @@ function principal(base = destino) {
 /* Duas arvores a partir da mesma fonte: `build/site/` (os artefactos do deck, com
  * o build-sha de cada um) e `build/produto/` (a variante sanitizada do produto).
  * Exige --sha: sem o marcador nao ha como provar o que esta no ar. */
-function modoBuild() {
+/* ------------------------------------------------------------ modoBuild */
+/** Construçao dupla: `build/site/` (artefactos com build-sha) + `build/produto/` (sanitizado).
+ * Alem disso, gera `build/site/index.html` — o catalogo hub dos artefactos publicaveis. */
+function modoBuild(siteDir) {
+  const dest = siteDir ?? join(raiz, 'build')
   const i = process.argv.indexOf('--sha')
   const sha = i > -1 ? String(process.argv[i + 1] || '').trim() : ''
   if (!sha) {
@@ -278,16 +319,39 @@ function modoBuild() {
     process.exit(1)
   }
   const meta = carregarMeta()
-  const { entradas, problemas } = validar(meta, versionados())
+  const { entradas, exclusoes, problemas } = validar(meta, versionados())
   if (problemas.length) {
     for (const p of problemas) console.error('FALHA: ' + p)
     console.error('FALHA: o manifesto nao esta em sintonia — nada foi construido.')
     process.exit(1)
   }
-  const base = join(raiz, 'build')
-  const doSite = construirSite(entradas, join(base, 'site'), sha, (p) => readFileSync(join(raiz, p), 'utf8'))
-  console.log(`site: ${doSite.length} artefacto(s) em build/site (build-sha ${sha})`)
-  principal(join(base, 'produto'))
+
+  /* Catalogo hub: index.html com build-sha + noindex, declarando tudo o que foi publicado. */
+  const urlNetlify = process.env.URL_NETLIFY || 'https://pauta.netlify.app'
+  const htmlHub = gerarHub(entradas, {
+    nome: SITE_NAME,
+    sha,
+    exclusoes,
+    foraDoGit: meta.foraDoGit,
+    urlNetlify,
+  })
+  escrever(dest, join('site', 'index.html'), injetarMetas(htmlHub, sha))
+
+  /* Artefactos do deck — host pages apenas. Injeta build-sha via construirSite.
+   * Depois, garante que TODOS os .html sobem as duas metas. */
+  const dirSite = join(dest, 'site')
+  const doSite = construirSite(entradas, dirSite, sha, (p) => readFileSync(join(raiz, p), 'utf8'))
+
+  /* Post-processamento: todas as paginas geradas pelo construtor so tem build-sha.
+   * injetarMetas adiciona robots:noindex sem desfazer o que ja existe. */
+  for (const f of doSite) {
+    const caminho = join(dirSite, f)
+    if (existsSync(caminho)) {
+      escrever(dest, join('site', f), injetarMetas(readFileSync(caminho, 'utf8'), sha))
+    }
+  }
+  console.log(`site: ${doSite.length + 1} artefacto(s) em build/site (build-sha ${sha})`)
+  principal(join(dest, 'produto'))
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
