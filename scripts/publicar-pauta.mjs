@@ -11,11 +11,11 @@
  *
  * Uso: node scripts/publicar-pauta.mjs <pasta-de-destino>
  */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs'
 import { dirname, join, resolve, posix } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { carregarMeta, validar, versionados, ficheirosVersionados } from './manifesto.mjs'
-import { gerarHub } from './hub.mjs'
+import { gerarHub, publicoDe } from './hub.mjs'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..')
@@ -234,23 +234,72 @@ function escSHA(v) {
 export function construirSite(artefactos, destinoSite, sha, ler, opcoes = {}) {
   const versionados = opcoes.versionados || new Set()
   const escreverAsset = opcoes.escreverAsset || null
+  const todos = opcoes.todos || []
   const escritos = []
+  const media = {}
+  const ocupacao = new Map()
+  /* endereco publico de cada artefacto: o link do manifesto, ou o caminho */
+  const ligacoes = new Map()
+  for (const a of artefactos) ligacoes.set(a.caminho, publicoDe(a))
+
   for (const a of artefactos.filter((x) => x.host === 'pages')) {
     const html = ler(a.caminho)
-    const alvo = join(destinoSite, a.caminho)
+    const destinoRel = publicoDe(a).replace(/^\//, '')
+    const alvo = join(destinoSite, ...destinoRel.split('/'))
     mkdirSync(dirname(alvo), { recursive: true })
-    writeFileSync(alvo, injetarSha(html, sha), 'utf8')
-    escritos.push(a.caminho)
-    if (escreverAsset) {
-      for (const asset of assetsDoArtefacto(a.caminho, html, versionados)) {
-        const destino = join(destinoSite, asset)
-        mkdirSync(dirname(destino), { recursive: true })
-        escreverAsset(destino, asset)
-        escritos.push(asset)
+    writeFileSync(alvo, injetarSha(reescreverLigacoes(html, a.caminho, ligacoes), sha), 'utf8')
+    escritos.push(destinoRel)
+
+    /* Os ficheiros de que a pagina precisa: os que ela referencia e os que
+     * estao na mesma pasta e ainda nao sao referenciados — a media que entra
+     * depois tambem entra no site. Vaem para a pasta do endereco publico,
+     * para as ligacoes relativas continuarem a apontar para o sitio certo. */
+    const pastaRepo = posix.dirname(a.caminho)
+    const pastaSite = posix.dirname(destinoRel)
+    const lista = new Set(assetsDoArtefacto(a.caminho, html, versionados))
+    if (pastaRepo !== '.') {
+      for (const p of todos) {
+        if (!p.startsWith(pastaRepo + '/')) continue
+        if (!EXTENSOES_ASSET.has(posix.extname(p).toLowerCase())) continue
+        lista.add(p)
       }
     }
+    const itens = []
+    for (const asset of lista) {
+      const relativo = posix.relative(pastaRepo, asset)
+      if (!relativo || relativo.startsWith('..')) continue
+      const destinoAsset = pastaSite === '.' ? relativo : posix.join(pastaSite, relativo)
+      if (ocupacao.has(destinoAsset) && ocupacao.get(destinoAsset) !== asset) {
+        throw new Error('colisao de ficheiro no site: ' + destinoAsset + ' (' + ocupacao.get(destinoAsset) + ' e ' + asset + ')')
+      }
+      ocupacao.set(destinoAsset, asset)
+      if (escreverAsset) {
+        const destino = join(destinoSite, ...destinoAsset.split('/'))
+        mkdirSync(dirname(destino), { recursive: true })
+        escreverAsset(destino, asset)
+      }
+      escritos.push(destinoAsset)
+      itens.push({ url: '/' + destinoAsset, nome: posix.basename(asset) })
+    }
+    media[publicoDe(a)] = itens
   }
-  return escritos
+  return { escritos, media }
+}
+
+/** As ligacoes internas a outros artefactos passam a usar o endereco publico
+ * deles. O endereco e o mesmo no construtor e no catalogo: e o que garante
+ * que uma ligacao do site nao da 404. */
+export function reescreverLigacoes(html, caminho, ligacoes) {
+  return html.replace(/(href|src|poster)="([^"]+)"/g, (m, attr, url) => {
+    if (/^(https?:|\/\/|data:|mailto:|tel:|javascript:|#)/i.test(url)) return m
+    const i = url.search(/[?#]/)
+    const ref = i < 0 ? url : url.slice(0, i)
+    const resto = i < 0 ? '' : url.slice(i)
+    const alvo = posix.normalize(posix.join(posix.dirname(caminho), ref))
+    const destino = ligacoes.get(alvo)
+    if (!destino) return m
+    return attr + '="' + destino + resto + '"'
+  })
 }
 
 /* Extensoes que o browser descarrega para desenhar a pagina. Tudo o resto —
@@ -391,6 +440,22 @@ function modoBuild(siteDir) {
     process.exit(1)
   }
 
+  /* O destino e limpo antes de construir: um ficheiro de uma versao
+   * anterior que fique no site e um ficheiro publicado sem ninguem decidir. */
+  rmSync(join(dest, 'site'), { recursive: true, force: true })
+  rmSync(join(dest, 'produto'), { recursive: true, force: true })
+
+  /* Artefactos do deck — host pages apenas. Injeta build-sha via construirSite.
+   * O site e construido antes do catalogo: e o catalogo que precisa de saber
+   * que media ficou published para a indexar. */
+  const dirSite = join(dest, 'site')
+  const vers = new Set(ficheirosVersionados())
+  const doSite = construirSite(entradas, dirSite, sha, (p) => readFileSync(join(raiz, p), 'utf8'), {
+    versionados: vers,
+    todos: ficheirosVersionados(),
+    escreverAsset: (destino, caminho) => writeFileSync(destino, readFileSync(join(raiz, caminho))),
+  })
+
   /* Catalogo hub: index.html com build-sha + noindex, declarando tudo o que foi publicado. */
   /* Sem URL_NETLIFY o hub NAO inventa um host: um default apontava para pauta.netlify.app,
    * que e o site de outra pessoa. Sem host configurado, a entrada do produto fica sem
@@ -402,31 +467,23 @@ function modoBuild(siteDir) {
     exclusoes,
     foraDoGit: meta.foraDoGit,
     urlNetlify,
+    media: doSite.media,
   })
   escrever(dest, join('site', 'index.html'), injetarMetas(htmlHub, sha))
-
-  /* Artefactos do deck — host pages apenas. Injeta build-sha via construirSite.
-   * Depois, garante que TODOS os .html sobem as duas metas. */
-  const dirSite = join(dest, 'site')
-  const vers = new Set(ficheirosVersionados())
-  const doSite = construirSite(entradas, dirSite, sha, (p) => readFileSync(join(raiz, p), 'utf8'), {
-    versionados: vers,
-    escreverAsset: (destino, caminho) => writeFileSync(destino, readFileSync(join(raiz, caminho))),
-  })
 
   /* Post-processamento: todas as paginas geradas pelo construtor so tem build-sha.
    * injetarMetas adiciona robots:noindex sem desfazer o que ja existe. */
   /* Post-processamento: so as paginas geradas pelo construtor. Um asset e binario:
    * le-lo como texto e reescreve-lo corrompia o ficheiro. */
-  for (const f of doSite) {
+  for (const f of doSite.escritos) {
     if (!f.endsWith('.html')) continue
     const caminho = join(dirSite, f)
     if (existsSync(caminho)) {
       escrever(dest, join('site', f), injetarMetas(semLigacoesInternas(readFileSync(caminho, 'utf8')), sha))
     }
   }
-  const nAssets = doSite.filter((f) => !f.endsWith('.html')).length
-  console.log(`site: ${doSite.length - nAssets + 1} artefacto(s) + ${nAssets} asset(s) em build/site (build-sha ${sha})`)
+  const nAssets = doSite.escritos.filter((f) => !f.endsWith('.html')).length
+  console.log(`site: ${doSite.escritos.length - nAssets + 1} artefacto(s) + ${nAssets} asset(s) em build/site (build-sha ${sha})`)
   principal(join(dest, 'produto'))
 }
 

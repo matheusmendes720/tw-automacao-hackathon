@@ -1,80 +1,90 @@
 {
-  "versao": 1,
+  "versao": 2,
   "artefactos": {
     "docs/knowledge-base/diagramas.html": {
       "ordem": 10,
       "host": "pages",
-      "titulo": "Engenharia reversa do processo",
-      "descricao": "Cadeia de valor, processo por area, arvore de causas e curva de capacidade."
+      "link": "/cadeia-de-valor.html",
+      "titulo": "Cadeia de valor e processo",
+      "descricao": "Cadeia de valor, mapa de processo por área, árvore de causas e curva de capacidade."
     },
     "docs/artifacts/analise-deep-cliente.html": {
       "ordem": 20,
       "host": "pages",
-      "titulo": "Dossie de diagnostico",
-      "descricao": "OSINT, numeros do negocio, grafo causa-efeito e casos por tipo de instalacao."
+      "link": "/artefactos/dossie-diagnostico.html",
+      "titulo": "Dossiê de diagnóstico",
+      "descricao": "OSINT, números do negócio, grafo causa-efeito e casos por tipo de instalação."
     },
     "docs/artifacts/produto-pauta.html": {
       "ordem": 30,
       "host": "pages",
+      "link": "/artefactos/cockpit-pauta.html",
       "titulo": "Cockpit do PAUTA",
-      "descricao": "Seis abas com a regra do kit, o medidor de capacidade e a checklist de expedicao."
+      "descricao": "Seis abas com a regra do kit, o medidor de capacidade e a checklist de expedição."
     },
     "prototipo.html": {
       "ordem": 40,
       "host": "pages",
-      "titulo": "Prototipo de baixa fidelidade",
-      "descricao": "Os seis estados do artefacto de entrega, navegaveis sem rede."
+      "link": "/prototipo.html",
+      "titulo": "Protótipo de baixa fidelidade",
+      "descricao": "Os seis estados do artefato de entrega, navegáveis sem rede."
     },
     "docs/panorama/panorama.html": {
       "ordem": 50,
       "host": "pages",
-      "titulo": "Direcao de arte — panorama",
-      "descricao": "O registo visual do pitch: grafite e laranja, deliberadamente fora do papel do prototipo."
+      "link": "/panorama.html",
+      "titulo": "Direção de arte — panorama",
+      "descricao": "O registo visual do pitch: grafite e laranja, deliberadamente fora do papel do protótipo."
     },
     "docs/panorama/mood-board.html": {
       "ordem": 60,
       "host": "pages",
+      "link": "/direccao-visual.html",
       "titulo": "Mood board",
-      "descricao": "As referencias que fixaram o registo da apresentacao."
+      "descricao": "As referências que fixaram o registo da apresentação."
     },
     "docs/panorama/wireframe.html": {
       "ordem": 70,
       "host": "pages",
+      "link": "/wireframe.html",
       "titulo": "Wireframe do pitch",
       "descricao": "O esqueleto dos slides, antes da arte."
     },
     "docs/pitch/b-roll-pauta-5min.html": {
       "ordem": 80,
       "host": "pages",
+      "link": "/b-roll.html",
       "titulo": "B-roll do pitch",
-      "descricao": "O insert de cinco minutos, quadro a quadro, para o demoday."
+      "descricao": "O insert de cinco minutos, quadro a quadro, com os frames de referência."
     },
     "docs/pitch/landing-3d.html": {
       "ordem": 85,
       "host": "pages",
+      "link": "/landing-3d.html",
       "titulo": "Landing page 3D do pitch",
-      "descricao": "Introducao scroll-driven com cenario 3D de skid para abrir a apresentacao."
+      "descricao": "Introdução scroll-driven com cenário 3D de skid para abrir a apresentação."
     },
     "docs/pitch/composicao-servicos-3d.html": {
       "ordem": 86,
       "host": "pages",
-      "titulo": "Composicao 3D de servicos TW",
-      "descricao": "Seis plantas de servico scroll-driven com exploded view: skid, incendio, dosagem, booster, painel e moto-bomba."
+      "link": "/composicao-3d.html",
+      "titulo": "Composição 3D de serviços",
+      "descricao": "Seis plantas de serviço scroll-driven com exploded view: skid, processo, dosagem, booster, painel e moto-bomba."
     },
     "prototypes/plano/index.html": {
       "ordem": 90,
       "host": "netlify",
       "titulo": "Produto de dados PAUTA",
-      "descricao": "O prototipo de seis vistas com os CSV a vista — servido fora do Pages, por decisao."
+      "descricao": "O protótipo de seis vistas com os CSV à vista — servido fora do Pages, por decisão."
     }
   },
   "exclusoes": {
-    "apps/pcp/index.html": "shell do Vite: sem build e sem base os assets dao 404 — entra so depois do build do PCP (T6)"
+    "apps/pcp/index.html": "shell do Vite: sem build e sem base os assets dão 404 — entra só depois do build do PCP (T6)"
   },
   "foraDoGit": {
-    "docs/privado/pitch/deck/deck.html": "gitignored (.gitignore:6, sigilo 5.1.f): nenhum job de Actions o ve — decisao G2 do plano",
-    "docs/privado/pitch/guia-pitch.html": "gitignored (.gitignore:6, sigilo 5.1.f): guiao do pitch, mesmo tratamento do deck",
-    "docs/artifacts/roteiro-cinematico-pauta.html": "nao versionado (trabalho de outra sessao): quarentena ate alguem o classificar",
-    "docs/artifacts/storyboard-broll-pauta.html": "nao versionado (trabalho de outra sessao): quarentena ate alguem o classificar"
+    "docs/privado/pitch/deck/deck.html": "material reservado: fora do git (sigilo), nenhum job de Actions o vê — decisão G2 do plano",
+    "docs/privado/pitch/guia-pitch.html": "material reservado: fora do git (sigilo), guião do pitch com o mesmo tratamento do deck",
+    "docs/artifacts/roteiro-cinematico-pauta.html": "não versionado (trabalho de outra sessão): quarentena até alguém o classificar",
+    "docs/artifacts/storyboard-broll-pauta.html": "não versionado (trabalho de outra sessão): quarentena até alguém o classificar"
   }
 }

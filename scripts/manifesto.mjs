@@ -64,6 +64,7 @@ export function validar(meta, reais) {
   }
 
   const ordens = new Map()
+  const ligacoes = new Map()
   for (const [caminho, a] of Object.entries(artefactos)) {
     if (!HOSTS.includes(a.host)) problemas.push(`host invalido em ${caminho}: ${a.host}`)
     for (const campo of ['titulo', 'descricao']) {
@@ -72,6 +73,17 @@ export function validar(meta, reais) {
     if (!Number.isInteger(a.ordem)) problemas.push(`ordem invalida em ${caminho}: ${a.ordem}`)
     else if (ordens.has(a.ordem)) problemas.push(`ordem repetida ${a.ordem}: ${ordens.get(a.ordem)} e ${caminho}`)
     else ordens.set(a.ordem, caminho)
+    /* O link e o endereco publico do artefacto. Opcional: sem link, o caminho do
+     * repo serve de endereco. Com link, tem de ser um ficheiro (nao um directorio)
+     * e nao pode colidir com outro artefacto — dois artefactos no mesmo endereco
+     * e um site onde um deles desaparece. */
+    if (a.link != null) {
+      const link = String(a.link).trim()
+      if (!link.startsWith('/')) problemas.push(`link invalido em ${caminho}: tem de comecar por /`)
+      else if (link.endsWith('/')) problemas.push(`link invalido em ${caminho}: ${link} e um directorio`)
+      else if (ligacoes.has(link)) problemas.push(`link repetido ${link}: ${ligacoes.get(link)} e ${caminho}`)
+      else ligacoes.set(link, caminho)
+    }
   }
   for (const [caminho, razao] of Object.entries(exclusoes)) {
     if (!razao || String(razao).trim().length < 8) problemas.push(`exclusao sem razao util: ${caminho}`)
