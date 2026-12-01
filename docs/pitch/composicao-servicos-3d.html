@@ -19,9 +19,14 @@
       --cinza: #a8b2c1;
       --texto: #f2f4f8;
     }
-    html, body {
+    html {
       width: 100%;
       height: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      width: 100%;
+      min-height: 100%;
       background: var(--bg);
       color: var(--texto);
       font-family: 'Inter', sans-serif;
@@ -202,6 +207,29 @@
       pointer-events: none;
       background: radial-gradient(circle at 50% 45%, transparent 0%, rgba(14,17,22,0.4) 70%, rgba(14,17,22,0.85) 100%);
     }
+    .status-pill {
+      position: fixed;
+      top: 5.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      z-index: 11;
+      background: rgba(14,17,22,0.7);
+      border: 1px solid rgba(242,244,248,0.12);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cinza);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .status-pill.active { opacity: 1; }
+    .status-pill.running { color: var(--verde); border-color: rgba(138,155,106,0.4); }
+    .status-pill.test { color: var(--dourado); border-color: rgba(224,164,88,0.4); }
+    .status-pill.alarm { color: var(--vermelho); border-color: rgba(198,95,95,0.4); }
   </style>
 </head>
 <body>
@@ -214,6 +242,8 @@
   <div class="vignette"></div>
   <div id="canvas-container"></div>
   <div id="scroll-track"></div>
+
+  <div class="status-pill" id="status-pill">Sistema em standby</div>
 
   <div class="ui-layer">
     <div class="top-bar">
@@ -232,6 +262,7 @@
       <div class="controls">
         <button id="btn-explode">Explodir peças</button>
         <button id="btn-rotate">Rotação automática</button>
+        <button id="btn-autoplay">Apresentação</button>
       </div>
     </div>
   </div>
@@ -265,6 +296,7 @@
     const sceneDesc = document.getElementById('scene-desc');
     const progressFill = document.getElementById('progress-fill');
     const scrollHint = document.getElementById('scroll-hint');
+    const statusPill = document.getElementById('status-pill');
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -281,10 +313,10 @@
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 300);
     camera.position.set(0, 8, 22);
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.35);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.3);
     scene.add(ambient);
 
-    const sun = new THREE.DirectionalLight(0xffffff, 0.9);
+    const sun = new THREE.DirectionalLight(0xffffff, 0.85);
     sun.position.set(15, 25, 15);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
@@ -296,11 +328,11 @@
     sun.shadow.camera.bottom = -40;
     scene.add(sun);
 
-    const rim = new THREE.DirectionalLight(palette.azul, 0.5);
+    const rim = new THREE.DirectionalLight(palette.azul, 0.6);
     rim.position.set(-20, 10, -20);
     scene.add(rim);
 
-    const fill = new THREE.DirectionalLight(palette.dourado, 0.25);
+    const fill = new THREE.DirectionalLight(palette.dourado, 0.2);
     fill.position.set(20, 5, -10);
     scene.add(fill);
 
@@ -326,6 +358,11 @@
     const stationSpacing = 35;
     const stationGroup = new THREE.Group();
     scene.add(stationGroup);
+
+    const flowSystems = [];
+    const signalLines = [];
+    const leds = [];
+    const stationInstruments = [];
 
     function createBox(w, h, d, color, x, y, z, parent, name, explodeVector) {
       const geo = new THREE.BoxGeometry(w, h, d);
@@ -365,15 +402,70 @@
       mesh.name = name;
       mesh.userData.explodeVector = explodeVector || new THREE.Vector3(0, 0, 0);
       mesh.userData.basePosition = mesh.position.clone();
+      mesh.userData.curve = curve;
       if (parent) parent.add(mesh);
       return mesh;
     }
 
-    function addLabelLine(start, end, parent, color) {
-      const geo = new THREE.BufferGeometry().setFromPoints([start, end]);
-      const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.35 });
+    function createFlowParticles(curve, color, count, speed, parent) {
+      const geo = new THREE.BufferGeometry();
+      const positions = new Float32Array(count * 3);
+      const progress = new Float32Array(count);
+      for (let i = 0; i < count; i++) {
+        progress[i] = i / count;
+        const p = curve.getPoint(progress[i]);
+        positions[i * 3] = p.x;
+        positions[i * 3 + 1] = p.y;
+        positions[i * 3 + 2] = p.z;
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('progress', new THREE.BufferAttribute(progress, 1));
+      const mat = new THREE.PointsMaterial({ color, size: 0.08, transparent: true, opacity: 0.9 });
+      const particles = new THREE.Points(geo, mat);
+      parent.add(particles);
+      flowSystems.push({ mesh: particles, curve, speed, count });
+      return particles;
+    }
+
+    function createSignalLine(start, end, color, parent) {
+      const points = [start, end];
+      const geo = new THREE.BufferGeometry().setFromPoints(points);
+      const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.45 });
       const line = new THREE.Line(geo, mat);
       parent.add(line);
+
+      const pulseGeo = new THREE.BufferGeometry().setFromPoints(points);
+      const pulseMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+      const pulseLine = new THREE.Line(pulseGeo, pulseMat);
+      parent.add(pulseLine);
+
+      signalLines.push({ line, pulseLine, start, end, phase: Math.random() * Math.PI * 2, color });
+      return line;
+    }
+
+    function createLED(parent, position, color, name = 'led') {
+      const geo = new THREE.SphereGeometry(0.04, 12, 12);
+      const mat = new THREE.MeshBasicMaterial({ color });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(position);
+      mesh.name = name;
+      parent.add(mesh);
+
+      const light = new THREE.PointLight(color, 0.4, 1.2);
+      light.position.copy(position);
+      parent.add(light);
+
+      leds.push({ mesh, light, baseInt: 0.4, phase: Math.random() * Math.PI * 2, color });
+      return mesh;
+    }
+
+    function createPanelLEDs(parent, baseColor) {
+      const leds = [];
+      for (let i = 0; i < 4; i++) {
+        const led = createLED(parent, new THREE.Vector3(-1.0 + i * 0.35, 4.9, 0.75), baseColor, `led-clp-${i}`);
+        leds.push(led);
+      }
+      return leds;
     }
 
     function stationBase(z) {
@@ -394,21 +486,28 @@
       createCylinder(0.35, 0.35, 2.1, palette.cinza, 0.4, 1.55, -1.2, g, 'bomba-auxiliar', new THREE.Vector3(0.8, 2.5, -1.5));
       createCylinder(0.25, 0.25, 1.6, palette.dourado, 2.6, 1.3, -1.2, g, 'instrumentacao', new THREE.Vector3(3.2, 2.2, -1.5));
 
-      createPipe([
+      const pipePoints = [
         new THREE.Vector3(-3.8, 1.6, -1.2),
         new THREE.Vector3(-2.2, 1.6, -1.2),
         new THREE.Vector3(-2.2, 3.8, -1.2),
         new THREE.Vector3(1.5, 3.8, -1.2),
         new THREE.Vector3(1.5, 1.6, -1.2),
         new THREE.Vector3(3.5, 1.6, -1.2)
-      ], 0.18, palette.azul, g, 'tubulacao-succao', new THREE.Vector3(0, 2.5, 0));
+      ];
+      const pipe = createPipe(pipePoints, 0.18, palette.azul, g, 'tubulacao-succao', new THREE.Vector3(0, 2.5, 0));
+      createFlowParticles(pipe.userData.curve, palette.azul, 24, 0.15, g);
 
       createBox(0.8, 1.2, 0.6, palette.verde, -1.2, 1.8, 1.4, g, 'valvula-butterfly', new THREE.Vector3(-1.6, 3.2, 2.2));
       createBox(0.5, 0.9, 0.5, palette.vermelho, 1.2, 1.65, 1.4, g, 'valvula-seguranca', new THREE.Vector3(1.8, 2.8, 2.2));
-      createCylinder(0.12, 0.12, 0.8, palette.cinza, -2.8, 2.1, 1.4, g, 'manometro', new THREE.Vector3(-3.4, 3.5, 2.2));
-      createCylinder(0.12, 0.12, 0.8, palette.cinza, 2.8, 2.1, 1.4, g, 'transmissor', new THREE.Vector3(3.4, 3.5, 2.2));
+      const mano = createCylinder(0.12, 0.12, 0.8, palette.cinza, -2.8, 2.1, 1.4, g, 'manometro', new THREE.Vector3(-3.4, 3.5, 2.2));
+      const trans = createCylinder(0.12, 0.12, 0.8, palette.cinza, 2.8, 2.1, 1.4, g, 'transmissor', new THREE.Vector3(3.4, 3.5, 2.2));
+
+      createSignalLine(new THREE.Vector3(-2.8, 2.5, 1.4), new THREE.Vector3(-2.8, 2.5, 3.5), palette.dourado, g);
+      createSignalLine(new THREE.Vector3(2.8, 2.5, 1.4), new THREE.Vector3(2.8, 2.5, 3.5), palette.dourado, g);
+      stationInstruments.push({ station: g, mano, trans, type: 'process' });
 
       g.userData.label = 'Skid de processo';
+      g.userData.status = 'Vazão: 360 m³/h · Pressão: 70 mca';
       return g;
     }
 
@@ -418,27 +517,35 @@
       skid.material.roughness = 0.5;
 
       createCylinder(0.75, 0.75, 2.8, 0x992d2d, -2.2, 2.2, -1.1, g, 'bomba-diesel', new THREE.Vector3(-3, 4, -2));
-      createBox(1.4, 1.1, 1.8, 0x333333, -3.8, 1.55, -1.1, g, 'motor-diesel', new THREE.Vector3(-5, 3, -2));
+      const motorDiesel = createBox(1.4, 1.1, 1.8, 0x333333, -3.8, 1.55, -1.1, g, 'motor-diesel', new THREE.Vector3(-5, 3, -2));
 
       createCylinder(0.7, 0.7, 2.6, 0x992d2d, 0.6, 2.1, -1.1, g, 'bomba-eletrica', new THREE.Vector3(0.8, 3.8, -2));
-      createBox(1.2, 0.95, 1.4, 0x444444, -0.6, 1.5, -1.1, g, 'motor-eletrico', new THREE.Vector3(-0.8, 3, -2));
+      const motorEletrico = createBox(1.2, 0.95, 1.4, 0x444444, -0.6, 1.5, -1.1, g, 'motor-eletrico', new THREE.Vector3(-0.8, 3, -2));
 
       createCylinder(0.35, 0.35, 1.8, 0xcc4444, 3.2, 1.5, -1.1, g, 'bomba-jockey', new THREE.Vector3(4, 3.2, -2));
-      createBox(0.7, 0.7, 0.9, 0x444444, 2.5, 1.1, -1.1, g, 'motor-jockey', new THREE.Vector3(3.2, 2.6, -2));
+      const motorJockey = createBox(0.7, 0.7, 0.9, 0x444444, 2.5, 1.1, -1.1, g, 'motor-jockey', new THREE.Vector3(3.2, 2.6, -2));
 
-      createPipe([
+      const pipePoints = [
         new THREE.Vector3(-4.5, 1.6, -1.1),
         new THREE.Vector3(-2.2, 1.6, -1.1),
         new THREE.Vector3(-2.2, 4.0, -1.1),
         new THREE.Vector3(3.2, 4.0, -1.1),
         new THREE.Vector3(3.2, 1.6, -1.1),
         new THREE.Vector3(4.5, 1.6, -1.1)
-      ], 0.22, 0xcc4444, g, 'tubulacao-incendio', new THREE.Vector3(0, 2.8, 0));
+      ];
+      const pipe = createPipe(pipePoints, 0.22, 0xcc4444, g, 'tubulacao-incendio', new THREE.Vector3(0, 2.8, 0));
+      createFlowParticles(pipe.userData.curve, 0xff6666, 20, 0.12, g);
 
       createBox(1.0, 1.4, 0.8, palette.escuro, -3.2, 1.95, 1.6, g, 'controlador-diesel', new THREE.Vector3(-4, 3.8, 2.5));
       createBox(0.9, 1.2, 0.7, palette.escuro, 3.2, 1.85, 1.6, g, 'painel-jockey', new THREE.Vector3(4, 3.4, 2.5));
 
+      const ledDiesel = createLED(g, new THREE.Vector3(-3.2, 2.8, 2.05), 0xff3333, 'led-diesel');
+      const ledEletrica = createLED(g, new THREE.Vector3(3.2, 2.6, 2.0), 0xff3333, 'led-eletrica');
+      const ledJockey = createLED(g, new THREE.Vector3(0, 3.4, -0.8), 0xff3333, 'led-jockey');
+
       g.userData.label = 'Sistema de incêndio';
+      g.userData.status = 'Teste NFPA 20: standby';
+      g.userData.fireTest = { leds: [ledJockey, ledEletrica, ledDiesel], motors: [motorJockey, motorEletrico, motorDiesel], step: 0, timer: 0 };
       return g;
     }
 
@@ -453,18 +560,24 @@
       createCylinder(0.25, 0.25, 1.6, palette.dourado, 1.2, 1.6, -0.8, g, 'bomba-injetora', new THREE.Vector3(1.8, 3.2, -1.5));
       createBox(0.7, 0.7, 0.8, 0x444444, 2.3, 1.15, -0.8, g, 'motor-injetora', new THREE.Vector3(3.2, 2.6, -1.5));
 
-      createPipe([
+      const pipePoints = [
         new THREE.Vector3(-2, 1.6, -0.8),
         new THREE.Vector3(0, 1.6, -0.8),
         new THREE.Vector3(0, 3.4, -0.8),
         new THREE.Vector3(1.2, 3.4, -0.8),
         new THREE.Vector3(1.2, 2.4, -0.8)
-      ], 0.1, palette.verde, g, 'linha-dosagem', new THREE.Vector3(0.5, 3, 0));
+      ];
+      const pipe = createPipe(pipePoints, 0.1, palette.verde, g, 'linha-dosagem', new THREE.Vector3(0.5, 3, 0));
+      createFlowParticles(pipe.userData.curve, palette.verde, 16, 0.08, g);
 
-      createBox(0.5, 0.8, 0.4, palette.cinza, -0.5, 1.7, 1.3, g, 'medidor-vazao', new THREE.Vector3(-0.8, 3.2, 2));
+      const medidor = createBox(0.5, 0.8, 0.4, palette.cinza, -0.5, 1.7, 1.3, g, 'medidor-vazao', new THREE.Vector3(-0.8, 3.2, 2));
       createBox(0.4, 0.6, 0.4, palette.azul, 0.6, 1.6, 1.3, g, 'valvula-solenoide', new THREE.Vector3(1, 2.9, 2));
 
+      createSignalLine(new THREE.Vector3(-0.5, 2.1, 1.3), new THREE.Vector3(-0.5, 2.1, 3.0), palette.dourado, g);
+      createLED(g, new THREE.Vector3(-0.5, 2.15, 1.5), palette.verde, 'led-dosagem');
+
       g.userData.label = 'Sistema de dosagem';
+      g.userData.status = 'Taxa de injeção: 12 L/h';
       return g;
     }
 
@@ -476,21 +589,27 @@
         const x = -1.8 + i * 1.8;
         createCylinder(0.35, 0.35, 3.2, 0xcfd8e2, x, 2.4, -0.8, g, `bomba-booster-${i}`, new THREE.Vector3(x * 0.8, 4.5, -1.8));
         createBox(0.6, 0.8, 0.6, 0x444444, x, 1.2, -0.8, g, `motor-booster-${i}`, new THREE.Vector3(x * 0.8, 2.8, -1.8));
+        createLED(g, new THREE.Vector3(x, 1.6, -0.55), palette.azul, `led-booster-${i}`);
       }
 
-      createPipe([
+      const pipePoints = [
         new THREE.Vector3(-3.2, 1.5, -0.8),
         new THREE.Vector3(-1.8, 1.5, -0.8),
         new THREE.Vector3(-1.8, 4.2, -0.8),
         new THREE.Vector3(1.8, 4.2, -0.8),
         new THREE.Vector3(1.8, 1.5, -0.8),
         new THREE.Vector3(3.2, 1.5, -0.8)
-      ], 0.16, palette.azul, g, 'tubulacao-booster', new THREE.Vector3(0, 3.2, 0));
+      ];
+      const pipe = createPipe(pipePoints, 0.16, palette.azul, g, 'tubulacao-booster', new THREE.Vector3(0, 3.2, 0));
+      createFlowParticles(pipe.userData.curve, palette.azul, 20, 0.18, g);
 
       createBox(1.6, 1.9, 0.7, palette.escuro, 0, 1.75, 1.4, g, 'inversor-booster', new THREE.Vector3(0, 3.8, 2.4));
       createBox(0.5, 0.5, 0.3, palette.vermelho, 1.3, 1.4, 1.4, g, 'pressostato', new THREE.Vector3(2, 3, 2.4));
+      createSignalLine(new THREE.Vector3(1.3, 1.65, 1.4), new THREE.Vector3(0.8, 1.65, 1.5), palette.dourado, g);
+      createLED(g, new THREE.Vector3(0, 2.75, 1.75), palette.azul, 'led-inversor-booster');
 
       g.userData.label = 'Booster de pressão';
+      g.userData.status = 'Setpoint: 6,0 bar · 1 de 3 bombas ativas';
       return g;
     }
 
@@ -516,7 +635,12 @@
       createBox(0.8, 1.8, 0.6, palette.vermelho, 2.2, 1.5, 0, g, 'botoeira-emergencia', new THREE.Vector3(3.5, 3.2, 0));
       createCylinder(0.18, 0.18, 0.25, 0xff3333, 2.2, 2.5, 0.35, g, 'botao-emergencia', new THREE.Vector3(3.5, 3.9, 0.8));
 
+      createPanelLEDs(g, palette.verde);
+      createLED(g, new THREE.Vector3(0, 4.15, 0.75), palette.dourado, 'led-inversor');
+      createLED(g, new THREE.Vector3(0, 2.35, 0.75), palette.verde, 'led-ihm');
+
       g.userData.label = 'Painel de comando';
+      g.userData.status = 'CLP online · 4 entradas digitais ativas';
       return g;
     }
 
@@ -524,13 +648,13 @@
       const g = stationBase(z);
       const base = createBox(6, 0.35, 3, palette.metal, 0, 0.38, 0, g, 'base-motobomba', new THREE.Vector3(0, -1.2, 0));
 
-      createBox(2.2, 1.4, 1.3, 0x444444, -1.6, 1.2, 0, g, 'motor-eletrico', new THREE.Vector3(-3.2, 2.8, 0));
+      const motor = createBox(2.2, 1.4, 1.3, 0x444444, -1.6, 1.2, 0, g, 'motor-eletrico', new THREE.Vector3(-3.2, 2.8, 0));
       createCylinder(0.35, 0.35, 1.4, 0x888888, -0.25, 1.2, 0, g, 'eixo-motor', new THREE.Vector3(-0.4, 2.8, 0));
 
-      createCylinder(0.45, 0.45, 1.5, palette.azul, 1.0, 1.25, 0, g, 'corpo-bomba', new THREE.Vector3(2, 3, 0));
+      const bomba = createCylinder(0.45, 0.45, 1.5, palette.azul, 1.0, 1.25, 0, g, 'corpo-bomba', new THREE.Vector3(2, 3, 0));
       createCylinder(0.55, 0.55, 0.3, palette.azul, 1.0, 2.15, 0, g, 'tampa-bomba', new THREE.Vector3(2, 3.9, 0));
-      createCylinder(0.25, 0.25, 0.7, palette.azul, 1.0, 0.85, -0.9, g, 'succao', new THREE.Vector3(2, 2.5, -1.8));
-      createCylinder(0.22, 0.22, 0.7, palette.azul, 1.0, 1.65, 0.9, g, 'recalque', new THREE.Vector3(2, 3.2, 1.8));
+      const succao = createCylinder(0.25, 0.25, 0.7, palette.azul, 1.0, 0.85, -0.9, g, 'succao', new THREE.Vector3(2, 2.5, -1.8));
+      const recalque = createCylinder(0.22, 0.22, 0.7, palette.azul, 1.0, 1.65, 0.9, g, 'recalque', new THREE.Vector3(2, 3.2, 1.8));
 
       createCylinder(0.55, 0.55, 0.25, 0x333333, 0.35, 1.2, 0, g, 'acoplamento', new THREE.Vector3(0.6, 2.8, 0));
       createBox(0.8, 0.5, 0.8, 0x222222, 0.35, 0.7, 0, g, 'suporte-acoplamento', new THREE.Vector3(0.6, 1.8, 0));
@@ -538,7 +662,11 @@
       createBox(0.9, 0.7, 0.5, palette.verde, 2.8, 0.75, 0.8, g, 'valvula-retencao', new THREE.Vector3(4, 2, 1.6));
       createBox(0.6, 0.6, 0.5, palette.vermelho, 2.8, 0.7, -0.8, g, 'valvula-globo', new THREE.Vector3(4, 1.9, -1.6));
 
+      createLED(g, new THREE.Vector3(-0.5, 1.9, 0.7), palette.azul, 'led-motor');
+      createLED(g, new THREE.Vector3(1.0, 2.0, 0.7), palette.azul, 'led-bomba');
+
       g.userData.label = 'Conjunto moto-bomba';
+      g.userData.status = '125 cv · 3.600 rpm · 360 m³/h';
       return g;
     }
 
@@ -551,22 +679,24 @@
 
     stations.forEach(s => stationGroup.add(s));
 
-    const particleCount = 200;
-    const particleGeo = new THREE.BufferGeometry();
-    const particlePos = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      particlePos[i * 3] = (Math.random() - 0.5) * 80;
-      particlePos[i * 3 + 1] = Math.random() * 30;
-      particlePos[i * 3 + 2] = -Math.random() * 220 + 20;
+    const ambientParticlesCount = 180;
+    const ambientParticleGeo = new THREE.BufferGeometry();
+    const ambientParticlePos = new Float32Array(ambientParticlesCount * 3);
+    for (let i = 0; i < ambientParticlesCount; i++) {
+      ambientParticlePos[i * 3] = (Math.random() - 0.5) * 80;
+      ambientParticlePos[i * 3 + 1] = Math.random() * 30;
+      ambientParticlePos[i * 3 + 2] = -Math.random() * 220 + 20;
     }
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
-    const particleMat = new THREE.PointsMaterial({ color: palette.azul, size: 0.12, transparent: true, opacity: 0.35 });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
+    ambientParticleGeo.setAttribute('position', new THREE.BufferAttribute(ambientParticlePos, 3));
+    const ambientParticleMat = new THREE.PointsMaterial({ color: palette.azul, size: 0.1, transparent: true, opacity: 0.25 });
+    const ambientParticles = new THREE.Points(ambientParticleGeo, ambientParticleMat);
+    scene.add(ambientParticles);
 
     const explodeState = { value: 0 };
     let autoRotate = false;
     let exploded = false;
+    let autoplay = false;
+    let autoplayRaf = null;
 
     function applyExplode() {
       stations.forEach(station => {
@@ -594,8 +724,53 @@
       document.getElementById('btn-rotate').classList.toggle('active', autoRotate);
     }
 
+    function toggleAutoplay() {
+      autoplay = !autoplay;
+      const btn = document.getElementById('btn-autoplay');
+      btn.classList.toggle('active', autoplay);
+      if (autoplayRaf) {
+        cancelAnimationFrame(autoplayRaf);
+        autoplayRaf = null;
+      }
+      if (autoplay) {
+        intro.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => startAutoplay(), 800);
+      }
+    }
+
+    function startAutoplay() {
+      const duration = 24000;
+      const startY = 0;
+      window.scrollTo(0, 0);
+      const endY = document.body.scrollHeight - window.innerHeight;
+      const distance = Math.max(0, endY - startY);
+      const startTime = performance.now();
+      if (autoplayRaf) cancelAnimationFrame(autoplayRaf);
+      function step(now) {
+        if (!autoplay) return;
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const targetY = Math.round(startY + distance * eased);
+        window.scrollTo(0, targetY);
+        statusPill.textContent = `► Apresentação ${Math.round(t * 100)}%`;
+        statusPill.className = 'status-pill active running';
+        if (t < 1) {
+          autoplayRaf = requestAnimationFrame(step);
+        } else {
+          autoplay = false;
+          document.getElementById('btn-autoplay').classList.remove('active');
+          autoplayRaf = null;
+          setTimeout(() => updateStatusPill(Math.min(Math.floor(window.scrollY / (document.body.scrollHeight - window.innerHeight) * scenes.length), scenes.length - 1)), 200);
+        }
+      }
+      autoplayRaf = requestAnimationFrame(step);
+    }
+
     document.getElementById('btn-explode').addEventListener('click', toggleExplode);
     document.getElementById('btn-rotate').addEventListener('click', toggleRotate);
+    document.getElementById('btn-autoplay').addEventListener('click', toggleAutoplay);
 
     const totalScroll = -stationSpacing * 5;
     const cameraTimeline = gsap.timeline({
@@ -609,6 +784,7 @@
           scrollHint.style.opacity = self.progress > 0.08 ? '0' : '1';
           const idx = Math.min(Math.floor(self.progress * scenes.length), scenes.length - 1);
           updateSceneLabel(idx);
+          updateStatusPill(idx);
         }
       }
     });
@@ -643,6 +819,16 @@
       }, 150);
     }
 
+    function updateStatusPill(idx) {
+      const station = stations[idx];
+      if (!station || !station.userData.status) return;
+      statusPill.textContent = station.userData.status;
+      statusPill.classList.add('active');
+      if (idx === 1) statusPill.className = 'status-pill active test';
+      else if (idx === 4) statusPill.className = 'status-pill active running';
+      else statusPill.className = 'status-pill active';
+    }
+
     const intro = document.getElementById('intro');
     document.getElementById('start-btn').addEventListener('click', () => {
       intro.classList.add('hidden');
@@ -663,25 +849,66 @@
 
       applyExplode();
 
+      flowSystems.forEach(sys => {
+        const positions = sys.mesh.geometry.attributes.position.array;
+        const progress = sys.mesh.geometry.attributes.progress.array;
+        for (let i = 0; i < sys.count; i++) {
+          progress[i] += sys.speed * 0.01;
+          if (progress[i] > 1) progress[i] -= 1;
+          const p = sys.curve.getPoint(progress[i]);
+          positions[i * 3] = p.x;
+          positions[i * 3 + 1] = p.y;
+          positions[i * 3 + 2] = p.z;
+        }
+        sys.mesh.geometry.attributes.position.needsUpdate = true;
+      });
+
+      signalLines.forEach((sig, i) => {
+        const pulse = (Math.sin(time * 3 + sig.phase) + 1) * 0.5;
+        sig.pulseLine.material.opacity = pulse * 0.8;
+        sig.line.material.opacity = 0.25 + pulse * 0.25;
+      });
+
+      leds.forEach(led => {
+        const intensity = 0.3 + (Math.sin(time * 4 + led.phase) + 1) * 0.35;
+        led.light.intensity = led.baseInt * intensity * 2;
+        led.mesh.material.color.setHSL(led.color >> 16 & 255 / 255, 0.8, 0.3 + intensity * 0.4);
+      });
+
       stations.forEach((station, i) => {
         const dist = Math.abs(camera.position.z - station.position.z);
         const active = dist < 22;
-        station.traverse(child => {
-          if (child.isMesh && child.material.emissive) {
-            child.material.emissive.setHex(0x000000);
-          }
-        });
+
         if (active && autoRotate) {
           station.rotation.y += 0.002;
         }
+
+        if (i === 1 && active && station.userData.fireTest) {
+          const ft = station.userData.fireTest;
+          ft.timer += 0.016;
+          if (ft.timer > 1.8) {
+            ft.timer = 0;
+            ft.step = (ft.step + 1) % ft.leds.length;
+            ft.leds.forEach((led, idx) => {
+              const isActive = idx === ft.step;
+              led.material.color.setHex(isActive ? 0xff3333 : 0x331111);
+              led.visible = true;
+            });
+            ft.motors.forEach((motor, idx) => {
+              motor.material.emissive.setHex(idx === ft.step ? 0x330000 : 0x000000);
+            });
+            const labels = ['Jockey ativado', 'Bomba elétrica ativada', 'Bomba diesel ativada'];
+            statusPill.textContent = labels[ft.step];
+          }
+        }
       });
 
-      particles.rotation.y = time * 0.05;
-      const positions = particles.geometry.attributes.position.array;
-      for (let i = 0; i < particleCount; i++) {
-        positions[i * 3 + 1] += Math.sin(time + i) * 0.008;
+      ambientParticles.rotation.y = time * 0.05;
+      const ambientPositions = ambientParticles.geometry.attributes.position.array;
+      for (let i = 0; i < ambientParticlesCount; i++) {
+        ambientPositions[i * 3 + 1] += Math.sin(time + i) * 0.008;
       }
-      particles.geometry.attributes.position.needsUpdate = true;
+      ambientParticles.geometry.attributes.position.needsUpdate = true;
 
       renderer.render(scene, camera);
     }
