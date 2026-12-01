@@ -289,6 +289,26 @@
   mesmo `resultados.json`, sem número novo. O preço por skid (M2), as quatro esperas sem
   baseline e o custo real de servir um segundo cliente continuam abertos.
 
+## 2026-12-01 — A acentuação do estudo de mercado e do motor que o sustenta (PR #88)
+- **O que**: o estudo de mercado foi escrito com o texto dobrado para ASCII — "preco",
+  "nao", e o "é" escrito como "e'" — e o mesmo aconteceu ao motor que o sustenta. Este
+  PR volta a acentuá-lo em pt-BR, **sem tocar em nenhum número**.
+- **A prova**: o portão continua a exigir os **316 números** contra o modelo e os
+  **31 testes** passam; a comparação estrutural do `resultados.json` com a versão
+  anterior dá **zero** valores alterados e **zero** chaves alteradas — 91 diferenças,
+  todas de texto.
+- **As armadilhas**: o id do ritmo (`rapido`) entra no hash que semeia o PRNG de cada
+  candidato — acentuar o id mudaria os números do óptimo; as siglas (MES, TAM) e as
+  chaves de premissa (`mkt_preco_captura`) ficam ASCII. A ortografia da casa (tecto,
+  registada, objectivo) não se mexe. Três frases que a dobra tinha corrompido (o termo
+  "abusado", o risco do cliente "já ponderado no cálculo" e uma frase sem sentido em
+  §2.1) corrigiram-se à mão.
+- **As peças**: `docs/solucao/mercado-e-crescimento.md` · `docs/solucao/modelo/` (o
+  `mercado.mjs`, o `nucleo.mjs`, o `calcular.mjs`, o `verificar-estudo.mjs`, os
+  `testes/modelo.test.mjs` e o `premissas.csv`).
+- **Em aberto**: o preço por skid (M2), as quatro esperas sem baseline e o custo real
+  de servir um segundo cliente continuam abertos.
+
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

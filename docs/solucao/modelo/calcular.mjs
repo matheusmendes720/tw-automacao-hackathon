@@ -1,20 +1,20 @@
-/* Modelo de viabilidade economica da PAUTA — motor de calculo.
+/* Modelo de viabilidade económica da PAUTA — motor de cálculo.
  *
- * As premissas vivem em premissas.csv (fonte). Este ficheiro e' so o motor:
+ * As premissas vivem em premissas.csv (fonte). Este ficheiro é só o motor:
  * le a fonte, corre o modelo e escreve resultados.json. Sem rede, sem dependencia,
- * sem aleatoriedade nao-semeada (o Monte Carlo usa um PRNG proprio com semente fixa).
+ * sem aleatoriedade não-semeada (o Monte Carlo usa um PRNG próprio com semente fixa).
  *
  * Uso:
- *   node docs/solucao/modelo/calcular.mjs            # escreve resultados.json
- *   node docs/solucao/modelo/calcular.mjs --check    # nao escreve; sai != 0 se divergir
+ *   node docs/solução/modelo/calcular.mjs            # escreve resultados.json
+ *   node docs/solução/modelo/calcular.mjs --check    # não escreve; sai != 0 se divergir
  *
- * O que o modelo NAO e': uma promessa. E' a aritmetica de um conjunto de premissas
- * declaradas, com os selos em premissas.csv. Onde a premissa e' estimativa, o numero
- * herda essa fragilidade — e o ficheiro diz qual e'.
+ * O que o modelo NAO é: uma promessa. É a aritmética de um conjunto de premissas
+ * declaradas, com os selos em premissas.csv. Onde a premissa é estimativa, o número
+ * herda essa fragilidade — e o ficheiro diz qual é.
  *
- * O que o modelo e': a reconciliacao do business case existente (Bloco A e payback),
- * o tecto de capacidade (as mesmas 285,6 h/mes), o custo de sustentacao do programa,
- * as tres fases do horizonte, a curva de volume, os portoes de investimento futuro
+ * O que o modelo é: a reconciliação do business case existente (Bloco A e payback),
+ * o tecto de capacidade (as mesmas 285,6 h/mes), o custo de sustentação do programa,
+ * as três fases do horizonte, a curva de volume, os portões de investimento futuro
  * e o dinheiro em cada elo da cadeia de valor.
  */
 
@@ -23,9 +23,9 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /* Os primitivos (arredondar, formatar, taxa, PRNG) vivem em nucleo.mjs para
- * que o motor e o modulo de mercado produzam exactamente o mesmo numero —
- * arredondar a um lado e a outro e' como um documento acaba com um numero que
- * o portao nao reconhece. */
+ * que o motor e o modulo de mercado produzam exactamente o mesmo número —
+ * arredondar a um lado e a outro é como um documento acaba com um número que
+ * o portão não reconhece. */
 import {
   arred as arredNucleo,
   br as brNucleo,
@@ -35,7 +35,7 @@ import {
 } from './nucleo.mjs'
 import { mercado, projecaoMercado, roadmapMercado } from './mercado.mjs'
 
-/* A API publica do motor nao muda: arred, br, taxaMensal, prng e triangular
+/* A API pública do motor não muda: arred, br, taxaMensal, prng e triangular
  * continuam exportadas daqui (as declaracoes locais delegam no nucleo). */
 
 const aqui = dirname(fileURLToPath(import.meta.url))
@@ -65,15 +65,15 @@ export function lerPremissas(caminho) {
 const v = (p, k) => p[k].valor
 const selo = (p, k) => p[k].selo
 
-/* ------------------------------------------------------------------ utilitarios */
+/* ------------------------------------------------------------------ utilitários */
 
 export function arred(n, casas = 2) {
   return arredNucleo(n, casas)
 }
 
 /**
- * Numero no formato pt-BR: separador de milhares com ponto, decimal com virgula.
- * As strings que o modelo mostra a uma pessoa sao escritas em pt-BR — um numero
+ * Número no formato pt-BR: separador de milhares com ponto, decimal com virgula.
+ * As strings que o modelo mostra a uma pessoa são escritas em pt-BR — um número
  * com ponto decimal num relatorio em portugues le-se como erro.
  */
 export function br(n, casas = 2) {
@@ -83,16 +83,16 @@ export function br(n, casas = 2) {
 /**
  * Converte uma taxa anual em taxa mensal equivalente (juro composto).
  *
- * As premissas de custo de capital sao declaradas em a.a. (hurdle_base,
- * hurdle_min, hurdle_max). O fluxo de caixa e' mensal, entao a taxa tem de ser
+ * As premissas de custo de capital são declaradas em a.a. (hurdle_base,
+ * hurdle_min, hurdle_max). O fluxo de caixa é mensal, entao a taxa tem de ser
  * convertida antes de ser aplicada - usar a taxa anual como se fosse mensal
- * desconta o fluxo a uma taxa implicita de ~545% a.a. e destroi o VPL.
+ * desconta o fluxo a uma taxa implícita de ~545% a.a. e destroi o VPL.
  */
 export function taxaMensal(anual) {
   return taxaMensalNucleo(anual)
 }
 
-/** PRNG determinista (mulberry32): a semente fixa torna o Monte Carlo reproduzivel. */
+/** PRNG determinista (mulberry32): a semente fixa torna o Monte Carlo reproduzível. */
 export function prng(semente) {
   return prngNucleo(semente)
 }
@@ -102,7 +102,7 @@ export function triangular(rng, min, mod, max) {
   return triangularNucleo(rng, min, mod, max)
 }
 
-/** Fator de custo da mao de obra no mes m: piso salarial 2027 (projecao), depois IPCA. */
+/** Fator de custo da mao de obra no mes m: piso salarial 2027 (projeção), depois IPCA. */
 export function fatorSalario(p, mes) {
   const ano = Math.floor((mes - 1) / 12) + 1
   if (ano === 1) return 1
@@ -111,7 +111,7 @@ export function fatorSalario(p, mes) {
   return s1 * s2
 }
 
-/** Rampa de adocao: fracao da producao sob metodo escrito, por mes. */
+/** Rampa de adoção: fração da produção sob método escrito, por mes. */
 export function rampa(p, mes) {
   const r = ['ramp_m1', 'ramp_m2', 'ramp_m3', 'ramp_m4', 'ramp_m5']
   return v(p, r[Math.min(mes - 1, r.length - 1)])
@@ -120,10 +120,10 @@ export function rampa(p, mes) {
 /* -------------------------------------------------------------------- capacidade */
 
 /**
- * O tecto de producao da operacao: as mesmas horas de sempre, com ou sem metodo escrito.
+ * O tecto de produção da operacao: as mesmas horas de sempre, com ou sem método escrito.
  * Com 2 montadores x 8 h x 0,85 de folga x 21 dias, a operacao tem 285,6 h/mes.
- * Ao tempo-padrao actual (34,5 h/skid) cabem 8 skids/mes; ao tempo-padrao alvo
- * (23,2 h/skid) cabem 12. O ganho e' de tecto, nao de custo: as mesmas pessoas.
+ * Ao tempo-padrão actual (34,5 h/skid) cabem 8 skids/mes; ao tempo-padrão alvo
+ * (23,2 h/skid) cabem 12. O ganho é de tecto, não de custo: as mesmas pessoas.
  */
 export function capacidade(p) {
   const horas =
@@ -142,7 +142,7 @@ export function capacidade(p) {
   }
 }
 
-/** Tecto mensal em skids, accounting for a rampa: as horas por skid caem com a adocao. */
+/** Tecto mensal em skids, accounting for a rampa: as horas por skid caem com a adoção. */
 export function tetoCapacidadeMes(p, mes) {
   const cap = capacidade(p)
   const r = rampa(p, mes)
@@ -158,7 +158,7 @@ export function tetoCapacidadeMes(p, mes) {
 
 /* --------------------------------------------------------------- blocos de valor */
 
-/** Bloco A: poupanca de mao de obra por padronizacao, em R$ por mes. */
+/** Bloco A: poupanca de mao de obra por padronização, em R$ por mes. */
 export function blocoA(p, mes, volume, valorHora) {
   const hhSkid = v(p, 'hh_skid_atual') - v(p, 'hh_skid_alvo')
   const hhQuadro = (v(p, 'hh_quadro_atual') - v(p, 'hh_quadro_alvo')) * v(p, 'quadros_por_skid')
@@ -166,13 +166,13 @@ export function blocoA(p, mes, volume, valorHora) {
   return { hhPorSkid: hhTotal, horas: hhTotal * volume, valor: hhTotal * volume * valorHora }
 }
 
-/** Bloco B: recuperacao de retrabalho (piso adicional, nao contado no caso principal). */
+/** Bloco B: recuperação de retrabalho (piso adicional, não contado no caso principal). */
 export function blocoB(p, mes, volume, valorHora, pct, corte) {
   const horas = v(p, 'hh_skid_atual') * pct * corte
   return { horasPorSkid: horas, horas: horas * volume, valor: horas * volume * valorHora }
 }
 
-/** Custo marginal por skid: consumiveis + tempo de registo. */
+/** Custo marginal por skid: consumíveis + tempo de registo. */
 export function custoMarginal(p, mes, volume, valorHora) {
   const consumiveis = v(p, 'consumiveis_skid_base')
   const horasRegisto = (v(p, 'etapas_roteiro') * v(p, 'registo_min_etapa')) / 60
@@ -186,7 +186,7 @@ export function custoMarginal(p, mes, volume, valorHora) {
   }
 }
 
-/** Investimento inicial: implantacao + CAPEX de ergonomia. */
+/** Investimento inicial: implantação + CAPEX de ergonomia. */
 export function investimento(p, cenario) {
   const implant = v(p, 'implantacao_' + cenario)
   const capex = v(p, 'capex_ergonomia_' + cenario)
@@ -194,9 +194,9 @@ export function investimento(p, cenario) {
 }
 
 /**
- * Sustentacao do programa: manter o metodo vivo custa horas, todos os meses.
- * Sao as horas de manter as fichas, treinar quem entra e rever o roteiro.
- * Sem esta linha, o modelo mede um ganho que nao se sustenta.
+ * Sustentação do programa: manter o método vivo custa horas, todos os meses.
+ * São as horas de manter as fichas, treinar quem entra e rever o roteiro.
+ * Sem esta linha, o modelo mede um ganho que não se sustenta.
  */
 export function sustentacaoMensal(p, mes, valorHora) {
   const horas = v(p, 'sustentacao_horas_mes')
@@ -212,13 +212,13 @@ export function sustentacaoMensal(p, mes, valorHora) {
  * Gera o fluxo de caixa mensal do projeto (do ponto de vista do cliente que
  * investe: a empresa que usa a PAUTA), com horizonte de 60 meses.
  *
- * Mes 0 e' o investimento inicial (negativo). Meses 1..N: o beneficio do metodo
- * menos o custo marginal e o custo de sustentacao do programa.
+ * Mes 0 é o investimento inicial (negativo). Meses 1..N: o beneficio do método
+ * menos o custo marginal e o custo de sustentação do programa.
  *
- * Opcoes que desligam pecas do modelo (usadas na reconciliacao com o business case):
- *   adocao: 'rampa' | 'plena'          — a rampa de adopcao ou 100% desde o mes 1
+ * Opções que desligam pecas do modelo (usadas na reconciliação com o business case):
+ *   adoção: 'rampa' | 'plena'          — a rampa de adoção ou 100% desde o mes 1
  *   aplicarCustoMarginal: true | false  — o custo marginal por skid
- *   aplicarSustentacao: true | false    — a sustentacao do programa
+ *   aplicarSustentacao: true | false    — a sustentação do programa
  *   discount: taxa anual (a.a.)           — convertida para mensal aqui dentro
  */
 export function fluxoMensal(p, opcoes) {
@@ -312,7 +312,7 @@ export function fluxoMensal(p, opcoes) {
   }
 }
 
-/** Payback simples: mes em que o acumulado (nao descontado) cruza zero. */
+/** Payback simples: mes em que o acumulado (não descontado) cruza zero. */
 export function paybackSimples(linhas) {
   for (let i = 1; i < linhas.length; i += 1) {
     if (linhas[i].acumulado >= 0) {
@@ -341,7 +341,7 @@ export function paybackDescontadoMeses(linhas) {
   return null
 }
 
-/** TIR por bisecao sobre a taxa mensal. */
+/** TIR por bisecção sobre a taxa mensal. */
 export function tirMensal(linhas, lo = -0.9, hi = 1.5) {
   const npv = (taxa) => linhas.reduce((s, l) => s + l.liquido / Math.pow(1 + taxa, l.mes), 0)
   let a = lo
@@ -358,7 +358,7 @@ export function tirMensal(linhas, lo = -0.9, hi = 1.5) {
   return (a + b) / 2
 }
 
-/* ------------------------------------------------------------------- cenarios */
+/* ------------------------------------------------------------------- cenários */
 
 export function cenarios(p) {
   const defs = [
@@ -395,8 +395,8 @@ export function cenarios(p) {
 }
 
 /**
- * As tres fases do horizonte: curto (piloto e adopcao), medio (metodo estabilizado
- * com a primeira manutencao), longo (metodo maduro, janela para investimento maior).
+ * As três fases do horizonte: curto (piloto e adoção), médio (método estabilizado
+ * com a primeira manutenção), longo (método maduro, janela para investimento maior).
  */
 export function fases(p, opcoes) {
   const f = fluxoMensal(p, opcoes)
@@ -431,7 +431,7 @@ export function sensibilidade(p) {
     { chave: 'volume', rotulo: 'Volume (skids/mes)', min: v(p, 'volume_conserv'), max: v(p, 'volume_otim') },
     { chave: 'valorHora', rotulo: 'Valor-hora (R$/h)', min: v(p, 'valor_hora_min'), max: v(p, 'valor_hora_max') },
     { chave: 'retrabalhoPct', rotulo: 'Retrabalho (% do HH)', min: v(p, 'retrabalho_pct_min'), max: v(p, 'retrabalho_pct_max') },
-    { chave: 'retrabalhoCorte', rotulo: 'Fatia de retrabalho recuperavel', min: v(p, 'retrabalho_corte_min'), max: v(p, 'retrabalho_corte_max') },
+    { chave: 'retrabalhoCorte', rotulo: 'Fatia de retrabalho recuperável', min: v(p, 'retrabalho_corte_min'), max: v(p, 'retrabalho_corte_max') },
     { chave: 'discount', rotulo: 'Taxa de desconto (a.a.)', min: v(p, 'hurdle_min'), max: v(p, 'hurdle_max') },
     { chave: 'cenario', rotulo: 'Investimento inicial (R$)', min: 'min', max: 'max' },
   ]
@@ -485,10 +485,10 @@ export function monteCarlo(p) {
   }
 }
 
-/* ------------------------------------------- portoes de investimento futuro */
+/* ------------------------------------------- portões de investimento futuro */
 
 /**
- * Cada tecnologia futura so' entra quando um KPI a sustenta. Esta funcao calcula,
+ * Cada tecnologia futura só' entra quando um KPI a sustenta. Esta função calcula,
  * para cada candidato, o volume de skids/mes que o investimento exige para pagar
  * no prazo alvo — e compara com a capacidade atual (2 montadores x 13,6 h/dia).
  */
@@ -501,8 +501,8 @@ export function portoes(p) {
   const erpPrimeiroAno = (v(p, 'erp_primeiro_ano_min') + v(p, 'erp_primeiro_ano_max')) / 2
   const erpMensal = (v(p, 'erp_assinatura_mes_min') + v(p, 'erp_assinatura_mes_max')) / 2
 
-  /* Um robo' so' substitui trabalho se o trabalho repetitivo for grosso: assumimos
-   * que a celula robotizada captura metade do tempo de montagem do skid. */
+  /* Um robo' só' substitui trabalho se o trabalho repetitivo for grosso: assumimos
+   * que a célula robotizada captura metade do tempo de montagem do skid. */
   const capturavel = v(p, 'hh_skid_alvo') / 2
 
   const volumeParaPayback = (preco, alvoMeses, capt) => {
@@ -519,35 +519,35 @@ export function portoes(p) {
     candidatos: [
       {
         id: 'cobot-solda',
-        nome: 'Celula robotizada de solda (cobot)',
+        nome: 'Célula robotizada de solda (cobot)',
         precoBrl: arred(precoCobot),
         precoFonte: 'faixa de mercado US$ 36k-73k (EVS/Lemaqui) x cambio Focus 5,60',
         alvoMeses: v(p, 'alvo_payback_meses'),
         volumeExigido: volumeParaPayback(precoCobot, v(p, 'alvo_payback_meses'), capturavel),
         kpiQueSustenta: 'HH por skid medido + volume mensal observado por 3 meses seguidos',
         veredito: skidsMaxMes >= volumeParaPayback(precoCobot, v(p, 'alvo_payback_meses'), capturavel)
-          ? 'alcancavel com a capacidade atual'
-          : 'exige volume acima da capacidade atual — so com mais mao de obra ou com pedido maior',
+          ? 'alcançável com a capacidade atual'
+          : 'exige volume acima da capacidade atual — só com mais mao de obra ou com pedido maior',
       },
       {
         id: 'robo-6eixos',
         nome: 'Robo de 6 eixos + sistema implantado',
         precoBrl: arred(precoRobo6),
-        precoFonte: 'US$ 40k-150k (EVS 2026) x cambio Focus 5,60',
+        precoFonte: 'US$ 40k-150k (EVS 2026) x câmbio Focus 5,60',
         alvoMeses: v(p, 'alvo_payback_meses'),
         volumeExigido: volumeParaPayback(precoRobo6, v(p, 'alvo_payback_meses'), capturavel),
-        kpiQueSustenta: 'mesmo KPI, com o preco 3x maior',
-        veredito: 'preco 3x maior exige volume 3x maior — fora de alcance no horizonte do estudo',
+        kpiQueSustenta: 'mesmo KPI, com o preço 3x maior',
+        veredito: 'preço 3x maior exige volume 3x maior — fora de alcance no horizonte do estudo',
       },
       {
         id: 'erp-mais-pessoas',
-        nome: 'ERP com mais gente, ou licenca por utilizador',
+        nome: 'ERP com mais gente, ou licença por utilizador',
         precoBrl: arred(erpPrimeiroAno),
-        precoFonte: 'faixa de implantacao de ERP para PME (Confirp): R$ 3 mil-30 mil no primeiro ano',
+        precoFonte: 'faixa de implantação de ERP para PME (Confirp): R$ 3 mil-30 mil no primeiro ano',
         alvoMeses: v(p, 'alvo_payback_alto'),
         volumeExigido: null,
-        kpiQueSustenta: 'volume de pedidos e numero de pessoas a marcar, medidos no Painel de Oficina',
-        veredito: 'custo cresce com o numero de pessoas; a PAUTA nao cresce (offline, sem licenca) — o ERP so se justifica quando o registo sai da officina',
+        kpiQueSustenta: 'volume de pedidos e número de pessoas a marcar, medidos no Painel de Oficina',
+        veredito: 'custo cresce com o número de pessoas; a PAUTA não cresce (offline, sem licença) — o ERP só se justifica quando o registo sai da officina',
       },
       {
         id: 'servidor-nuvem',
@@ -556,8 +556,8 @@ export function portoes(p) {
         precoFonte: 'plano gerenciado 1 vCPU / 2 GB a partir de R$ 139/mes (Digilink) x 12',
         alvoMeses: v(p, 'alvo_payback_alto'),
         volumeExigido: null,
-        kpiQueSustenta: 'necessidade real de acesso multi-utilizador e backup fora da maquina',
-        veredito: 'custo anual de infra ja e o preco de um ergonomico — irrelevante ao lado do problema de prazo',
+        kpiQueSustenta: 'necessidade real de acesso multi-utilizador e backup fora da máquina',
+        veredito: 'custo anual de infra já e o preço de um ergonomico — irrelevante ao lado do problema de prazo',
       },
       {
         id: 'erp-mensal',
@@ -566,20 +566,20 @@ export function portoes(p) {
         precoFonte: 'assinatura de ERP para PME (Confirp): R$ 60-1.100/mes',
         alvoMeses: v(p, 'alvo_payback_alto'),
         volumeExigido: null,
-        kpiQueSustenta: 'numero de transacoes por mes que hoje vive em planilha',
-        veredito: 'recorrente e sem lastro de medicao no estudo — fica como pergunta de dados, nao como numero',
+        kpiQueSustenta: 'número de transações por mes que hoje vive em planilha',
+        veredito: 'recorrente e sem lastro de medição no estudo — fica como pergunta de dados, não como número',
       },
     ],
   }
 }
 
-/* --------------------------------------- reconciliacao com o business case */
+/* --------------------------------------- reconciliação com o business case */
 
 /**
  * O business case existente promete um payback de 0,8 a 1,3 mes e uma poupanca
- * de R$ 3.591/mes. Este bloco reproduz esse numero a partir das premissas e
+ * de R$ 3.591/mes. Este bloco reproduz esse número a partir das premissas e
  * mostra de seguida quanto dele sobrevive quando se juntam as pecas que faltavam:
- * a rampa de adopcao, o custo marginal e a sustentacao do programa.
+ * a rampa de adoção, o custo marginal e a sustentação do programa.
  */
 export function reconciliar(p) {
   const valorHora = v(p, 'valor_hora_base')
@@ -612,13 +612,13 @@ export function reconciliar(p) {
     businessCase: {
       vpl: teto.vpl,
       paybackMeses: teto.paybackMeses,
-      nota: 'adocao plena, sem custo marginal e sem sustentacao — o que o business case promete',
+      nota: 'adoção plena, sem custo marginal e sem sustentação — o que o business case promete',
     },
     estudo: {
       vpl: estudo.vpl,
       paybackMeses: estudo.paybackMeses,
       paybackDescontado: estudo.paybackDescontado,
-      nota: 'com rampa de adopcao, custo marginal e sustentacao — o que se pode prometer',
+      nota: 'com rampa de adoção, custo marginal e sustentação — o que se pode prometer',
     },
     custoMensalSustentacao: arred(sustentacaoMensal(p, 1, valorHora).valor),
   }
@@ -626,7 +626,7 @@ export function reconciliar(p) {
 
 /* ---------------------------------------------------------------- curva de volume */
 
-/** Quanto o programa aguenta se o segmento ancora nao entregar o volume previsto. */
+/** Quanto o programa aguenta se o segmento âncora não entregar o volume previsto. */
 export function curvaVolume(p) {
   const cap = capacidade(p)
   const volumes = [0, 2, 4, 6, 8, 12]
@@ -645,8 +645,8 @@ export function curvaVolume(p) {
 
 /**
  * A cadeia de valor, elo a elo. Para cada elo: o que entra, o que sai, o dinheiro
- * que atravessa (quando ha numero), a alavanca da PAUTA, o KPI que a mede e o
- * portao que ela abre. Onde nao ha numero, diz-se porquê — nunca se inventa.
+ * que atravessa (quando há número), a alavanca da PAUTA, o KPI que a mede e o
+ * portão que ela abre. Onde não há número, diz-se porquê — nunca se inventa.
  */
 export function cadeia(p) {
   const valorHora = v(p, 'valor_hora_base')
@@ -671,27 +671,27 @@ export function cadeia(p) {
     elos: [
       {
         id: 'E1',
-        nome: 'Demanda — o segmento ancora',
-        entra: 'pedido de integracao com escopo',
+        nome: 'Demanda — o segmento âncora',
+        entra: 'pedido de integração com escopo',
         sai: 'demanda confirmada e encaminhada',
         dinheiro: null,
-        dinheiroNota: 'o preco do skid nao esta confirmado (lacuna M2): o valor deste elo e a receita da operacao, que o modelo nao mede — mede o custo de servir',
+        dinheiroNota: 'o preço do skid não esta confirmado (lacuna M2): o valor deste elo e a receita da operacao, que o modelo não mede — mede o custo de servir',
         custo: null,
-        alavanca: 'nenhuma directa: a PAUTA nao cria demanda, reduz o custo de servir a demanda que ja existe',
+        alavanca: 'nenhuma directa: a PAUTA não cria demanda, reduz o custo de servir a demanda que já existe',
         kpi: 'pedidos confirmados por mes, medidos por 3 meses seguidos',
-        portao: 'a concentracao da demanda e' + ' o risco nº1: o caso base assume toda a demanda modelada no segmento ancora',
+        portao: 'a concentracao da demanda e' + ' o risco nº1: o caso base assume toda a demanda modelada no segmento âncora',
       },
       {
         id: 'E2',
-        nome: 'Encaminhamento — da demanda a especificacao',
+        nome: 'Encaminhamento — da demanda a especificação',
         entra: 'demanda confirmada',
-        sai: 'escopo, specs e prazo de fabricacao',
+        sai: 'escopo, specs e prazo de fabricação',
         dinheiro: null,
-        dinheiroNota: 'as horas de triagem e especificacao nao estao cronometradas (lacuna M4): e' + ' o primeiro ponto onde a demanda se perde antes de chegar ao modelo',
+        dinheiroNota: 'as horas de triagem e especificação não estão cronometradas (lacuna M4): e' + ' o primeiro ponto onde a demanda se perde antes de chegar ao modelo',
         custo: null,
-        alavanca: 'nenhuma directa: a PAUTA comeca na execucao; o encaminhamento e' + ' o elo que responde pela qualidade do que entra',
-        kpi: '% de pedidos com escopo completo na entrada da fabricacao',
-        portao: 'sem escopo completo, o tempo-padrao nao se aplica e a poupanca do Bloco A nao se realiza',
+        alavanca: 'nenhuma directa: a PAUTA comeca na execução; o encaminhamento e' + ' o elo que responde pela qualidade do que entra',
+        kpi: '% de pedidos com escopo completo na entrada da fabricação',
+        portao: 'sem escopo completo, o tempo-padrão não se aplica e a poupanca do Bloco A não se realiza',
       },
       {
         id: 'E3',
@@ -703,43 +703,43 @@ export function cadeia(p) {
         custo: arred(custoMaoObraSkid * volume),
         alavanca: 'a PAUTA retira ' + br(poupancaSkid, 2) + ' h por skid (' + br((poupancaSkid / (horasSkid + horasQuadro)) * 100, 1) + '% do custo de mao de obra do elo): ' + br(valorPoupancaSkid) + ' R$ por skid',
         kpi: 'horas-homem por skid, cronometradas e actualizadas a cada revisao',
-        portao: 'e' + ' este elo que abre o portao da robotizacao: o HH medido diz o que uma celula robotizada teria de substituir',
+        portao: 'e' + ' este elo que abre o portão da robotização: o HH medido diz o que uma célula robotizada teria de substituir',
       },
       {
         id: 'E4',
-        nome: 'Logistica — expedicao, transporte e instalacao',
+        nome: 'Logística — expedição, transporte e instalação',
         entra: 'skid montado',
         sai: 'skid instalado e aceite pelo cliente',
         dinheiro: arred(valorCopqSkid),
-        dinheiroNota: 'custo de nao conformidade que chega a este elo, por skid, com ' + br(v(p, 'retrabalho_pct_base') * 100, 1) + '% de retrabalho sobre as horas de montagem',
+        dinheiroNota: 'custo de não conformidade que chega a este elo, por skid, com ' + br(v(p, 'retrabalho_pct_base') * 100, 1) + '% de retrabalho sobre as horas de montagem',
         custo: arred(valorCopqSkid * volume),
-        alavanca: 'a fatia recuperavel (' + br(v(p, 'retrabalho_corte_base') * 100, 1) + '% do retrabalho) e' + ' o que o checklist de expedicao recupera: ' + br(valorCopqRecuperavelSkid) + ' R$ por skid',
-        kpi: '% de skids expedidos sem pendencia, e horas de retrabalho registadas na expedicao',
-        portao: 'expedicao sem pendencia e' + ' pre-requisito do upgrade do contrato de manutencao',
+        alavanca: 'a fatia recuperável (' + br(v(p, 'retrabalho_corte_base') * 100, 1) + '% do retrabalho) e' + ' o que o checklist de expedição recupera: ' + br(valorCopqRecuperavelSkid) + ' R$ por skid',
+        kpi: '% de skids expedidos sem pendencia, e horas de retrabalho registadas na expedição',
+        portao: 'expedição sem pendencia e' + ' pre-requisito do upgrade do contrato de manutenção',
       },
       {
         id: 'E5',
-        nome: 'Manutencao — pos-venda',
-        entra: 'instalacao aceite e garantia',
-        sai: 'renovacao do contrato de manutencao',
+        nome: 'Manutenção — pos-venda',
+        entra: 'instalação aceite e garantia',
+        sai: 'renovação do contrato de manutenção',
         dinheiro: null,
-        dinheiroNota: 'o custo da qualidade nao conformidade situa-se entre 15% e 20% das vendas (regra ASQ); sem o preco do skid, o modelo nao converte esta faixa em R$ por skid',
+        dinheiroNota: 'o custo da qualidade não conformidade situa-se entre 15% e 20% das vendas (regra ASQ); sem o preço do skid, o modelo não converte esta faixa em R$ por skid',
         custo: null,
-        alavanca: 'e' + ' aqui que o programa e' + ' pago: e' + ' a bolsa de upgrade do contrato de manutencao, em vez de corte de folha ou piloto gratuito',
-        kpi: 'chamadas de manutencao por skid instalado e horas gastas por chamada',
-        portao: 'o upgrade do contrato so' + ' se sustenta se as horas de manutencao por skid cairem de forma mensuravel',
+        alavanca: 'e' + ' aqui que o programa e' + ' pago: e' + ' a bolsa de upgrade do contrato de manutenção, em vez de corte de folha ou piloto gratuito',
+        kpi: 'chamadas de manutenção por skid instalado e horas gastas por chamada',
+        portao: 'o upgrade do contrato só' + ' se sustenta se as horas de manutenção por skid cairem de forma mensurável',
       },
       {
         id: 'E6',
-        nome: 'Retorno da medicao ao metodo',
-        entra: 'tempo-padrao medido, retrabalho registado, capacidade ocupada',
+        nome: 'Retorno da medição ao método',
+        entra: 'tempo-padrão medido, retrabalho registado, capacidade ocupada',
         sai: 'revisao do roteiro (R1) e do plano',
         dinheiro: null,
         dinheiroNota: 'o valor deste elo e a composicao: cada retrabalho evitado alimenta a revisao seguinte, e o custo do programa nunca para de ser medido',
         custo: arred(sustentacaoMensal(p, 1, valorHora).valor),
-        alavanca: 'e' + ' o unico elo que cresce com o tempo em vez de se gastar: e' + ' o que distingue um metodo de uma folha de Excel',
-        kpi: 'horas de sustentacao gastas e numero de revisoes do roteiro por ano',
-        portao: 'sem este elo, o ganho de hoje desfaz-se em dois anos sem que ninguem perceba',
+        alavanca: 'e' + ' o único elo que cresce com o tempo em vez de se gastar: e' + ' o que distingue um método de uma folha de Excel',
+        kpi: 'horas de sustentação gastas e número de revisoes do roteiro por ano',
+        portao: 'sem este elo, o ganho de hoje desfaz-se em dois anos sem que ninguém perceba',
       },
     ],
     resumo: {
@@ -757,7 +757,7 @@ export function cadeia(p) {
 
 /**
  * Os KPIs que o programa tem de medir para que um investimento futuro possa ser
- * decidido com numero. Cada um diz o que mede, onde e medido e o que abre.
+ * decidido com número. Cada um diz o que mede, onde e medido e o que abre.
  */
 export function kpis(p) {
   const cap = capacidade(p)
@@ -770,7 +770,7 @@ export function kpis(p) {
       linhaDeBase: arred(v(p, 'hh_skid_atual'), 1),
       alvo: arred(v(p, 'hh_skid_alvo'), 1),
       selo: 'estimativa',
-      portaoQueAbre: 'celula robotizada: diz o trabalho que a celula teria de substituir',
+      portaoQueAbre: 'célula robotizada: diz o trabalho que a célula teria de substituir',
     },
     {
       id: 'K2',
@@ -780,17 +780,17 @@ export function kpis(p) {
       linhaDeBase: v(p, 'volume_base'),
       alvo: v(p, 'volume_otim'),
       selo: 'premissa',
-      portaoQueAbre: 'ERP e robotizacao: o preco so se paga acima de um volume que a capacidade tem de sustains',
+      portaoQueAbre: 'ERP e robotização: o preço só se paga acima de um volume que a capacidade tem de sustains',
     },
     {
       id: 'K3',
-      kpi: 'Utilizacao da capacidade',
+      kpi: 'Utilização da capacidade',
       unidade: '%',
       onde: 'medidor de capacidade do Painel de Oficina',
       linhaDeBase: arred((v(p, 'volume_base') / cap.skidsMaxMesAlvo) * 100, 1),
       alvo: 100,
       selo: 'medido',
-      portaoQueAbre: 'capacidade extra ou robotizacao: so faz sentido acima de 100% de ocupacao',
+      portaoQueAbre: 'capacidade extra ou robotização: só faz sentido acima de 100% de ocupação',
     },
     {
       id: 'K4',
@@ -800,13 +800,13 @@ export function kpis(p) {
       linhaDeBase: arred(v(p, 'retrabalho_pct_base') * 100, 1),
       alvo: arred(v(p, 'retrabalho_pct_min') * 100, 1),
       selo: 'benchmark',
-      portaoQueAbre: 'upgrade do contrato de manutencao: o custo da qualidade tem de cair de forma visivel',
+      portaoQueAbre: 'upgrade do contrato de manutenção: o custo da qualidade tem de cair de forma visivel',
     },
     {
       id: 'K5',
-      kpi: 'Custo de sustentacao do programa',
+      kpi: 'Custo de sustentação do programa',
       unidade: 'R$/mes',
-      onde: 'registo de horas do metodo',
+      onde: 'registo de horas do método',
       linhaDeBase: arred(sustentacaoMensal(p, 1, v(p, 'valor_hora_base')).valor),
       alvo: null,
       selo: 'estimativa',
@@ -820,14 +820,14 @@ export function kpis(p) {
       linhaDeBase: null,
       alvo: null,
       selo: 'lacuna',
-      portaoQueAbre: 'ERP: a licenca por utilizador so se justifica quando o registo sai da officina',
+      portaoQueAbre: 'ERP: a licença por utilizador só se justifica quando o registo sai da officina',
     },
   ]
 }
 
 /* ------------------------------------------------- escopos do sistema */
 
-/** Parametros de cada cenario do sistema. */
+/** Parâmetros de cada cenário do sistema. */
 export function parametrosCenario(p, cenario) {
   const defs = {
     pessimista: {
@@ -846,11 +846,11 @@ export function parametrosCenario(p, cenario) {
       inv: 'max', riscoMult: v(p, 'risco_otim_mult'),
     },
   }
-  if (!defs[cenario]) throw new Error('cenario desconhecido: ' + cenario)
+  if (!defs[cenario]) throw new Error('cenário desconhecido: ' + cenario)
   return defs[cenario]
 }
 
-/** Rampa de adopcao contada a partir do mes em que o escopo entra em uso. */
+/** Rampa de adoção contada a partir do mes em que o escopo entra em uso. */
 export function rampaDesde(p, mesDesdeLive) {
   const r = ['ramp_m1', 'ramp_m2', 'ramp_m3', 'ramp_m4', 'ramp_m5']
   const i = Math.min(Math.max(mesDesdeLive, 1) - 1, r.length - 1)
@@ -858,10 +858,10 @@ export function rampaDesde(p, mesDesdeLive) {
 }
 
 /**
- * Os cinco escopos de implantacao, do metodo ao sistema. Cada escopo compra uma
+ * Os cinco escopos de implantação, do método ao sistema. Cada escopo compra uma
  * coisa concreta, ataca modos de falha nomeados e tem um custo de build (horas da
  * equipa) e um custo recorrente. O mes em que entra em uso depende de quanto a
- * equipa consegue construir por mes: e' a capacidade de build a ser gerida.
+ * equipa consegue construir por mes: é a capacidade de build a ser gerida.
  */
 export function escopos(p) {
   const defs = [
@@ -945,7 +945,7 @@ export function escopos(p) {
   return defs
 }
 
-/** O beneficio de um escopo, em R$ por mes, para um cenario e uma fraccao de adopcao. */
+/** O beneficio de um escopo, em R$ por mes, para um cenário e uma fração de adoção. */
 export function beneficioEscopo(p, e, c, r) {
   if (e.beneficio === 'blocoA') {
     const a = blocoA(p, 1, c.volume * r, c.valorHora).valor
@@ -964,8 +964,8 @@ export function beneficioEscopo(p, e, c, r) {
 }
 
 /**
- * O fluxo de caixa do programa do sistema ate um escopo, com a fase zero
- * (instrumentar antes de medir) a pagar a sua conta. Mes 0 e' o investimento;
+ * O fluxo de caixa do programa do sistema até um escopo, com a fase zero
+ * (instrumentar antes de medir) a pagar a sua conta. Mes 0 é o investimento;
  * do mes 1 ao 60 entram os beneficios de cada escopo a partir do mes em que
  * entra em uso, menos os custos recorrentes.
  */
@@ -1003,8 +1003,8 @@ export function fluxoEscopo(p, cenario, ateId, opcoes) {
         custo += e.opexHorasMes * c.valorHora + e.infraMensal
       }
     }
-    /* O preco que o dono cobra pela operacao do programa entra como custo
-     * recorrente do cliente: e' o que separa o estudo do metodo (o cliente faz
+    /* O preço que o dono cobra pela operacao do programa entra como custo
+     * recorrente do cliente: é o que separa o estudo do método (o cliente faz
      * tudo) do estudo do produto (o cliente paga por skid entregue). */
     if (precoSkid > 0 && esc.length > 0 && mes >= esc[0].live) {
       custo += precoSkid * c.volume * rampaDesde(p, mes - esc[0].live + 1)
@@ -1053,8 +1053,8 @@ export function fluxoEscopo(p, cenario, ateId, opcoes) {
 
 /**
  * Risco x retorno por escopo: o valor esperado do incremento de cada escopo,
- * descontando a probabilidade de o escopo nao entrar em uso. Se nao entrar, o
- * CAPEX fica gasto e o beneficio nao vem.
+ * descontando a probabilidade de o escopo não entrar em uso. Se não entrar, o
+ * CAPEX fica gasto e o beneficio não vem.
  */
 export function riscoRetorno(p) {
   const ordem = ['E0', 'E1', 'E2', 'E3', 'E4']
@@ -1114,8 +1114,8 @@ export function riscoRetorno(p) {
 /* ------------------------------------------------------ limiar de equilibrio */
 
 /**
- * O preco minimo por skid que faz cada escopo compensar. E' a resposta a lacuna
- * M2 (o preco do skid): o numero que o dono tem de fixar para decidir.
+ * O preço mínimo por skid que faz cada escopo compensar. É a resposta a lacuna
+ * M2 (o preço do skid): o número que o dono tem de fixar para decidir.
  */
 export function quebraEven(p) {
   const ordem = ['E0', 'E1', 'E2', 'E3', 'E4']
@@ -1138,12 +1138,12 @@ export function quebraEven(p) {
   return out
 }
 
-/* ------------------------------------------- infraestrutura por escopo de implantacao */
+/* ------------------------------------------- infraestrutura por escopo de implantação */
 
 /**
- * O custo da infraestrutura dedicada conforme o escopo de implantacao inicial.
- * O desenho offline-first do PAUTA e' o que torna a infraestrutura desnecessaria
- * enquanto houver uma so pessoa a marcar registo.
+ * O custo da infraestrutura dedicada conforme o escopo de implantação inicial.
+ * O desenho offline-first do PAUTA é o que torna a infraestrutura desnecessária
+ * enquanto houver uma só pessoa a marcar registo.
  */
 export function infraSimulacao(p) {
   const horizonte = v(p, 'horizonte_meses')
@@ -1172,12 +1172,12 @@ export function infraSimulacao(p) {
   }))
 }
 
-/* ----------------------------------------------- pontos de tensao observaveis */
+/* ----------------------------------------------- pontos de tensão observáveis */
 
 /**
- * Os pontos de tensao da cadeia, com o que se observa, o KPI, a cadencia e o
- * gatilho. Os modos de falha vem do diagrama publico; o observavel e o KPI sao
- * a traducao para o que o sistema tem de registar.
+ * Os pontos de tensão da cadeia, com o que se observa, o KPI, a cadência e o
+ * gatilho. Os modos de falha vem do diagrama público; o observavel e o KPI são
+ * a tradução para o que o sistema tem de registar.
  */
 export function tensao(p) {
   return [
@@ -1274,7 +1274,7 @@ export function tensao(p) {
   ]
 }
 
-/** Os pontos de otimizacao do diagrama, com o KPI que ja existe para cada um. */
+/** Os pontos de otimização do diagrama, com o KPI que já existe para cada um. */
 export function pontosOptimizacao() {
   return [
     { id: 'O1', nome: 'Roteiro por modelo com revisão (R0→R1)', ataca: 'M01, M02, M09', esforco: 'Médio', kpi: 'nº de divergências por revisão; curva de aprendizado por montador', escopo: 'E0' },
@@ -1289,10 +1289,10 @@ export function pontosOptimizacao() {
 /* --------------------------------------------- teste de resistencia da lacuna M1 */
 
 /**
- * O cenario que a lacuna M1 impoe: a cronometragem mostrar 8 h de poupanca por skid
- * na montagem em vez das 11,3 h do modelo de tempo-padrao. E' o teste de
+ * O cenário que a lacuna M1 impoe: a cronometragem mostrar 8 h de poupanca por skid
+ * na montagem em vez das 11,3 h do modelo de tempo-padrão. É o teste de
  * resistencia do estudo — o primeiro trabalho a fazer decide o VPL, e este
- * numero tem de vir do modelo, nunca de memoria.
+ * número tem de vir do modelo, nunca de memoria.
  */
 export function cenarioCronometragem(p) {
   const horas = v(p, 'cronometragem_poupanca_min')
@@ -1321,13 +1321,13 @@ export function cenarioCronometragem(p) {
 /* --------------------------------- o valor do programa, visto do mercado */
 
 /**
- * Quanto o programa vale por skid entregue, num dado escopo e cenario.
+ * Quanto o programa vale por skid entregue, num dado escopo e cenário.
  *
- * A poupanca nasce por skid produzido (13,3 h por skid no roteiro), nao por
- * mes: por isso a unidade e' R$ por skid entregue e nao R$ por skid por ano.
+ * A poupanca nasce por skid produzido (13,3 h por skid no roteiro), não por
+ * mes: por isso a unidade é R$ por skid entregue e não R$ por skid por ano.
  * Multiplicar pelo volume mensal e por 12 da o valor anual por cliente.
  *
- * E' este numero que limita o preco: o preco baseado em valor e' uma fracao
+ * É este número que limita o preço: o preço baseado em valor é uma fração
  * do valor criado, nunca um valor inventado.
  */
 export function valorPorSkid(p, escopoId, cenario = 'realista') {
@@ -1356,29 +1356,29 @@ export function valorClienteAno(p) {
 }
 
 
-/* ------------------------------------ a arquitectura: orcamento e retorno por cenario */
+/* ------------------------------------ a arquitectura: orçamento e retorno por cenário */
 
 /**
- * As tres arquitecturas possiveis do produto, do minimo ao maximo, com o que
+ * As três arquitecturas possíveis do produto, do mínimo ao máximo, com o que
  * cada uma custa e o que cada uma compra.
  *
- * A1 — a oficina offline: metodo escrito e registo na bancada, sem servidor.
+ * A1 — a oficina offline: método escrito e registo na bancada, sem servidor.
  * A2 — o produto de dados: o painel de oficina com fila, capacidade e promessa.
- * A3 — multiplas unidades: qualidade, fluxo fisico, servidor e interoperabilidade.
+ * A3 — múltiplas unidades: qualidade, fluxo físico, servidor e interoperabilidade.
  *
- * O que se compara nao e' a tecnologia (essa e' meio) e' o que cada arquitectura
- * compra em decisao e o que custa ate a decision estar tomada.
+ * O que se compara não é a tecnologia (essa é meio) é o que cada arquitectura
+ * compra em decisão e o que custa até a decision estar tomada.
  */
 export function arquitetura(p) {
   const defs = [
     {
       id: 'A1',
-      nome: 'Oficina offline: metodo escrito e registo na bancada',
+      nome: 'Oficina offline: método escrito e registo na bancada',
       escopos: ['E0'],
       extraHoras: v(p, 'arq_extra_horas_a1'),
       infraMensal: 0,
-      stack: ['fichas e checklists reutilizaveis', 'registo local por ordem', 'exportacao CSV para analise', 'sem servidor'],
-      compra: 'o tempo-padrao medido e o registo do que se faz (E0)',
+      stack: ['fichas e checklists reutilizáveis', 'registo local por ordem', 'exportação CSV para análise', 'sem servidor'],
+      compra: 'o tempo-padrão medido e o registo do que se faz (E0)',
       resolve: 'M01 lista de insumos, M02 retrabalho por falta de material',
       decisao: 'quanto tempo leva um skid — medido, não estimado',
     },
@@ -1388,20 +1388,20 @@ export function arquitetura(p) {
       escopos: ['E0', 'E1'],
       extraHoras: v(p, 'arq_extra_horas_a2'),
       infraMensal: 0,
-      stack: ['registo offline-first', 'fila por capacidade (RN-01 a RN-06)', 'calendario de capacidade', 'data prometida com causa', 'servidor so quando K6 > 1'],
-      compra: 'a promessa de data com base em capacidade, e a alocacao visivel (E0 + E1)',
-      resolve: 'M03 alocacao externa, M06 promessa sem base de capacidade',
+      stack: ['registo offline-first', 'fila por capacidade (RN-01 a RN-06)', 'calendário de capacidade', 'data prometida com causa', 'servidor só quando K6 > 1'],
+      compra: 'a promessa de data com base em capacidade, e a alocação visivel (E0 + E1)',
+      resolve: 'M03 alocação externa, M06 promessa sem base de capacidade',
       decisao: 'que data prometer, a que cliente, e com que risco',
     },
     {
       id: 'A3',
-      nome: 'Multiplas unidades: qualidade, fluxo fisico, servidor e interoperabilidade',
+      nome: 'Múltiplas unidades: qualidade, fluxo físico, servidor e interoperabilidade',
       escopos: ['E0', 'E1', 'E2', 'E3', 'E4'],
       extraHoras: v(p, 'arq_extra_horas_a3'),
       infraMensal: v(p, 'arq_inf_a3'),
-      stack: ['base relacional por unidade', 'aceite por etapa e NCR', 'medicao das quatro esperas', 'servidor com backup e telemetria', 'OPC UA na borda e MQTT/Sparkplug B como namespace unificado', 'pontes para ERP (nivel L4 da ISA-95)'],
-      compra: 'o historico que sustenta a garantia, o fluxo fisico e a ponte com o ERP (E0 a E4)',
-      resolve: 'M04 nao conformidade com causa, M05 expedicao sem historico, E1 a E4 esperas',
+      stack: ['base relacional por unidade', 'aceite por etapa e NCR', 'medição das quatro esperas', 'servidor com backup e telemetria', 'OPC UA na borda e MQTT/Sparkplug B como namespace unificado', 'pontes para ERP (nível L4 da ISA-95)'],
+      compra: 'o histórico que sustenta a garantia, o fluxo físico e a ponte com o ERP (E0 a E4)',
+      resolve: 'M04 não conformidade com causa, M05 expedição sem histórico, E1 a E4 esperas',
       decisao: 'onde re-layout e onde automatizar, com o custo do registo',
     },
   ]
@@ -1435,7 +1435,7 @@ export function arquitetura(p) {
     })
   }
 
-  /* O incremental: o que a proxima arquitectura compra face a anterior. */
+  /* O incremental: o que a próxima arquitectura compra face a anterior. */
   const incremental = []
   for (let i = 1; i < saida.length; i += 1) {
     const ant = saida[i - 1]
@@ -1458,8 +1458,8 @@ export function arquitetura(p) {
 /* --------------------------------------------- o mercado com o contexto do motor */
 
 /**
- * O mercado, com o contexto que so o motor sabe calcular (o valor por cliente
- * e por ano). E' o ponto de entrada para quem quer o mercado sem ter de saber
+ * O mercado, com o contexto que só o motor sabe calcular (o valor por cliente
+ * e por ano). É o ponto de entrada para quem quer o mercado sem ter de saber
  * como o contexto se monta.
  */
 export function mercadoCompleto(p) {
@@ -1468,7 +1468,7 @@ export function mercadoCompleto(p) {
 
 export { mercado, projecaoMercado, roadmapMercado }
 
-/* -------------------------------- o ponto optimo: procura bayesiana no escopo */
+/* -------------------------------- o ponto ótimo: procura bayesiana no escopo */
 
 /** Hash estavel de uma chave, para semear o PRNG de cada candidato. */
 function hashChave(str) {
@@ -1477,7 +1477,7 @@ function hashChave(str) {
   return h
 }
 
-/** Uma copia das premissas com a rampa a zero: e' o caso de o escopo parar. */
+/** Uma copia das premissas com a rampa a zero: é o caso de o escopo parar. */
 function semRampa(p) {
   const q = { ...p }
   for (const k of ['ramp_m1', 'ramp_m2', 'ramp_m3', 'ramp_m4', 'ramp_m5']) {
@@ -1487,11 +1487,11 @@ function semRampa(p) {
 }
 
 /**
- * Avalia um candidato (escopo, preco, ritmo) por Monte Carlo.
+ * Avalia um candidato (escopo, preço, ritmo) por Monte Carlo.
  *
- * O sorteio cobre o que ainda nao se sabe: o volume, o valor da hora, o
- * retrabalho, o tempo-padrao medido (lacuna M1) e o ritmo real de adopcao.
- * O resultado e' a probabilidade de o cliente pagar o programa em cinco anos
+ * O sorteio cobre o que ainda não se sabe: o volume, o valor da hora, o
+ * retrabalho, o tempo-padrão medido (lacuna M1) e o ritmo real de adoção.
+ * O resultado é a probabilidade de o cliente pagar o programa em cinco anos
  * e o valor que sobra para quem o vende.
  */
 function simularCandidato(p, cand, seed, nSim, horizonte) {
@@ -1523,8 +1523,8 @@ function simularCandidato(p, cand, seed, nSim, horizonte) {
       p2[k] = { ...p[k], valor: Math.min(1, v(p, k) * ritmo) }
     }
 
-    /* O escopo pode nao entrar em uso: nesse caso o CAPEX fica gasto e o
-     * beneficio nao vem. E' o risco que o estudo de sistema ja media. */
+    /* O escopo pode não entrar em uso: nesse caso o CAPEX fica gasto e o
+     * beneficio não vem. É o risco que o estudo de sistema já média. */
     const risco = Math.min(0.95, e.riscoBase)
     const parou = rng() < risco
     const p3 = parou ? semRampa(p2) : p2
@@ -1541,9 +1541,9 @@ function simularCandidato(p, cand, seed, nSim, horizonte) {
 
   const pSobrevivencia = sobrevividos / nSim
 
-  /* O valor para quem vende: a margem que o preco gera ao longo de cinco
+  /* O valor para quem vende: a margem que o preço gera ao longo de cinco
    * anos, ponderada pela probabilidade de o cliente sobreviver, menos o
-   * custo de produto (amortizado pelos clientes do plano) e de aquisicao. */
+   * custo de produto (amortizado pelos clientes do plano) e de aquisição. */
   const volumeMedio = v(p, 'volume_base')
   const receitaAno = precoSkid * volumeMedio * 12
   const servirAno = v(p, 'mkt_custo_servir_ano')
@@ -1572,14 +1572,14 @@ function simularCandidato(p, cand, seed, nSim, horizonte) {
 /**
  * O ponto otimo do gradiente descendente bayesiano.
  *
- * A decisao: que escopo productizar, a que preco por skid e com que ritmo de
- * adopcao o cliente espera. O objectivo: o programa paga-se no cliente dentro
+ * A decisão: que escopo productizar, a que preço por skid e com que ritmo de
+ * adoção o cliente espera. O objectivo: o programa paga-se no cliente dentro
  * de cinco anos E sobra mais valor para quem o vende.
  *
- * A procura e' uma optimizacao bayesiana discreta: cada candidato e' avaliado
- * por Monte Carlo (com a semente fixa, para ser reproduzivel) e a aquisicao
- * UCB1 volta aos candidatos que a recompensa media sugere. A trilha de
- * aquisicao fica no resultado — e' o caminho que o gradiente percorre.
+ * A procura é uma otimização bayesiana discreta: cada candidato é avaliado
+ * por Monte Carlo (com a semente fixa, para ser reproduzível) e a aquisição
+ * UCB1 volta aos candidatos que a recompensa média sugere. A trilha de
+ * aquisição fica no resultado — é o caminho que o gradiente percorre.
  */
 export function otimoBayesiano(p) {
   const nSim = v(p, 'bay_simulacoes')
@@ -1628,11 +1628,11 @@ export function otimoBayesiano(p) {
     return reg
   }
 
-  /* Fase 1 — varredura: cada candidato e' avaliado uma vez. */
+  /* Fase 1 — varredura: cada candidato é avaliado uma vez. */
   for (const cand of candidatos) avaliar(cand)
 
-  /* Fase 2 — o gradiente: a aquisicao UCB1 volta aos candidatos que a
-   * recompensa media justifica explores melhor. */
+  /* Fase 2 — o gradiente: a aquisição UCB1 volta aos candidatos que a
+   * recompensa média justifica explores melhor. */
   const trilha = []
   for (let i = 0; i < iteracoes; i += 1) {
     const total = [...registro.values()].reduce((s, r) => s + r.avaliacoes, 0)
@@ -1671,8 +1671,8 @@ export function otimoBayesiano(p) {
     }))
     .sort((a, b) => b.valorEsperado - a.valorEsperado)
 
-  /* A curva do preco no escopo e ritmo do.optimo: e' a resposta a pergunta
-   * "que preco posso cobrar sem matar o cliente". */
+  /* A curva do preço no escopo e ritmo do.ótimo: é a resposta a pergunta
+   * "que preço posso cobrar sem matar o cliente". */
   const optimo = ranking[0]
   const curvaPreco = ranking
     .filter((r) => r.escopo === optimo.escopo && r.ritmo === optimo.ritmo)
@@ -1684,9 +1684,9 @@ export function otimoBayesiano(p) {
       pSobrevivencia: r.pSobrevivencia,
     }))
 
-  /* A discriminacao: o que o modelo decide e o que ainda nao decide. O preco
-   * separa as opcoes por uma distancia grande; o escopo, nao. E' a medicao do
-   * tempo-padrao (lacuna M1) que fecha essa ultima distorca. */
+  /* A discriminacao: o que o modelo decide e o que ainda não decide. O preço
+   * separa as opções por uma distância grande; o escopo, não. É a medição do
+   * tempo-padrão (lacuna M1) que fecha essa última distorca. */
   const porPreco = {}
   for (const r of ranking) {
     if (!porPreco[r.preco] || r.valorEsperado > porPreco[r.preco].valorEsperado) {
@@ -1781,7 +1781,7 @@ export function correrModelo(p) {
   }
 }
 
-/* --------------------------------------------------------------------- execucao */
+/* --------------------------------------------------------------------- execução */
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
   const p = lerPremissas(join(aqui, 'premissas.csv'))
@@ -1790,12 +1790,12 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import
   const destino = join(aqui, 'resultados.json')
   if (process.argv.includes('--check')) {
     if (!existsSync(destino)) {
-      console.error('FALHA: resultados.json nao existe — correr o modelo')
+      console.error('FALHA: resultados.json não existe — correr o modelo')
       process.exit(1)
     }
-    /* Compara conteudo, nao bytes: num checkout Windows com core.autocrlf=true o
-     * ficheiro vem com CRLF e o portao estaria a medir o sistema de ficheiros, nao
-     * o modelo. O mesmo cuidado que o portao do indice tem. */
+    /* Compara conteudo, não bytes: num checkout Windows com core.autocrlf=true o
+     * ficheiro vem com CRLF e o portão estaria a medir o sistema de ficheiros, não
+     * o modelo. O mesmo cuidado que o portão do índice tem. */
     const atual = readFileSync(destino, 'utf8').replace(/\r\n/g, '\n')
     if (atual !== saida) {
       console.error('FALHA: resultados.json esta desatualizado face a premissas.csv')

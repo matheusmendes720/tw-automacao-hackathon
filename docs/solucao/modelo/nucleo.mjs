@@ -1,10 +1,10 @@
-/* Nucleo do modelo de viabilidade economica da PAUTA — os primitivos.
+/* Nucleo do modelo de viabilidade económica da PAUTA — os primitivos.
  *
  * Fica separado para que os modulos de mercado e o motor partilhem exactamente
- * os mesmos numeros: arredondar a rounding num sitio e noutro e' como um
- * documento acaba com um numero que o portao nao reconhece.
+ * os mesmos números: arredondar a rounding num sítio e noutro é como um
+ * documento acaba com um número que o portão não reconhece.
  *
- * Sem rede, sem dependencia, sem aleatoriedade nao-semeada.
+ * Sem rede, sem dependencia, sem aleatoriedade não-semeada.
  */
 
 /** Arredondamento com a correccao do ponto flutuante (o .5 exato arredonda para cima). */
@@ -14,8 +14,8 @@ export function arred(n, casas = 2) {
 }
 
 /**
- * Numero no formato pt-BR: separador de milhar com ponto, decimal com virgula.
- * As strings que o modelo mostra a uma pessoa sao escritas em pt-BR — um numero
+ * Número no formato pt-BR: separador de milhar com ponto, decimal com virgula.
+ * As strings que o modelo mostra a uma pessoa são escritas em pt-BR — um número
  * com ponto decimal num relatorio em portugues le-se como erro.
  */
 export function br(n, casas = 2) {
@@ -28,16 +28,16 @@ export function br(n, casas = 2) {
 /**
  * Converte uma taxa anual em taxa mensal equivalente (juro composto).
  *
- * As premissas de custo de capital sao declaradas em a.a. (hurdle_base,
- * hurdle_min, hurdle_max). O fluxo de caixa e' mensal, entao a taxa tem de ser
+ * As premissas de custo de capital são declaradas em a.a. (hurdle_base,
+ * hurdle_min, hurdle_max). O fluxo de caixa é mensal, entao a taxa tem de ser
  * convertida antes de ser aplicada - usar a taxa anual como se fosse mensal
- * desconta o fluxo a uma taxa implicita de ~545% a.a. e destroi o VPL.
+ * desconta o fluxo a uma taxa implícita de ~545% a.a. e destroi o VPL.
  */
 export function taxaMensal(anual) {
   return Math.pow(1 + anual, 1 / 12) - 1
 }
 
-/** PRNG determinista (mulberry32): a semente fixa torna o Monte Carlo reproduzivel. */
+/** PRNG determinista (mulberry32): a semente fixa torna o Monte Carlo reproduzível. */
 export function prng(semente) {
   let a = semente >>> 0
   return function () {
