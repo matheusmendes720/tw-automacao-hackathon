@@ -392,6 +392,22 @@ etlify para publico (o
   1900 × 1620 mm mudaria a composição), e a 2.ª vaga — ETA de dosagem e booster Grundfos Hydro
   MPC — já está especificada com medidas, mas ainda sem figura.
 
+## 2026-12-01 - A cena 3D passa a citar as specs de catalogo em vez de inventar numeros
+
+- **O problema**: a composicao mostrava seis valores de operacao inventados (360 m3/h, 70 mca,
+  12 L/h, 6,0 bar, 3.600 rpm) como se fossem leituras, e a landing falava de "roteiro de 9 etapas
+  medido no chao" - quando o repositorio etiqueta os 11,3 h como [estimativa] e a cronometragem
+  de campo esta marcada para 02-03/12.
+- **O que muda**: cada estacao passa a exibir a referencia de catalogo publico que a ancora (WEG
+  W22, Grundfos CR, Grundfos DME, Grundfos Hydro MPC, Schneider Modicon M241, NFPA 20 / NBR 16704),
+  com a linha de specs por cena e uma legenda visivel que diz que a cena e ilustrativa e onde estao
+  as fontes.
+- **A prova**: o autoteste das paginas 3D passa a falhar se um numero de operacao sem fonte voltar,
+  ou se as palavras "ilustrativa" e "estimativa" desaparecerem. A lista de fontes e a de
+  `docs/pitch/requisitos-simulacao-3d.md` (seccoes 2.1 a 2.6 e 5.1 de `anatomia-3d.md`).
+- **O que fica pendente**: a geometria continua a ser um blockout de primitivas - a geometria
+  auditada do kit Anatomy ainda nao entra na cena; e a cronometragem de campo (B6, 02-03/12) e o que
+  converte a estimativa em medicao.
 ## Em aberto a partir daqui
 | Item | Dono | Janela |
 |------|------|--------|

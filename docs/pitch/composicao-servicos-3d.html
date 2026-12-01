@@ -22,6 +22,7 @@
          para a pagina abrir igual sem rede. */
       --display: "Bahnschrift", "DIN Alternate", "Segoe UI Variable Display", system-ui, sans-serif;
       --corpo: system-ui, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
     }
     html {
       width: 100%;
@@ -105,6 +106,14 @@
       max-width: 360px;
       line-height: 1.5;
     }
+    .scene-label .scene-ref {
+      margin-top: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      line-height: 1.5;
+      color: rgba(168, 178, 193, 0.9);
+      max-width: 360px;
+    }
     .bottom-bar {
       display: flex;
       justify-content: space-between;
@@ -129,6 +138,18 @@
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8b2c1' stroke-width='2'%3E%3Cpath d='M12 5v14M5 12l7 7 7-7'/%3E%3C/svg%3E") center no-repeat;
       animation: bounce 1.6s infinite;
     }
+    .legend {
+      margin-top: 0.8rem;
+      max-width: 420px;
+      font-size: 0.66rem;
+      line-height: 1.5;
+      color: rgba(168, 178, 193, 0.75);
+    }
+    .legend b {
+      color: rgba(242, 244, 248, 0.92);
+      font-weight: 600;
+    }
+
     @keyframes bounce {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(5px); }
@@ -258,11 +279,15 @@
       <div class="scene-label" id="scene-label">
         <h2 id="scene-title"></h2>
         <p id="scene-desc"></p>
+        <p class="scene-ref" id="scene-ref"></p>
       </div>
     </div>
     <div></div>
     <div class="bottom-bar">
-      <div class="hint" id="scroll-hint">Role para navegar</div>
+      <div>
+        <div class="hint" id="scroll-hint">Role para navegar</div>
+        <p class="legend"><b>Cena ilustrativa.</b> Geometria e valores de <b>referência</b> de catálogos públicos (WEG, Grundfos, Schneider, Danfoss) — não são medições de um skid da TW. Fontes: docs/pitch/requisitos-simulacao-3d.md</p>
+      </div>
       <div class="controls">
         <button id="btn-explode">Explodir peças</button>
         <button id="btn-rotate">Rotação automática</button>
@@ -284,18 +309,37 @@
     };
 
     const scenes = [
-      { title: 'Base de processo', desc: 'Skid estrutural com tubulação, válvulas e instrumentação para controle de vazão e pressão.' },
-      { title: 'Combate a incêndio', desc: 'Sistema NFPA 20 com bomba diesel, elétrica e jockey — pronto para operação crítica.' },
-      { title: 'Dosagem química', desc: 'Bomba injetora de êmbolo com tanque de preparação e mistura contínua.' },
-      { title: 'Booster de pressão', desc: 'Conjunto vertical multiestágio para pressurização predial e industrial.' },
-      { title: 'Painel de comando', desc: 'CLP, inversor de frequência, IHM e proteção elétrica integrados.' },
-      { title: 'Moto-bomba acoplada', desc: 'Motor elétrico, bomba centrífuga e acoplamento flexível em base comum.' }
+      { title: 'Base de processo',
+        desc: 'Skid estrutural com tubulação DN 200–250 PN40, válvulas e instrumentação 4–20 mA para controle de vazão e pressão.',
+        ref: 'WEG W22 125 cv · Grundfos CR · skid 2,0–3,0 × 1,0–1,5 m',
+        tag: 'Ref. WEG W22 + Grundfos CR' },
+      { title: 'Combate a incêndio',
+        desc: 'Conjunto de combate a incêndio no modelo da NFPA 20 / NBR 16704: bomba principal, jockey com reservatório e painel com sinos de alarme.',
+        ref: 'FB Bombas FBFS: bomba principal elétrica, jockey e painel · NFPA 20 / NBR 16704',
+        tag: 'Ref. NFPA 20 · NBR 16704' },
+      { title: 'Dosagem química',
+        desc: 'Preparação e dosagem de produtos químicos: tanques de 2.500 L, agitadores em inox e bomba dosadora comandada pela vazão.',
+        ref: 'Grundfos DME 375–940 l/h até 10 bar · dosagem limitada a 60% da capacidade nominal',
+        tag: 'Ref. Grundfos DME 375–940 l/h' },
+      { title: 'Booster de pressão',
+        desc: 'Conjunto de pressurização sobre base comum, com bombas CR em paralelo, colector e quadro de controlo.',
+        ref: 'Grundfos Hydro MPC: 2–6 bombas, 0–1080 m³/h, 155 m, 16 bar, PN10/PN16',
+        tag: 'Ref. Grundfos Hydro MPC' },
+      { title: 'Painel de comando',
+        desc: 'Rack DIN com CLP, módulos de I/O, inversor de frequência, disjuntores, bornes e IHM — a porta fora do enquadramento.',
+        ref: 'Schneider Modicon M241/M340 · IHM ≥ 4" · painel 1900 × 1620 × 600 mm, RAL 7035, IP-55',
+        tag: 'Ref. Schneider Modicon M241' },
+      { title: 'Moto-bomba acoplada',
+        desc: 'Motor elétrico, bomba centrífuga e acoplamento flexível em base comum — o conjunto entregue e depois ensaiado.',
+        ref: 'WEG W22 125 cv / 1.780 rpm · Grundfos CR 5-10 (~0,15 × 0,6 m) · ~810 kg',
+        tag: 'Ref. WEG W22 + Grundfos CR' }
     ];
 
     const container = document.getElementById('canvas-container');
     const sceneLabel = document.getElementById('scene-label');
     const sceneTitle = document.getElementById('scene-title');
     const sceneDesc = document.getElementById('scene-desc');
+    const sceneRef = document.getElementById('scene-ref');
     const progressFill = document.getElementById('progress-fill');
     const scrollHint = document.getElementById('scroll-hint');
     const statusPill = document.getElementById('status-pill');
@@ -512,7 +556,7 @@
       stationInstruments.push({ station: g, mano, trans, type: 'process' });
 
       g.userData.label = 'Skid de processo';
-      g.userData.status = 'Vazão: 360 m³/h · Pressão: 70 mca';
+      g.userData.status = 'Ref. WEG W22 + Grundfos CR';
       return g;
     }
 
@@ -549,7 +593,7 @@
       const ledJockey = createLED(g, new THREE.Vector3(0, 3.4, -0.8), 0xff3333, 'led-jockey');
 
       g.userData.label = 'Sistema de incêndio';
-      g.userData.status = 'Teste NFPA 20: standby';
+      g.userData.status = 'Ref. NFPA 20 · NBR 16704';
       g.userData.fireTest = { leds: [ledJockey, ledEletrica, ledDiesel], motors: [motorJockey, motorEletrico, motorDiesel], step: 0, timer: 0 };
       return g;
     }
@@ -582,7 +626,7 @@
       createLED(g, new THREE.Vector3(-0.5, 2.15, 1.5), palette.verde, 'led-dosagem');
 
       g.userData.label = 'Sistema de dosagem';
-      g.userData.status = 'Taxa de injeção: 12 L/h';
+      g.userData.status = 'Ref. Grundfos DME 375–940 l/h';
       return g;
     }
 
@@ -614,7 +658,7 @@
       createLED(g, new THREE.Vector3(0, 2.75, 1.75), palette.azul, 'led-inversor-booster');
 
       g.userData.label = 'Booster de pressão';
-      g.userData.status = 'Setpoint: 6,0 bar · 1 de 3 bombas ativas';
+      g.userData.status = 'Ref. Grundfos Hydro MPC';
       return g;
     }
 
@@ -645,7 +689,7 @@
       createLED(g, new THREE.Vector3(0, 2.35, 0.75), palette.verde, 'led-ihm');
 
       g.userData.label = 'Painel de comando';
-      g.userData.status = 'CLP online · 4 entradas digitais ativas';
+      g.userData.status = 'Ref. Schneider Modicon M241';
       return g;
     }
 
@@ -671,7 +715,7 @@
       createLED(g, new THREE.Vector3(1.0, 2.0, 0.7), palette.azul, 'led-bomba');
 
       g.userData.label = 'Conjunto moto-bomba';
-      g.userData.status = '125 cv · 3.600 rpm · 360 m³/h';
+      g.userData.status = 'Ref. WEG W22 + Grundfos CR';
       return g;
     }
 
@@ -832,6 +876,7 @@
       setTimeout(() => {
         sceneTitle.textContent = scenes[idx].title;
         sceneDesc.textContent = scenes[idx].desc;
+        sceneRef.textContent = scenes[idx].ref;
         sceneLabel.classList.add('active');
       }, 150);
     }

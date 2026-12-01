@@ -1165,6 +1165,12 @@
       "mencoes": 2
     },
     {
+      "de": "pitch/composicao-servicos-3d",
+      "para": "pitch/requisitos-simulacao-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "pitch/dreamina-video",
       "para": "artefato/nano-prompts",
       "tipo": "cita",
@@ -1389,6 +1395,12 @@
     {
       "de": "processo/progresso",
       "para": "pitch/frames-nano",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "pitch/requisitos-simulacao-3d",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1794,7 +1806,7 @@
   "resumo": {
     "nos": 72,
     "arestas_declaradas": 73,
-    "citacoes": 142,
+    "citacoes": 144,
     "isolados": [
       "protegido/privado"
     ],

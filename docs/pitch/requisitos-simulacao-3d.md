@@ -167,7 +167,7 @@ o protótipo de PCP trata:
 
 - **Performance:** 60 fps em 1920×1080, sem GLBs pesados; modelagem procedimental com
   primitivos Three.js.
-- **Autossuficiência:** arquivo único `.html`, CDN para Three.js + GSAP, nenhum build.
+- **Autossuficiência:** sem rede — Three.js versionado no repositório (`docs/pitch/vendor/`) e motor de animação próprio; nenhum build.
 - **Estilo:** paleta do registo visual do pitch (`#0e1116`, `#6fb3d2`, `#e0a458`,
   `#c65f5f`, `#8a9b6a`, `#a8b2c1`).
 - **Integração com vídeo:** a cena deve poder ser gravada via ffmpeg ou screen-capture para
