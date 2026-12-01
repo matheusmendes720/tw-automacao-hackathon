@@ -20,6 +20,9 @@
   demonstração**, rotuladas como tal na interface (RNF-01).
 - **A interface encena 6 passos** — Caos → Investigação → Planeamento → Especificação →
   Orçamento → Decisão — e cada passo é um botão que leva à vista onde a pergunta é respondida.
+- **Tema único, dark mode.** A identidade é a do mood board da TW (`docs/panorama/mood-board.html`):
+  grafite, aço e marfim, com um único acento — o laranja da marca — sobre a grelha técnica do
+  fundo. Não há tema claro nem alternância de tema.
 - **6 vistas, 34 widgets:** 12 KPI, 6 gráficos SVG, 6 tabelas (uma é a matriz de cadeia),
   3 listas de alertas e 7 controlos.
 - **Uma acção carregante:** mudar a alocação da equipa e ver a data de entrega mexer
@@ -172,49 +175,65 @@ nomes reais de classe e os rótulos literais do código.
 
 ## 5. Design tokens
 
-Todos os tokens vivem em `app.css`, em dois blocos: `:root` (tema claro) e
-`[data-theme="dark"]` (tema escuro). O segundo bloco **reescreve** os mesmos nomes — não há
-tokens exclusivos do tema escuro.
+Todos os tokens vivem em `app.css`, num único bloco `:root`. **O artefacto tem um tema
+só: o escuro.** Não há tema claro nem alternância de tema — a identidade é a do mood board da TW
+(`docs/panorama/mood-board.html`), que é uma peça de noite. O inventário abaixo é o que o
+código tem hoje.
 
 ### 5.1 Inventário
 
 | Papel | Tokens |
 | --- | --- |
-| Superfícies | `--bg`, `--surface`, `--surface-2`, `--surface-3`, `--overlay` |
-| Tinta | `--ink`, `--ink-2`, `--ink-3`, `--ink-inverse` |
-| Linhas | `--line`, `--line-strong` |
-| Semântica | `--accent`, `--accent-soft`, `--accent-ink`, `--ok`, `--ok-soft`, `--warn`, `--warn-soft`, `--risk`, `--risk-soft`, `--info`, `--info-soft`, `--neutral-soft` |
+| Superfícies | `--bg` (#0B0D10), `--surface` (#13161B), `--surface-2` (#1A1E25), `--surface-3` (#22272F), `--surface-top` (#12151A), `--overlay` |
+| Tinta | `--ink` (#EFECE5), `--ink-2` (#99A1AD), `--ink-3` (#7D8794), `--ink-faint` (#5D6673), `--ink-inverse` |
+| Linhas | `--line` (#262B34), `--line-strong` (#3A414D) |
+| Marca | `--accent` (#F57F26), `--accent-deep` (#C25F13), `--accent-yellow` (#FFF200), `--accent-ink` (#160C03), `--accent-soft` |
+| Semântica | `--ok` (#57A773), `--ok-soft`, `--warn` (#E0A458), `--warn-soft`, `--risk` (#F2564A), `--risk-soft`, `--info` (#9AA6B3), `--info-soft`, `--neutral-soft` |
 | Séries de gráfico | `--s1`, `--s2`, `--s3`, `--s4`, `--s5`, `--s6` |
+| Preenchimentos e grelhas | `--area-fill`, `--grid-h`, `--grid-v`, `--hero-glow`, `--destaque` |
 | Espaçamento | `--s-1` (4 px) a `--s-8` (64 px), base 4 px |
-| Raio | `--r-1` (4 px), `--r-2` (8 px), `--r-3` (12 px), `--r-4` (16 px), `--r-pill` (999 px) |
+| Raio | `--r-1` (3 px), `--r-2` (4 px), `--r-3` (6 px), `--r-4` (8 px), `--r-pill` (999 px) |
 | Sombra | `--shadow-1`, `--shadow-2`, `--shadow-3` |
-| Tipografia | `--font-sans`, `--font-mono`, `--t-xs` (11 px) a `--t-2xl` (34 px) |
-| Layout | `--nav-h` (60 px), `--max-w` (1440 px) |
+| Tipografia | `--font-sans` (system-ui), `--font-mono` (ui-monospace), `--t-xs` (11 px) a `--t-2xl` (32 px) |
+| Layout | `--nav-h` (58 px), `--max-w` (1440 px) |
 
 Cada token semântico existe em par: a cor de estado (`--risk`) e o seu fundo suave
 (`--risk-soft`). É esse par que sustenta os `badge--*` e os `alert--*`.
 
-### 5.2 Regra do zero hex fora dos blocos de token
+Os valores vêm da paleta do mood board, não de um tema invertido: `--accent` é o laranja
+extraído da logo da TW, `--ok` é o verde de quadro, `--warn` é o âmbar de alarme, `--ink` é o
+marfim e `--info` é o aço — o papel de apoio do mood board, já que o ciano fica reservado ao
+painel interno do projecto e azul ou roxo nunca são dominantes. Dois valores foram erguidos
+de propósito para manterem contraste no texto pequeno: `--ink-3` (#7D8794) fica a 4,5:1 sobre
+a superfície, e `--risk` (#F2564A) é o vermelho queimado da marca erguido, porque o vermelho
+de marca puro (#E42D1A) fica abaixo de 4,5:1 sobre `--surface`.
 
-Nenhum valor de cor é escrito à mão fora de `:root` e de `[data-theme="dark"]`. Todo o resto
-da folha — componentes, gráficos, estados — consome `var(--token)`. A regra é verificável por
-grep: a última ocorrência de cor literal na folha está dentro do bloco de tema escuro, e as
-secções seguintes (reset, estrutura, componentes, responsivo) usam apenas `var()`. O mesmo vale
-para o JavaScript e o HTML: os estilos inline de `app.js` usam `var(--...)`, nunca hex.
+### 5.2 Regra do zero hex fora do bloco de tokens
 
-Consequências práticas: trocar de tema é uma troca de bloco de tokens, não uma reescrita de
-componentes; e a cor de um gráfico nunca diverge da cor da mesma sinalização noutro sítio da interface.
+Nenhum valor de cor é escrito à mão fora de `:root`. Todo o resto da folha — componentes,
+gráficos, estados — consome `var(--token)`. A regra é verificável por grep: a última ocorrência
+de cor literal na folha está dentro do bloco de tokens, e as secções seguintes (reset,
+estrutura, componentes, responsivo) usam apenas `var()`. O mesmo vale para o JavaScript e o
+HTML: os estilos inline de `app.js` usam `var(--...)`, nunca hex.
 
-### 5.3 Tema
+Consequências práticas: a escala inteira da interface muda mexendo num bloco de tokens, sem
+reescrita de componentes; e a cor de um gráfico nunca diverge da cor da mesma sinalização noutro
+sítio da interface.
 
-- A troca é feita pelo atributo `data-theme` no elemento `<html>`, que recebe `"light"` ou
-  `"dark"`. O valor inicial não escrito é o tema claro.
-- O botão `◐ Tema` (`#btn-tema`) alterna o atributo, anuncia a mudança na região `aria-live` e
-  redesenha os gráficos.
-- A propriedade `color-scheme` acompanha o tema, para que os controlos nativos do sistema
+### 5.3 Tema e fundo
+
+- **Tema único, escuro.** Não existe tema claro nem atributo `data-theme`: `color-scheme: dark`
+  está em `:root`, e cada token tem valor próprio, escolhido para a superfície escura — a
+  identidade não é uma inversão automática do tema claro anterior.
+- **Fundo com grelha técnica.** O `body` recebe a malha do mood board: duas
+  `repeating-linear-gradient` de 48 px, a linha horizontal a 3% de laranja e a vertical a 2%.
+  O cabeçalho leva o brilho radial de laranja do mood board
+  (`radial-gradient(120% 140% at 88% -20%, …)`) sobre um degrade para o grafite.
+- **O botão `Grelha` (`#btn-grelha`)** liga e desliga a malha: escreve `data-grelha="off"` no
+  `<html>`, expõe o estado em `aria-pressed` e anuncia a mudança na região `aria-live`.
+  Substitui o antigo botão de tema, que deixou de ter sentido num artefacto com um tema só.
+- A propriedade `color-scheme` está em `dark`, para que os controlos nativos do sistema
   (scrollbars, `select`, `input`) acompanhem também.
-- O tema escuro não é uma inversão automática: cada token tem um valor próprio, escolhido para
-  manter contraste sobre a superfície escura.
 
 Componentes definidos em `app.css` que **esta peça ainda não usa** (reservados para o piloto,
 não inventados aqui): `.meter` / `.meter__fill`, `.chip` e `.filters`.
@@ -245,7 +264,7 @@ não inventados aqui): `.meter` / `.meter__fill`, `.chip` e `.filters`.
 
 | Gráfico | Que pergunta responde | Forma e porquê | Canais | Legível sem hover | Proibido |
 | --- | --- | --- | --- | --- | --- |
-| **Carga contra capacidade** (`#chart-capacidade`) | quanto da carga da fila não cabe na janela? | área para a capacidade acumulada da janela, linha para a carga acumulada da fila dia a dia (mesma lógica FIFO do motor): duas grandezas que crescem no mesmo eixo, e o que transborda para lá da janela é o gap | cor (área `info-soft`, linha `accent`, polígono de transbordo `risk` a 22% de opacidade com linha tracejada e rótulo numérico), forma (área vs linha vs polígono), rótulo (eixo Y em horas-homem acumuladas, 5 linhas de grelha com valor, eixo X em datas de 3 em 3, rótulo "N h-h sem capacidade") | sim | não colorir o gap sem legenda; não inverter os eixos; não mostrar a área da carga (sugeriria volume, e a carga é um valor) |
+| **Carga contra capacidade** (`#chart-capacidade`) | quanto da carga da fila não cabe na janela? | área para a capacidade acumulada da janela, linha para a carga acumulada da fila dia a dia (mesma lógica FIFO do motor): duas grandezas que crescem no mesmo eixo, e o que transborda para lá da janela é o gap | cor (área aço `--area-fill` com a curva da capacidade traçada em `info`, linha `accent` da carga da fila, polígono de transbordo `risk` a 22% de opacidade com linha tracejada e rótulo numérico), forma (área vs linha vs polígono), rótulo (eixo Y em horas-homem acumuladas, 5 linhas de grelha com valor, eixo X em datas de 3 em 3 — de 5 em 5 em ecrã estreito —, rótulo "N h-h sem capacidade") | sim | não colorir o gap sem legenda; não inverter os eixos; não mostrar a área da carga (sugeriria volume, e a carga é um valor) |
 | **A fila, em uma linha** (`#chart-fila`) | onde está cada encomenda face ao prazo prometido? | linha do tempo por encomenda: barras horizontais da data de entrada à data estimada, com uma marca vertical na data prometida | cor (barra por estado: `ok`, `warn`, `risk`), forma (barra vs marca vertical tracejada), rótulo (identificador da encomenda à esquerda, data estimada ou "sem data" à direita, legenda com quatro entradas) | sim | não omitir a marca da data prometida (é a referência que dá sentido à barra); não desenhar barra para encomenda sem data, porque não existe intervalo a representar |
 | **Lead time dos insumos críticos** (`#chart-materiais`) | quanto tempo demora o insumo mais lento a chegar? | barras horizontais, dez insumos ordenados por lead time decrescente: a comparação é de comprimento, não de área | cor por limiar (30 d `risk`, 14 d `warn`, resto `ok`), comprimento, rótulo "N d" no fim da barra e o SKU à esquerda | sim | não misturar insumos críticos e não críticos no mesmo ranking — a lista é filtrada por criticidade alta ou crítica |
 | **Cobertura de estoque** (`#chart-estoque`) | quantos skids o estoque atual sustenta? | barras horizontais, doze insumos ordenados da cobertura mais apertada para a mais folgada | cor por limiar (abaixo de 1 skid `risk`, abaixo de 3 `warn`, resto `ok`), comprimento, rótulo numérico, e uma nota por baixo que fixa a unidade ("skids que o estoque atual sustenta") | sim | não apresentar a cobertura como percentagem: o número em skids é o que se compara com a encomenda |
@@ -266,17 +285,17 @@ biblioteca faria por si, e que fica registado em `app.js` para auditoria.
 
 | Estado | Como é alcançado | Comportamento |
 | --- | --- | --- |
-| Tema claro | estado inicial; `data-theme` ausente | tokens claros, `--bg` `#F1EFE9` |
-| Tema escuro | botão `◐ Tema` | `data-theme="dark"` no `<html>`; tokens escuros, `--bg` `#16181A`; o atributo vence sempre |
+| Tema (único) | estado inicial e permanente | tokens escuros do mood board, `--bg` `#0B0D10`; não há tema claro nem alternância |
+| Grelha técnica | botão `Grelha` (`#btn-grelha`) | `data-grelha="off"` no `<html>` remove a malha do fundo; `aria-pressed` reflecte o estado |
 | Foco de teclado | Tab | contorno `2px solid var(--accent)` com `outline-offset`; o `.skip-link` aparece no topo ao receber foco |
-| Anúncio para leitores de ecrã | qualquer interacção que muda o cenário | a função `announce()` escreve na região `role="status" aria-live="polite"` (`#live`): kit confirmado, montador desviado, equipa reposta, cenário reposto, tema alterado |
-| Diálogo | `<dialog id="dlg-limite">` na marcação | fecho por `Esc` e pelo botão `data-close`; `::backdrop` usa `--overlay` |
-| Largura estreita | viewport abaixo de 900 px e 640 px | `.grid--split` passa a uma coluna, o valor do KPI desce de `--t-2xl` para `--t-xl`, a narrativa passa a coluna única com a borda no topo |
+| Anúncio para leitores de ecrã | qualquer interacção que muda o cenário | a função `announce()` escreve na região `role="status" aria-live="polite"` (`#live`): kit confirmado, montador desviado, equipa reposta, cenário reposto, grelha técnica ligada ou desligada |
+| Diálogo | botão `Limite do protótipo` (`#btn-limite`) | `<dialog id="dlg-limite">` aberto com `showModal()`, fechado por `Esc` e pelo botão `data-close`; `::backdrop` usa `--overlay` |
+| Largura estreita | viewport abaixo de 900 px e 640 px | `.grid--split` passa a uma coluna, o valor do KPI desce de `--t-2xl` para `--t-xl`, a narrativa passa a coluna única com a borda no topo, a barra de separadores desce para uma segunda linha, e os gráficos são redesenhados à largura útil do contentor (1:1), para que os rótulos continuem legíveis em vez de encolherem com o `viewBox` |
 | Impressão | `@media print` | barra superior, rodapé e separadores desaparecem; os cartões não se partem entre páginas |
 
-**Nota honesta sobre o diálogo:** o `<dialog>` existe na marcação e o fecho está implementado,
-mas **nenhum controlo desta peça o abre** — a informação que ele serviria está prestada pela
-vista *Limites*. O estado "diálogo aberto" é, por isso, **não alcançável** nesta demonstração.
+**Nota sobre o diálogo:** o `<dialog>` abre pelo botão `Limite do protótipo` (`#btn-limite`),
+no cabeçalho do cartão *O que é método e o que é número*, fecha por `Esc` e pelo botão
+`data-close`, e repete em prosa a mesma distinção entre método e número que a vista apresenta.
 
 ### 7.2 Estados de dados
 
@@ -331,20 +350,20 @@ identificados por texto.
 | --- | --- |
 | Estrutura de separadores | `role="tablist"` no `.tabs`, `role="tab"` com `aria-controls` e `aria-selected` nos botões, `role="tabpanel"` com `aria-labelledby` nas vistas, `tabindex="-1"` no painel |
 | Navegação por teclado | os separadores, os botões de simulação, os campos e os botões por linha são elementos nativos focáveis; `.skip-link` salta para `#conteudo` |
-| Foco visível | `:focus-visible` com contorno de 2 px em `--accent` e `outline-offset` de 2 px |
+| Foco visível | `:focus-visible` com contorno de 2 px em `--accent` e `outline-offset` de 3 px |
 | Foco no conteúdo mudado | ao trocar de vista, `irPara()` move o foco para o painel activo (`focus({ preventScroll: true })`) |
 | Leitura de atualizações | `#live` com `role="status" aria-live="polite"`; a função `announce()` escreve a mensagem depois de 30 ms, para que o leitor de ecrã a deteta |
 | Tabelas | `caption` de leitura apenas (`.sr-only`) nas tabelas da fila, dos insumos e das instalações; `scope="col"` em todos os cabeçalhos; `thead` fixo; colunas numéricas com `.num` e `font-variant-numeric: tabular-nums` |
-| Gráficos | cada SVG tem `role="img"` e um `aria-label` descritivo ("Capacidade acumulada contra carga acumulada", "Linha de tempo das encomendas com data prometida", e assim por diante) |
+| Gráficos | cada SVG tem `role="img"` e um `aria-label` descritivo ("Capacidade acumulada da janela contra carga acumulada da fila, dia a dia…", "Linha de tempo das encomendas com data prometida", e assim por diante) |
 | Estados por texto | todos os badges e alertas têm texto legível; a cor é sempre redundante |
 | Leitor de ecrã nos gráficos | os valores estão escritos no SVG, não dependem de `hover` nem de `title` |
 | Movimento | `@media (prefers-reduced-motion: reduce)` desliga transições e animações |
 | Mobile | abaixo de 640 px a narrativa passa a coluna única e os cartões mantêm-se legíveis; as tabelas deslizam em `.table-wrap` sem partir a página |
 
-**Lacunas honestas desta peça:** a navegação entre separadores com as setas do teclado do
-padrão ARIA não está implementada (todos os separadores são focáveis, o que cumpre a RNF-02 mas
-não o padrão completo); o `<dialog>` não está ligado a nenhum gatilho (§7.1); e o botão de tema
-não expõe `aria-pressed`; anuncia o tema por texto na região `aria-live`.
+**Lacunas honestas desta peça:** as vistas usam activação automática (as setas mudam de vista
+de imediato), o que o padrão ARIA permite desde que cada vista tenha conteúdo focável — todas
+têm; e o `<dialog>` abre por um único botão, na vista *Limites* (§7.1). O botão `Grelha` expõe
+`aria-pressed` e anuncia a mudança por texto na região `aria-live`.
 
 ## 9. Limites do protótipo
 
@@ -434,8 +453,8 @@ Todas as caminhos são relativos à raiz do repositório.
 
 | Caminho | O que sustenta |
 | --- | --- |
-| `prototypes/plano/index.html` | estrutura das 6 vistas, componentes, `role="tablist"`, `aria-live`, `<dialog>`, `.skip-link`, rótulos e legendas dos gráficos (§1, §3, §7, §8) |
-| `prototypes/plano/app.css` | tokens em `:root` e `[data-theme="dark"]`, regra do zero hex, componentes, `:focus-visible`, `.sr-only`, `prefers-reduced-motion`, responsivo (§5, §8) |
+| `prototypes/plano/index.html` | estrutura das 6 vistas, componentes, `role="tablist"`, `aria-live`, `<dialog>`, `.skip-link`, botão `Grelha`, rótulos e legendas dos gráficos (§1, §3, §7, §8) |
+| `prototypes/plano/app.css` | tokens do tema único escuro em `:root` (identidade do mood board), regra do zero hex, grelha técnica de fundo, componentes, `:focus-visible`, `.sr-only`, `prefers-reduced-motion`, responsivo (§5, §8) |
 | `prototypes/plano/app.js` | motor `forecast()`, `capacidadeEfetiva()`, `kitDaOrdem()`, `estadoDe()`, `renderNarrativa()`, os 6 gráficos SVG, `renderOrcamento()`, `announce()`, `irPara()`, `renderLimites()` (§2, §4, §6, §7, §9) |
 | `prototypes/plano/data.js` | `meta` (data de referência 05/01/2027, valor-hora R$ 78,00/h, marca de sintético) e os seis conjuntos sintéticos consumidos (§3, §9) |
 | `prototypes/plano/gerar-data.mjs` | geração de `data.js` a partir de `docs/datasets/*.csv` (§9) |
