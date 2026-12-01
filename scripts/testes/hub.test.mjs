@@ -68,7 +68,7 @@ test('iframe so para host pages, com lazy, title e propocao fixa', () => {
     } else {
       // o host netlify nao leva iframe, leva a frase de host proprio
       assert.ok(!h.includes(`iframe src="/${e.caminho}"`), `netlify nao deve iframear ${e.caminho}`)
-      assert.match(h, /vive num host proprio/, 'frase de host dedicado para netlify')
+      assert.match(h, /vive num host próprio/, 'frase de host dedicado para netlify')
     }
   }
   assert.match(h, /iframe\{[\s\S]*?aspect-ratio:16\/9/, 'propocao 16/9 fixa no iframe')
@@ -152,7 +152,7 @@ test('emparceiramento flexivel: exclusoes/foraDoGit aceitam lista de objetos', (
 test('lista vazia nao rebenta: header e seccoes na mesma presentes', () => {
   const h = gerarHub([], { nome: 'Vazio', sha: '000', exclusoes: {}, foraDoGit: {} })
   assert.ok(h.includes('<h1 class="nome">Vazio</h1>'), 'cabecalho presente')
-  assert.match(h, /Sem artefactos|nao-publicados/)
+  assert.match(h, /Sem artefatos|nao-publicados/)
   assert.ok(!/undefined|NaN|\[object/.test(h), 'sem lixo de interpolacao')
 })
 
