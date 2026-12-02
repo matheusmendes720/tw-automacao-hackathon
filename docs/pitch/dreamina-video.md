@@ -635,6 +635,9 @@ produz artefactos; a solução é partir em tarefas mais simples encadeadas [3].
    de créditos na conta; o segundo filme saiu no MiniMax. A decisão sobre a fatura do Dreamina
    continua em aberto — e com ela a comparação entre as duas vias, que só fica feita quando o
    DV-01 gerado na plataforma entrar no repo.
+   [observado] Decisão de 02/12/2026: o **segundo filme fecha no MiniMax** — o DV-01 gerado na
+   plataforma fica de fora e a comparação entre as duas vias espera pela reposição dos créditos,
+   sem travar o pitch. A decisão sobre **pagar** a fatura do Dreamina continua em aberto.
 10. **Material real de visita técnica**: ainda não existe, e não pode entrar como
     referência de imagem nas séries 2.0/2.5 por causa da restrição a rostos reais [1].
 

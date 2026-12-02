@@ -638,3 +638,15 @@ etlify para publico (o
   repo — sem ele, a comparação entre as duas vias fica por fazer; e o som de oficina continua
   sintético (o H3 traria áudio nativo, mas a cota medida deu 402 e a skill exige confirmação
   explícita de cobrança).
+
+## 2026-12-02 — Decisão: o segundo filme do insert fecha no MiniMax
+
+- **A decisão**: o dono encerra a via Dreamina para o segundo filme. O **DV-01** que conseguiu rodar
+  na plataforma fica de fora — os créditos acabaram e o ficheiro não chegou ao repo — e a
+  comparação entre as duas vias espera pela reposição dos créditos, sem travar o pitch.
+- **O que fica no repo**: o filme `docs/pitch/video-story/output/pauta-film-dv.mp4` (18,000 s,
+  1920×1080, 25 fps, **−16,3 LUFS**) com os 3 clipes do **MiniMax-Hailuo-2.3** sobre as cenas DV-01
+  a DV-03, os 3 receipts e a locução — medido e auditado no PR #113.
+- **O que continua em aberto**: a **fatura da Dreamina** (é uma decisão de pagamento, não de
+  filme) e o **som de oficina**, que continua sintético; o MiniMax-H3 traria áudio nativo, mas a
+  cota medida deu 402 e a skill exige confirmação explícita de cobrança.
