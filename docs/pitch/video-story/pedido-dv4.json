@@ -43,6 +43,6 @@
   "notas": [
     "o url temporario assinado que o servico devolveu nao e versionado (expira em 1 h e leva a credencial): no lugar fica o url publico do frame de referencia, que e o mesmo ficheiro",
     "a submissao do Hailuo nao leva audio: o modelo sai mudo",
-    "o frame e a cena A3 do catalogo (docs/pitch/scenarios.md §3) — a unica parte do arquivo que nao e synthetica e o proprio quadro gerado"
+    "o frame (nano-A3-doca-skid-a-chegar.jpg) e o clip sao material sintetico gerado por IA — a imagem pela serie nano, o video pelo MiniMax-Hailuo-2.3; a cena vem do catalogo (docs/pitch/scenarios.md §3) e nenhum dos dois pode ser apresentado como filmado na TW"
   ]
 }
