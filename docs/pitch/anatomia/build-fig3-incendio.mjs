@@ -270,6 +270,7 @@ const DOBRAS = [{
 }];
 
 const html = page({
+  fig: "Fig 3",
   title: "Conjunto de incêndio · TW Automacao",
   theme: THEME,
   svg,

@@ -313,6 +313,7 @@ const CAPTION =
   "Conjunto motobomba acoplado da TW Automacao sobre base metalica: motor eletrico WEG W22 frame 280 S/M de 125 cv, 3600 rpm, IP-55, altura do eixo H = 280 mm e veio D = 75 m6; acoplamento flexivel de pneu AX50; bomba centrifuga de 360 m3/h e 70 mca, com descarga DN200 PN40 conforme EN 1092-2 (O 375 mm, circulo de furos 320 mm, 12 furos de 30 mm) e manometro WIKA Bourdon 101.12 de 63 mm; vedacao mecanica de faces de carbeto de tungstenio. As cotas do desenho sao as das folhas de catalogo.";
 
 const html = page({
+  fig: "Fig 1",
   title: "Conjunto motobomba acoplado · TW Automacao",
   theme: THEME,
   svg,

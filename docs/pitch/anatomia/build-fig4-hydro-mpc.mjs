@@ -392,6 +392,7 @@ const DOBRAS = [{
 }];
 
 const html = page({
+  fig: "Fig 4",
   title: "Conjunto de pressurizacao Hydro MPC · TW Automacao",
   theme: THEME,
   svg,

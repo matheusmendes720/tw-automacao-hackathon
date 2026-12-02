@@ -296,6 +296,7 @@ const DOBRAS = [{
 }];
 
 const html = page({
+  fig: "Fig 2",
   title: "Painel de comando · secção do rack · TW Automacao",
   theme: THEME,
   svg,

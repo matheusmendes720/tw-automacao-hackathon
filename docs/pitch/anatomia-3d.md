@@ -338,8 +338,8 @@ a única cuja L3 é um **instrumento** e não uma peça mecânica: o que se cali
 
 ### As quatro figuras, camada a camada
 
-As imagens são as capturas das figuras em cada nível (tema claro, 2144 px de largura; a altura segue a
-figura). São a evidência de que
+As imagens são as capturas das figuras em cada nível (tema claro, 2144 px de largura — 2760 px na Fig 4,
+que é mais larga; a altura segue a figura). São a evidência de que
 o drill-down funciona: cada nível é uma montagem diferente, com a câmara a seguir a peça que abriu.
 
 | | L0 — como se entrega | L1 — o que se desmonta | L2 — o que se comissiona | L3 — a peça de desgaste |
@@ -472,6 +472,11 @@ catálogo vivem em `docs/pitch/anatomia/cotas.mjs`, e é lá que se muda uma med
 generadores importam o módulo e não escrevem cotas a olho. Cada figura é só a sua geometria. O
 `--audit` fecha com `audit passed` nas quatro, e o `lines.mjs` fecha com `line ends: 0` nas
 quatro (nos dois temas).
+
+**[observado] Um defeito que o canto da figura denunciava.** As quatro levavam no canto o rótulo
+`Fig 1` — o valor por omissão do kit — porque nenhum gerador passava o número da figura à
+página. A correcção é um parâmetro por gerador (`fig: "Fig N"`); depois da mudança as quatro
+voltam a compilar com `audit passed`, e o canto diz o que cada figura é.
 
 **[observado] A câmara é derivada, não escrita à mão.** Cada nível declara as peças que abre, e a
 câmara enquadra essas peças **nas posições em que ficam nesse nível** — a soma dos movimentos de
