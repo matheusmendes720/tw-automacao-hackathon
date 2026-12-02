@@ -132,7 +132,7 @@
       "id": "artefato/frames-pitch",
       "tipo": "artefato",
       "caminho": "docs/pitch/frames/",
-      "o_que_e": "Os frames em imagem do pitch: o storyboard de 10 dos slides e a série nova de 21 rotinas de cliente"
+      "o_que_e": "Os frames em imagem do pitch: o storyboard de 10 dos slides, a série nova de 21 rotinas de cliente e o pavilhão gerado por IA do slide 1"
     },
     {
       "id": "artefato/frames-storyboard",
@@ -366,7 +366,7 @@
       "id": "pitch/frames-nano",
       "tipo": "pitch",
       "caminho": "docs/pitch/frames-nano-banana.md",
-      "o_que_e": "A biblioteca de prompts da série de imagens: a receita de estilo, os 21 prompts copiáveis e os pedidos prontos a submeter"
+      "o_que_e": "A biblioteca de prompts da série de imagens: a receita de estilo, os 21 prompts copiáveis, o pedido do fundo do slide 1 e os pedidos prontos a submeter"
     },
     {
       "id": "pitch/guia",
@@ -1262,7 +1262,19 @@
     },
     {
       "de": "artefato/figura-s1",
+      "para": "artefato/nano-prompts",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-s1",
       "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-s1",
+      "para": "pitch/frames-nano",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1676,6 +1688,18 @@
     },
     {
       "de": "pitch/frames-nano",
+      "para": "artefato/figura-s1",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/frames-nano",
+      "para": "artefato/nano-prompts",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/frames-nano",
       "para": "pitch/aviso",
       "tipo": "cita",
       "mencoes": 1
@@ -1778,6 +1802,12 @@
     },
     {
       "de": "pitch/roteiro-4min",
+      "para": "artefato/nano-prompts",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/roteiro-4min",
       "para": "artefato/relatorio-ciclo-os",
       "tipo": "cita",
       "mencoes": 3
@@ -1805,6 +1835,12 @@
       "para": "pitch/deck",
       "tipo": "cita",
       "mencoes": 4
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "pitch/frames-nano",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/roteiro-4min",
@@ -2448,7 +2484,7 @@
   "resumo": {
     "nos": 93,
     "arestas_declaradas": 112,
-    "citacoes": 191,
+    "citacoes": 197,
     "isolados": [
       "protegido/privado"
     ],

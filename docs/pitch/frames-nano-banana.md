@@ -27,6 +27,11 @@ trocar), e o resto da série não muda.
 `docs/pitch/frames/` com os nomes da §5 (`.jpg`). Os `output_file` desta folha são esses mesmos
 nomes: reenviar um pedido regenera a imagem no lugar certo, sem criar duplicados.
 
+**Um pedido fora da série.** O fundo do slide de abertura do pitch de 4 minutos
+(`nano-S1-pavilhao`) não é um cenário de insert: foi gerado à parte, para a figura
+`docs/pitch/figura-s1.html`, e está na §3 (fora da série) e na §4 com o seu recibo. A série continua com 21
+imagens; com esta, a pasta `docs/pitch/frames/` tem 22.
+
 Esta série **não repete** os 10 quadros que já existem em `docs/pitch/frames/broll-*.jpg` — aqueles são
 o storyboard dos slides. Aqui cada imagem prova uma coisa nova do argumento do PAUTA.
 
@@ -380,6 +385,21 @@ Teal and orange grading, deep petrol shadows, dense blacks. Navy coveralls, yell
 
 **Intenção.** A receção é o primeiro controlo de qualidade do lote: o que entra é conferido contra a lista. É a rastreabilidade a nascer na entrada da fábrica.
 
+### Fora da série — S1 · o pavilhão do slide 1 do pitch de 4 minutos
+
+Este pedido não pertence a nenhuma das cinco séries: é o **fundo** do slide de abertura do pitch
+de 4 minutos (`docs/pitch/figura-s1.html`). O slide afirma que a administração de uma ordem de
+serviço inteira cabe a uma pessoa e a figura desenha essa pessoa ao centro — logo o fundo tem de vir
+**vazio**, sem operários, e tem de afundar na sombra à direita, onde o scrim apaga o que ainda sobre. A
+paleta vai sem ciano (o mood board exclui o ciano do deck) e sem cor de destaque.
+
+```
+Cinematic hyperreal photograph, shot on 35mm full-frame, wide empty industrial assembly hall at blue hour, camera at chest height looking down the length of the hall in deep one-point perspective. Nobody in the frame: the concrete floor is completely empty of people. Tall industrial windows along the left wall spilling cold pale daylight, a row of warm pendant work lamps receding into the distance on the right, volumetric haze catching the beams, polished concrete floor with soft amber reflections. Steel roof trusses and a single row of columns receding; the far right of the frame sinks into deep shadow. A half-assembled industrial pump skid on wheeled carts sits in the left third, dim and half in shadow, slightly out of focus. Shallow depth of field, fine film grain, high contrast, dense blacks, restrained grade with warm amber highlights, neutral shadows and no strong colour cast, no cyan tint. No people, no text, no logos, no readable signage, no brand marks.
+```
+
+**Intensão.** O chão da fábrica sem ninguém: a nave pronta, o skid meio montado a um canto e a luz a
+recuar em fila. É a atmosfera do slide de abertura — e o fundo tem de ser o mais silencioso possível,
+porque quem fala é o título e a silhueta.
 ## 4. Os pedidos prontos a submeter
 
 Dois blocos completos, 10 pedidos cada, **20 no total**, e um anexo de 1 pedido. `reference_images`
@@ -582,6 +602,27 @@ existentes.
 }
 ```
 
+### Fora da série — S1 (1 pedido)
+
+Pedido isolado, submetido tal e qual (recebido em 02/12/2026):
+
+```json
+{
+  "requests": [
+    {
+      "prompt": "Cinematic hyperreal photograph, shot on 35mm full-frame, wide empty industrial assembly hall at blue hour, camera at chest height looking down the length of the hall in deep one-point perspective. Nobody in the frame: the concrete floor is completely empty of people. Tall industrial windows along the left wall spilling cold pale daylight, a row of warm pendant work lamps receding into the distance on the right, volumetric haze catching the beams, polished concrete floor with soft amber reflections. Steel roof trusses and a single row of columns receding; the far right of the frame sinks into deep shadow. A half-assembled industrial pump skid on wheeled carts sits in the left third, dim and half in shadow, slightly out of focus. Shallow depth of field, fine film grain, high contrast, dense blacks, restrained grade with warm amber highlights, neutral shadows and no strong colour cast, no cyan tint. No people, no text, no logos, no readable signage, no brand marks.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "n": 1,
+      "output_file": "nano-S1-pavilhao"
+    }
+  ]
+}
+```
+
+O ficheiro exacto é `docs/pitch/nano-banana/pedido-s1.json` e o recibo em
+`docs/pitch/nano-banana/recibos-s1.json`.
 ## 5. Mapa ID → ficheiro
 
 | ID | Série | Nome do ficheiro | O que a imagem prova |
@@ -608,6 +649,7 @@ existentes.
 | `E4` | E | `nano-E4-ponte-do-plano-a-obra` | O portador do plano a atravessar a porta para a nave. É a ponte entre o que se decidiu na sala e o que se faz no chão — a promessa que atravessa. |
 | `B5` (anexo) | B | `nano-B5-rececao-de-fornecedor` | A receção é o primeiro controlo de qualidade do lote: o que entra é conferido contra a lista. É a rastreabilidade a nascer na entrada da fábrica. |
 
+| `S1` | fora da série | `nano-S1-pavilhao` | O fundo do slide de abertura do pitch de 4 minutos: o pavilhão vazio, com o skid meio montado a um canto e a luz a recuar em fila. Não é um cenário de insert — é a atmosfera do slide 1, e por isso não tem ninguém. |
 Os ficheiros correspondentes, com a extensão `.jpg` do `output_format`, estão em `docs/pitch/frames/`.
 
 ## 6. Guardrails e limites
@@ -647,7 +689,8 @@ filmado na unidade do cliente nem na TW Automação. Não as apresentar como fot
 ## 7. O que gerou os frames publicados
 
 Os **21 frames** desta série estão em `docs/pitch/frames/`, com o nome `nano-<ID>-<slug>.jpg`, todos
-a 2720×1536 (16:9). O registo fiel do que os produziu são os **pedidos** e os **recibos** em
+a 2720×1536 (16:9). Ao lado deles, o fundo do slide 1 (`nano-S1-pavilhao.jpg`), gerado fora da
+série e a 2000×1129 (16:9). O registo fiel do que os produziu são os **pedidos** e os **recibos** em
 `docs/pitch/nano-banana/`:
 
 | Ficheiro | Conteúdo |
@@ -657,6 +700,8 @@ a 2720×1536 (16:9). O registo fiel do que os produziu são os **pedidos** e os 
 | `pedido-3.json` | a terceira submissão (E3 e E4) |
 | `pedido-3b.json` | a repetição do E3, depois de um 429 de limite de pedidos |
 | `recibos.json` | o `node_id` de cada imagem gerada, com o pedido de origem |
+| `pedido-s1.json` | o pedido isolado do fundo do slide 1 (fora da série, 02/12/2026) |
+| `recibos-s1.json` | o recibo dessa geração: `node_id`, o pedido de origem e o ficheiro |
 
 **A diferença que este registo deixa ver:** o texto exacto do prompt que gerou cada frame publicado é
 o dos ficheiros JSON acima. Os prompts da §3 são a versão canónica da série — a mesma intenção, o
@@ -665,7 +710,8 @@ dos clipes de vídeo. Nenhum dos dois textos é uma estimativa: o JSON é o que 
 que se copia a seguir.
 
 **Medido na geração:** 21 pedidos submetidos, 21 imagens devolvidas, 0 falhas de conteúdo e 1 falha
-de limite de pedidos (429, repetida e resolvida). Cada imagem entregue é cobrada uma vez.
+de limite de pedidos (429, repetida e resolvida). O pedido isolado do slide 1 (02/12/2026) foi um pedido
+de uma imagem, devolvido à primeira, sem falha. Cada imagem entregue é cobrada uma vez.
 
 ## Sources
 

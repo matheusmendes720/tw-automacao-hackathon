@@ -317,12 +317,12 @@ da figura do slide 6 no deck. Uma correção que a construção impôs: a cadeia
 estava errada — R$ 508,50 × 6 skids dá R$ 3.051, não R$ 3.591. O R$ 3.591 vem de 6 skids × 11,3 h
 **mais** 2 quadros × 6,0 h = 79,8 h a R$ 45/h. Sem o termo dos quadros, o número não fecha.
 
-**S1 — Composição de abertura.** Fundo grafite com a grelha técnica a 3%, o frame do chão de fábrica
-(`docs/pitch/frames/broll-01-chao-azul.jpg`) com scrim a 92%, o título em `h1` com fade, e as quatro
-etiquetas `PAUTA · método escrito · zero CAPEX · registo por etapa` em `TAG`. Sem fotografia do
-cliente — a regra de publicação vale para o deck do evento.
+**S1 — Composição de abertura.** Fundo grafite com a grelha técnica a 3%, o pavilhão industrial
+(`docs/pitch/frames/nano-S1-pavilhao.jpg`, gerado por IA) com scrim a 92%, o título em `h1` com fade,
+e as quatro etiquetas `PAUTA · método escrito · zero CAPEX · registo por etapa` em `TAG`. Sem
+fotografia do cliente — a regra de publicação vale para o deck do evento.
 
-**Estado:** desenhada em `docs/pitch/figura-s1.html` — o slide inteiro, 1920×1080, pronto a entrar no deck. Três decisões que a construção impôs: o frame do chão vem **dessaturado** (o ciano do mood board não entra no deck), o lado direito é **apagado** (o frame traz dois operários e o slide afirma que a administração cabe a uma pessoa), e a pessoa é uma **silhueta desenhada**, não uma fotografia.
+**Estado:** desenhada em `docs/pitch/figura-s1.html` — o slide inteiro, 1920×1080, pronto a entrar no deck. Quatro decisões que a construção impôs: a fotografia é **gerada por IA** (o frame do insert trazia dois operários ao fundo e o slide afirma que a administração cabe a uma pessoa — o fundo passou a ser um pavilhão vazio, gerado para o slide); o fundo vem **dessaturado** (o ciano do mood board não entra no deck); a pessoa é uma **silhueta desenhada**, não uma fotografia; e o prompt do fundo está registado em `docs/pitch/frames-nano-banana.md` (§3, na secção «fora da série»), com o recibo em `docs/pitch/nano-banana/recibos-s1.json`.
 
 ### 5.3 As regras que nenhuma figura quebra
 
@@ -340,7 +340,7 @@ cliente — a regra de publicação vale para o deck do evento.
 
 | Slide | Figura | Origem | Estado | O que a figura decide |
 |---|---|---|---|---|
-| 1 | S1 — composição de abertura | `docs/pitch/figura-s1.html` | **desenhada** | O chão de fábrica dessaturado, o lado direito apagado, a espinha dos sete portões em `--faint` e a pessoa de pé ao centro como única forma cheia do quadro. |
+| 1 | S1 — composição de abertura | `docs/pitch/figura-s1.html` | **desenhada** | O pavilhão industrial gerado por IA, dessaturado e atrás do scrim, a espinha dos sete portões em `--faint` e a pessoa de pé ao centro como única forma cheia do quadro — o fundo não tem ninguém. |
 | 2 | S2 — plot chart dos três números | `docs/pitch/figura-s2.html` | **desenhada** | A origem comum, a fonte impressa em cada barra, a separação em dois grupos de medida, a faixa de apoio dos 15% e 61% com o denominador escrito e a legenda que desliga a figura da TW. |
 | 3 | S3 — quatro rastos para um registo | `docs/knowledge-base/ciclo-os-logica.html` | a reaproveitar | Que a informação morre nas passagens: quatro rastos sem dono, sem data de revisão e sem histórico. |
 | 4 | S4 — os sete portões a acender | `docs/knowledge-base/ciclo-os-logica.html` | a reaproveitar | Que cada etapa escreve uma linha: estado, guarda escrita e responsável nomeado. |

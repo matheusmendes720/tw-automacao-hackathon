@@ -1,0 +1,31 @@
+{
+  "gerado_em": "2026-12-02",
+  "via": "connector__matrix__generate_image (modelo de imagem do ambiente Matrix)",
+  "parametros": {
+    "aspect_ratio": "16:9",
+    "area": "2K",
+    "output_format": "jpeg",
+    "n": 1,
+    "reference_images": 0
+  },
+  "resultado": {
+    "pedidos": 1,
+    "imagens": 1,
+    "falhas_de_conteudo": 0,
+    "falhas_de_limite": 0
+  },
+  "dimensoes": "2000x1129",
+  "ficheiros": [
+    {
+      "ficheiro": "nano-S1-pavilhao.jpg",
+      "node_id": "469782003892314",
+      "pedido": "pedido-s1.json",
+      "cenario": "S1"
+    }
+  ],
+  "notas": [
+    "Pedido isolado, fora das cinco series: o fundo do slide 1 do pitch de 4 minutos.",
+    "Todas as imagens sao sinteticas, geradas por IA. Nao sao filmagens numa unidade do cliente.",
+    "Nenhum prompt leva imagem de referencia: texto para imagem, a 16:9 e 2K."
+  ]
+}
