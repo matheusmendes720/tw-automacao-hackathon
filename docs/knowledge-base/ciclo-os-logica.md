@@ -102,7 +102,7 @@ cockpit abre pela OS.
 
 ## 5. A decisão dentro do portão
 
-Dois portõesSvS desenham a gramática, e a gramática é a mesma nos sete:
+Dois portões desenham a gramática, e a gramática é a mesma nos sete:
 
 - **Pintura.** A peça saiu da pintura? Se sim: registar o estado e a reserva, e só então conferir
   se a reserva tem dono e prazo. Se não: a resposta é uma causa (material em falta, fila do
