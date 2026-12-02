@@ -510,7 +510,7 @@
       "id": "solucao/resumo-sinal",
       "tipo": "solucao",
       "caminho": "docs/solucao/resumo-sinal.md",
-      "o_que_e": "A proposta Sinal em versão pública: o módulo de PCP, o cenário simulado e a apresentação"
+      "o_que_e": "A proposta Sinal na íntegra: o módulo de PCP, o cenário simulado e a apresentação"
     },
     {
       "id": "solucao/viabilidade",
@@ -2305,6 +2305,12 @@
       "mencoes": 1
     },
     {
+      "de": "solucao/resumo-sinal",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "solucao/resumo",
       "para": "processo/prototipo-validacao",
       "tipo": "cita",
@@ -2508,7 +2514,7 @@
   "resumo": {
     "nos": 94,
     "arestas_declaradas": 114,
-    "citacoes": 198,
+    "citacoes": 199,
     "isolados": [
       "protegido/privado"
     ],
