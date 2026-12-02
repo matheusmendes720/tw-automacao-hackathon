@@ -6,6 +6,12 @@ docs/edital/originals/*
 docs/privado/*
 !docs/privado/.gitkeep
 
+# material do cliente exportado para este checkout (edital 5.1.f): o ZIP e a pasta
+# do material tecnico vivem no repo privado. Se aparecer aqui, e um accidents -
+# fica ignorado, para nenhum `git add -A` os levar para o repo publico.
+Material técnico TW Automação*.zip
+Material técnico TW Automação/
+
 # transcript da sessão de design do desafio: sai do git (5.1.f), vive no repo privado
 /tw-automacao-desafio.md
 
