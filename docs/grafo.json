@@ -390,7 +390,7 @@
       "id": "pitch/roteiro-4min",
       "tipo": "pitch",
       "caminho": "docs/pitch/roteiro-4min.md",
-      "o_que_e": "Roteiro do pitch de 4 minutos: tokens do deck, esqueleto de 7 slides com tempos medidos, o texto da oratória do problema e do diagnóstico, e a semiótica dos visuais"
+      "o_que_e": "Roteiro do pitch de 4 minutos: tokens do deck, esqueleto de 7 slides com tempos medidos, o texto da oratória do problema e do diagnóstico, os subtítulos e as âncoras dos slides 4 a 7, e a semiótica dos visuais"
     },
     {
       "id": "pitch/slide6",
@@ -1720,7 +1720,7 @@
       "de": "pitch/roteiro-4min",
       "para": "artefato/diagramas-ciclo-os",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 4
     },
     {
       "de": "pitch/roteiro-4min",
@@ -1732,7 +1732,7 @@
       "de": "pitch/roteiro-4min",
       "para": "artefato/figura-s1",
       "tipo": "cita",
-      "mencoes": 2
+      "mencoes": 3
     },
     {
       "de": "pitch/roteiro-4min",
@@ -1786,13 +1786,19 @@
       "de": "pitch/roteiro-4min",
       "para": "solucao/business-case",
       "tipo": "cita",
-      "mencoes": 4
+      "mencoes": 6
     },
     {
       "de": "pitch/roteiro-4min",
       "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "spec/design-system",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/roteiro-4min",
@@ -2406,7 +2412,7 @@
   "resumo": {
     "nos": 92,
     "arestas_declaradas": 110,
-    "citacoes": 187,
+    "citacoes": 188,
     "isolados": [
       "protegido/privado"
     ],

@@ -210,17 +210,57 @@ e um turno de oito horas. A frase não promete nada — só situa.
 
 > Nenhum destes cinco males se resolve com mais software. Resolvem-se com registo.
 
-### 4.4 Slides 4 a 7 — âncoras (texto a fechar na sessão da solução)
+### 4.4 Slides 4 a 7 — subtítulos, âncoras e o que não se promete
 
-| # | Âncora | Não prometer |
-|---|---|---|
-| 4 | "Cada portão faz uma pergunta. Se a resposta é sim, escreve o registo; se é não, escreve a causa." | Não prometer integração com ERP, nem ecrãs que o ERP não tem de suportar |
-| 5 | "Marcar a saída da pintura abre o portão seguinte com data." | Não prometer demo em tempo real de sistema integrado; o protótipo é offline e entra por ficheiro |
-| 6 | "O custo é o número de métodos distintos. Não é o número de pedidos, nem o número de pessoas." | Não prometer tempo real, IoT ou dashboard; não prometer histórico de contratos públicos da TW |
-| 7 | "Um skid real, duas semanas e o mentor na primeira semana." | Não prometer bancada de testes nem telemetria; a condição de saída fica escrita no slide |
+Os quatro slides que faltam já têm subtítulo, tese e figura definidos. O texto da oratória
+continua a fechar na sessão da solução — o que está escrito abaixo é o que o slide **tem de dizer** e o
+que **não pode dizer**.
+
+#### Slide 4 — A proposta
+
+- **Título (H):** Cada portão escreve uma linha.
+- **Subtítulo (B):** Sete perguntas, sete registos — e a causa escrita quando a resposta é não.
+- **Tese:** a resposta é escrever a resposta uma vez, no portão.
+- **Âncora:** "Cada portão faz uma pergunta. Se a resposta é sim, escreve o registo; se é não, escreve a causa."
+- **Prova no ecrã:** a espinha dos sete portões a acender, cada um com estado, guarda escrita e responsável nomeado.
+- **Figura:** **S4** — diagrama de estados, reaproveitado de `docs/knowledge-base/ciclo-os-logica.html`.
+- **Não prometer:** integração com ERP; ecrãs que o ERP não tem de suportar.
+
+#### Slide 5 — A prova
+
+- **Título (H):** Marcar a saída da pintura abre o portão seguinte.
+- **Subtítulo (B):** Quem executa é o primeiro servido: o registo nasce no chão.
+- **Tese:** isto corre, e corre no chão.
+- **Âncora:** "Marcar a saída da pintura abre o portão seguinte com data."
+- **Prova no ecrã:** a captura do cockpit real, com o portão, a data e o responsável no mesmo ecrã.
+- **Figura:** **S5** — captura de ecrã, de `prototypes/ciclo-os/`.
+- **Não prometer:** demonstração de sistema integrado em tempo real; o protótipo é offline e entra por ficheiro.
+
+#### Slide 6 — O negócio
+
+- **Título (H):** O custo é o número de métodos distintos.
+- **Subtítulo (B):** 11,3 horas devolvidas por skid — e zero euros de software.
+- **Tese:** o ganho é aritmética, não retórica.
+- **Âncora:** "O custo é o número de métodos distintos. Não é o número de pedidos, nem o número de pessoas."
+- **Prova no ecrã:** a waterfall de tempo e a barra de retorno, com a premissa escrita ao lado de cada número.
+- **Figura:** **S6** — waterfall, nova, com os números de `docs/solucao/business-case.md`.
+- **Número que não se esconde:** prometemos −33% e o estudo publicado mediu −44,75%; os dois lado a lado.
+- **Não prometer:** tempo real, IoT ou dashboard; histórico de contratos públicos da TW.
+
+#### Slide 7 — O pedido
+
+- **Título (H):** Um skid real, duas semanas.
+- **Subtítulo (B):** E uma condição de saída: se o montador não marcar sozinho, o piloto para.
+- **Tese:** o pedido é pequeno e é verificável.
+- **Âncora:** "Um skid real, duas semanas e o mentor na primeira semana."
+- **Prova no ecrã:** o skid herói e os três pedidos, com a condição de saída escrita no slide.
+- **Figura:** **S7** — composição, de `docs/pitch/frames/broll-10-skid-heroi.jpg`.
+- **Não prometer:** bancada de testes nem telemetria; a condição de saída fica escrita, não falada.
 
 Os números dos slides 6 e 7 estão fechados em `docs/solucao/business-case.md` e no roteiro do slide 6
-(`docs/solucao/slide6-roteiro.md`); a tarefa é reescrever o texto em volta deles, não re-calcular nada.
+(`docs/solucao/slide6-roteiro.md`); a tarefa da sessão da solução é reescrever o texto em volta deles, não
+re-calcular nada. O orçamento de fala não mudou: os quatro slides continuam a ter ≈ 242 palavras (§3.1), e os
+subtítulos de cima são o que o slide tem de dizer — não o que se promete.
 
 ---
 
@@ -233,7 +273,7 @@ vê?** Se a resposta for "nenhuma", a figura sai e o slide fica só com texto.
 
 | Slide | Figura | Tipo | Que crença muda | Origem |
 |---|---|---|---|---|
-| 1 | Sete portões apagados, uma pessoa no centro | Composição tipográfica + silhueta | "Isto é uma pessoa, não um sistema" | nova |
+| 1 | Sete portões apagados, uma pessoa no centro | Composição tipográfica + silhueta | "Isto é uma pessoa, não um sistema" | desenhada: `docs/pitch/figura-s1.html` |
 | 2 | Três barras com fonte ao lado | **Plot chart** (barras horizontais) | "O problema é geral e a barreira é custo" | desenhada: `docs/pitch/figura-s2.html` |
 | 3 | Quatro rastos → um registo | **Diagrama** de fluxos paralelos | "A informação morre nas passagens" | reaproveitar `docs/knowledge-base/ciclo-os-logica.html` |
 | 4 | Sete portões a acender, com estado | **Diagrama** de estados | "Cada etapa escreve uma linha" | reaproveitar `ciclo-os-logica.html` |
@@ -241,7 +281,7 @@ vê?** Se a resposta for "nenhuma", a figura sai e o slide fica só com texto.
 | 6 | Waterfall de tempo + barra de retorno | **Data viz** (bridge chart) | "O ganho é aritmética, não retórica" | nova, com os números do business case |
 | 7 | Skid herói + três pedidos em mono | Composição | "O pedido é pequeno e é verificável" | `docs/pitch/frames/broll-10-skid-heroi.jpg` |
 
-### 5.2 As três figuras novas do pitch (S2 já desenhada)
+### 5.2 As três figuras novas do pitch (S1 e S2 desenhadas)
 
 **S2 — Plot chart dos três números.** Barras horizontais, uma por número, sem eixo de valores
 decorativo: a régua é a escala 0–100% implícita no comprimento. Um hero number em `NUM` (60,6%) e os
@@ -258,7 +298,7 @@ denominador de cada número e a lista de regras que a figura cumpre.
   empresas que já têm TI".
 - Dado C: **76%** — PMEs brasileiras sem sistema de gestão; com **15%** em papel e **61%** em planilha
   (SEBRAE, com dados do Gartner).
-- Regra de cor: as três barras em `--steel`; o que é nosso. Este slide não tem nenhum dado nosso, portanto a figura não tem laranja: o laranja do slide fica no kicker e no título. Nenhum valor é
+- Regra de cor: as três barras em `--steel`. Este slide não tem nenhum dado nosso, portanto a figura não tem laranja: o laranja do slide fica no kicker e no título. Nenhum valor é
   colorido como "bom" ou "mau" — é contexto de mercado, não julgamento.
 - **O que este gráfico não pode fazer**: não pode ter eixo com corte, não pode usar área, e não pode
   sugerir que a TW está na média. A legenda por baixo diz: "Amostras diferentes. Nenhum destes
@@ -290,14 +330,19 @@ cliente — a regra de publicação vale para o deck do evento.
 
 ---
 
-### 5.4 As figuras desenhadas
+### 5.4 As figuras do pitch, slide a slide
 
-| Figura | Ficheiro | Estado | O que a figura decide |
-|---|---|---|---|
-| S1 — composição de abertura | `docs/pitch/figura-s1.html` | **desenhada** | O chão de fábrica dessaturado, o lado direito apagado, a espinha dos sete portões em `--faint` e a pessoa de pé ao centro como única forma cheia do quadro. |
-| S2 — plot chart dos três números | `docs/pitch/figura-s2.html` | **desenhada** | A origem comum, a fonte impressa em cada barra, a separação em dois grupos de medida, a faixa de apoio dos 15% e 61% com o denominador escrito e a legenda que desliga a figura da TW. |
+| Slide | Figura | Origem | Estado | O que a figura decide |
+|---|---|---|---|---|
+| 1 | S1 — composição de abertura | `docs/pitch/figura-s1.html` | **desenhada** | O chão de fábrica dessaturado, o lado direito apagado, a espinha dos sete portões em `--faint` e a pessoa de pé ao centro como única forma cheia do quadro. |
+| 2 | S2 — plot chart dos três números | `docs/pitch/figura-s2.html` | **desenhada** | A origem comum, a fonte impressa em cada barra, a separação em dois grupos de medida, a faixa de apoio dos 15% e 61% com o denominador escrito e a legenda que desliga a figura da TW. |
+| 3 | S3 — quatro rastos para um registo | `docs/knowledge-base/ciclo-os-logica.html` | a reaproveitar | Que a informação morre nas passagens: quatro rastos sem dono, sem data de revisão e sem histórico. |
+| 4 | S4 — os sete portões a acender | `docs/knowledge-base/ciclo-os-logica.html` | a reaproveitar | Que cada etapa escreve uma linha: estado, guarda escrita e responsável nomeado. |
+| 5 | S5 — captura do cockpit | `prototypes/ciclo-os/` | a reaproveitar | Que isto corre, e corre offline: o portão, a data e o responsável no mesmo ecrã. |
+| 6 | S6 — waterfall do tempo e barra de retorno | `docs/solucao/business-case.md` | **a desenhar** | Que o ganho é aritmética: cada degrau com o tempo ganho escrito e a premissa ao lado do número. |
+| 7 | S7 — o skid herói e os três pedidos | `docs/pitch/frames/broll-10-skid-heroi.jpg` | a reaproveitar | Que o pedido é pequeno e é verificável, com a condição de saída escrita no slide. |
 
-O que a construção do S2 fixou, e o que as outras duas figuras têm de respeitar:
+O que a construção do S1 e do S2 fixaram, e o que as outras figuras têm de respeitar:
 
 - **Três barras, uma origem.** Sem eixo, sem marcas, sem escala decorativa: o comprimento é a régua.
 - **A medida separa, não a comparação.** Os dois números do IPEA medem a mesma coisa em amostras diferentes; o 76% mede outra. Por isso o gráfico tem dois grupos — e a barra de um grupo nunca fica lado a lado com a barra do outro como se fossem a mesma série.
@@ -306,7 +351,22 @@ O que a construção do S2 fixou, e o que as outras duas figuras têm de respeit
 - **A fonte desce para a linha da barra**, em `mono 15` `--faint` — impressa, não referenciada.
 - **O S1 é o slide inteiro, não uma figura na caixa.** O slide 2 tem texto à esquerda e figura à direita; o slide 1 é uma composição de abertura a 1920×1080, com o quadro todo.
 
+### 5.5 As figuras reaproveitadas: o que não pode mudar
+
+- **S3 (slide 3)** — os quatro rastos entram com os seus nomes reais (papel, folha de cálculo, e-mail e
+  PDF, pastas de ficheiros) e saem com o que o registo devolve. Nada de "antes e depois" genérico.
+- **S4 (slide 4)** — os mesmos sete portões do S1, mas acesos: estado, guarda escrita e responsável
+  nomeado. A cor de estado vem do design system (`docs/knowledge-base/artifact-design-system.md`) e o
+  estado nunca é só cor — tem forma e tem rótulo. O laranja de marca entra na linha que o portão
+  escreve, não no estado.
+- **S5 (slide 5)** — a captura do cockpit real, sem moldura e sem legenda de marketing: o portão, a data
+  e o responsável no mesmo ecrã. Se a captura precisar de explicação, a figura está errada.
+- **S7 (slide 7)** — o skid herói e os três pedidos em `mono`, com a condição de saída escrita por baixo.
+  Escrita, não falada: é a condição que fecha o piloto. Sem retorno sobre o investimento e sem promessa
+  de data.
+
 ---
+
 ## 6. Riscos de ensaio
 
 | Risco | Como se manifesta | Corte de emergência |
