@@ -39,6 +39,11 @@ jobs:
         run: node scripts/validar-indice.mjs
       - name: O portão do índice não é vazio (autoteste)
         run: node scripts/autoteste-indice.mjs
+      - name: A galeria das peças está em sintonia com o relatório
+        # A galeria é gerada a partir do relatório público: o texto das onze
+        # peças não está escrito duas vezes. Sem este portão, uma alteração ao
+        # relatório deixaria a galeria a falar de coisas diferentes.
+        run: node scripts/gerar-galeria-fotos.mjs --verificar
       - name: O material do cliente não voltou à árvore
         run: |
           set -euo pipefail

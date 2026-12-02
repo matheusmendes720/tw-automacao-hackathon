@@ -123,6 +123,12 @@
       "o_que_e": "Os 15 frames do storyboard em JPEG de 1280 px; os originais de 2688×1536 ficam fora do git"
     },
     {
+      "id": "artefato/galeria-fotos",
+      "tipo": "artefato",
+      "caminho": "docs/knowledge-base/galeria-fotos.html",
+      "o_que_e": "A galeria das onze peças observadas: a mesma leitura do relatório com a fotografia de cada peça — a página é pública, os endereços das imagens são da equipa"
+    },
+    {
       "id": "artefato/leitura-financeira",
       "tipo": "artefato",
       "caminho": "docs/solucao/leitura-financeira.html",
@@ -669,6 +675,18 @@
       "tipo": "implementa",
       "para": "artefato/storyboard-broll",
       "porque": "os 15 JPEG de 1280 px são as imagens que o storyboard carrega"
+    },
+    {
+      "de": "artefato/galeria-fotos",
+      "tipo": "deriva-de",
+      "para": "artefato/diagramas-ciclo-os",
+      "porque": "os portões que cada peça fecha são os mesmos que os seis diagramas desenham"
+    },
+    {
+      "de": "artefato/galeria-fotos",
+      "tipo": "deriva-de",
+      "para": "artefato/relatorio-ciclo-os",
+      "porque": "a galeria é a leitura do relatório com a fotografia de cada peça: o texto vem do mesmo lugar, gerado a partir dele"
     },
     {
       "de": "artefato/leitura-financeira",
@@ -2308,8 +2326,8 @@
     }
   ],
   "resumo": {
-    "nos": 89,
-    "arestas_declaradas": 104,
+    "nos": 90,
+    "arestas_declaradas": 106,
     "citacoes": 180,
     "isolados": [
       "protegido/privado"

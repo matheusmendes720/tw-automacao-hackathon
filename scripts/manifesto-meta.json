@@ -97,6 +97,13 @@
       "link": "/relatorio-ciclo-os.html",
       "titulo": "A leitura da operação",
       "descricao": "Onze peças observadas lidas uma a uma — o que se vê, o que prova, que portão fecha, o que não prova — com o mapa dos quatro rastos, o diagnóstico do cenário administrativo e as lacunas."
+    },
+    "docs/knowledge-base/galeria-fotos.html": {
+      "ordem": 13,
+      "host": "pages",
+      "link": "/galeria-fotos.html",
+      "titulo": "As onze peças observadas, com a fotografia",
+      "descricao": "A leitura do relatório peça a peça, com a fotografia de cada uma: a página é pública, os endereços das imagens são da equipa."
     }
   },
   "exclusoes": {

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As onze peças observadas — galeria da equipa</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--bg);background-image:var(--grelha);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+:root{color-scheme:dark;--bg:#0b0d10;--surface:#13161b;--surface-2:#1a1e25;--ink:#efece5;--muted:#99a1ad;--line:#262b34;--accent:#f57f26;--on-accent:#0b0d10;--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--grelha:repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.030) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.020) 47px 48px);--hero:radial-gradient(120% 140% at 88% -20%,rgba(245,127,38,.16),transparent 62%),linear-gradient(180deg,#12151a,#0b0d10);--shadow:0 1px 2px rgba(0,0,0,.50),0 12px 30px rgba(0,0,0,.42)}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:.05em .35em}
+.pular{position:absolute;left:-9999px}
+.pular:focus{left:.6rem;top:.6rem;position:fixed;background:var(--surface);border:1px solid var(--accent);border-radius:6px;padding:.4rem .6rem;z-index:40}
+.topo{background-image:var(--hero);border-bottom:1px solid var(--line);padding:1.6rem 0 1.1rem}
+.envolucro{max-width:1240px;margin:0 auto;padding:0 .9rem}
+.sobrancelha{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{margin:0;font-size:clamp(1.3rem,1rem + 1.4vw,2rem);line-height:1.2}
+.sub{margin:.5rem 0 0;color:var(--muted);max-width:78ch}
+.estado{margin:.7rem 0 0;font-family:var(--mono);font-size:.76rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:.6rem}
+main{padding:1.2rem 0 3rem}
+.nota{border-left:4px solid var(--accent);background:linear-gradient(180deg,rgba(245,127,38,.06),rgba(245,127,38,0) 55%),var(--surface-2);padding:.6rem .85rem;border-radius:0 8px 8px 0;font-size:.9rem;margin:0 0 1rem}
+.nota b{color:var(--ink)}
+details.equipa{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:.5rem .8rem;margin:0 0 1.1rem;font-size:.88rem}
+details.equipa summary{cursor:pointer;color:var(--accent);font-weight:600}
+details.equipa p{margin:.55rem 0 .2rem;color:var(--muted)}
+.grelha{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.cartao{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:.8rem .9rem 1rem;box-shadow:var(--shadow)}
+.disparo{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2);cursor:zoom-in}
+.disparo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.moldura{position:relative;display:block;width:100%;aspect-ratio:16/10;background:var(--surface-2);overflow:hidden}
+.moldura img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.moldura-nota{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;color:var(--muted);font-family:var(--mono);font-size:.74rem;line-height:1.4}
+.moldura[data-estado="a-carregar"] .moldura-nota{color:var(--muted)}
+.moldura[data-estado="pronta"] .moldura-nota{display:none}
+.moldura[data-estado="falhou"] .moldura-nota{align-items:flex-start;justify-content:flex-start}
+.moldura-abrir{display:inline-block;margin:.5rem;padding:.25rem .5rem;border:1px solid var(--accent);border-radius:6px;color:var(--accent);font-size:.75rem;text-decoration:none}
+.cartao h3{margin:.65rem 0 .35rem;font-size:1rem;display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap;line-height:1.3}
+.id{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--on-accent);background:var(--accent);border-radius:4px;padding:.12rem .42rem;font-weight:700;flex:0 0 auto}
+.meta{margin:0 0 .5rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;color:var(--muted)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05rem .5rem;margin:0 .3rem .2rem 0;background:var(--surface-2)}
+.leitura{margin:.32rem 0;font-size:.89rem}
+.leitura b{color:var(--ink)}
+.rodape{margin-top:1.6rem;padding-top:.8rem;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+.luz{position:fixed;inset:0;z-index:30;background:rgba(5,6,8,.95);display:flex;align-items:center;justify-content:center;padding:1rem}
+.luz[hidden]{display:none}
+.luz-caixa{max-width:1100px;width:100%;max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;position:relative}
+.luz-caixa img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-bottom:.6rem}
+.luz-caixa h2{margin:.2rem 0 .3rem;font-size:1rem;display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+.luz-caixa p{margin:.3rem 0;font-size:.9rem}
+.luz-caixa .meta{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.fechar{position:absolute;top:.6rem;right:.6rem;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;width:2rem;height:2rem;font-size:1rem;font-weight:700;cursor:pointer}
+.anterior,.proximo{position:absolute;top:50%;transform:translateY(-50%);background:rgba(19,22,27,.92);color:var(--ink);border:1px solid var(--line);border-radius:999px;width:2.6rem;height:2.6rem;font-size:1.1rem;cursor:pointer}
+.anterior{left:.6rem}
+.proximo{right:.6rem}
+@media (max-width:560px){.cartao{padding:.7rem}.grelha{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo">
+<div class="envolucro">
+<p class="sobrancelha">Leitura da operação — galeria</p>
+<h1>As onze peças observadas</h1>
+<p class="sub">A mesma leitura do relatório público, peça a peça, com a fotografia de cada uma. As fotografias não são públicas: a página é pública, os endereços são da equipa.</p>
+<p class="estado" id="estado" role="status" aria-live="polite"></p>
+</div>
+</header>
+<main class="envolucro" id="conteudo">
+<div class="nota"><b>O que está aqui.</b> As onze peças observadas na visita à operação, lidas com a mesma gramática do relatório: o que se vê, o que prova, que portão fecha e o que não prova. As fotografias são material do cliente e não são públicas; o que fica publicado é a leitura.</div>
+<details class="equipa">
+<summary>Para a equipa: como abrir com as fotografias</summary>
+<p>As imagens chegam pelo endereço da página: acrescenta <code>?base=</code> com o endereço da pasta onde estão os onze ficheiros (<code>f01.jpg</code> a <code>f11.jpg</code>), ou <code>?mapa=</code> com o mapa dos onze endereços. O endereço fica guardado neste navegador — a seguir a página abre com as imagens, sem repetir o parâmetro. Nenhum endereço das fotografias está escrito nesta página nem no repositório.</p>
+</details>
+<div class="grelha">
+<article class="cartao" data-i="0" data-id="F01" data-ficheiro="f01.jpg">
+  <button class="disparo" type="button" data-i="0" aria-label="Ampliar a peça F01 — A folha de orçamento, fotografada para circular">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F01</span>A folha de orçamento, fotografada para circular</h3>
+  <p class="meta"><span class="tag">Papel</span><span class="tag">Portão 1 — Cotação</span></p>
+<p class="leitura"><b>O que se vê.</b> O visor de imagens de um portátil a mostrar a fotografia de uma folha impressa de orçamento, assente sobre uma peça pintada. A folha tem colunas de stock, nota fiscal, descrição, código e quantidade; na moldura do portátil há etiquetas manuscritas com números de peça.</p>
+<p class="leitura"><b>O que prova.</b> O orçamento não é um documento: é uma imagem que circula. Não tem dono, nem versão, nem data de revisão — e ninguém sabe se a folha fotografada é a última. É o atrito número um no seu estado mais bruto.</p>
+<p class="leitura"><b>Que portão fecha.</b> Cotação — a linha de orçamento passa a ter origem, autor, data e total calculado, em vez de uma fotografia de papel.</p>
+<p class="leitura"><b>O que não prova.</b> Nada sobre o tempo gasto; nada sobre se o que está no papel bate com o que foi faturado.</p>
+</article>
+
+<article class="cartao" data-i="1" data-id="F02" data-ficheiro="f02.jpg">
+  <button class="disparo" type="button" data-i="1" aria-label="Ampliar a peça F02 — O orçamento impresso, com o preço escrito à mão">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F02</span>O orçamento impresso, com o preço escrito à mão</h3>
+  <p class="meta"><span class="tag">Papel</span><span class="tag">Portões 1 e 2 — Cotação e Matéria</span></p>
+<p class="leitura"><b>O que se vê.</b> Folha de orçamento impressa com quadros de comando; os campos de ordem, cliente e data preenchidos à mão, e post-its com anotações de serviço. Ao lado, uma lista de códigos internos de material com quantidades e total escritos à mão.</p>
+<p class="leitura"><b>O que prova.</b> O total da ordem só existe no papel — e a lista de códigos de material é uma linguagem interna que não aparece em lado nenhum do ERP. Peça, quantidade e preço vivem em três lugares diferentes.</p>
+<p class="leitura"><b>Que portão fecha.</b> Cotação e Matéria — o livro de material passa a ter quantidade, origem (catálogo ou customização) e total calculados, com a customização registada com cliente e data.</p>
+<p class="leitura"><b>O que não prova.</b> Se o total manuscrito bate com o faturado; quem escreveu e quando.</p>
+</article>
+
+<article class="cartao" data-i="2" data-id="F03" data-ficheiro="f03.jpg">
+  <button class="disparo" type="button" data-i="2" aria-label="Ampliar a peça F03 — O cockpit de hoje: uma folha de doze colunas e sete estados">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F03</span>O cockpit de hoje: uma folha de doze colunas e sete estados</h3>
+  <p class="meta"><span class="tag">Folha de cálculo</span><span class="tag">Portões 1 a 7</span></p>
+<p class="leitura"><b>O que se vê.</b> Folha de cálculo aberta no portátil, com doze colunas — ordem e OS, cliente final, ordem de produção, ordem de serviço, código de material, equipamento, vendedor responsável, confirmado em, pré-visão e detalhes, última atualização, nota fiscal, e estado com observação — e uma legenda de sete valores de estado a cores. A nota fiscal é uma coluna; o estado é uma célula. Vários livros de cálculo abertos ao mesmo tempo, e uma nota de serviço manuscrita na moldura do portátil.</p>
+<p class="leitura"><b>O que prova.</b> Três coisas, por ordem de força. Primeira: a espinha real do ciclo já existe — os sete estados da folha são as sete etapas do registo; o produto não inventa um processo novo, dá-lhe forma. Segunda: a nota fiscal é uma célula e não um documento ligado à ordem — a expedição de hoje é um carimbo numa coluna. Terceira: a dependência de TI entra na mesma mesa do orçamento.</p>
+<p class="leitura"><b>Que portão fecha.</b> Todos — é a mesma espinha, com datas e responsáveis.</p>
+<p class="leitura"><b>O que não prova.</b> Se a folha é a fonte ou apenas o espelho do ERP: a peça não decide isso — o relato do dono resolve, e fica escrito no diagnóstico (D12).</p>
+</article>
+
+<article class="cartao" data-i="3" data-id="F04" data-ficheiro="f04.jpg">
+  <button class="disparo" type="button" data-i="3" aria-label="Ampliar a peça F04 — O preço do painel chega por correio, e fica a combinar">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F04</span>O preço do painel chega por correio, e fica a combinar</h3>
+  <p class="meta"><span class="tag">Correio e PDF</span><span class="tag">Portão 1 — Cotação</span></p>
+<p class="leitura"><b>O que se vê.</b> E-mail impresso com orientações de montagem e de painel, anexos de planta em PDF e uma tabela do painel com potência, tensão, partida e bateria. O faturamento aponta para um pedido em anexo com valor, e três das suas linhas estão todas a combinar. Ao lado, cálculos de corrente manuscritos.</p>
+<p class="leitura"><b>O que prova.</b> Duas coisas. Primeira: a especificação executiva do conjunto vive num e-mail — a electricidade e a montagem leem correio. Segunda, e é o achado novo: a cotação tem linhas que só se fecham depois. A combinar não é campo vazio: é um estado com dono e prazo.</p>
+<p class="leitura"><b>Que portão fecha.</b> Cotação — a linha a combinar fica visível, com responsável e data-limite; e a expedição não fecha com linhas por confirmar.</p>
+<p class="leitura"><b>O que não prova.</b> Quem fecha o preço e em que momento.</p>
+</article>
+
+<article class="cartao" data-i="4" data-id="F05" data-ficheiro="f05.jpg">
+  <button class="disparo" type="button" data-i="4" aria-label="Ampliar a peça F05 — As cotas do cliente, desenhadas à mão">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F05</span>As cotas do cliente, desenhadas à mão</h3>
+  <p class="meta"><span class="tag">Papel</span><span class="tag">Portão 3 — Estrutura</span></p>
+<p class="leitura"><b>O que se vê.</b> Folha usada com um perfil curvo desenhado a lápis, com cotas manuscritas e um raio marcado.</p>
+<p class="leitura"><b>O que prova.</b> A customização que torna cada ordem diferente nasce num papel e vive num PDF, sem ligação à ordem nem ao código de produto. Redimensionar peça por cliente é o que torna o orçamento irrepetível — e é papel.</p>
+<p class="leitura"><b>Que portão fecha.</b> Estrutura — a customização entra como linha do orçamento com a planta anexada, para a oficina não ler o papel.</p>
+<p class="leitura"><b>O que não prova.</b> Quanto tempo de engenharia custa cada customização.</p>
+</article>
+
+<article class="cartao" data-i="5" data-id="F06" data-ficheiro="f06.jpg">
+  <button class="disparo" type="button" data-i="5" aria-label="Ampliar a peça F06 — A flange do cliente, desenhada à mão">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F06</span>A flange do cliente, desenhada à mão</h3>
+  <p class="meta"><span class="tag">Papel</span><span class="tag">Portões 3 e 1 — Estrutura e Cotação</span></p>
+<p class="leitura"><b>O que se vê.</b> Folha usada com uma flange circular desenhada à mão, com diâmetros anotados, furos de aperto e cotas.</p>
+<p class="leitura"><b>O que prova.</b> O mesmo que a peça anterior, noutra peça: cada customização nasce como desenho em papel — e a lista dessas peças é o que o gestor tem de cotar antes de orçamentar. É a origem física da coluna de customização no livro de material.</p>
+<p class="leitura"><b>Que portão fecha.</b> Estrutura e Cotação — a linha de customização nasce com a sua medida e a sua origem, não de memória.</p>
+<p class="leitura"><b>O que não prova.</b> Se o desenho é o final ou se há CAD por trás: não se vê.</p>
+</article>
+
+<article class="cartao" data-i="6" data-id="F07" data-ficheiro="f07.jpg">
+  <button class="disparo" type="button" data-i="6" aria-label="Ampliar a peça F07 — A operação é uma árvore de pastas">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F07</span>A operação é uma árvore de pastas</h3>
+  <p class="meta"><span class="tag">Pastas de ficheiros</span><span class="tag">Todos os portões</span></p>
+<p class="leitura"><b>O que se vê.</b> Explorador de ficheiros: uma pasta com subpastas numeradas, misturadas com nomes de cliente; na barra lateral, várias origens — nuvens de organizações diferentes e uma área de trabalho partilhada — e pastas de negócio (compras, nota fiscal, preços).</p>
+<p class="leitura"><b>O que prova.</b> O código de produto abre uma pasta — confirmado. E acrescenta o que o relato não disse: o ficheiro partilha-se entre várias nuvens. Logo a pergunta onde está a planta de uma ordem não tem resposta única, que é o oposto de um registo vivo.</p>
+<p class="leitura"><b>Que portão fecha.</b> Todos — o registo passa a ser o índice; a pasta passa a ser consequência do registo, não a sua fonte.</p>
+<p class="leitura"><b>O que não prova.</b> Quantas pastas existem, nem o volume total.</p>
+</article>
+
+<article class="cartao" data-i="7" data-id="F08" data-ficheiro="f08.jpg">
+  <button class="disparo" type="button" data-i="7" aria-label="Ampliar a peça F08 — Uma ordem, vários contratos">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F08</span>Uma ordem, vários contratos</h3>
+  <p class="meta"><span class="tag">Pastas de ficheiros</span><span class="tag">Portões 1 e 2 — Cotação e Matéria</span></p>
+<p class="leitura"><b>O que se vê.</b> Dentro de uma pasta de ordem há uma subpasta por contrato e por cliente final, com registos de anos diferentes, e uma entrada que regista uma troca de código: a operação antiga e o código novo, com a marca da troca.</p>
+<p class="leitura"><b>O que prova.</b> A ordem não é uma linha: é uma árvore de contratos. O mesmo código de produto serve vários clientes e vários contratos, e a reclassificação não é só um estado — é uma mudança de código com histórico.</p>
+<p class="leitura"><b>Que portão fecha.</b> Cotação e Matéria — a ordem carrega os seus contratos; e a reclassificação fica registada como evento com origem e destino.</p>
+<p class="leitura"><b>O que não prova.</b> Se a troca de código foi decisão comercial ou erro de registo.</p>
+</article>
+
+<article class="cartao" data-i="8" data-id="F09" data-ficheiro="f09.jpg">
+  <button class="disparo" type="button" data-i="8" aria-label="Ampliar a peça F09 — A composição da ordem é um PDF de oito páginas">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F09</span>A composição da ordem é um PDF de oito páginas</h3>
+  <p class="meta"><span class="tag">Correio e PDF</span><span class="tag">Portões 2 e 5 — Matéria e Elétrica</span></p>
+<p class="leitura"><b>O que se vê.</b> Leitor de PDF a abrir um documento de oito páginas: o desenho do painel com cotas e quadros de lista de material. Na barra de tarefas, o PDF, a folha de cálculo e as pastas de ordem abertos ao mesmo tempo.</p>
+<p class="leitura"><b>O que prova.</b> A composição do conjunto tem uma fonte de verdade gráfica — e essa fonte é um PDF que ninguém versiona. O registo tem de anexar a planta à ordem e trazer a lista de material para dentro do registo da matéria.</p>
+<p class="leitura"><b>Que portão fecha.</b> Matéria e Elétrica — a lista de material da planta aparece como material previsto, com a planta anexada e datada.</p>
+<p class="leitura"><b>O que não prova.</b> Se a lista de material do PDF está sincronizada com o ERP.</p>
+</article>
+
+<article class="cartao" data-i="9" data-id="F10" data-ficheiro="f10.jpg">
+  <button class="disparo" type="button" data-i="9" aria-label="Ampliar a peça F10 — A memória do produto são fotografias">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F10</span>A memória do produto são fotografias</h3>
+  <p class="meta"><span class="tag">Pastas de ficheiros</span><span class="tag">Portão 1 — Cotação</span></p>
+<p class="leitura"><b>O que se vê.</b> Pasta de imagens de uma ordem, com miniaturas de painéis finalizados, carimbados, todos datados no mesmo dia e partilhados.</p>
+<p class="leitura"><b>O que prova.</b> O exemplar já finalizado é real — e o que falta fica visível: a referência do que foi feito está em fotos, não num catálogo. Ao abrir uma ordem do mesmo código, o registo deve abrir com esses exemplares como referência.</p>
+<p class="leitura"><b>Que portão fecha.</b> Cotação — a ordem abre com os exemplares do mesmo código, e com a customização anterior disponível como sugestão.</p>
+<p class="leitura"><b>O que não prova.</b> Se há registo estruturado do que foi realmente entregue em cada ordem.</p>
+</article>
+
+<article class="cartao" data-i="10" data-id="F11" data-ficheiro="f11.jpg">
+  <button class="disparo" type="button" data-i="10" aria-label="Ampliar a peça F11 — A folha de orçamento com a lista de material impressa">
+    <span class="moldura" data-estado="vazio">
+      <span class="moldura-nota">As fotografias não são públicas</span>
+    </span>
+  </button>
+  <h3><span class="id">F11</span>A folha de orçamento com a lista de material impressa</h3>
+  <p class="meta"><span class="tag">Papel</span><span class="tag">Portões 1 e 2 — Cotação e Matéria</span></p>
+<p class="leitura"><b>O que se vê.</b> Duas folhas impressas do orçamento, presas com um clipe e seguradas à mão. O cabeçalho impresso traz o número da ordem de produção, o número da OS impresso como vazio, o nome do cliente e uma referência de ordem anterior. Os campos do formulário — ordem, cliente, vendedor, data e descrição — estão preenchidos à mão; os totais estão escritos a tinta, em duas cores diferentes. Por baixo do formulário corre a lista de material impressa: cerca de trinta códigos internos com a respetiva descrição, sem quantidades e sem preços unitários.</p>
+<p class="leitura"><b>O que prova.</b> Três coisas de uma vez. Primeira: a lista de material da ordem é uma folha impressa à parte, e as quantidades e os preços não estão nela — estão noutro sítio, escritos à mão. Segunda: o total da ordem não existe em nenhum campo calculável; é tinta. Terceira, e é a mais dura: a folha imprime um número de ordem de produção e deixa o campo da OS vazio — a ordem que o registo quer indexar não existe no rastro de papel.</p>
+<p class="leitura"><b>Que portão fecha.</b> Cotação e Matéria — o orçamento e a lista de material passam a ser linhas do registo, com origem, autor, data e total calculado; e a ordem ganha o número que hoje só existe na cabeça de quem a gere.</p>
+<p class="leitura"><b>O que não prova.</b> Nada sobre o tempo gasto; nada sobre quem escreveu os totais; e nada sobre se a lista de material impressa bate com o que foi faturado.</p>
+</article>
+</div>
+<p class="rodape">A leitura completa — método, mapa dos quatro rastos, diagnóstico e lacunas — está no <a href="relatorio-ciclo-os.html">relatório público do ciclo da OS</a>. Esta página é gerada a partir dele, para as duas peças falarem da mesma coisa: <code>node scripts/gerar-galeria-fotos.mjs</code>.</p>
+</main>
+<div class="luz" id="luz" hidden role="dialog" aria-modal="true" aria-label="Peça ampliada">
+<button class="fechar" id="luz-fechar" type="button" aria-label="Fechar">×</button>
+<button class="anterior" id="luz-anterior" type="button" aria-label="Peça anterior">‹</button>
+<button class="proximo" id="luz-proximo" type="button" aria-label="Peça seguinte">›</button>
+<div class="luz-caixa" id="luz-caixa"></div>
+</div>
+<script>
+(function () {
+  var pecas = [{"id":"F01","titulo":"A folha de orçamento, fotografada para circular","ficheiro":"f01.jpg"},{"id":"F02","titulo":"O orçamento impresso, com o preço escrito à mão","ficheiro":"f02.jpg"},{"id":"F03","titulo":"O cockpit de hoje: uma folha de doze colunas e sete estados","ficheiro":"f03.jpg"},{"id":"F04","titulo":"O preço do painel chega por correio, e fica a combinar","ficheiro":"f04.jpg"},{"id":"F05","titulo":"As cotas do cliente, desenhadas à mão","ficheiro":"f05.jpg"},{"id":"F06","titulo":"A flange do cliente, desenhada à mão","ficheiro":"f06.jpg"},{"id":"F07","titulo":"A operação é uma árvore de pastas","ficheiro":"f07.jpg"},{"id":"F08","titulo":"Uma ordem, vários contratos","ficheiro":"f08.jpg"},{"id":"F09","titulo":"A composição da ordem é um PDF de oito páginas","ficheiro":"f09.jpg"},{"id":"F10","titulo":"A memória do produto são fotografias","ficheiro":"f10.jpg"},{"id":"F11","titulo":"A folha de orçamento com a lista de material impressa","ficheiro":"f11.jpg"}];
+  var CHAVE = "tw.galeria.fotos.v1";
+  var cartoes = document.querySelectorAll(".cartao");
+  var estado = document.getElementById("estado");
+  var luz = document.getElementById("luz");
+  var luzCaixa = document.getElementById("luz-caixa");
+  var actual = 0;
+  var end = null;
+  var ok = 0;
+  var falhou = 0;
+
+  function descodificar(s) {
+    var t = String(s).replace(/-/g, "+").replace(/_/g, "/");
+    while (t.length % 4) t += "=";
+    try { return JSON.parse(atob(t)); } catch (e) { return null; }
+  }
+
+  function guardar(v) { try { window.localStorage.setItem(CHAVE, v); } catch (e) {} }
+  function recuperar() { try { return window.localStorage.getItem(CHAVE); } catch (e) { return null; } }
+
+  function enderecoDe() {
+    var q = new URLSearchParams(window.location.search);
+    var mapa = q.get("mapa");
+    var base = q.get("base");
+    if (mapa) {
+      guardar("mapa=" + mapa);
+      var m = descodificar(mapa);
+      if (m) return { tipo: "mapa", valor: m };
+    }
+    if (base) { guardar("base=" + base); return { tipo: "base", valor: base }; }
+    var guardado = recuperar();
+    if (guardado) {
+      if (guardado.indexOf("mapa=") === 0) { var mm = descodificar(guardado.slice(5)); if (mm) return { tipo: "mapa", valor: mm }; }
+      if (guardado.indexOf("base=") === 0) return { tipo: "base", valor: guardado.slice(5) };
+    }
+    return null;
+  }
+
+  function urlDe(p) {
+    if (!end) return "";
+    if (end.tipo === "mapa") return end.valor[p.id] || "";
+    var b = end.valor;
+    while (b.length && b.charAt(b.length - 1) === "/") b = b.slice(0, -1);
+    return b + "/" + p.ficheiro;
+  }
+
+  function estadoTexto() {
+    if (!end) return "Fotografias: não configuradas — a página mostra a leitura";
+    return "Fotografias: " + ok + " de " + pecas.length + " carregadas" + (falhou ? " (" + falhou + " indisponiveis)" : "");
+  }
+
+  function actualizar() { if (estado) estado.textContent = estadoTexto(); }
+
+  function preparar(i) {
+    var p = pecas[i];
+    var c = cartoes[i];
+    var m = c.querySelector(".moldura");
+    var u = urlDe(p);
+    if (!u) { m.setAttribute("data-estado", "vazio"); return; }
+    m.setAttribute("data-estado", "a-carregar");
+    var img = document.createElement("img");
+    img.alt = p.id + " — " + p.titulo;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("load", function () {
+      ok = ok + 1;
+      m.setAttribute("data-estado", "pronta");
+      m.appendChild(img);
+      actualizar();
+    });
+    img.addEventListener("error", function () {
+      falhou = falhou + 1;
+      m.setAttribute("data-estado", "falhou");
+      var nota = m.querySelector(".moldura-nota");
+      if (nota) nota.textContent = "Não foi possível carregar aqui";
+      var a = document.createElement("a");
+      a.className = "moldura-abrir";
+      a.href = u;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "abrir a imagem";
+      m.appendChild(a);
+      actualizar();
+    });
+    img.src = u;
+  }
+
+  function abrir(i) {
+    actual = (i + pecas.length) % pecas.length;
+    var p = pecas[actual];
+    var c = cartoes[actual];
+    luzCaixa.innerHTML = "";
+    var img = c.querySelector(".moldura img");
+    if (img) luzCaixa.appendChild(img.cloneNode(true));
+    var h = document.createElement("h2");
+    var badge = document.createElement("span");
+    badge.className = "id";
+    badge.textContent = p.id;
+    h.appendChild(badge);
+    h.appendChild(document.createTextNode(" " + p.titulo));
+    luzCaixa.appendChild(h);
+    var tags = c.querySelectorAll(".meta .tag");
+    if (tags.length) {
+      var pm = document.createElement("p");
+      pm.className = "meta";
+      for (var a = 0; a < tags.length; a++) pm.appendChild(tags[a].cloneNode(true));
+      luzCaixa.appendChild(pm);
+    }
+    var paras = c.querySelectorAll(".leitura");
+    for (var b = 0; b < paras.length; b++) luzCaixa.appendChild(paras[b].cloneNode(true));
+    luz.hidden = false;
+    document.getElementById("luz-fechar").focus();
+  }
+
+  function fechar() { luz.hidden = true; }
+
+  for (var i = 0; i < cartoes.length; i++) {
+    cartoes[i].querySelector(".disparo").addEventListener("click", function (ev) {
+      abrir(Number(ev.currentTarget.getAttribute("data-i")));
+    });
+  }
+  document.getElementById("luz-fechar").addEventListener("click", fechar);
+  document.getElementById("luz-anterior").addEventListener("click", function () { abrir(actual - 1); });
+  document.getElementById("luz-proximo").addEventListener("click", function () { abrir(actual + 1); });
+  luz.addEventListener("click", function (ev) { if (ev.target === luz) fechar(); });
+  document.addEventListener("keydown", function (ev) {
+    if (luz.hidden) return;
+    if (ev.key === "Escape") fechar();
+    else if (ev.key === "ArrowLeft") abrir(actual - 1);
+    else if (ev.key === "ArrowRight") abrir(actual + 1);
+  });
+
+  end = enderecoDe();
+  for (var k = 0; k < pecas.length; k++) preparar(k);
+  actualizar();
+})();
+</script>
+</body>
+</html>
