@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 91 nós, 108 arestas declaradas, 183 citações; 8 pendências de
+**Números de hoje:** 92 nós, 110 arestas declaradas, 187 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -32,6 +32,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `pitch/landing-3d` |
 | escrever o pitch de 4 minutos e o texto da oratória | `pitch/roteiro-4min` | `pitch/narrativa-ciclo` · `pitch/deck` · `artefato/relatorio-ciclo-os` |
 | ver o gráfico de barras do slide 2 do pitch | `artefato/figura-s2` | `pitch/roteiro-4min` · `pitch/deck` |
+| ver a composição de abertura do slide 1 do pitch | `artefato/figura-s1` | `pitch/roteiro-4min` · `pitch/deck` |
 | decidir se um investimento compensa | `solucao/viabilidade` | `solucao/blueprint` · `solucao/lean-canvas` · `solucao/modelo` |
 | decidir que stack de sistema compensa | `solucao/viabilidade-sistema` | `solucao/observabilidade` · `solucao/blueprint` |
 | decidir que mercado e que caminho de crescimento | `solucao/mercado` | `solucao/viabilidade-sistema` · `solucao/observabilidade` |
@@ -87,6 +88,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/narrativa-ciclo` | pitch | `docs/pitch/narrativa-ciclo-os.md` | A narrativa do pitch depois da visita: a abertura, os slides, a demo e o Q&A com o ciclo da OS no centro |
 | `pitch/roteiro-4min` | pitch | `docs/pitch/roteiro-4min.md` | Roteiro do pitch de 4 minutos: tokens do deck, esqueleto de 7 slides com tempos medidos, o texto da oratória do problema e do diagnóstico, e a semiótica dos visuais |
 | `artefato/figura-s2` | artefato | `docs/pitch/figura-s2.html` | A figura S2 do pitch: o gráfico de barras dos três números de contexto de mercado, com a fonte impressa em cada barra e o aviso de que nenhum deles é sobre a TW |
+| `artefato/figura-s1` | artefato | `docs/pitch/figura-s1.html` | A figura S1 do pitch: a composição de abertura, com a espinha dos sete portões apagada e uma pessoa no centro |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
 | `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
 | `artefato/frames-pitch` | artefato | `docs/pitch/frames/` | Os frames em imagem do pitch: o storyboard de 10 dos slides e a série nova de 21 rotinas de cliente |
@@ -162,6 +164,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/roteiro-4min` | deriva-de | `solucao/business-case` | os números dos slides 6 e 7 vêm do business case, com premissa declarada |
 | `artefato/figura-s2` | implementa | `pitch/roteiro-4min` | a figura executa a especificação do S2 do roteiro: origem comum, fonte impressa, dois grupos de medida e a legenda |
 | `artefato/figura-s2` | deriva-de | `pitch/deck` | os tokens, a escala tipográfica e a caixa da figura (1180 × 1080) são os do deck público |
+| `artefato/figura-s1` | implementa | `pitch/roteiro-4min` | a figura executa a especificação do S1 do roteiro: o chão de fábrica, o scrim e os sete portões apagados |
+| `artefato/figura-s1` | deriva-de | `pitch/deck` | os tokens, a escala tipográfica e o quadro de 1920 × 1080 são os do deck público |
 | `artefato/ciclo-os` | deriva-de | `pesquisa/ancoras-fiscais` | a rotina fiscal versionada e a reserva de peça respondem às obrigações e ao custo verificados no dossiê |
 | `artefato/ciclo-os` | deriva-de | `pesquisa/bibliotecas-estilo` | a cor reservada ao estado que exige acção e o registo denso do wireframe seguem a doutrina de HMI verificada no dossiê |
 | `artefato/diagramas-ciclo-os` | implementa | `spec/diagramas-ciclo-os` | os seis diagramas são a materialização visual do destilado escrito |
