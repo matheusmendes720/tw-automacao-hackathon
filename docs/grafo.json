@@ -357,6 +357,12 @@
       "o_que_e": "Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos"
     },
     {
+      "id": "pitch/roteiro-4min",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/roteiro-4min.md",
+      "o_que_e": "Roteiro do pitch de 4 minutos: tokens do deck, esqueleto de 7 slides com tempos medidos, o texto da oratória do problema e do diagnóstico, e a semiótica dos visuais"
+    },
+    {
       "id": "pitch/slide6",
       "tipo": "pitch",
       "caminho": "docs/solucao/slide6-roteiro.md",
@@ -885,6 +891,36 @@
       "tipo": "deriva-de",
       "para": "pitch/landing-3d",
       "porque": "a direção de arte, a paleta e o padrão scroll-driven são herdados da landing"
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "tipo": "deriva-de",
+      "para": "artefato/direcao-visual",
+      "porque": "os tokens do deck e a regra 60/30/10 saem do mood board"
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "tipo": "deriva-de",
+      "para": "artefato/relatorio-ciclo-os",
+      "porque": "o diagnóstico dos quatro rastos e dos cinco ramos vem da leitura pública da operação"
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "tipo": "deriva-de",
+      "para": "pitch/deck",
+      "porque": "é a versão de 4 minutos do mesmo arco de 7 slides do deck público"
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "tipo": "deriva-de",
+      "para": "pitch/narrativa-ciclo",
+      "porque": "o roteiro assume a abertura pós-visita, o eixo do ciclo da OS e o gancho dos sete portões"
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "tipo": "deriva-de",
+      "para": "solucao/business-case",
+      "porque": "os números dos slides 6 e 7 vêm do business case, com premissa declarada"
     },
     {
       "de": "pitch/slide6",
@@ -1573,6 +1609,78 @@
       "mencoes": 2
     },
     {
+      "de": "pitch/roteiro-4min",
+      "para": "artefato/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "artefato/direcao-visual",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "artefato/relatorio-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "edital/avaliacao",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "edital/backlog",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "pitch/narrativa-ciclo",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "pitch/slide6",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "pitch/slide6",
       "para": "solucao/business-case",
       "tipo": "cita",
@@ -2176,9 +2284,9 @@
     }
   ],
   "resumo": {
-    "nos": 86,
-    "arestas_declaradas": 97,
-    "citacoes": 168,
+    "nos": 87,
+    "arestas_declaradas": 102,
+    "citacoes": 180,
     "isolados": [
       "protegido/privado"
     ],

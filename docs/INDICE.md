@@ -29,6 +29,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ler a operação peça a peça e o seu diagnóstico | `artefato/relatorio-ciclo-os` | `artefato/diagramas-ciclo-os` · `artefato/ciclo-os` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
 | defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `pitch/landing-3d` |
+| escrever o pitch de 4 minutos e o texto da oratória | `pitch/roteiro-4min` | `pitch/narrativa-ciclo` · `pitch/deck` · `artefato/relatorio-ciclo-os` |
 | decidir se um investimento compensa | `solucao/viabilidade` | `solucao/blueprint` · `solucao/lean-canvas` · `solucao/modelo` |
 | decidir que stack de sistema compensa | `solucao/viabilidade-sistema` | `solucao/observabilidade` · `solucao/blueprint` |
 | decidir que mercado e que caminho de crescimento | `solucao/mercado` | `solucao/viabilidade-sistema` · `solucao/observabilidade` |
@@ -81,6 +82,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/diagramas-ciclo-os` | artefato | `docs/knowledge-base/ciclo-os-logica.html` | Os seis diagramas do ciclo administrativo da OS, navegáveis e sem rede, com a tabela de dados equivalente a cada vista |
 | `artefato/relatorio-ciclo-os` | artefato | `docs/knowledge-base/relatorio-ciclo-os.html` | A leitura da operação: o método, as onze peças observadas lidas uma a uma, o mapa dos quatro rastos, o diagnóstico do cenário administrativo e o que continua por medir |
 | `pitch/narrativa-ciclo` | pitch | `docs/pitch/narrativa-ciclo-os.md` | A narrativa do pitch depois da visita: a abertura, os slides, a demo e o Q&A com o ciclo da OS no centro |
+| `pitch/roteiro-4min` | pitch | `docs/pitch/roteiro-4min.md` | Roteiro do pitch de 4 minutos: tokens do deck, esqueleto de 7 slides com tempos medidos, o texto da oratória do problema e do diagnóstico, e a semiótica dos visuais |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
 | `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
 | `artefato/frames-pitch` | artefato | `docs/pitch/frames/` | Os frames em imagem do pitch: o storyboard de 10 dos slides e a série nova de 21 rotinas de cliente |
@@ -147,6 +149,11 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/narrativa-ciclo` | implementa | `artefato/ciclo-os` | a narrativa ensaia o wireframe do ciclo: a demo de 2 minutos é o clique que abre o portão seguinte com data |
 | `pitch/narrativa-ciclo` | implementa | `pitch/deck` | reescreve o que se diz em cada um dos 7 slides, sem mudar a estrutura do deck |
 | `pitch/narrativa-ciclo` | deriva-de | `pesquisa/ancoras-fiscais` | o custo-âncora do administrativo e o custo-hora da customização do ERP são o que o slide do negócio e o pedido têm de responder |
+| `pitch/roteiro-4min` | deriva-de | `artefato/direcao-visual` | os tokens do deck e a regra 60/30/10 saem do mood board |
+| `pitch/roteiro-4min` | deriva-de | `pitch/narrativa-ciclo` | o roteiro assume a abertura pós-visita, o eixo do ciclo da OS e o gancho dos sete portões |
+| `pitch/roteiro-4min` | deriva-de | `artefato/relatorio-ciclo-os` | o diagnóstico dos quatro rastos e dos cinco ramos vem da leitura pública da operação |
+| `pitch/roteiro-4min` | deriva-de | `pitch/deck` | é a versão de 4 minutos do mesmo arco de 7 slides do deck público |
+| `pitch/roteiro-4min` | deriva-de | `solucao/business-case` | os números dos slides 6 e 7 vêm do business case, com premissa declarada |
 | `artefato/ciclo-os` | deriva-de | `pesquisa/ancoras-fiscais` | a rotina fiscal versionada e a reserva de peça respondem às obrigações e ao custo verificados no dossiê |
 | `artefato/ciclo-os` | deriva-de | `pesquisa/bibliotecas-estilo` | a cor reservada ao estado que exige acção e o registo denso do wireframe seguem a doutrina de HMI verificada no dossiê |
 | `artefato/diagramas-ciclo-os` | implementa | `spec/diagramas-ciclo-os` | os seis diagramas são a materialização visual do destilado escrito |
@@ -271,7 +278,8 @@ artefato      produto-pauta · plano-6vistas · diagramas · prototipo-baixa · 
                vistas-modelo · roteiro-cinematico · storyboard-broll
                leitura-financeira
                  ▼
-entrega       pitch/deck · pitch/slide6 · b-roll-5min · pitch/landing-3d
+entrega       pitch/deck · pitch/slide6 · pitch/roteiro-4min · b-roll-5min
+               pitch/landing-3d
                  pitch/composicao-servicos-3d · pitch/video-batches
                  pitch/video-story · pitch/cenarios · pitch/frames-nano
                  pitch/dreamina-video · processo/pacote · processo/publicacao
