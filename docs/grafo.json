@@ -1550,6 +1550,12 @@
     },
     {
       "de": "processo/progresso",
+      "para": "artefato/video-story",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "processo/progresso",
       "para": "artefato/vistas-modelo",
       "tipo": "cita",
       "mencoes": 3
@@ -1576,7 +1582,7 @@
       "de": "processo/progresso",
       "para": "pitch/dreamina-video",
       "tipo": "cita",
-      "mencoes": 2
+      "mencoes": 3
     },
     {
       "de": "processo/progresso",
@@ -2004,7 +2010,7 @@
   "resumo": {
     "nos": 78,
     "arestas_declaradas": 85,
-    "citacoes": 159,
+    "citacoes": 160,
     "isolados": [
       "protegido/privado"
     ],
