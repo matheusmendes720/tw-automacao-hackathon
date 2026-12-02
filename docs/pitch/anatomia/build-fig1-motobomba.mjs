@@ -14,7 +14,9 @@
  * de tela. Por isso o rotor NAO e modelado (esta dentro da carcaca fechada) e a
  * vedacao e desenhada em seccionada, como num desenho tecnico.
  *
- * Escala: 1 unidade = 10 mm. Todo numero vem da BOM observada (fonte [3] do repo).
+ * Escala: 1 unidade = 10 mm. Todo numero vem da BOM observada (fonte [3] do repo)
+ * ou de um catalogo publico verificado (cotas.mjs: o frame 280 S/M da WEG, o
+ * flange EN 1092 da descarga e o manometro WIKA).
  *
  * Uso: node docs/pitch/anatomia/build-fig1-motobomba.mjs [--light] [--audit]
  */
@@ -22,7 +24,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { A, Dots, G, Ln, S, camerasFor, k, page, scene } from "./tw-kit.mjs";
+import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, k, page, scene } from "./tw-kit.mjs";
+import { BASE_SKID, FLANGE_DESCARGA, MANOMETRO_WIKA_101_12, MOTOR_W22_280_SM, u } from "./cotas.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
@@ -47,6 +50,18 @@ const at = (point) => k.iso(point, P);
 
 const X = [1, 0, 0];
 const Z = [0, 0, 1];
+
+/* As medidas de catalogo que a figura usa (cotas.mjs): a descarga DN200
+ * PN40 e o manometro WIKA de 63 mm. O topo do flange e onde assenta o
+ * manometro, por isso vive aqui, fora do bloco da bomba. */
+const FL = FLANGE_DESCARGA;
+const TOPO_FLANGE = AXIS_Z + 16 + 18 + u(FL.Tf);
+const CORPO = u(MANOMETRO_WIKA_101_12.corpo) / 2;
+const furos = [];
+for (let index = 0; index < FL.furos; index += 1) {
+  const angulo = (index / FL.furos) * Math.PI * 2 + 0.26;
+  furos.push([28 + Math.cos(angulo) * (u(FL.W) / 2), Math.sin(angulo) * (u(FL.W) / 2)]);
+}
 const MOTOR = G.frameOf([-132, 0, AXIS_Z], X, [0, 1, 0], [0, 0, 1]);
 const PUMP = G.frameOf([-12, 0, AXIS_Z], X, [0, 1, 0], [0, 0, 1]);
 
@@ -71,6 +86,7 @@ const MATERIAIS = {
   "pump.housing": "vermelho", "pump.casing": "vermelho", "pump.cover": "vermelho",
   "pump.nozzle": "vermelho", "pump.nozzle-flange": "vermelho",
   "pump.gauge-stem": "dourado", "pump.gauge": "dourado",
+  "motor.shaft": "metal", "pump.discharge-parafusos": "inox",
 };
 const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["base", "motor", "coupling", "pump"], materials: MATERIAIS });
 const put = sc.put;
@@ -109,7 +125,7 @@ const L3 = { shell: [-6, 0, 0] };
   put("base", "base.anchors", holes, A.box([holePlan.x, holePlan.y, PLATE_Z1], [holePlan.x + holePlan.w, holePlan.y + holePlan.d, PLATE_Z1 + 0.1], { name: "base.anchors" }), { m1: SET.base, bias: 205 });
 
   const tag = { x: -152, y: -46, w: 52, d: 12, r: 1.5 };
-  const tagPart = S(k.slabOf(tag, PLATE_Z1, 1.2, P, 3, 0.3), { tone: "hi" }) + k.faceTextSvg(k.topMatrix([tag.x + 4, tag.y + 6], PLATE_Z1 + 1.3, P, "x"), "150 cv - 360 m3/h", { size: 3.2, tone: "lo" });
+  const tagPart = S(k.slabOf(tag, PLATE_Z1, 1.2, P, 3, 0.3), { tone: "hi" }) + k.faceTextSvg(k.topMatrix([tag.x + 4, tag.y + 6], PLATE_Z1 + 1.3, P, "x"), "125 cv - 360 m3/h", { size: 3.2, tone: "lo" });
   put("base", "base.tag", tagPart, A.box([tag.x, tag.y, PLATE_Z1], [tag.x + tag.w, tag.y + tag.d, PLATE_Z1 + 1.2], { name: "base.tag" }), { m1: SET.base, bias: 206 });
 }
 
@@ -129,9 +145,14 @@ const L3 = { shell: [-6, 0, 0] };
   const shieldProfile = [ [74, 19], [82, 19], [86, 17] ];
   put("motor", "motor.shield", S(G.solidOf(shieldProfile, MOTOR, P, { smooth: true }), { tone: "mid" }), A.solid(MOTOR, shieldProfile, { name: "motor.shield" }), { m1: SET.motor, bias: 45 });
 
-  const glandProfile = [ [86, 8], [94, 8] ];
-  const glandPart = S(G.solidOf(glandProfile, MOTOR, P, { smooth: true }), { tone: "mid" }) + Ln(G.arcOf(MOTOR, 90, 8, P, { slope: 0 }), { tone: "lo" });
+  const glandProfile = [ [86, 8], [90, 8] ];
+  const glandPart = S(G.solidOf(glandProfile, MOTOR, P, { smooth: true }), { tone: "mid" }) + Ln(G.arcOf(MOTOR, 88, 8, P, { slope: 0 }), { tone: "lo" });
   put("motor", "motor.gland", glandPart, A.solid(MOTOR, glandProfile, { name: "motor.gland" }), { m1: SET.motor, bias: 50 });
+
+  /* O veio do motor: D = 75 m6 na folha dimensional do frame 280 S/M
+   * (cotas.mjs). Sai da blindagem e entra no cubo do acoplamento. */
+  const shaftProfile = [ [90, u(MOTOR_W22_280_SM.D) / 2], [96, u(MOTOR_W22_280_SM.D) / 2] ];
+  put("motor", "motor.shaft", S(G.solidOf(shaftProfile, MOTOR, P, { smooth: true }), { tone: "hi", crease: "none" }), A.solid(MOTOR, shaftProfile, { name: "motor.shaft" }), { m1: SET.motor, bias: 51 });
 
   const boxPlan = { x: -80, y: -13, w: 22, d: 26, r: 2 };
   const lidPlan = k.insetPlan(boxPlan, 1.5);
@@ -215,15 +236,45 @@ const L3 = { shell: [-6, 0, 0] };
   const coverPart = S(G.solidOf(cover, PUMP, P, { smooth: true }), { tone: "hi" }) + Dots(bolts, { size: 0.5, tone: "lo" });
   put("pump", "pump.cover", coverPart, A.solid(PUMP, cover, { name: "pump.cover" }), { m1: SET.pump, m2: L2_COVER, bias: 28 });
 
+  /* A descarga: DN200 PN40, como a BOM do conjunto. O flange e a linha da
+   * tabela EN 1092 (cotas.mjs): O 375, circulo de furos 320, 12 furos de 30. */
   const nozzleFrame = G.frameOf([28, 0, AXIS_Z + 16], Z, [1, 0, 0], [0, 1, 0]);
-  put("pump", "pump.nozzle", S(G.solidOf([ [0, 8], [18, 8] ], nozzleFrame, P, { smooth: true }), { tone: "hi" }), A.solid(nozzleFrame, [ [0, 8], [18, 8] ], { name: "pump.nozzle" }), { m1: SET.pump, m2: L2_CASING, bias: 30 });
-  put("pump", "pump.nozzle-flange", S(G.solidOf([ [18, 11], [24, 11] ], nozzleFrame, P, { smooth: true }), { tone: "hi" }), A.solid(nozzleFrame, [ [18, 11], [24, 11] ], { name: "pump.nozzle-flange" }), { m1: SET.pump, m2: L2_CASING, bias: 32 });
+  const BOCA = u(200) / 2;
+  put("pump", "pump.nozzle", S(G.solidOf([ [0, BOCA], [18, BOCA] ], nozzleFrame, P, { smooth: true }), { tone: "hi" }), A.solid(nozzleFrame, [ [0, BOCA], [18, BOCA] ], { name: "pump.nozzle" }), { m1: SET.pump, m2: L2_CASING, bias: 30 });
+  const flangeProfile = [ [18, u(FL.O) / 2], [18 + u(FL.Tf), u(FL.O) / 2] ];
+  put("pump", "pump.nozzle-flange", S(G.solidOf(flangeProfile, nozzleFrame, P, { smooth: true }), { tone: "hi" }), A.solid(nozzleFrame, flangeProfile, { name: "pump.nozzle-flange" }), { m1: SET.pump, m2: L2_CASING, bias: 32 });
 
-  const gaugeFrame = G.frameOf([28, 0, AXIS_Z + 40], Z, [1, 0, 0], [0, 1, 0]);
+  /* Os furos do flange: 12 de 30 mm no circulo de 320 (cotas.mjs). */
+  const parafusos = Ln(k.ring(28, 0, u(FL.W) / 2, TOPO_FLANGE, P, 48), { tone: "faint" })
+    + furos.map(([x, y]) => Ln(k.ring(x, y, u(FL.d) / 2, TOPO_FLANGE, P, 20), { tone: "lo" })).join("");
+  put("pump", "pump.discharge-parafusos", parafusos, A.box([28 - u(FL.W) / 2, -u(FL.W) / 2, TOPO_FLANGE], [28 + u(FL.W) / 2, u(FL.W) / 2, TOPO_FLANGE + 0.1], { name: "pump.discharge-parafusos" }), { m1: SET.pump, m2: L2_CASING, bias: 33 });
+
+  /* O manometro: WIKA Bourdon 101.12 de 63 mm (cotas.mjs), ligacao G 1/4 B. */
+  const gaugeFrame = G.frameOf([28, 0, TOPO_FLANGE], Z, [1, 0, 0], [0, 1, 0]);
   put("pump", "pump.gauge-stem", S(G.solidOf([ [0, 1.6], [8, 1.6] ], gaugeFrame, P, { smooth: true }), { tone: "hi" }), A.solid(gaugeFrame, [ [0, 1.6], [8, 1.6] ], { name: "pump.gauge-stem" }), { m1: SET.pump, m2: L2_CASING, bias: 36 });
-  const gaugePart = S(G.solidOf([ [8, 5], [12, 5] ], gaugeFrame, P, { smooth: true }), { tone: "hi" }) + Ln(k.sideArc(28, 0, 5, AXIS_Z + 48, P, 20), { tone: "lo" });
-  put("pump", "pump.gauge", gaugePart, A.solid(gaugeFrame, [ [8, 5], [12, 5] ], { name: "pump.gauge" }), { m1: SET.pump, m2: L2_CASING, bias: 38 });
+  const gaugePart = S(G.solidOf([ [8, CORPO], [12, CORPO] ], gaugeFrame, P, { smooth: true }), { tone: "hi" }) + Ln(k.sideArc(28, 0, CORPO, TOPO_FLANGE + 12, P, 20), { tone: "lo" });
+  put("pump", "pump.gauge", gaugePart, A.solid(gaugeFrame, [ [8, CORPO], [12, CORPO] ], { name: "pump.gauge" }), { m1: SET.pump, m2: L2_CASING, bias: 38 });
 }
+
+/* --------------------------------------------------------------- as cotas */
+
+/* As cotas sao anotacao, nao pecas: por isso nao entram no registo do audit
+ * nem na ordem de pintura. Cada numero vem de cotas.mjs (o catalogo
+ * verificado), nunca do proprio desenho. */
+const COTAS = [
+  /* A chapa da base: 2,4 m (a BOM do skid). */
+  cotaTopo([PLATE.x, PLATE.y + PLATE.d + 11], [PLATE.x + PLATE.w, PLATE.y + PLATE.d + 11], PLATE_Z1, P, String(BASE_SKID.largura), { size: 6, away: 0, anchor: "start" }),
+  /* A altura do eixo: H = 280 na folha do frame 280 S/M. */
+  cotaAltura([PLATE.x - 6, PLATE.y + PLATE.d - 4], PLATE_Z1, AXIS_Z, P, "H " + MOTOR_W22_280_SM.H, { size: 6, away: 0 }),
+  /* O veio do motor: D = 75 m6. O valor escreve-se sobre o proprio veio. */
+  cotaTopo([-39, -u(MOTOR_W22_280_SM.D) / 2], [-39, u(MOTOR_W22_280_SM.D) / 2], AXIS_Z + u(MOTOR_W22_280_SM.D) / 2, P, "Ø" + MOTOR_W22_280_SM.D, { size: 3.4, along: "y" }),
+  /* A descarga: DN200 PN40 (EN 1092-2). O valor escreve-se sobre o disco. */
+  cotaTopo([28, -u(FLANGE_DESCARGA.O) / 2], [28, u(FLANGE_DESCARGA.O) / 2], TOPO_FLANGE, P, "Ø" + FLANGE_DESCARGA.O, { size: 4.6, away: -8, along: "y" }),
+  /* Os furos do flange: 12 de 30 mm no circulo de 320. */
+  k.faceTextSvg(k.topMatrix([52, -6], TOPO_FLANGE, P, "x"), FLANGE_DESCARGA.furos + " × Ø" + FLANGE_DESCARGA.d, { size: 4.2, tone: "hi", anchor: "start" }),
+  /* O manometro: 63 mm. */
+  cotaTopo([28, -CORPO], [28, CORPO], TOPO_FLANGE + 12, P, "Ø" + MANOMETRO_WIKA_101_12.corpo, { size: 3, along: "y" }),
+].join("");
 
 /* -------------------------------------------------------------- a cena toda */
 
@@ -232,8 +283,8 @@ const svg = k.figureSvg({
   width: W,
   height: H,
   label:
-    "Conjunto motobomba acoplado sobre base metalica, em isometrico: motor eletrico de 125 cv a esquerda, acoplamento flexivel de pneu ao centro, bomba centrifuga a direita, com pedestal, recalque instrumentado e flange de succao DN250.",
-  body: [`<g class="it-all">${sc.groups().join("")}</g>`],
+    "Conjunto motobomba acoplado sobre base metalica, em isometrico: motor eletrico de 125 cv a esquerda, acoplamento flexivel de pneu ao centro, bomba centrifuga a direita, com pedestal, recalque instrumentado e flange de descarga DN200 PN40. A figura traz as cotas de catalogo: base de 2400 mm, altura do eixo H 280, veio de 75 mm, flange de 375 mm e manometro de 63 mm.",
+  body: [`<g class="it-all">${sc.groups().join("")}</g>`, `<g class="cotas">${COTAS}</g>`],
 });
 
 const PIECES = {
@@ -259,7 +310,7 @@ const CAM = camerasFor(sc.items, W, H, at, [
 ]);
 
 const CAPTION =
-  "Conjunto motobomba acoplado da TW Automacao sobre base metalica: motor eletrico de 125 cv, 3600 rpm, IP-55, carcaca IEC 280 S/M; acoplamento flexivel de pneu AX50 sobre eixo de 32 mm; bomba centrifuga de 360 m3/h e 70 mca, com flange de succao DN250 PN40 e vedacao mecanica de faces de carbeto de tungstenio.";
+  "Conjunto motobomba acoplado da TW Automacao sobre base metalica: motor eletrico WEG W22 frame 280 S/M de 125 cv, 3600 rpm, IP-55, altura do eixo H = 280 mm e veio D = 75 m6; acoplamento flexivel de pneu AX50; bomba centrifuga de 360 m3/h e 70 mca, com descarga DN200 PN40 conforme EN 1092-2 (O 375 mm, circulo de furos 320 mm, 12 furos de 30 mm) e manometro WIKA Bourdon 101.12 de 63 mm; vedacao mecanica de faces de carbeto de tungstenio. As cotas do desenho sao as das folhas de catalogo.";
 
 const html = page({
   title: "Conjunto motobomba acoplado · TW Automacao",

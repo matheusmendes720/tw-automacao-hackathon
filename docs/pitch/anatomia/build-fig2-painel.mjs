@@ -21,6 +21,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { A, Dots, G, Ln, S, camerasFor, k, page, scene } from "./tw-kit.mjs";
+import { TRILHO_TS35, u } from "./cotas.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
@@ -30,10 +31,16 @@ const W = 1020;
 const H = 700;
 const PLATE = { x: -32, y: 0, w: 64, d: 1.6, r: 1 };
 const RAIL_Z = 30;
-const DEVICE_Y = 4.6;
+/* O trilho e um TS35: 35 x 7,5 mm, furos a cada 25 (cotas.mjs). */
+const RAIL_ALTO = u(TRILHO_TS35.altura);
+const RAIL_FUNDO = u(TRILHO_TS35.profundidade);
+/* O arco da dobradica e anotacao: vive fora do bloco para poder entrar no
+ * grupo das cotas da figura. */
+let ANGULO_PORTA = "";
+const DEVICE_Y = 1.6 + RAIL_FUNDO;
 
 const P = k.fitProjection(
-  [...k.boxCorners({ x: -34, y: -2, w: 68, d: 40 }, -8, 86), [34, 38, 44]],
+  [...k.boxCorners({ x: -34, y: -2, w: 68, d: 40 }, -8, 86), [34, 38, 44], [-38, 76, 82]],
   W,
   H,
   { pad: 26, azimuth: 34, elevation: 22 },
@@ -47,14 +54,15 @@ const at = (point) => k.iso(point, P);
  * inversor verde, a bota de emergencia vermelha, como manda a NR-10. A tampa
  * transparente do CLP fica sem cor: e vidro, e nao cobre nada. */
 const MATERIAIS = {
-  "rack.plate": "metal", "rack.rail": "metal", "rack.duct": "metal",
-  "rack.terminals": "cinza",
+  "rack.plate": "metal", "rack.rail": "inox", "rack.duct": "metal",
+  "rack.terminals": "cinza", "rack.placa-id": "preto",
   "clp.cpu": "cinza", "clp.io": "cinza", "clp.terminals": "dourado",
   "clp.cover": null,
   "drive.body": "metal", "drive.sink": "cinza", "drive.keypad": "verde",
   "aux.breakers": "dourado", "aux.meter": "verde", "aux.trafo": "metal",
   "aux.ihm": "azul", "aux.door": "metal", "aux.handle": "dourado",
-  "aux.stop": "vermelho",
+  "aux.stop": "vermelho", "aux.porta": "cinza",
+  "aux.dobradica0": "inox", "aux.dobradica1": "inox", "aux.dobradica2": "inox",
 };
 const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["rack", "drive", "aux"], materials: MATERIAIS });
 const put = sc.put;
@@ -62,7 +70,7 @@ const put = sc.put;
 // Nivel 1: os dispositivos saem do trilho para a frente.
 const OUT = { clp: [0, 14, 0], drive: [0, 14, 0], breakers: [0, 14, 0], aux: [0, 14, 0], ihm: [0, 14, 0] };
 const L2 = { keypad: [0, 16, 0], sink: [0, 0, 16] };
-const L3 = { cover: [-14, 0, 0] };
+const L3 = { cover: [18, 0, 0] };
 
 /* ------------------------------------------------- o fundo: chapa e trilho */
 
@@ -70,9 +78,9 @@ const L3 = { cover: [-14, 0, 0] };
   const platePart = S(k.slabOf(PLATE, 0, 80, P, 4, 0.6), { tone: "lo" }) + Ln(k.planOutline(k.insetPlan(PLATE, 0.4), 80, P), { tone: "faint" });
   put("rack", "rack.plate", platePart, A.box([PLATE.x, PLATE.y, 0], [PLATE.x + PLATE.w, PLATE.y + PLATE.d, 80], { name: "rack.plate" }), { bias: 200 });
 
-  const rail = { x: -30, y: 1.6, w: 60, d: 3, r: 0.4 };
-  const railPart = S(k.slabOf(rail, RAIL_Z, 2.6, P, 3, 0.4), { tone: "mid" }) + Ln(k.planOutline(k.insetPlan(rail, 0.3), RAIL_Z + 2.6, P), { tone: "faint" });
-  put("rack", "rack.rail", railPart, A.box([rail.x, rail.y, RAIL_Z], [rail.x + rail.w, rail.y + rail.d, RAIL_Z + 2.6], { name: "rack.rail" }), { bias: 190 });
+  const rail = { x: -30, y: 1.6, w: 60, d: RAIL_FUNDO, r: 0.2 };
+  const railPart = S(k.slabOf(rail, RAIL_Z, RAIL_ALTO, P, 3, 0.2), { tone: "mid" }) + Ln(k.planOutline(k.insetPlan(rail, 0.2), RAIL_Z + RAIL_ALTO, P), { tone: "faint" });
+  put("rack", "rack.rail", railPart, A.box([rail.x, rail.y, RAIL_Z], [rail.x + rail.w, rail.y + rail.d, RAIL_Z + RAIL_ALTO], { name: "rack.rail" }), { bias: 190 });
 
   // Calha de passagem de cabos: a tampa e perfurada. Cada rasgo e um contorno
   // fechado na face de cima, para nenhuma ponta de linha ficar no ar.
@@ -96,15 +104,15 @@ const L3 = { cover: [-14, 0, 0] };
 
 {
   const cpu = { x: -30, y: DEVICE_Y, w: 11, d: 9, r: 0.8 };
-  const cpuPart = S(k.slabOf(cpu, RAIL_Z + 2.6, 9, P, 4, 0.5), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(cpu, 1.6), RAIL_Z + 11.6, P), { tone: "faint" });
-  put("clp", "clp.cpu", cpuPart, A.box([cpu.x, cpu.y, RAIL_Z + 2.6], [cpu.x + cpu.w, cpu.y + cpu.d, RAIL_Z + 11.6], { name: "clp.cpu" }), { m1: OUT.clp, bias: 60 });
+  const cpuPart = S(k.slabOf(cpu, RAIL_Z + RAIL_ALTO, 9, P, 4, 0.5), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(cpu, 1.6), RAIL_Z + 11.6, P), { tone: "faint" });
+  put("clp", "clp.cpu", cpuPart, A.box([cpu.x, cpu.y, RAIL_Z + RAIL_ALTO], [cpu.x + cpu.w, cpu.y + cpu.d, RAIL_Z + 11.6], { name: "clp.cpu" }), { m1: OUT.clp, bias: 60 });
 
   const modules = [];
   for (let index = 0; index < 4; index += 1) modules.push({ x: -19 + index * 6.4, y: DEVICE_Y, w: 6, d: 9, r: 0.8 });
   const modulePart = modules
-    .map((box) => S(k.slabOf(box, RAIL_Z + 2.6, 6.4, P, 4, 0.4), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(box, 1.4), RAIL_Z + 9, P), { tone: "faint" }))
+    .map((box) => S(k.slabOf(box, RAIL_Z + RAIL_ALTO, 6.4, P, 4, 0.4), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(box, 1.4), RAIL_Z + 9, P), { tone: "faint" }))
     .join("");
-  put("clp", "clp.io", modulePart, A.box([-19, DEVICE_Y, RAIL_Z + 2.6], [6.6, DEVICE_Y + 9, RAIL_Z + 9], { name: "clp.io" }), { m1: OUT.clp, bias: 62 });
+  put("clp", "clp.io", modulePart, A.box([-19, DEVICE_Y, RAIL_Z + RAIL_ALTO], [6.6, DEVICE_Y + 9, RAIL_Z + 9], { name: "clp.io" }), { m1: OUT.clp, bias: 62 });
 
   // Bornes do CLP, na face frontal, sob a tampa.
   const clpTerminal = [];
@@ -122,8 +130,8 @@ const L3 = { cover: [-14, 0, 0] };
 
 {
   const body = { x: 12, y: DEVICE_Y, w: 15, d: 22, r: 1 };
-  const bodyPart = S(k.slabOf(body, RAIL_Z + 2.6, 30, P, 5, 0.6), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(body, 2), RAIL_Z + 32.6, P), { tone: "faint" });
-  put("drive", "drive.body", bodyPart, A.box([body.x, body.y, RAIL_Z + 2.6], [body.x + body.w, body.y + body.d, RAIL_Z + 32.6], { name: "drive.body" }), { m1: OUT.drive, bias: 70 });
+  const bodyPart = S(k.slabOf(body, RAIL_Z + RAIL_ALTO, 30, P, 5, 0.6), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(body, 2), RAIL_Z + 32.6, P), { tone: "faint" });
+  put("drive", "drive.body", bodyPart, A.box([body.x, body.y, RAIL_Z + RAIL_ALTO], [body.x + body.w, body.y + body.d, RAIL_Z + 32.6], { name: "drive.body" }), { m1: OUT.drive, bias: 70 });
 
   // Dissipador: aletas verticais no topo.
   const fins = [];
@@ -155,23 +163,76 @@ const L3 = { cover: [-14, 0, 0] };
   put("aux", "aux.trafo", trafoPart, A.box([trafo.x, trafo.y, 2], [trafo.x + trafo.w, trafo.y + trafo.d, 16], { name: "aux.trafo" }), { m1: OUT.aux, bias: 84 });
 
   // IHM de 7 polegadas num braco articulado.
-  const ihm = { x: 12, y: 1.6, w: 15, d: 2, r: 0.6 };
+  const ihm = { x: 12, y: 1.6, w: 15, d: 1.6, r: 0.6 };
   const arm = { x: 13, y: 3.6, w: 3, d: 6, r: 0.5 };
   const ihmPart = S(k.slabOf(arm, 60, 4, P, 3, 0.3), { tone: "mid" }) + S(k.slabOf(ihm, 64, 14, P, 4, 0.4), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(ihm, 1), 78, P), { tone: "faint" });
   put("aux", "aux.ihm", ihmPart, A.box([ihm.x, ihm.y, 64], [ihm.x + ihm.w, ihm.y + ihm.d, 78], { name: "aux.ihm" }), { m1: OUT.ihm, bias: 86 });
 
-  // Aro da porta: manopla rotativa do disjuntor geral e bota de emergencia.
-  const door = { x: 31, y: 18, w: 3, d: 2.4, r: 0.4 };
+  // A chapa de identificacao e as placas de operacao: o layout BT tem de
+  // identificar o quadro e as unidades funcionais (instrucao IOPES/ES, a
+  // instrucao de layouts de paineis de baixa tensao).
+  const placa = { x: -30, y: 1.6, w: 16, d: 0.4, r: 0.2 };
+  const placaPart = S(k.slabOf(placa, 72, 5, P, 3, 0.2), { tone: "hi" })
+    + k.faceTextSvg(k.sideMatrix([placa.x + 1.4, placa.y + placa.d], 74.5, P, "left"), "PAINEL BOMBAS", { size: 2.6, tone: "lo" });
+  put("rack", "rack.placa-id", placaPart, A.box([placa.x, placa.y, 72], [placa.x + placa.w, placa.y + placa.d, 77], { name: "rack.placa-id" }), { bias: 178 });
+
+  /* ---------------------------------------------------------------- a porta */
+
+  /* A porta do quadro: uma folha de chapa presa por dobradicas no lado
+   * esquerdo do aro e aberta a 60 graus. A dobra e geometria, nao animacao:
+   * a folha e um prisma rodada em torno do eixo da dobradica (o kit Anatomy
+   * aceita o prisma como peca, por isso o audit ve a folha a serio).
+   *
+   * A 60 graus a folha cai para a esquerda do rack e a face de fora — onde
+   * vivem a manopla e a bota — fica virada para a camara. */
+  const DOBRA = (60 * Math.PI) / 180;
+  const EIXO = [-35.2, 19.2];
+  const DIR = [Math.cos(DOBRA), Math.sin(DOBRA)];
+  const NORMAL = [-Math.sin(DOBRA), Math.cos(DOBRA)];
+  const FOLGA = 65;
+  const ESPESSURA = 1.2;
+  const PORTA = G.frameOf([EIXO[0], EIXO[1], 0], [0, 0, 1], [DIR[0], DIR[1], 0], [NORMAL[0], NORMAL[1], 0]);
+  const PERFIL = [[0.6, 0], [0.6, ESPESSURA], [0.6 + FOLGA, ESPESSURA], [0.6 + FOLGA, 0]];
+  put("aux", "aux.porta", S(G.prismOf(PORTA, PERFIL, 0, 80, P), { tone: "hi" }), A.prism(PORTA, PERFIL, 0, 80, { name: "aux.porta" }), { bias: 87 });
+
+
+  // O arco da dobradica: diz o angulo a que a porta esta aberta.
+  const arco = G.frameOf([EIXO[0], EIXO[1], 1.2], [0, 0, 1], [1, 0, 0], [0, 1, 0]);
+  const setor = [[EIXO[0], EIXO[1], 1.2], ...G.arcPoints(arco, 0, 22, 0, DOBRA, 24), [EIXO[0], EIXO[1], 1.2]];
+  const angulo = Ln(k.pathOf(setor.map((ponto) => k.iso(ponto, P)), true), { tone: "hi" });
+
+  // As tres dobradicas do eixo.
+  const eixoDobradica = G.frameOf([EIXO[0], EIXO[1], 0], [0, 0, 1], [1, 0, 0], [0, 1, 0]);
+  [ [5, 15], [36, 46], [65, 75] ].forEach((altura, index) => {
+    const perfil = [ [altura[0], 0.6], [altura[1], 0.6] ];
+    put("aux", "aux.dobradica" + index, S(G.solidOf(perfil, eixoDobradica, P, { smooth: true }), { tone: "hi" }), A.solid(eixoDobradica, perfil, { name: "aux.dobradica" + index }), { bias: 86 + index });
+  });
+
+  // O angulo da porta e anotacao: fica com o grupo das cotas.
+  ANGULO_PORTA = angulo + k.faceTextSvg(k.topMatrix([EIXO[0] + 26, EIXO[1] + 12], 1.4, P, "x"), "60", { size: 5.4, tone: "hi", anchor: "middle" });
+
+  // Aro da porta, manopla rotativa do disjuntor geral e bota de emergencia:
+  // os dois ultimos vao na folha, porque e la que vivem num quadro real.
+  const door = { x: -34, y: 18, w: 3, d: 2.4, r: 0.4 };
   const doorPart = S(k.slabOf(door, 0, 80, P, 4, 0.4), { tone: "mid" });
   put("aux", "aux.door", doorPart, A.box([door.x, door.y, 0], [door.x + door.w, door.y + door.d, 80], { name: "aux.door" }), { bias: 88 });
 
-  const handleFrame = G.frameOf([32.5, 21, 66], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
+  // A manopla rotativa do disjuntor geral e a bota de emergencia vao na
+  // folha: e onde vivem num quadro real, e e a face que se ve aberta.
+  const naFolha = (distancia, altura) => [
+    EIXO[0] + DIR[0] * distancia + NORMAL[0] * (ESPESSURA + 0.6),
+    EIXO[1] + DIR[1] * distancia + NORMAL[1] * (ESPESSURA + 0.6),
+    altura,
+  ];
+  const handleFrame = G.frameOf(naFolha(52, 66), [NORMAL[0], NORMAL[1], 0], [DIR[0], DIR[1], 0], [0, 0, 1]);
   const handlePart = S(G.solidOf([ [0, 3.4], [3, 3.4] ], handleFrame, P, { smooth: true }), { tone: "hi" }) + Ln(G.arcOf(handleFrame, 3, 3.4, P, { slope: 0 }), { tone: "lo" });
   put("aux", "aux.handle", handlePart, A.solid(handleFrame, [ [0, 3.4], [3, 3.4] ], { name: "aux.handle" }), { bias: 90 });
 
-  const stopFrame = G.frameOf([32.5, 21, 56], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
-  const stopPart = S(G.solidOf([ [0, 2.2], [2.4, 2.2] ], stopFrame, P, { smooth: true }), { tone: "lit" });
-  put("aux", "aux.stop", stopPart, A.solid(stopFrame, [ [0, 2.2], [2.4, 2.2] ], { name: "aux.stop" }), { bias: 92 });
+  const stopFrame = G.frameOf([-31.2, 21, 56], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
+  const stopPart = S(G.solidOf([ [0, 1.2], [2.4, 1.2] ], stopFrame, P, { smooth: true }), { tone: "lit" });
+  put("aux", "aux.stop", stopPart, A.solid(stopFrame, [ [0, 1.2], [2.4, 1.2] ], { name: "aux.stop" }), { bias: 92 });
+
+
 }
 
 /* -------------------------------------------------------------- a cena toda */
@@ -181,8 +242,8 @@ const svg = k.figureSvg({
   width: W,
   height: H,
   label:
-    "Secao do painel de comando de bombeamento: chapa de montagem com trilho DIN, CLP com modulos de entrada e saida, inversor de frequencia, disjuntores, bornes de campo, multimedidor, transformador isolador, IHM de 7 polegadas e o aro da porta com manopla e bota de emergencia.",
-  body: [`<g class="it-all">${sc.groups().join("")}</g>`],
+    "Secao do painel de comando de bombeamento com a porta dobrada a 60 graus sobre as dobradicas: chapa de montagem com trilho DIN TS35, CLP com modulos de entrada e saida, inversor de frequencia, disjuntores, bornes de campo, multimedidor, transformador isolador, IHM de 7 polegadas, placa de identificacao e bota de emergencia no aro.",
+  body: [`<g class="it-all">${sc.groups().join("")}</g>`, `<g class="cotas">${ANGULO_PORTA}</g>`],
 });
 
 const PIECES = {
@@ -209,7 +270,7 @@ const CAM = camerasFor(sc.items, W, H, at, [
 ]);
 
 const CAPTION =
-  "Secao do painel de comando de bombeamento da TW Automacao: CLP com 60 entradas digitais, 40 saidas a transistor, 12 entradas e 6 saidas analogicas, Modbus RTU e Ethernet; inversores de frequencia por bomba; multimedidor de energia; transformador isolador com nobreak de 800 VA; IHM touch de 7 polegadas; disjuntor geral com manopla rotativa na porta e bota de emergencia. Painel modular RAL 7035 IP-55, conforme NR-10 e NBR IEC 60439.";
+  "Secao do painel de comando de bombeamento da TW Automacao: CLP com 60 entradas digitais, 40 saidas a transistor, 12 entradas e 6 saidas analogicas, Modbus RTU e Ethernet; inversores de frequencia por bomba; multimedidor de energia; transformador isolador com nobreak de 800 VA; IHM touch de 7 polegadas; disjuntor geral com manopla rotativa na porta do quadro e bota de emergencia no aro. Trilho DIN TS35 (35 x 7,5 mm). A porta esta dobrada a 60 graus sobre as dobradicas: e geometria, nao um desenho de porta fechada. Painel modular RAL 7035 IP-55, conforme NR-10 e NBR IEC 60439.";
 
 const html = page({
   title: "Painel de comando · secção do rack · TW Automacao",

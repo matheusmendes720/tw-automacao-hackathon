@@ -1,0 +1,98 @@
+/**
+ * cotas.mjs - as medidas de catalogo que ancoram as tres figuras.
+ *
+ * Regra do repo: cada numero de uma figura vem da fonte que move a peca.
+ * Este modulo e essa lista, por peca, com o valor em milimetros e a pagina de
+ * catalogo de onde veio. As figuras importam daqui: nenhum numero de desenho
+ * e escrito a mao no gerador.
+ *
+ * Escala das figuras: 1 unidade = 10 mm (MM_POR_UNIDADE).
+ *
+ * Fontes (todas verificadas em docs/pesquisa/fontes-planta-cad-catalogo.md):
+ *   [1]  Habonim, "Flange dimensions" (ANSI B16.5 pag. 2-3, DIN EN 1092 pag. 10-12)
+ *   [4]  WEG W22 frame 280 S/M IP55, desenho dimensional 09018ET3Y280S/M
+ *   [31] WIKA manometro Bourdon 101.12, folha de dados
+ *   [33] Weidmuller TS 35 x 7,5 (trilho DIN, DIN EN 60715)
+ */
+
+/** A figura desenha em unidades de 10 mm; o catalogo da milimetros. */
+export const MM_POR_UNIDADE = 10;
+
+/** Converte um valor de catalogo (mm) para unidades da figura. */
+export const u = (mm) => mm / MM_POR_UNIDADE;
+
+/* --------------------------------------------------------------- o motor */
+
+/**
+ * WEG W22, frame 280 S/M, IP55 (09018ET3Y280S/M): as cotas com nome da folha.
+ * H e a altura do eixo (280 mm, o proprio frame IEC) e D o diametro do veio
+ * (75 m6); as restantes sao as cotas da folha, com o nome que a folha lhes da.
+ */
+export const MOTOR_W22_280_SM = {
+  A: 457, AB: 557, AC: 599, AD: 445, B: 368, C: 190, CA: "385/334",
+  D: 75, E: 140, EA: 140, F: 20, FA: 18, G: 67.5, GB: 58, GF: 11,
+  H: 280, HC: 580, HD: 700, K: 24, L: 1071, LC: 1223,
+  d1: "DM20", d2: "DM20",
+  fonte: "WEG W22 280 S/M IP55, desenho dimensional 09018ET3Y280S/M",
+};
+
+/* ---------------------------------------------------------------- flanges */
+
+/**
+ * ANSI B16.5 (Habonim): O e o diametro exterior, W o circulo de furos, Tf a
+ * espessura, d o diametro do furo. As chaves sao as polegadas (NPS).
+ */
+export const FLANGE_ANSI_B16_5 = {
+  150: {
+    8: { O: 345, W: 298.5, Tf: 27, d: 22.23, furos: 8 },
+    10: { O: 405, W: 362, Tf: 28.6, d: 25.4, furos: 12 },
+  },
+  300: {
+    8: { O: 380, W: 330.2, Tf: 39.7, d: 25.4, furos: 12 },
+    10: { O: 445, W: 387.4, Tf: 46.1, d: 28.58, furos: 16 },
+  },
+};
+
+/** DIN EN 1092 (Habonim), em DN: as mesmas quatro medidas. */
+export const FLANGE_DIN_EN1092 = {
+  16: {
+    100: { O: 220, W: 180, Tf: 20, d: 18, furos: 8 },
+    150: { O: 285, W: 240, Tf: 22, d: 22, furos: 8 },
+    200: { O: 340, W: 295, Tf: 24, d: 26, furos: 12 },
+    250: { O: 405, W: 350, Tf: 26, d: 26, furos: 12 },
+  },
+  40: {
+    200: { O: 375, W: 320, Tf: 34, d: 30, furos: 12 },
+    250: { O: 450, W: 385, Tf: 38, d: 33, furos: 12 },
+  },
+};
+
+/** O flange da descarga da Fig 1: DN200 PN40, como a BOM do conjunto. */
+export const FLANGE_DESCARGA = FLANGE_DIN_EN1092[40][200];
+
+/* ------------------------------------------------------- instrumentacao */
+
+/**
+ * WIKA Bourdon 101.12: corpo de 40, 50 ou 63 mm, ligacao G 1/4 B, R 1/8 ou
+ * R 1/4, montagem center back mount, EN 837-1. A figura usa o corpo de 63.
+ */
+export const MANOMETRO_WIKA_101_12 = {
+  diametros: [40, 50, 63],
+  corpo: 63,
+  ligacao: "G 1/4 B",
+  norma: "EN 837-1",
+  fonte: "WIKA 101.12, folha de dados",
+};
+
+/* -------------------------------------------------------------- o painel */
+
+/** Trilho DIN TS35 (35 x 7,5 x 1 mm), furos a cada 25 mm, DIN EN 60715. */
+export const TRILHO_TS35 = { altura: 35, profundidade: 7.5, espessura: 1, passoFuros: 25 };
+
+/** O painel do descritivo tecnico da TW: 1900 + 100 x 1620 x 600, RAL 7035, IP-55. */
+export const PAINEL = { largura: 1900, altura: 1620, profundidade: 600, cor: "RAL 7035", ip: "IP-55" };
+
+/* --------------------------------------------------------------- o skid */
+
+/** A chapa da base do skid da Fig 1: 2,4 x 1,1 m com 100 mm de espessura. */
+export const BASE_SKID = { largura: 2400, fundo: 1100, espessura: 100 };

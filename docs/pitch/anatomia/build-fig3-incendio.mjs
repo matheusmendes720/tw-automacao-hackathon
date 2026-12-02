@@ -21,6 +21,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { A, Dots, G, Ln, S, camerasFor, k, page, scene } from "./tw-kit.mjs";
+import { MANOMETRO_WIKA_101_12, u } from "./cotas.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
@@ -32,7 +33,7 @@ const PLATE = { x: -70, y: -40, w: 150, d: 80, r: 4 };
 const AXIS_Z = 26; // topo da base
 
 const P = k.fitProjection(
-  [...k.boxCorners(PLATE, 0, 118), [78, 0, 70]],
+  [...k.boxCorners(PLATE, 0, 118), [78, 0, 70], [92, 34, 60]],
   W,
   H,
   { pad: 26, azimuth: 36, elevation: 24 },
@@ -58,13 +59,17 @@ const MATERIAIS = {
   "jockey.switch": "cinza",
   "panel.body": "cinza", "panel.door": "cinza", "panel.controller": "azul",
   "panel.bracket": "metal", "panel.bells": "dourado",
+  "panel.porta": "cinza", "panel.dobradica0": "inox", "panel.dobradica1": "inox",
 };
 const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["base", "pump", "jockey", "panel"], materials: MATERIAIS });
 const put = sc.put;
 
 const L1 = { base: [0, 0, 0], pump: [-16, 0, 0], jockey: [0, 0, 0], panel: [16, 0, 0] };
+/* O arco da dobradica e anotacao: vive fora do bloco para poder entrar no
+ * grupo das cotas da figura. */
+let ANGULO_PORTA = "";
 const L2 = { motor: [0, 0, 34] };
-const L3 = { door: [0, 22, 0], controller: [0, 14, 0], bells: [0, 0, 18] };
+const L3 = { controller: [0, 14, 0], bells: [0, 0, 18] };
 
 /* ------------------------------------------------------------------ a base */
 
@@ -127,8 +132,8 @@ const PUMP_X = -46;
   put("pump", "pump.check", checkPart, A.solid(checkFrame, [ [0, 6], [10, 6] ], { name: "pump.check" }), { m1: L1.pump, bias: 28 });
 
   const gaugeFrame = G.frameOf([PUMP_X + 30, 0, AXIS_Z + 66], Z, [1, 0, 0], [0, 1, 0]);
-  const gaugePart = S(G.solidOf([ [0, 1.6], [8, 1.6] ], gaugeFrame, P, { smooth: true }), { tone: "hi" });
-  put("pump", "pump.gauge", gaugePart, A.solid(gaugeFrame, [ [0, 1.6], [8, 1.6] ], { name: "pump.gauge" }), { m1: L1.pump, bias: 30 });
+  const gaugePart = S(G.solidOf([ [0, u(MANOMETRO_WIKA_101_12.corpo) / 2], [8, u(MANOMETRO_WIKA_101_12.corpo) / 2] ], gaugeFrame, P, { smooth: true }), { tone: "hi" });
+  put("pump", "pump.gauge", gaugePart, A.solid(gaugeFrame, [ [0, u(MANOMETRO_WIKA_101_12.corpo) / 2], [8, u(MANOMETRO_WIKA_101_12.corpo) / 2] ], { name: "pump.gauge" }), { m1: L1.pump, bias: 30 });
 }
 
 /* ---------------------------------------------------- a bomba jockey e o tanque */
@@ -161,9 +166,29 @@ const PANEL_X = 52;
   const bodyPart = S(k.slabOf(body, AXIS_Z, 34, P, 4, 0.6), { tone: "hi" }) + Ln(k.planOutline(k.insetPlan(body, 2), AXIS_Z + 34, P), { tone: "faint" });
   put("panel", "panel.body", bodyPart, A.box([body.x, body.y, AXIS_Z], [body.x + body.w, body.y + body.d, AXIS_Z + 34], { name: "panel.body" }), { m1: L1.panel, bias: 50 });
 
-  const door = { x: PANEL_X + 26.4, y: -10, w: 1.2, d: 20, r: 0.4 };
-  const doorPart = S(k.slabOf(door, AXIS_Z, 34, P, 4, 0.4), { tone: "mid" });
-  put("panel", "panel.door", doorPart, A.box([door.x, door.y, AXIS_Z], [door.x + door.w, door.y + door.d, AXIS_Z + 34], { name: "panel.door" }), { m1: L1.panel, m3: L3.door, bias: 52 });
+  /* A porta do painel: uma folha de chapa presa por dobradicas, aberta a
+   * 60 graus. A dobra e geometria — a folha e um prisma rodada em torno do
+   * eixo da dobradica, nao uma folha que desliza para a frente. */
+  const DOBRA = (60 * Math.PI) / 180;
+  const EIXO = [PANEL_X + 26.4, 10.6];
+  const DIR = [Math.cos(DOBRA), Math.sin(DOBRA)];
+  const NORMAL = [-Math.sin(DOBRA), Math.cos(DOBRA)];
+  const FOLGA = 26;
+  const ESPESSURA = 0.8;
+  const PORTA = G.frameOf([EIXO[0], EIXO[1], AXIS_Z], [0, 0, 1], [DIR[0], DIR[1], 0], [NORMAL[0], NORMAL[1], 0]);
+  const PERFIL = [[0.4, 0], [0.4, ESPESSURA], [0.4 + FOLGA, ESPESSURA], [0.4 + FOLGA, 0]];
+  put("panel", "panel.porta", S(G.prismOf(PORTA, PERFIL, 0, 34, P), { tone: "hi" }), A.prism(PORTA, PERFIL, 0, 34, { name: "panel.porta" }), { m1: L1.panel, bias: 52 });
+
+  // As dobradicas do eixo e o arco do angulo de abertura.
+  const eixoDobradica = G.frameOf([EIXO[0], EIXO[1], AXIS_Z], [0, 0, 1], [1, 0, 0], [0, 1, 0]);
+  [ [2, 9], [25, 32] ].forEach((altura, index) => {
+    const perfil = [ [altura[0], 0.5], [altura[1], 0.5] ];
+    put("panel", "panel.dobradica" + index, S(G.solidOf(perfil, eixoDobradica, P, { smooth: true }), { tone: "hi" }), A.solid(eixoDobradica, perfil, { name: "panel.dobradica" + index }), { m1: L1.panel, bias: 51 + index });
+  });
+  const arco = G.frameOf([EIXO[0], EIXO[1], AXIS_Z + 34.4], [0, 0, 1], [-1, 0, 0], [0, 1, 0]);
+  const setor = [[EIXO[0], EIXO[1], AXIS_Z + 34.4], ...G.arcPoints(arco, 0, 11, 0, DOBRA, 24), [EIXO[0], EIXO[1], AXIS_Z + 34.4]];
+  ANGULO_PORTA = Ln(k.pathOf(setor.map((ponto) => k.iso(ponto, P)), true), { tone: "hi" })
+    + k.faceTextSvg(k.topMatrix([EIXO[0] - 12, EIXO[1] + 6], AXIS_Z + 34.4, P, "x"), "60", { size: 4.4, tone: "hi", anchor: "middle" });
 
   const controller = { x: PANEL_X + 3, y: 10.4, w: 12, d: 4, r: 1 };
   const controllerPart = S(k.slabOf(controller, AXIS_Z + 8, 18, P, 3, 0.4), { tone: "mid" }) + Ln(k.planOutline(k.insetPlan(controller, 1), AXIS_Z + 26, P), { tone: "faint" });
@@ -188,8 +213,8 @@ const svg = k.figureSvg({
   width: W,
   height: H,
   label:
-    "Conjunto de combate a incendio sobre base metalica: bomba principal eletrica de eixo vertical com motor em cima, retencao e manometro na descarga; bomba jockey com reservatorio e chave de presao; painel de comando com controlador e dois sinos de alarme.",
-  body: [`<g class="it-all">${sc.groups().join("")}</g>`],
+    "Conjunto de combate a incendio sobre base metalica: bomba principal eletrica de eixo vertical com motor em cima, retencao e manometro na descarga; bomba jockey com reservatorio e chave de presao; painel de comando com a porta dobrada a 60 graus sobre as dobradicas, o controlador e dois sinos de alarme.",
+  body: [`<g class="it-all">${sc.groups().join("")}</g>`, `<g class="cotas">${ANGULO_PORTA}</g>`],
 });
 
 const PIECES = {
@@ -203,7 +228,7 @@ const LEVELS = [
   { say: "Montado · o conjunto como e entregue", pieces: [] },
   { say: "Tres conjuntos separados: bomba, jockey e painel", pieces: ["pump", "jockey", "panel"] },
   { say: "Bomba aberta · o motor sobe e revela o acoplamento", pieces: ["pump"] },
-  { say: "Painel aberto · a porta abre e o controlador sai", pieces: ["panel"] },
+  { say: "Painel aberto · a porta dobrada e o controlador sai", pieces: ["panel"] },
 ];
 
 // A camera segue as pecas: cada nivel enquadra o que esse nivel abre.
@@ -215,7 +240,7 @@ const CAM = camerasFor(sc.items, W, H, at, [
 ]);
 
 const CAPTION =
-  "Conjunto de combate a incendio da TW Automacao conforme NFPA 20 e NBR 16704: bomba principal eletrica de eixo vertical com motor, retencao e manometro na descarga; bomba jockey com reservatorio e chave de presao para manter a rede pressurizada; painel de comando com controlador e dois sinos de alarme. O painel e o conjunto sao montados e testados em fabrica antes da instalacao.";
+  "Conjunto de combate a incendio da TW Automacao conforme NFPA 20 e NBR 16704: bomba principal eletrica de eixo vertical com motor, retencao e manometro na descarga (WIKA 101.12 de 63 mm); bomba jockey com reservatorio e chave de presao para manter a rede pressurizada; painel de comando com controlador e dois sinos de alarme. A porta do painel esta dobrada a 60 graus sobre as dobradicas: e geometria, nao um desenho de porta fechada. O painel e o conjunto sao montados e testados em fabrica antes da instalacao.";
 
 const html = page({
   title: "Conjunto de incêndio · TW Automacao",
