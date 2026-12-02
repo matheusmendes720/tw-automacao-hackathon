@@ -1082,33 +1082,9 @@
     },
     {
       "de": "contrato/readme",
-      "para": "edital/avaliacao",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "contrato/readme",
-      "para": "edital/regras",
-      "tipo": "cita",
-      "mencoes": 2
-    },
-    {
-      "de": "contrato/readme",
       "para": "pitch/aviso",
       "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "contrato/readme",
-      "para": "processo/progresso",
-      "tipo": "cita",
-      "mencoes": 1
-    },
-    {
-      "de": "contrato/readme",
-      "para": "processo/prototipo-validacao",
-      "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 5
     },
     {
       "de": "contrato/readme",
@@ -2010,7 +1986,7 @@
   "resumo": {
     "nos": 78,
     "arestas_declaradas": 85,
-    "citacoes": 160,
+    "citacoes": 156,
     "isolados": [
       "protegido/privado"
     ],
