@@ -7,7 +7,7 @@
  * outra em espaco de tela (o audit nao consegue ordenar o que se esconde).
  */
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -35,6 +35,36 @@ export const G = await import(kitUrl("lathe.mjs"));
 export const A = await import(kitUrl("audit.mjs"));
 const { kitScript } = await import(pathToFileURL(join(KIT, "scripts", "inline-kit.mjs")).href);
 export { kitScript };
+
+/* Os nomes de que a pagina precisa: o codigo da dobra e sourado para o
+ * browser e usa estes nomes como globais. */
+export const { frameOf, prismOf, solidOf, arcOf, arcPoints } = G;
+export const { iso, pathOf, lineSvg, solidSvg } = k;
+
+/**
+ * O kit de revolucao (lathe) sourado para a pagina: e o que redesenha a
+ * folha da porta a cada quadro da animacao. Vai dentro de uma funcao para
+ * nao colidir com os nomes que o iso-kit ja traz.
+ */
+export function latheScript() {
+  const fonte = readFileSync(join(KIT, "kit", "lathe.mjs"), "utf8")
+    .replace(/^import .*$/m, "")
+    .replace(/^export /gm, "");
+  return "const LATHE = (() => {\n" + fonte + "\nreturn { frameOf, prismOf, solidOf, arcOf, arcPoints };\n})();\n"
+    + "const { frameOf, prismOf, solidOf, arcOf, arcPoints } = LATHE;";
+}
+
+/**
+ * O codigo da dobra, sourado do mesmo modulo que o gerador usa: assim o
+ * desenho estatico e o desenho animado saem da mesma funcao e nao podem
+ * discordar.
+ */
+export function dobraScript() {
+  const ficheiro = join(dirname(fileURLToPath(import.meta.url)), "dobra.mjs");
+  return readFileSync(ficheiro, "utf8")
+    .replace(/^import .*$/m, "")
+    .replace(/^export /gm, "");
+}
 
 /**
  * Um solido do kit. As esferas (os sinos de alarme) nao tem face de cima: o
