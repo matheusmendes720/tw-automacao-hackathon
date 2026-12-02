@@ -168,12 +168,14 @@ o serviço devolveu no erro — não estimativas:
 | Via | Configuração | Custo | Resultado |
 |---|---|---|---|
 | MiniMax-H3 | 2K · 15 s | **1950 créditos** | 402 recusado |
+| MiniMax-H3 | 2K · 10 s | **1300 créditos** | 402 recusado (02/12) |
 | MiniMax-H3 | 768P · 15 s | **1200 créditos** | 402 recusado |
 | MiniMax-H3 | 768P · 6 s | **480 créditos** | 402 recusado |
-| MiniMax-Hailuo-2.3 | 1080P · 6 s | — | **aceite** (3 clipes) |
+| MiniMax-Hailuo-2.3 | 1080P · 6 s | — | **aceite** (7 clipes) |
 | Bailian `wan3.0-video` | 5 s | — | 429, pool mensal até 23/12 |
 
-A leitura: o limite restante do M Plan somado aos créditos da conta está **abaixo de 480 créditos**,
+A leitura: o limite restante do M Plan somado aos créditos da conta está **abaixo de 1300 créditos**
+(medido a 02/12/2026, quando o H3 a 2K/10 s foi recusado com 402 e o serviço devolveu o preço),
 por isso o H3 está fechado em qualquer configuração. O **Hailuo-2.3 é a única via que o Token Plan
 legado paga** — é por isso que o ficheiro é Hailuo e não H3. Com H3, o mesmo corte teria 2K e som
 ambiente nativo.
@@ -260,6 +262,7 @@ prompts acima são a versão de 6 s por segmento, que é a que encaixa neste cor
 | **Clipes brutos** | 5,875 s cada · 1890×1080 e 1924×1080 · 2,0 MB · 4,1 MB · 3,5 MB |
 | **Filme DV** | 18,000 s · 1920×1080 · 25 fps · H.264 + AAC estéreo 48 kHz · **−16,3 LUFS** · 16,3 MB (14,8 MB legendado) |
 | **Clipes DV brutos** | 5,875 s cada · 1912×1080 · 24 fps · 141 frames · 5,9 MB · 2,9 MB · 2,2 MB |
+| **Clip DV-04** | 5,875 s · 1912×1080 · 24 fps · 141 frames · 3,3 MB · PSNR 9,14 dB |
 
 ## 10. Lacunas
 
@@ -320,6 +323,26 @@ prompts acima são a versão de 6 s por segmento, que é a que encaixa neste cor
   **parâmetro** com o mesmo nome (o PowerShell não distingue maiúsculas) — por isso a variável do
   loop se chama `$beat`; (b) a cultura do utilizador escrevia `0,6` no filtro do ffmpeg — o script
   fixa a cultura invariante, senão o filtro falha.
+
+## 12. DV-04 — a doca: a primeira cena de uma bateria nova
+
+- **O que é:** a cena **A3** do catálogo (`docs/pitch/scenarios.md` §3) — *Doca: o skid novo a
+  chegar* — em vídeo: o forklift baixa o quadro de aço até ao reboque enquanto dois operários
+  acompanham. É a primeira cena do arco **chega → falta → promete**; **DV-05** (a peça em falta) e
+  **DV-06** (a promessa de prazo) ficam para depois do reset.
+- **Medido:** 5,875 s · 1912×1080 · 24 fps · 141 frames · 3,3 MB. **PSNR entre 0,4 s e 5,6 s =
+  9,14 dB** (referência do repo: 10,24 dB), e os quadros foram vistos: aos 0,4 s o forklift segura
+  o quadro ao alto com a doca aberta à esquerda; aos 5,6 s o skid está assente no reboque e a
+  câmara já entrou no galpão.
+- **O H3 foi tentado primeiro e recusado por 402:** a mesma cena em **MiniMax-H3 · 2K · 10 s**, com
+  **áudio nativo**, foi recusada — *«this task costs 1300 credits»* — porque o limite restante do M
+  Plan somado aos créditos da conta não a cobre. **Nada foi gerado nem cobrado**: o serviço
+  rejeita antes de criar a task. O preço de **1300 créditos** fica na tabela da §7.
+- **O que saiu, então, foi no Hailuo-2.3** (6 s, 1080P, mudo), a via que o Token Plan legado paga:
+  o primeiro frame é o frame `nano-A3-doca-skid-a-chegar.jpg` e o prompt é novo, escrito para a cena.
+- **O ficheiro:** `output/videos/pauta-DV4-doca-skid.mp4`, com o receipt em `pedido-dv4.json`. O
+  prompt do H3 (formato oficial, com `overall_soundscape`) fica no mesmo receipt, pronto a
+  re-submeter quando a cota repor — é o que traria o áudio nativo de oficina.
 
 ## Sources
 

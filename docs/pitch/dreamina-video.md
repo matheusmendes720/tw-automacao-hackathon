@@ -170,10 +170,16 @@ em `docs/pitch/video-story/story_script.json`:
 | Via | Configuração | Custo medido | Resultado medido |
 |---|---|---|---|
 | MiniMax-H3 | 2K · 15 s | 1950 créditos | 402 recusado |
+| MiniMax-H3 | 2K · 10 s | 1300 créditos | 402 recusado (02/12) |
 | MiniMax-H3 | 768P · 15 s | 1200 créditos | 402 recusado |
 | MiniMax-H3 | 768P · 6 s | 480 créditos | 402 recusado |
-| MiniMax-Hailuo-2.3 | 1080P · 6 s | — | aceite (3 clipes), pago pelo Token Plan legado |
+| MiniMax-Hailuo-2.3 | 1080P · 6 s | — | aceite (7 clipes), pago pelo Token Plan legado |
 | Bailian `wan3.0-video` | 5 s | — | 429, pool mensal até 23/12 |
+
+[observado] **O preço do H3 a 2K com 10 s foi medido a 02/12/2026**: o serviço respondeu que a
+tarefa custa **1300 créditos** e que o limite restante do M Plan somado aos créditos da conta não a
+cobre. O valor entra na tabela para que a comparação entre a via por fatura (a Dreamina) e a via
+por cota (o H3) tenha o número do lado do H3.
 
 [observado] A leitura do repo: o limite restante do Token Plan somado aos créditos fica
 **abaixo de 480 créditos**, por isso o H3 está fechado em qualquer configuração; o

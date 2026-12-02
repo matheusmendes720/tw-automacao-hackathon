@@ -1928,6 +1928,12 @@
     },
     {
       "de": "pitch/video-story",
+      "para": "pitch/cenarios",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/video-story",
       "para": "pitch/dreamina-video",
       "tipo": "cita",
       "mencoes": 1
@@ -2002,7 +2008,7 @@
       "de": "processo/progresso",
       "para": "artefato/video-story",
       "tipo": "cita",
-      "mencoes": 2
+      "mencoes": 3
     },
     {
       "de": "processo/progresso",
@@ -2026,7 +2032,7 @@
       "de": "processo/progresso",
       "para": "pitch/cenarios",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "processo/progresso",
@@ -2062,7 +2068,7 @@
       "de": "processo/progresso",
       "para": "pitch/video-story",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "processo/progresso",
@@ -2484,7 +2490,7 @@
   "resumo": {
     "nos": 93,
     "arestas_declaradas": 112,
-    "citacoes": 197,
+    "citacoes": 198,
     "isolados": [
       "protegido/privado"
     ],

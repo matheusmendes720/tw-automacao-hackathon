@@ -650,3 +650,26 @@ etlify para publico (o
 - **O que continua em aberto**: a **fatura da Dreamina** (é uma decisão de pagamento, não de
   filme) e o **som de oficina**, que continua sintético; o MiniMax-H3 traria áudio nativo, mas a
   cota medida deu 402 e a skill exige confirmação explícita de cobrança.
+
+## 2026-12-02 — A primeira cena de uma bateria nova: DV-04, a doca (PR #135)
+
+- **O que é**: a cena **A3** do catálogo (`docs/pitch/scenarios.md` §3) — *Doca: o skid novo a chegar* —
+  em vídeo: o forklift baixa o quadro de aço até ao reboque enquanto dois operários acompanham. É a
+  primeira cena do arco **chega → falta → promete**; **DV-05** (a peça em falta) e **DV-06** (a
+  promessa de prazo) ficam para depois do reset das 21:00.
+- **Medido**: 5,875 s · 1912×1080 · 24 fps · 141 frames · 3,3 MB. **PSNR entre 0,4 s e 5,6 s =
+  9,14 dB** (referência do repo: 10,24 dB), e os quadros foram vistos: aos 0,4 s o forklift segura o
+  quadro ao alto com a doca aberta à esquerda; aos 5,6 s o skid está assente no reboque e a câmara
+  já entrou no galpão.
+- **O H3 foi tentado primeiro e recusado por 402**: a mesma cena em **MiniMax-H3 · 2K · 10 s**, com
+  **áudio nativo**, foi recusada — *«this task costs 1300 credits»* — porque o limite restante do M
+  Plan somado aos créditos da conta não a cobre. **Nada foi gerado nem cobrado** (o serviço rejeita
+  antes de criar a task). O preço de **1300 créditos** fica medido na tabela de custo do
+  `docs/pitch/video-story.md` §7.
+- **O que saiu foi no Hailuo-2.3** (6 s, 1080P, mudo), a via que o Token Plan legado paga: first
+  frame = `nano-A3-doca-skid-a-chegar.jpg` e prompt novo, escrito para a cena.
+- **A cota**: o painel marcava **1 slot livre** antes do reset das 21:00 — por isso a bateria ficou
+  em uma cena, e não em três.
+- **O prompt do H3 fica guardado** (formato oficial, com `overall_soundscape`) no
+  `docs/pitch/video-story/pedido-dv4.json`, pronto a re-submeter depois do reset: é o que traria o
+  **áudio nativo de oficina**, que continua a ser a lacuna nº 2 do pitch.
