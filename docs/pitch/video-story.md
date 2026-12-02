@@ -273,7 +273,8 @@ prompts acima são a versão de 6 s por segmento, que é a que encaixa neste cor
    no deck.
 5. **O DV-01 gerado na Dreamina.** O dono conseguiu rodar a primeira cena na plataforma, mas os
    créditos acabaram e o ficheiro não chegou a este repo. Sem ele, a comparação entre as duas
-   vias fica por fazer — e o repo não tem como a medir.
+   vias fica por fazer — e o repo não tem como a medir. **Decisão de 02/12/2026: o segundo filme
+   fecha no MiniMax**; a comparação espera pela reposição dos créditos e não trava o pitch.
 
 ## 11. O segundo filme: as 3 cenas DV-01 a DV-03, geradas no MiniMax
 
