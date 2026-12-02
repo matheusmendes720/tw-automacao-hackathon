@@ -99,6 +99,12 @@
       "o_que_e": "A mesma secção do painel de comando, no tema claro"
     },
     {
+      "id": "artefato/figura-s1",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/figura-s1.html",
+      "o_que_e": "A figura S1 do pitch: a composição de abertura, com a espinha dos sete portões apagada e uma pessoa no centro"
+    },
+    {
       "id": "artefato/figura-s2",
       "tipo": "artefato",
       "caminho": "docs/pitch/figura-s2.html",
@@ -657,6 +663,18 @@
       "tipo": "implementa",
       "para": "pitch/anatomia-3d",
       "porque": "a Fig 2 materializa o método sobre a secção do painel de comando"
+    },
+    {
+      "de": "artefato/figura-s1",
+      "tipo": "deriva-de",
+      "para": "pitch/deck",
+      "porque": "os tokens, a escala tipográfica e o quadro de 1920 × 1080 são os do deck público"
+    },
+    {
+      "de": "artefato/figura-s1",
+      "tipo": "implementa",
+      "para": "pitch/roteiro-4min",
+      "porque": "a figura executa a especificação do S1 do roteiro: o chão de fábrica, o scrim e os sete portões apagados"
     },
     {
       "de": "artefato/figura-s2",
@@ -1225,6 +1243,24 @@
       "mencoes": 4
     },
     {
+      "de": "artefato/figura-s1",
+      "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-s1",
+      "para": "pitch/roteiro-4min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-s1",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "artefato/figura-s2",
       "para": "pitch/deck",
       "tipo": "cita",
@@ -1691,6 +1727,12 @@
       "para": "artefato/direcao-visual",
       "tipo": "cita",
       "mencoes": 3
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "artefato/figura-s1",
+      "tipo": "cita",
+      "mencoes": 2
     },
     {
       "de": "pitch/roteiro-4min",
@@ -2362,9 +2404,9 @@
     }
   ],
   "resumo": {
-    "nos": 91,
-    "arestas_declaradas": 108,
-    "citacoes": 183,
+    "nos": 92,
+    "arestas_declaradas": 110,
+    "citacoes": 187,
     "isolados": [
       "protegido/privado"
     ],

@@ -276,6 +276,8 @@ deck atual.
 etiquetas `PAUTA · método escrito · zero CAPEX · registo por etapa` em `TAG`. Sem fotografia do
 cliente — a regra de publicação vale para o deck do evento.
 
+**Estado:** desenhada em `docs/pitch/figura-s1.html` — o slide inteiro, 1920×1080, pronto a entrar no deck. Três decisões que a construção impôs: o frame do chão vem **dessaturado** (o ciano do mood board não entra no deck), o lado direito é **apagado** (o frame traz dois operários e o slide afirma que a administração cabe a uma pessoa), e a pessoa é uma **silhueta desenhada**, não uma fotografia.
+
 ### 5.3 As regras que nenhuma figura quebra
 
 1. **Um número herói por quadro.** Onde há três dados, um é `NUM` e os outros dois são apoio.
@@ -292,6 +294,7 @@ cliente — a regra de publicação vale para o deck do evento.
 
 | Figura | Ficheiro | Estado | O que a figura decide |
 |---|---|---|---|
+| S1 — composição de abertura | `docs/pitch/figura-s1.html` | **desenhada** | O chão de fábrica dessaturado, o lado direito apagado, a espinha dos sete portões em `--faint` e a pessoa de pé ao centro como única forma cheia do quadro. |
 | S2 — plot chart dos três números | `docs/pitch/figura-s2.html` | **desenhada** | A origem comum, a fonte impressa em cada barra, a separação em dois grupos de medida, a faixa de apoio dos 15% e 61% com o denominador escrito e a legenda que desliga a figura da TW. |
 
 O que a construção do S2 fixou, e o que as outras duas figuras têm de respeitar:
@@ -301,6 +304,7 @@ O que a construção do S2 fixou, e o que as outras duas figuras têm de respeit
 - **Denominador à vista.** Os 15% e os 61% não são barras: são uma faixa de apoio, porque os seus denominadores não são os da barra de 76%.
 - **O laranja não entra.** O S2 é contexto de mercado; a figura toda é aço.
 - **A fonte desce para a linha da barra**, em `mono 15` `--faint` — impressa, não referenciada.
+- **O S1 é o slide inteiro, não uma figura na caixa.** O slide 2 tem texto à esquerda e figura à direita; o slide 1 é uma composição de abertura a 1920×1080, com o quadro todo.
 
 ---
 ## 6. Riscos de ensaio

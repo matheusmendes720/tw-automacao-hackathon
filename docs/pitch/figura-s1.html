@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAUTA — figura S1: a composição de abertura</title>
+<meta name="description" content="A figura S1 do pitch de 4 minutos: a composição de abertura, com a espinha dos sete portões apagada e uma pessoa no centro, sobre o frame do chão de fábrica.">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0b0d10; --bg2:#13161b; --line:#262b34; --line2:#3a414d;
+  --ink:#efece5; --dim:#99a1ad; --faint:#5d6673;
+  --tw:#f57f26; --amber:#e0a458; --green:#57a773; --steel:#6f7d8c;
+  --mono: ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --sans: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background-color:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.030) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.020) 47px 48px);
+}
+.envolucro{max-width:1960px;margin:0 auto;padding:0 24px 72px}
+.topo{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#12151a,#0b0d10)}
+.topo-linha{max-width:1960px;margin:0 auto;padding:34px 24px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between}
+.sobrancelha{font:700 13px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--tw);display:block;margin-bottom:10px}
+h1{font:650 26px/1.25 var(--sans);letter-spacing:-.01em;margin:0;max-width:26ch}
+h1 em{font-style:normal;color:var(--tw)}
+.sub{color:var(--dim);font-size:15px;max-width:80ch;margin:12px 0 0}
+.selo{font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line2);padding:8px 12px;white-space:nowrap}
+.selo b{color:var(--tw);font-weight:700}
+.secao{font:700 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tw);margin:0 0 14px}
+p{color:var(--dim);margin:0 0 12px}
+p strong{color:var(--ink);font-weight:650}
+ul,ol{margin:0;padding-left:22px;color:var(--dim)}
+li{margin:0 0 9px}
+li strong{color:var(--ink);font-weight:650}
+code{font:500 13px var(--mono);color:var(--dim)}
+.palco{margin:32px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:14px}
+.notas{max-width:1240px;margin:0 auto;padding:0 24px}
+.rodape{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;font:600 12px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* --- o slide S1: 1920x1080, a mesma gramática do deck --- */
+.slide{
+  position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg);
+  transform-origin:top left;
+}
+.slide .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.62) brightness(.88) contrast(1.06)}
+.slide .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,16,0) 0%,rgba(11,13,16,0) 60%,rgba(11,13,16,.88) 84%,rgba(11,13,16,.995) 100%),rgba(11,13,16,.90)}
+.slide .grelha{position:absolute;inset:0;background-image:
+  repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.030) 47px 48px),
+  repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.020) 47px 48px)}
+.slide .cabecalho{position:absolute;left:96px;top:74px;right:96px;display:flex;justify-content:space-between;align-items:baseline}
+.slide .kicker{font:600 19px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--tw)}
+.slide .selo{font:600 17px/1 var(--mono);letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.slide .titulo{position:absolute;left:96px;top:240px;width:1250px;max-width:none;margin:0;font:700 88px/1.04 var(--sans);letter-spacing:-.028em;color:var(--ink);text-transform:none}
+.slide .titulo em{font-style:normal;color:var(--tw)}
+.slide .sub{position:absolute;left:96px;top:453px;width:900px;max-width:none;margin:0;font:500 30px/1.45 var(--sans);color:#cfcbc3}
+.slide .tags{position:absolute;left:96px;top:576px;display:flex;gap:12px;flex-wrap:wrap}
+.slide .tags span{font:600 19px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line2);color:var(--ink);padding:13px 17px;background:rgba(11,13,16,.6)}
+.slide .tags span.hot{border-color:var(--tw);color:var(--tw)}
+.slide .espinha{position:absolute;left:96px;top:656px;width:1728px;height:300px}
+.slide .espinha .nota{font:600 16px/1 var(--mono);letter-spacing:.16em;fill:var(--faint);text-anchor:middle}
+.slide .espinha .portao{font:600 17px/1 var(--mono);letter-spacing:.14em;fill:var(--faint);text-anchor:middle}
+.slide .espinha .regra{stroke:var(--line2);stroke-width:1}
+.slide .espinha .marca{stroke:var(--line);stroke-width:1}
+.slide .espinha .pessoa{fill:var(--ink);opacity:.92}
+.slide .rodape{position:absolute;left:96px;right:96px;bottom:64px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line2);padding-top:20px}
+.slide .rodape .esq{font:600 17px/1.5 var(--mono);letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.slide .rodape .dir{font:600 17px/1.5 var(--mono);letter-spacing:.1em;color:var(--tw)}
+.slide::after{content:"PAUTA · todos os direitos reservados";position:absolute;left:96px;bottom:26px;font:600 14px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);opacity:.65}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  body{background:#fff}
+  .topo,.notas,.rodape,.palco{border:0}
+}
+</style>
+</head>
+<body>
+<div class="topo">
+  <div class="topo-linha">
+    <div>
+      <span class="sobrancelha">PAUTA · FIGURA S1 · SLIDE 1</span>
+      <h1>A composição de <em>abertura</em></h1>
+      <p class="sub">O slide 1 do pitch de 4 minutos: a espinha dos sete portões apagada, uma pessoa no centro e o chão de fábrica por baixo, com scrim a 92%. É a única figura do pitch que usa fotografia — e é uma imagem sintética, não a oficina do cliente.</p>
+    </div>
+    <span class="selo">Slide 1 · <b>critério I</b> · aderência</span>
+  </div>
+</div>
+
+<div class="envolucro">
+<div class="palco">
+<section class="slide" aria-label="Slide 1 do pitch">
+  <img class="foto" src="frames/broll-01-chao-azul.jpg" alt="Piso de fábrica industrial, chão azul, sem pessoas">
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="grelha" aria-hidden="true"></div>
+
+  <div class="cabecalho">
+    <span class="kicker">Desafio de inovação industrial</span>
+    <span class="selo">Equipa CADEIA</span>
+  </div>
+
+  <h1 class="titulo">Sete portões, <em>uma pessoa</em>.</h2>
+  <p class="sub">A administração de uma ordem de serviço inteira cabe a uma pessoa, espalhada por quatro rastos.</p>
+
+  <div class="tags">
+    <span class="hot">PAUTA</span><span>método escrito</span><span>zero CAPEX</span><span>registo por etapa</span>
+  </div>
+
+  <svg class="espinha" viewBox="0 0 1728 300" role="img" aria-labelledby="tit-s1 desc-s1">
+    <title id="tit-s1">A espinha dos sete portões da ordem de serviço, com uma pessoa no centro</title>
+    <desc id="desc-s1">Sete portões ligados por uma linha horizontal: cotação, matéria, estrutura, pintura, elétrica, ensaios e expedição. Ao centro, uma única pessoa de pé sobre a linha. A legenda diz que é a mesma pessoa em todos os pedidos.</desc>
+
+    <text class="nota" x="864" y="30">A MESMA, EM TODOS OS PEDIDOS</text>
+
+    <line class="regra" x1="0" y1="188" x2="1728" y2="188"/>
+    <line class="marca" x1="123.4" y1="188" x2="123.4" y2="200"/>
+    <line class="marca" x1="370.3" y1="188" x2="370.3" y2="200"/>
+    <line class="marca" x1="617.1" y1="188" x2="617.1" y2="200"/>
+    <line class="marca" x1="864" y1="188" x2="864" y2="200"/>
+    <line class="marca" x1="1110.9" y1="188" x2="1110.9" y2="200"/>
+    <line class="marca" x1="1357.7" y1="188" x2="1357.7" y2="200"/>
+    <line class="marca" x1="1604.6" y1="188" x2="1604.6" y2="200"/>
+
+    <g class="pessoa">
+      <circle cx="864" cy="58" r="12"/>
+      <rect x="860.5" y="68" width="7" height="14"/>
+      <path d="M 850 188 L 852 116 Q 854 98 864 98 Q 874 98 876 116 L 878 188 Z"/>
+      <rect x="843" y="114" width="7" height="58" rx="3.5"/>
+      <rect x="878" y="114" width="7" height="58" rx="3.5"/>
+    </g>
+
+    <text class="portao" x="123.4" y="224">COTAÇÃO</text>
+    <text class="portao" x="370.3" y="224">MATÉRIA</text>
+    <text class="portao" x="617.1" y="224">ESTRUTURA</text>
+    <text class="portao" x="864" y="224">PINTURA</text>
+    <text class="portao" x="1110.9" y="224">ELÉTRICA</text>
+    <text class="portao" x="1357.7" y="224">ENSAIOS</text>
+    <text class="portao" x="1604.6" y="224">EXPEDIÇÃO</text>
+  </svg>
+
+  <div class="rodape">
+    <span class="esq">Escuderia CADEIA · 03/12/2026</span>
+    <span class="dir">01 / 07</span>
+  </div>
+</section>
+</div>
+</div>
+
+<div class="notas">
+  <h2 class="secao">O que a figura decide</h2>
+  <p>O slide 1 não é um slide de sistema: é um slide de <strong>pessoa</strong>. A espinha dos sete portões entra apagada — em <code>--faint</code>, com a régua em <code>--line2</code> — e a única coisa com luz é a figura de pé ao centro. É a inversão do slide 4, onde os mesmos portões acendem.</p>
+  <ul>
+    <li><strong>O título nunca quebra em duas linhas.</strong> 88 px numa caixa de 1250 px: "Sete portões, uma pessoa." cabe numa linha e fecha com o ponto.</li>
+    <li><strong>Uma linha, sete nomes, uma pessoa.</strong> Os sete portões são os mesmos de <code>docs/knowledge-base/ciclo-os-logica.md</code> §1 — cotação, matéria, estrutura, pintura, elétrica, ensaios, expedição.</li>
+    <li><strong>A pessoa é a única forma cheia do quadro.</strong> Sem fotografia de pessoa, sem número, sem cor de estado: a silhueta é marfim e nada mais.</li>
+    <li><strong>O laranja entra em três sítios e só</strong>: o kicker, a palavra <em>uma pessoa</em> no título e a etiqueta PAUTA. O chão azul fica atrás do scrim a 92% — é atmosfera, não conteúdo.</li>
+    <li><strong>Sem fotografia do cliente.</strong> O frame do chão é uma imagem sintética do insert; a oficina nunca entra no deck.</li>
+  </ul>
+
+  <h2 class="secao" style="margin-top:34px">O que esta figura não faz</h2>
+  <ul>
+    <li>Não mostra os quatro rastos: esses são o slide 3. O slide 1 só diz que a administração cabe a uma pessoa.</li>
+    <li>Não promete prazo, custo nem automatização: não há número no quadro.</li>
+    <li>Não mostra o PAUTA a funcionar: aqui o produto ainda não existe — o slide 5 é o que o mostra a correr.</li>
+  </ul>
+
+  <h2 class="secao" style="margin-top:34px">Como entra no deck</h2>
+  <p>O slide inteiro é o artefacto: 1920×1080, com a marca <code>.slide</code> e o <code>div.figura</code> do deck público. Entra por cópia directa do bloco e do SVG. Os tokens são os do deck (<code>docs/pitch/deck.html</code>) e a especificação da figura está em <code>docs/pitch/roteiro-4min.md</code> (§5.2).</p>
+</div>
+
+<div class="rodape">
+  <span>PAUTA · todos os direitos reservados</span>
+  <span>Figura S1 · slide 1 · 02/12/2026</span>
+</div>
+
+</body>
+</html>
