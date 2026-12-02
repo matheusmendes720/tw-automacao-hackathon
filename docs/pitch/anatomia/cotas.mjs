@@ -181,3 +181,67 @@ export const FLANGE_DN200_PN16 = {
   furos: 12,
   fonte: "Grundfos, Hydro MPC - flange dimensions (PN 16, EN 1092-2)",
 };
+
+
+/**
+ * A ETA compacta de 100 L/s em 4 modulos de 25 L/s do SAAE Amparo/SP.
+ *
+ * As medidas vem da planta e das especificacoes tecnicas do projeto
+ * (PNCP, compra 2026/333: PROJETO_DA_ETA e ESPECIFICACOES_TECNICAS) e do
+ * projeto basico da compra 2025/19 (tanques e bombas dosadoras).
+ *
+ * Duas medidas sao derivacao e vem marcadas como tal: o passo entre os seis
+ * filtros (a fila apoia-se na base de 15210 mm) e as proporcoes do tanque de
+ * 2500 L (o volume e da fonte; o diametro e a altura sao a geometria que da
+ * esse volume).
+ */
+export const ETA_100L_S_4MOD = {
+  vazaoTotal: 100,
+  modulos: 4,
+  moduloVazao: 25,
+  ocupacao: { comprimento: 20000, largura: 14000 },
+  filtro: { unidades: 6, diametro: 2000, alturaUtil: 3900 },
+  decantador: { unidades: 2, comprimento: 6000, largura: 3000, alturaUtil: 3600 },
+  floculador: {
+    unidades: 2,
+    series: 3,
+    modulosSerie: 7,
+    diametro: 800,
+    alturaUtil: 3700,
+    alturaTotal: 3900,
+    /* A pegada nao vem escrita na fonte: sai do diametro das 21 camaras (7 numa
+     * fila, 3 series a fundo) e das folgas que o desenho deixa entre elas.
+     * E derivacao, e por isso vive aqui e nao a olho no gerador. */
+    pegada: { comprimento: 6000, largura: 3000 },
+  },
+  bases: {
+    filtros: { comprimento: 15210, largura: 2200, altura: 100 },
+    decantador: { altura: 750 },
+    floculador: { altura: 750 },
+  },
+  tubulacao: { dnominal: 300, pn: 10, material: "PRFV" },
+  quimica: {
+    tanques: 2,
+    capacidade: 2500,
+    diametro: 1600,
+    altura: 1250,
+    dme: {
+      comprimento: 238,
+      largura: 218,
+      altura: 410,
+      vazao: 375,
+      pressao: 10,
+      /* Derivacao: a fonte da TW so da a altura total (410 mm, que ja inclui
+       * o motor). A altura da cabeca com o diafragma e o diametro do motor
+       * sao leitura da imagem de catalogo. */
+      alturaCabeca: 150,
+      diametroMotor: 200,
+    },
+    /* A linha de dosagem (aspiracao e descarga) e o tubo que sobe ao lado da
+     * bomba, ate ao ponto de injecao. */
+    linha: { diametro: 150 },
+    riser: { diametro: 150, altura: 3000 },
+  },
+  fonte:
+    "SAAE Amparo/SP - PROJETO DA ETA (PRC-17-2024) e ESPECIFICACOES TECNICAS (PNCP 2026/333); projeto basico (PNCP 2025/19); Grundfos DME (5153618)",
+};

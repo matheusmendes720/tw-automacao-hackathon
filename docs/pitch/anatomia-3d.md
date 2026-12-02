@@ -1,6 +1,6 @@
 # Modelagem 3D em camadas — o passo atrás, e o que sai dali
 
-> **Data:** 2026-12-02. **Estado:** cinco figuras construídas, auditadas, **cotadas de
+> **Data:** 2026-12-02. **Estado:** seis figuras construídas, auditadas, **cotadas de
 > catálogo** e com **dobra real**.
 > **Ferramenta:** [Anatomy](https://github.com/wheresryan22/anatomy) (MIT), skill de figuras
 > isométricas interativas. **Números:** todos ancorados em fontes públicas citadas em
@@ -15,23 +15,24 @@
 2. **O drill-down não é um efeito: é o catálogo de serviços da TW.** Cada camada é uma linha de
    negócio — L0 é o que se entrega, L1 são os conjuntos, L2 são os componentes, L3 é a peça de
    desgaste que a Garantia e a Manutenção de Bombas vendem.
-3. **Cinco artefactos, escolhidos por volume de serviço, dor do cliente, disponibilidade de planta
+3. **Seis artefactos, escolhidos por volume de serviço, dor do cliente, disponibilidade de planta
    pública e riqueza de camadas:** Fig 1 o conjunto motobomba acoplado, Fig 2 a secção do painel de
    comando, Fig 3 o conjunto de incêndio (NFPA 20 / NBR 16704), Fig 4 o conjunto de pressurização
-   Grundfos Hydro MPC-F com 6 bombas CR 45-4 e Fig 5 o motor V8 de 7 litros — a única que não é
-   produto da TW: é o demonstrador do método.
+   Grundfos Hydro MPC-F com 6 bombas CR 45-4, Fig 5 o motor V8 de 7 litros e Fig 6 a ETA compacta de
+   100 L/s em 4 módulos. As duas últimas não são produto da TW: são o demonstrador do método.
 4. **Regra que a geometria impôs:** nada pode estar *dentro* de outra peça em espaço de tela. O
    rotor da bomba, por isso, **não é modelado**; a vedação é desenhada em seccionada, como num
    desenho técnico. Isto não é limitação do desenho: é o que torna a figura honesta.
-5. **As cinco figuras passam os dois portões do kit**: `audit passed` (clearance, ordem de
+5. **As seis figuras passam os dois portões do kit**: `audit passed` (clearance, ordem de
    profundidade, suporte, terminais, dobragens: 0 problemas) e `line ends: 0` (nenhuma ponta de
    linha a flutuar) — em repouso e nos dois temas.
-6. **A 2.ª vaga está especificada, não adivinhada**: a ETA de dosagem, o booster Grundfos e a
+6. **A 2.ª vaga está especificada, não adivinhada**: a ETA compacta, o booster Grundfos e a
    **bancada de testes da própria TW** já têm números públicos; a §5.2 dá o que cada uma rende em
    camadas — e a bancada é a única cuja peça de L3 é um instrumento de calibração, não uma peça
-   mecânica. **O booster subiu a Fig 4**, porque tem planta pública *com medidas*; a bancada só tem
+   mecânica. **O booster subiu a Fig 4**, porque tem planta pública *com medidas*; a **ETA subiu a
+   Fig 6**, porque a planta do projeto PRC-17-2024 tem cotas de catálogo; a bancada só tem
    especificações, e a regra do caderno é que sem cotas verificáveis a figura vira ficção.
-7. **A cor deixou de ser tom de cinza e passou a ser material.** As cinco figuras usam a paleta da
+7. **A cor deixou de ser tom de cinza e passou a ser material.** As seis figuras usam a paleta da
    cena 3D (metal, inox, azul, cinza, vermelho, dourado, verde, preto, borracha), com a rampa
    de sombras de cada peça calculada a partir da cor base: as quatro faces de uma peça deixam de
    se confundir e as peças vizinhas separam-se. A §6 diz como, e porquê.
@@ -59,6 +60,11 @@
     pistão se ver dentro do cilindro. A primeira versão fechava o portão de geometria
     com **764 problemas** de ordem de profundidade; com estas duas decisões fecha com
     **0**. A §5.3 diz o que é e o que a figura mede.
+12. **A Fig 6 é a ETA compacta de 100 L/s, e é o único caso com planta pública de catálogo.** É a
+    estação de tratamento de água do SAAE Amparo/SP: seis filtros descendentes, dois decantadores
+    lamelares, dois floculadores de 21 câmaras tubulares cada, a calha Parshall e, ao lado, a sala
+    de química. O projeto tem cotas — base de 15 210 mm, filtros de ø 2,00 m, decantadores de
+    6,00 × 3,00 m — e a peça de L3 é a bomba dosadora Grundfos DME 375, a que se calibra.
 
 ## 1. Por que foi preciso dar um passo atrás
 
@@ -86,9 +92,9 @@ O que muda com o método Anatomy:
    do SAMAE — nunca de um palpite.
 3. **A geometria é auditada.** O kit vem com um audit que prova, em repouso, desmontado e em cada
    quadro da animação, que nada passa através de nada, que todas as ordens de desenho estão certas
-   e que nenhuma peça está a ar. As cinco figuras fecham com **`audit passed`**.
+   e que nenhuma peça está a ar. As seis figuras fecham com **`audit passed`**.
 
-## 3. Que artefactos se podem modelar (e porquê estes cinco)
+## 3. Que artefactos se podem modelar (e porquê estes seis)
 
 **[observado]** As dez linhas de serviço da TW são: Consultoria e Análise, Contrato de Manutenção,
 Garantia, Governo, Industrialização de Sistemas, Locação, Manutenção de Bombas, Partidas de
@@ -106,6 +112,7 @@ pública), que ancora o mapeamento camada → linha de serviço.
 | 6 | Base soldada / jig de montagem (matriz, apoios, pinos) | Industrialização | 3 | Referência setorial: solda automática, hidrojateamento, pintura em costado | Não (2.ª vaga) |
 | 7 | **Bancada de testes da TW** (reservatório, grupo de ensaio, instrumentos) | Consultoria e Análise · Visitas Técnicas | 4 | Site da TW: bancada para bombas centrífugas e de deslocamento positivo, 150 m³/h e 30 bar, com tratamento automático de água | Não (2.ª vaga) |
 | 8 | **Motor V8 de 7 litros** (bloco em V, cabeças, admissão, escapes e secção do cilindro) | *Demonstrador do método* — não é linha de serviço | 4 | Chevrolet Performance, ZZ427/480: 427 cu in, furação × curso, altura do tampo, biela, comando [16]; página de catálogo do 427 [17] | **Sim** (Fig 5) |
+| 9 | **ETA compacta de 100 L/s** (4 módulos de 25 L/s em PRFV: filtros, decantadores, floculadores, calha Parshall e sala de química ao lado) | *Demonstrador do método* — é de um terceiro (SAAE Amparo/SP) | 4 | SAAE Amparo/SP: 6 filtros descendentes ø 2,00 m, 2 decantadores lamelares 6,00 × 3,00 m, 2 floculadores de 21 câmaras ø 0,80 m, calha Parshall 6"; tanques de preparação de 2500 L, agitadores e bombas dosadoras [2][3]; Grundfos DME 375 [7]; planta do projeto [19] | **Sim** (Fig 6) |
 
 **[inferência]** Os critérios de escolha foram, por esta ordem: (1) **volume da linha de serviço** —
 Manutenção de Bombas e Quadros de Comando são as duas linhas que o site lista com prova de entrega;
@@ -124,12 +131,12 @@ que se documenta vale mais aqui do que um activo que se vende: é o que a banca 
 
 Cada figura tem quatro níveis. O leitor abre um por clique; a câmara acompanha a peça aberta.
 
-| Nível | Fig 1 — motobomba | Fig 2 — painel | Fig 3 — incêndio | Fig 4 — pressurização | Fig 5 — motor V8 | Linha de serviço que a camada serve |
-|---|---|---|---|---|---|---|
-| **L0** | conjunto montado, como a TW entrega | painel montado, **com a porta fechada**, como a TW entrega | conjunto montado, como é entregue (porta fechada) | o conjunto de 6 bombas sobre o chassi, com o quadro no chão (**porta fechada**) | V8 montado, com o cilindro em secção à frente | Industrialização de Sistemas |
-| **L1** | base, motor, acoplamento e bomba separados | **a porta dobra** e os dispositivos saem do trilho DIN | bomba, jockey e painel separados | as 6 bombas saem do chassi e **a porta do quadro dobra** | bloco, cabeças, admissão e escapes separados | Contrato de Manutenção (o que se desmonta na manutenção) |
-| **L2** | a bomba abre: carcaca e tampa sobem, mancal e vedação recuam | o inversor abre: teclado e dissipador fora | a bomba abre: o motor sobe e revela o acoplamento | o motor sobe e deixa a cabeça da bomba à vista | a cabeça direita sobe: a linha de válvulas à vista | Partidas de Equipamentos (o que se comissiona) |
-| **L3** | a vedação mecânica sai do mancal | o CLP abre: a tampa revela os bornes | o painel abre: a porta abre e o controlador sai | o cartucho da vedação HQQE sai da cabeça | o pistão, os anéis e a biela saem do cilindro | **Garantia e Manutenção de Bombas** (a peça de desgaste) |
+| Nível | Fig 1 — motobomba | Fig 2 — painel | Fig 3 — incêndio | Fig 4 — pressurização | Fig 5 — motor V8 | Fig 6 — ETA | Linha de serviço que a camada serve |
+|---|---|---|---|---|---|---|---|
+| **L0** | conjunto montado, como a TW entrega | painel montado, **com a porta fechada**, como a TW entrega | conjunto montado, como é entregue (porta fechada) | o conjunto de 6 bombas sobre o chassi, com o quadro no chão (**porta fechada**) | V8 montado, com o cilindro em secção à frente | a ETA montada: 6 filtros, 2 decantadores, 2 floculadores e a sala de química ao lado | Industrialização de Sistemas |
+| **L1** | base, motor, acoplamento e bomba separados | **a porta dobra** e os dispositivos saem do trilho DIN | bomba, jockey e painel separados | as 6 bombas saem do chassi e **a porta do quadro dobra** | bloco, cabeças, admissão e escapes separados | os decantadores e os floculadores levantam das bases | Contrato de Manutenção (o que se desmonta na manutenção) |
+| **L2** | a bomba abre: carcaca e tampa sobem, mancal e vedação recuam | o inversor abre: teclado e dissipador fora | a bomba abre: o motor sobe e revela o acoplamento | o motor sobe e deixa a cabeça da bomba à vista | a cabeça direita sobe: a linha de válvulas à vista | uma das três séries de câmaras sai do floculador | Partidas de Equipamentos (o que se comissiona) |
+| **L3** | a vedação mecânica sai do mancal | o CLP abre: a tampa revela os bornes | o painel abre: a porta abre e o controlador sai | o cartucho da vedação HQQE sai da cabeça | o pistão, os anéis e a biela saem do cilindro | a bomba dosadora DME 375 sai do conjunto, com o tubo de descarga | **Garantia e Manutenção de Bombas** (a peça de desgaste) |
 
 **[inferência]** É esta a coluna que a banca pode vender: as três camadas de cima são o que a TW
 **entrega e garante**; a camada L3 é exatamente o que a **Garantia** cobre e o que a **Manutenção
@@ -205,9 +212,32 @@ dois bancos a 45 graus da vertical, e é assim que o bloco está desenhado. O pa
 entre cilindros (5,70") e o envelope exterior do motor são proporcionais ao catálogo: a
 figura é fiel no que o catálogo dá por escrito, e proporcional no que não dá.
 
+### Fig 6 — ETA compacta de 100 L/s (4 módulos de 25 L/s)
+
+| Elemento | Medida modelada | Fonte |
+|---|---|---|
+| Capacidade | 100 L/s em 4 módulos de 25 L/s, ETA pré-fabricada em PRFV, água bruta até 800 NTU | [2][19] |
+| Ocupação | em torno de 14 m × 20 m | [19] |
+| Filtros | 6 filtros descendentes, ø 2,00 m, 4,00 m de altura e 3,90 m de altura útil | [2][19] |
+| Decantadores | 2 módulos lamelares de fluxo ascendente, 6,00 × 3,00 m, 3,60 m de altura útil, fundo em tronco de pirâmide | [2][19] |
+| Floculadores | 2 conjuntos hidráulicos tubulares verticais: 3 séries de 7 módulos de ø 0,80 m — 21 câmaras por floculador — com 3,70 m de altura útil e 3,90 m de altura total; pegada de desenho 6,00 × 3,00 m (derivação) | [2][19] |
+| Mistura rápida | calha Parshall de 6 polegadas, com módulos de 0,80 m | [2][19] |
+| Bases | 100 mm sob os filtros (base de 15 210 × 2 200 mm) e 750 mm sob os decantadores e os floculadores | [19] |
+| Tubulação | DN 300 em PRFV | [2][19] |
+| Sala de química | 2 tanques de preparação de 2500 L, agitadores de eixo e hélice em aço inox, válvulas de bloqueio manuais na sucção e na descarga, dosagem limitada a 60% da capacidade nominal da bomba | [3] |
+| Bomba dosadora (a peça de L3) | Grundfos DME 375: 375 l/h até 10 bar, **238 × 218 × 410 mm** (altura total, motor incluído); no desenho a cabeça com o diafragma tem 150 mm e o motor 260 mm (ø 200 mm) — derivação | [7] |
+
+**[observado] Quatro medidas da figura são derivação, e ficam marcadas como tal.** O **passo entre
+os seis filtros** não vem escrito: sai da base de 15 210 mm — a soma dos seis diâmetros de 2,00 m
+e das folgas que a planta deixa. As **proporções do tanque de 2500 L** (ø 1,60 m × 1,25 m = 2,51 m³)
+são a geometria de desenho que dá o volume que a fonte dá por escrito [3]. A **pegada do
+floculador** (6,00 × 3,00 m) também não vem escrita: sai do ø 0,80 m das 21 câmaras e das folgas
+que a figura deixa entre elas — 7 módulos numa fila e 3 séries a fundo. A fonte dá o número de
+câmaras, o diâmetro e a altura; a pegada é geometria de desenho. A **divisão da altura da DME 375** entre a cabeça com o diafragma (150 mm) e o motor (260 mm) é a quarta: o catálogo dá a altura total (410 mm, que já inclui o motor) e o desenho distribui-a, porque a peça tem de ser montada peça a peça.
+
 ### 5.1 As cotas que o desenho mostra
 
-**[observado]** As cinco figuras passaram a levar **cotas de catálogo**, e cada número vive num
+**[observado]** As seis figuras passaram a levar **cotas de catálogo**, e cada número vive num
 único sítio: `docs/pitch/anatomia/cotas.mjs`. O módulo guarda, por peça, o valor em
 milímetros e a folha de onde saiu; os geradores importam dali e não escrevem números a olho.
 A escala continua 1 unidade = 10 mm.
@@ -232,6 +262,13 @@ A escala continua 1 unidade = 10 mm.
 | **Fig 5 — motor V8** | altura do tampo | **H 248,9** | Chevrolet Performance, ZZ427/480: 9,80" desde o eixo do virabrequim [16] |
 | | diâmetro do cilindro | **Ø 107,95** | Chevrolet Performance, ZZ427/480: furação de 4,250" [16] |
 | | passo entre cilindros | **144,8** | Chevrolet Performance, ZZ427/480: 5,70" entre cilindros [16] |
+| **Fig 6 — ETA** | base dos filtros | **15 210** | SAAE Amparo/SP, planta de locação das bases [19] |
+| | altura útil do filtro | **3 900** | SAAE Amparo/SP, especificações técnicas [2] |
+
+**[observado] A Fig 6 leva duas cotas no desenho, não três.** O **Ø 800** da câmara tubular não é
+desenhado: o número da cota cairia sobre as câmaras, que são cinzento claro, e não se leria —
+fica na tabela de specs (§5). As cotas que ficam no desenho têm o número no fundo, legível nos
+dois temas.
 
 **[observado] Uma cota que é derivação, não fonte.** A altura do chassi (110 mm) não vem
 de nenhuma folha: é **H 1490 − 1380**, a diferença entre a altura do conjunto e a altura da bomba CR
@@ -255,17 +292,22 @@ com a chave que a folha lhe dá. É a diferença entre uma cota que se pode cita
 
 A pesquisa continua sobre artefactos que a TW industrializa, com a mesma regra: **sem planta
 pública com medidas, a figura vira ficção.** O booster Grundfos tinha essa planta e **subiu a
-Fig 4**. Ficam dois candidatos abaixo: a ETA de dosagem, que tem especificações e desenho
-públicos, e a bancada de testes da TW, que **só tem especificações** — e por isso fica como
-lacuna, não como figura.
+Fig 4**; a ETA compacta tem a planta do projeto PRC-17-2024 com cotas e **subiu a Fig 6**. Os
+dois candidatos que já viraram figura ficam abaixo, com a sua história. De pé fica a **bancada de
+testes da TW**, que **só tem especificações** — e por isso fica como lacuna, não como figura.
 
-#### Candidato 4 — ETA compacta com 4 módulos de dosagem (SAAE Amparo)
+#### Candidato 4 — ETA compacta de 100 L/s em 4 módulos (agora a Fig 6)
+
+**[observado] Este candidato deixou de ser candidato: é a Fig 6.** A planta do projeto
+(PRC-17-2024) deu as cotas do conjunto e a lista de material, e o catálogo da Grundfos deu a
+geometria da bomba dosadora, cota a cota.
 
 **[observado]** A especificação pública [2] descreve uma ETA compacta pré-fabricada em PRFV com
 capacidade nominal de 100 L/s em **4 módulos de 25 L/s cada**, para água bruta com turbidez até
 800 NTU e cor aparente até 200 mg/L, conforme Portaria GM/MS nº 888/2021. O mesmo caderno de
 especificações inclui a **unidade de tratamento de resíduos** com **UAP 2000** (unidade automática
-de polímero) para adensamento e desidratação [2].
+de polímero) para adensamento e desidratação [2] — **que não foi modelada**, por ser uma
+estrutura à parte (ver a lacuna da §9).
 
 **[observado]** Noutra compra pública do mesmo tipo [3], a preparação de produtos químicos exige
 **tanques de preparação com capacidade mínima de 2500 L**, **agitadores elétricos** com eixo e
@@ -275,12 +317,20 @@ para polímero e **peristálticas com accionamento electrónico** para os restan
 **válvulas de bloqueio manuais** na sucção e na descarga, **calibradas**, e dimensionadas para
 que a vazão máxima de dosagem **não ultrapasse 60% da capacidade nominal** da bomba.
 
-| Camada | O que a figura mostraria | Linha de serviço servida |
+| Camada | O que a figura mostra, como ficou construída | Linha de serviço servida |
 |---|---|---|
-| **L0** | a ETA montada, os 4 módulos em linha e a sala de química ao lado | Industrialização de Sistemas |
-| **L1** | um módulohighlightado separa-se dos outros três; a UAP 2000 sai da sala de química | Contrato de Manutenção |
-| **L2** | o módulo abre: coagulação, floculação, decantação, filtração e desinfecção | Partidas de Equipamentos |
-| **L3** | o conjunto de dosagem abre: tanque, agitador, bomba dosadora, válvula de bloqueio e linha | Garantia e Manutenção (a peça que se calibra) |
+| **L0** | a ETA montada: 6 filtros, 2 decantadores, 2 floculadores, a calha Parshall, o canal e a sala de química ao lado | Industrialização de Sistemas |
+| **L1** | os decantadores e os floculadores levantam das bases | Contrato de Manutenção |
+| **L2** | uma das três séries de câmaras tubulares sai do floculador | Partidas de Equipamentos |
+| **L3** | a bomba dosadora DME 375 sai do conjunto **com o tubo de descarga**, ao lado do tanque, do agitador e da válvula de bloqueio | Garantia e Manutenção (a peça que se calibra) |
+
+**[observado] O que a figura fez de diferente do que o candidato prometia.** A ETA desenhada é a
+do SAAE Amparo [19], não a da TW: por isso a L1 levanta os **vasos das bases** — o que a
+manutenção faz — e não um "módulo" da Fig 4, e a L2 abre o **floculador** (21 câmaras tubulares)
+em vez de abrir o processo inteiro de coagulação, floculação, decantação, filtração e desinfecção,
+que era o traçado conceitual do candidato. A L3 é a **peça que a TW factura** — a bomba dosadora e
+a válvula de bloqueio que se calibram [3][7] — e não o rotor da ETA. É essa inversão que torna a
+figura honesta: mostra a engenharia do SAAE e, ao mesmo tempo, onde está o trabalho da TW.
 
 **[observado]** A peça de L3 — a bomba dosadora — tem catálogo público com dimensões: a Grundfos DME
 cobre **375 a 940 l/h até 10 bar**, com ligação de 1¼" e dimensões declaradas (DME 375: 238 × 218 ×
@@ -361,15 +411,16 @@ a única cuja L3 é um **instrumento** e não uma peça mecânica: o que se cali
 
 | Lacuna | Porque bloqueia |
 |---|---|
-| A TW instala ETAs de 100 L/s ou mais? | A escala da Fig 6 (a ETA, 4 módulos de 25 L/s) define o número de módulos desenhados |
-| As bombas dosadoras da TW são peristálticas, helicoidais ou de diafragma? | muda a forma da L3 da Fig 6; o catálogo com dimensões já está [7] |
+| A TW entrega ETAs em PRFV ou metálicas? | A Fig 6 desenha a ETA do SAAE Amparo, que é em PRFV [2]: a figura não pode dizer o material do skid da TW |
+| As bombas dosadoras da TW são peristálticas, helicoidais ou de diafragma? | a L3 da Fig 6 usa a Grundfos DME 375, que é de diafragma; o catálogo com dimensões já está [7] |
+| A ETA da TW tem caixa de equilíbrio e UTR? | a Fig 6 mostra a calha Parshall e o canal, mas não a UTR: é outra estrutura, com os tanques de ø 4200 × 6300 mm [2] |
 | A bancada de testes da TW entra no pitch? | decide se é a Fig 7; as specs já são públicas [8], mas **sem planta com medidas não há figura** |
 | A TW monta Hydro MPC ou conjuntos verticais de 3 bombas? | resolvido pela Fig 4: o Hydro MPC-F com 6 bombas tem planta pública com medidas [5] e ganhou a vaga |
 
-### 5.3 As cinco figuras, camada a camada
+### 5.3 As seis figuras, camada a camada
 
 As imagens são as capturas das figuras em cada nível (tema claro, 2144 px de largura — 2760 px na Fig 4,
-que é mais larga, e 2264 px na Fig 5; a altura segue a figura). São a evidência de que
+2264 px na Fig 5 e 1900 px na Fig 6, que é mais alta; a altura segue a figura). São a evidência de que
 o drill-down funciona: cada nível é uma montagem diferente, com a câmara a seguir a peça que abriu.
 
 | | L0 — como se entrega | L1 — o que se desmonta | L2 — o que se comissiona | L3 — a peça de desgaste |
@@ -379,8 +430,9 @@ o drill-down funciona: cada nível é uma montagem diferente, com a câmara a se
 | **Fig 3 — incêndio** | ![Fig 3, L0](anatomia/shots/fig3-l0.png) | ![Fig 3, L1](anatomia/shots/fig3-l1.png) | ![Fig 3, L2](anatomia/shots/fig3-l2.png) | ![Fig 3, L3](anatomia/shots/fig3-l3.png) |
 | **Fig 4 — pressurização** | ![Fig 4, L0](anatomia/shots/fig4-l0.png) | ![Fig 4, L1](anatomia/shots/fig4-l1.png) | ![Fig 4, L2](anatomia/shots/fig4-l2.png) | ![Fig 4, L3](anatomia/shots/fig4-l3.png) |
 | **Fig 5 — motor V8** | ![Fig 5, L0](anatomia/shots/fig5-l0.png) | ![Fig 5, L1](anatomia/shots/fig5-l1.png) | ![Fig 5, L2](anatomia/shots/fig5-l2.png) | ![Fig 5, L3](anatomia/shots/fig5-l3.png) |
+| **Fig 6 — ETA** | ![Fig 6, L0](anatomia/shots/fig6-l0.png) | ![Fig 6, L1](anatomia/shots/fig6-l1.png) | ![Fig 6, L2](anatomia/shots/fig6-l2.png) | ![Fig 6, L3](anatomia/shots/fig6-l3.png) |
 
-**[observado]** Duas decisões de desenho nasceram do portão de geometria, não do gosto:
+**[observado]** Seis decisões de desenho nasceram dos portões, não do gosto:
 
 - **A vedação é uma secção, com três peças irmãs.** O audit não consegue ordenar geometria
   escondida dentro de outra, portanto o rotor da bomba **não é modelado** e a vedação mecânica
@@ -395,6 +447,26 @@ o drill-down funciona: cada nível é uma montagem diferente, com a câmara a se
   fechava-se, o pistão desaparecia e a ordem invertia-se a cada quadro da animação. De
   perfil (97°), o fole fica com metade da parede (o sector de 135° a 315°, virado para
   longe da câmara) e o pistão vê-se dentro dele — e o portão fecha com **0**.
+- **As câmaras do floculador têm passo de centro a centro, não passo de faces.** A primeira
+  versão empilhava as 21 câmaras de cada conjunto com 7 mm de folga entre módulos de 800 mm: os
+  módulos cruzavam-se uns nos outros, e o portão mediu **33 176 problemas** de ordem de
+  profundidade — pares entrelaçados, que nenhuma chave resolve (é geometria, não pintura).
+  Com o passo igual ao diâmetro mais folga, as 42 câmaras leem-se como câmaras umas atrás das
+  outras, e o canal deixou de cruzar as bases pelo mesmo motivo. **Ciclos: 0.**
+- **A bomba dosadora está montada como o catálogo a dá, e o tubo de descarga sobe ao lado.**
+  A altura de 410 mm da DME 375 já inclui o motor: desenhada como no primeiro rascunho, a peça
+  media 810 mm de altura e o motor era mais largo do que a pegada do corpo. No desenho de agora,
+  a cabeça com o diafragma tem 150 mm, o motor 260 mm (ø 200 mm) — o total de catálogo — e o tubo
+  de descarga sobe encostado à face da descarga, **não por cima do motor**: coaxial, o motor
+  entrava dentro do tubo quando a bomba subia no nível L3, e o portão mediu um par entrelaçado
+  (176,9 px² de um lado, 64,6 do outro) que nenhuma chave resolve. O tubo de descarga sobe
+  **com a bomba**, para que a peça de L3 chegue inteira.
+- **As lamelas do decantador e a junta da porta do painel vão de margem a margem.** O portão
+  das pontas de linha exige que cada linha termine noutro traço ou no contorno da peça: as
+  lamelas estavam desenhadas 20 mm dentro do topo do decantador e a junta da porta 20 mm
+  dentro do painel, e **46 das 130 pontas** ficavam a flutuar. Agora as linhas chegam ao
+  contorno — que é também o que a peça é: um decantador lamelar com as placas de margem a
+  margem. **Line ends: 0.**
 
 ## 6. A cor: cada peca com o seu material
 
@@ -421,6 +493,7 @@ paleta faz o build falhar (`Material desconhecido`).
 | **Fig 3 — incendio** | base, descarga e retencao em `metal`; bomba principal em `vermelho` (convencao NFPA 20); motor e controlador em `azul`; painel e porta em `cinza` (RAL 7035), dobradicas em `inox`; jockey, sinos e manometro em `dourado` |
 | **Fig 4 — pressurização** | chassi, vigas, colectores, flanges, corpo da bomba e ramais em `inox` (AISI 304); base da bomba, quadro e porta em `cinza`; motor e caixa de bornes em `azul`; CU 352 em `azul`; acoplamento, transmissor de pressão e parafusos em `metal`; cartucho da vedação HQQE em `dourado`; dobradiças da porta em `inox`; placa de identificação em `preto` |
 | **Fig 5 — motor V8** | bloco e os dois bancos em `vermelho` (ferro fundido); cabeças em `cinza` (alumínio); tampas, primários, colectores e fole em `metal`; carburador e andipe em `dourado`; filtro de óleo em `azul`; na secção: pistão e válvula em `cinza`, anéis e retentor em `dourado` (as peças de desgaste), biela e mola em `metal` |
+| **Fig 6 — ETA** | vasos, módulos tubulares e canal em `azul` (PRFV); bases em `cinza` (concreto); tubagem em `preto` (PVC DN 300); calha Parshall em `metal`; eixos dos agitadores em `inox`; tanques de preparação em `azul`; motores em `azul`; corpo da bomba dosadora em `dourado` e o motor em `azul`, a válvula de bloqueio em `dourado` (a peça que se calibra) e a linha de dosagem e o tubo de descarga em `borracha` |
 
 **[observado] A base fica neutra, de proposito.** A lacuna 3 (§9) ainda pergunta se o skid e
 pintado de vermelho em todos os casos ou so no incendio. Enquanto a resposta nao vem, a
@@ -497,8 +570,10 @@ node docs/pitch/anatomia/build-fig2-painel.mjs      --audit   # Fig 2 + audit
 node docs/pitch/anatomia/build-fig3-incendio.mjs    --audit   # Fig 3 + audit
 node docs/pitch/anatomia/build-fig4-hydro-mpc.mjs  --audit   # Fig 4 + audit
 node docs/pitch/anatomia/build-fig5-v8.mjs        --audit   # Fig 5 + audit
+node docs/pitch/anatomia/build-fig6-eta.mjs        --audit   # Fig 6 + audit
 node docs/pitch/anatomia/build-fig1-motobomba.mjs --light      # tema claro
 node docs/pitch/anatomia/build-fig5-v8.mjs      --rapido     # so os estados 0 e 1 (iteracao)
+node docs/pitch/anatomia/build-fig6-eta.mjs    --chaves     # so a ordem de profundidade (diagnostico)
 
 # os dois portões do kit (a geometria e as linhas):
 node docs/pitch/anatomia/build-fig1-motobomba.mjs --audit    # -> audit passed
@@ -508,15 +583,15 @@ node "$HOME/.minimax/skills/anatomy/scripts/lines.mjs" docs/pitch/anatomia/motob
 
 O código comum vive em `docs/pitch/anatomia/tw-kit.mjs` (resolução do kit, registo de peças,
 runtime das camadas, câmaras, folha de estilo, paleta e as rotinas de cota). Os números de
-catálogo vivem em `docs/pitch/anatomia/cotas.mjs`, e é lá que se muda uma medida: os cinco
+catálogo vivem em `docs/pitch/anatomia/cotas.mjs`, e é lá que se muda uma medida: os seis
 generadores importam o módulo e não escrevem cotas a olho. Cada figura é só a sua geometria. O
-`--audit` fecha com `audit passed` nas cinco, e o `lines.mjs` fecha com `line ends: 0` nas
-cinco (nos dois temas). O `--rapido` (só a Fig 5) restringe o audit aos estados de repouso e
+`--audit` fecha com `audit passed` nas seis, e o `lines.mjs` fecha com `line ends: 0` nas
+seis (nos dois temas). O `--rapido` (a Fig 5 e a Fig 6) restringe o audit aos estados de repouso e
 de montagem: o audit completo varre as dezenas de estados da animação e demora minutos.
 
-**[observado] Um defeito que o canto da figura denunciava.** As cinco levavam no canto o rótulo
+**[observado] Um defeito que o canto da figura denunciava.** As seis levavam no canto o rótulo
 `Fig 1` — o valor por omissão do kit — porque nenhum gerador passava o número da figura à
-página. A correcção é um parâmetro por gerador (`fig: "Fig N"`); depois da mudança as cinco
+página. A correcção é um parâmetro por gerador (`fig: "Fig N"`); depois da mudança as seis
 voltam a compilar com `audit passed`, e o canto diz o que cada figura é.
 
 **[observado] A câmara é derivada, não escrita à mão.** Cada nível declara as peças que abre, e a
@@ -568,7 +643,7 @@ está dentro da carcaça fechada.
 |---|---|---|
 | 1 | O rotor é de fundição ou usinado? Qual o diâmetro e o material da impelente? | Fig 1 L3: hoje o rotor não existe na figura |
 | 2 | A vedação é de cartucho (montada no veio) ou de selo (montada no alojamento)? | Fig 1 L3: a secção muda conforme a resposta |
-| 3 | O skid é pintado de vermelho em todos os casos ou só no incêndio? | A cor de base das cinco figuras |
+| 3 | O skid é pintado de vermelho em todos os casos ou só no incêndio? | A cor de base das seis figuras |
 | 4 | Quais as marcas predominantes de CLP e de inversor nos painéis atuais? | Fig 2: a forma do rack e do dissipador |
 | 5 | O IHM vai no painel ou no painel remoto? | Fig 2 L1: a posição da IHM |
 | 6 | A bomba de incêndio é de eixo vertical ou horizontal nos projetos atuais? | Fig 3: o arranjo do conjunto |
@@ -587,7 +662,7 @@ está dentro da carcaça fechada.
 ## Sources
 
 Fontes externas acedidas em **2026-12-01**; as cotas de catálogo, a dobra, a paleta alargada, o
-Hydro MPC e o motor V8, em **2026-12-02**.
+Hydro MPC, o motor V8 e a ETA, em **2026-12-02**.
 
 - [1] TW Automação — site institucional, secção "O que fazemos?" (as dez linhas de serviço) — `https://twautomacao.com.br/`
 - Anatomy (skill de figuras isométricas, MIT) — `https://github.com/wheresryan22/anatomy` · documentação e kit: `https://skills.wheresryan.sh/anatomy`
@@ -633,4 +708,5 @@ Hydro MPC e o motor V8, em **2026-12-02**.
 - [16] Chevrolet Performance — ZZ427/480 High Performance Engine Specifications and Key Component Details (guia de instalação, PDF: cilindrada, furação × curso, altura do tampo, biela, comando, LSA) — `https://www.chevrolet.com/content/dam/chevrolet/na/us/english/index/performance/resources/installation-guides/crate-engines/01-images/zz427-480-crate-engine-installation-guide-19166393.pdf`
 - [17] Chevrolet Performance — 427 Big-Block Crate Engine (página de catálogo: Gen IV V8, 427 cu in / 7,0 L, furação × curso, potência, bloco) — `https://www.chevrolet.com/performance-parts/crate-engines/big-block-engines/427-engine`
 - [18] RedVIN — Chevrolet Big Block 427 (Mark IV, 1966–1969: 4,251" × 3,76", 335–435 cv) — `https://www.redvin.codes/engine/bbc-427`
+- [19] SAAE Amparo/SP — PROJETO DA ETA (PRC-17-2024-SAAE - AMPARO - ETA V: planta baixa a 1:75, cortes, planta de locação das bases a 1:75 e lista de material com os DN das tubagens) — `https://pncp.gov.br/pncp-api/v1/orgaos/43465459000173/compras/2026/333/arquivos/23`
 - Dossiês internos: `docs/pesquisa/casos-instalacao-skids-brasil.md`, `docs/pitch/requisitos-simulacao-3d.md`
