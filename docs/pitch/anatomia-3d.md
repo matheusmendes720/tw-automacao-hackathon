@@ -1,9 +1,11 @@
 # Modelagem 3D em camadas — o passo atrás, e o que sai dali
 
-> **Data:** 2026-12-01. **Estado:** três figuras construídas e com geometria auditada.
+> **Data:** 2026-12-02. **Estado:** três figuras construídas, auditadas, **cotadas de
+> catálogo** e com **dobra real**.
 > **Ferramenta:** [Anatomy](https://github.com/wheresryan22/anatomy) (MIT), skill de figuras
 > isométricas interativas. **Números:** todos ancorados em fontes públicas citadas em
-> `## Sources` ou em dossiês do próprio repo.
+> `## Sources` ou em dossiês do próprio repo — e as cotas de desenho vivem num módulo só,
+> `docs/pitch/anatomia/cotas.mjs`, que é a fonte única de cada número.
 
 ## TL;DR
 
@@ -23,13 +25,22 @@
    profundidade, suporte, terminais, dobragens: 0 problemas) e `line ends: 0` (nenhuma ponta de
    linha a flutuar) — em repouso e nos dois temas.
 6. **A 2.ª vaga está especificada, não adivinhada**: a ETA de dosagem, o booster Grundfos e a
-   **bancada de testes da própria TW** já têm números públicos; a §5.1 dá o que cada uma rende em
+   **bancada de testes da própria TW** já têm números públicos; a §5.2 dá o que cada uma rende em
    camadas — e a bancada é a única cuja peça de L3 é um instrumento de calibração, não uma peça
    mecânica.
 7. **A cor deixou de ser tom de cinza e passou a ser material.** As três figuras usam a paleta da
-   cena 3D (metal, azul, cinza, vermelho, dourado, verde), com a rampa de sombras de cada peça
-   calculada a partir da cor base: as quatro faces de uma peça deixam de se confundir e as
-   peças vizinhas separam-se. A §6 diz como, e porquê.
+   cena 3D (metal, inox, azul, cinza, vermelho, dourado, verde, preto, borracha), com a rampa
+   de sombras de cada peça calculada a partir da cor base: as quatro faces de uma peça deixam de
+   se confundir e as peças vizinhas separam-se. A §6 diz como, e porquê.
+8. **As figuras passaram a ser especificadas, com o número no desenho.** Cada cota vem de uma
+   folha de catálogo lida directamente — o WEG W22 frame 280 S/M [10], os flanges EN 1092 e
+   ANSI B16.5 [11], o manómetro WIKA 101.12 [12] e o trilho TS35 [13] — e vive num módulo
+   único. No papel: **H 280** (altura do eixo), **Ø75** (veio), **Ø375** e **12 × Ø30** (flange
+   DN200 PN40), **Ø63** (manómetro) e **2400** (chapa do skid). A §5.1 diz de onde vem cada uma.
+9. **A porta abre a dobrar, não a deslizar.** Nas Fig 2 e Fig 3 a folha do painel está dobrada a
+   **60°** sobre as dobradiças, com o setor do ângulo desenhado no chão. É geometria de verdade
+   — uma folha rodada em torno do eixo da dobradiça — e não um deslize: a §7 explica a
+   diferença.
 
 ## 1. Por que foi preciso dar um passo atrás
 
@@ -134,7 +145,36 @@ a ser a estrutura de receita.
 | Retenção e medição | retenção na descarga e manômetro | FB Bombas FBFS; NBR 16704 |
 | Jockey (regra de dimensionamento) | 3% da vazão nominal da bomba principal (mínimo 1 GPM) e 110% da pressão nominal, para repor a pressão da rede em 10 minutos depois de detectar a fuga | STANDART, catálogo NFPA 20 [9] |
 
-### 5.1 A 2.ª vaga: o que está especificado e o que rende em camadas
+### 5.1 As cotas que o desenho mostra
+
+**[observado]** As três figuras passaram a levar **cotas de catálogo**, e cada número vive num
+único sítio: `docs/pitch/anatomia/cotas.mjs`. O módulo guarda, por peça, o valor em
+milímetros e a folha de onde saiu; os geradores importam dali e não escrevem números a olho.
+A escala continua 1 unidade = 10 mm.
+
+| Figura | Cota no desenho | Valor | De onde vem |
+|---|---|---|---|
+| **Fig 1 — motobomba** | altura do eixo | **H 280** | WEG W22 280 S/M [10] (é o próprio frame IEC) |
+| | diâmetro do veio | **Ø75** | WEG W22 280 S/M, cota **D = 75 m6** [10] |
+| | diâmetro exterior do flange da descarga | **Ø375** | DIN EN 1092-1 PN40 DN200, cota O [11] |
+| | furos do flange | **12 × Ø30** | DIN EN 1092-1 PN40 DN200 [11] |
+| | corpo do manómetro | **Ø63** | WIKA 101.12 (a série cobre 40, 50 e 63 mm) [12] |
+| | comprimento da chapa do skid | **2400** | 2,4 × 1,1 m com 100 mm de chapa (BOM do conjunto) |
+| **Fig 2 — painel** | trilho DIN | **TS35** (35 × 7,5 × 1 mm, furos a cada 25 mm) | DIN EN 60715, catálogo Weidmüller [13] |
+| | placa de identificação | **PAINEL BOMBAS** | IOPES/ES: o layout leva o nome do quadro [14] |
+| **Fig 3 — incêndio** | porta do painel | **60°** de abertura | convenção de desenho; o valor real depende do painel |
+
+**[observado] As cotas são anotação, não peça.** Vivem num grupo `<g class="cotas">` à parte
+do registo de peças: não entram no audit (não colidem com nada, não precisam de apoios) e
+desligam-se do arrastar. Por isso são desenhadas como **caminhos fechados** — a linha de cota e
+as duas setas fazem parte do mesmo traço — para passarem o portão de linhas.
+
+**[observado] Uma correcção que a folha do fabricante impôs.** A folha do WEG dá **D = 75 m6**
+(veio) e **d1 = DM20**, **d2 = DM20** (furos rosqueados). O dossiê de fontes tinha lido
+"d1 = 75 m6"; a cota foi corrigida em `docs/pesquisa/fontes-planta-cad-catalogo.md` §4.4,
+com a chave que a folha lhe dá. É a diferença entre uma cota que se pode citar e uma que não.
+
+### 5.2 A 2.ª vaga: o que está especificado e o que rende em camadas
 
 A pesquisa continua sobre artefactos que a TW industrializa, com a mesma regra: **sem planta
 pública com medidas, a figura vira ficção.** As duas candidatos abaixo já a têm.
@@ -235,7 +275,7 @@ a única cuja L3 é um **instrumento** e não uma peça mecânica: o que se cali
 
 ### As três figuras, camada a camada
 
-As imagens são as capturas das figuras em cada nível (tema claro, 1072 px de largura; a altura segue a
+As imagens são as capturas das figuras em cada nível (tema claro, 2144 px de largura; a altura segue a
 figura). São a evidência de que
 o drill-down funciona: cada nível é uma montagem diferente, com a câmara a seguir a peça que abriu.
 
@@ -261,8 +301,10 @@ o drill-down funciona: cada nível é uma montagem diferente, com a câmara a se
 de cinzas (#0f0f0f a #181818 no tema escuro, #dcdcd9 a #f4f4f1 no claro) e as quatro faces de
 uma peca ficavam a tres tons um da outra: a peca nao tinha volume e o desenho era um contorno.
 A paleta vem agora da cena 3D (`docs/pitch/composicao-servicos-3d.html`), para as duas figuras
-3D do pitch falarem a mesma lingua visual: `metal`, `azul`, `cinza`, `vermelho`, `dourado`,
-`verde` e `borracha`.
+3D do pitch falarem a mesma lingua visual. São doze materiais: `metal`, `inox`, `azul`, `cinza`,
+`vermelho`, `laranja`, `dourado`, `bronze`, `verde`, `branco`, `preto` e `borracha`.
+O que entrou nesta ronda foram `inox` (dobradiças, trilho DIN, parafusos do flange) e `preto`
+(a placa de identificação do quadro) — dois materiais que a paleta anterior não distinguia.
 
 **A rampa e calculada, nao escolhida.** Para cada material e para cada tema, o gerador mistura a
 cor base com o preto (as faces viradas do lado) e com o branco (as faces que apanham luz) e
@@ -273,11 +315,11 @@ paleta faz o build falhar (`Material desconhecido`).
 
 | Figura | Materiais |
 |---|---|
-| **Fig 1 — motobomba** | base e acoplamento em `metal`; motor em `azul` (WEG W22); bomba em `vermelho`; banda do acoplamento em `borracha`; eixo e face do selo em `cinza`; anel de apoio e manometro em `dourado` |
-| **Fig 2 — painel** | chapa, trilho e inversor em `metal`; CLP e bornes de campo em `cinza` (RAL 7035); bornes do CLP, disjuntores e manopla em `dourado`; IHM em `azul`; multimedidor e teclado do inversor em `verde`; bota de emergencia em `vermelho` (NR-10) |
-| **Fig 3 — incendio** | base e descarga em `metal`; bomba principal em `vermelho` (convencao NFPA 20); motor e controlador em `azul`; painel em `cinza` (RAL 7035); jockey e sinos em `dourado` |
+| **Fig 1 — motobomba** | base, acoplamento e veio em `metal`; motor em `azul` (WEG W22); bomba e flange da descarga em `vermelho`; banda do acoplamento em `borracha`; eixo do selo e placa do motor em `cinza`; anel de apoio, manometro e PT100 em `dourado`; parafusos do flange em `inox` |
+| **Fig 2 — painel** | chapa, calha e inversores em `metal`; trilho TS35 e dobradicas em `inox`; CLP, bornes de campo e porta em `cinza` (RAL 7035); bornes do CLP, disjuntores e manopla em `dourado`; IHM em `azul`; multimedidor e teclado do inversor em `verde`; bota de emergencia em `vermelho` (NR-10); placa de identificacao em `preto` |
+| **Fig 3 — incendio** | base, descarga e retencao em `metal`; bomba principal em `vermelho` (convencao NFPA 20); motor e controlador em `azul`; painel e porta em `cinza` (RAL 7035), dobradicas em `inox`; jockey, sinos e manometro em `dourado` |
 
-**[observado] A base fica neutra, de proposito.** A lacuna 3 (§8) ainda pergunta se o skid e
+**[observado] A base fica neutra, de proposito.** A lacuna 3 (§9) ainda pergunta se o skid e
 pintado de vermelho em todos os casos ou so no incendio. Enquanto a resposta nao vem, a
 estrutura fica em `metal` e a cor vai para a maquina: a figura nao responde por uma coisa que
 ninguem perguntou.
@@ -286,7 +328,38 @@ ninguem perguntou.
 desenhados: o `sphereOf` do kit devolve um solido, e o builder somava dois solidos com `+`, o
 que punha a string `[object Object]` dentro do SVG. Agora o sino passa pelo mesmo `S()` das
 outras pecas e e desenhado como um solido.
-## 7. Como se compila (e como se audita)
+## 7. A dobra: geometria, não animação
+
+**[observado]** As portas das Fig 2 e Fig 3 não deslizam: estão **dobradas**. A folha da Fig 2
+abre a **60°** sobre o eixo da dobradiça, do lado esquerdo, com três dobradiças de inox, o aro
+rebatido, a manopla na folha e o setor do ângulo desenhado no chão, com o rótulo `60`. Na Fig 3
+o painel de incêndio dobra do mesmo modo, com duas dobradiças.
+
+**A diferença entre deslizar e dobrar.** Deslizar é uma translação: a porta sai do plano e
+passa à frente do rack. Dobrar é uma **rotação**: a folha continua presa ao eixo da dobradiça e
+gira em torno dele. Numa figura isométrica parada as duas coisas podem parecer a mesma — mas a
+que está desenhada é a que é verdade: a folha nasce na chapa, na aresta da dobradiça, e o
+setor do ângulo mostra o ângulo verdadeiro. É o que um técnico reconhece: uma porta de painel
+que *desliza* não existe.
+
+**Como é que o runtime sabe.** O runtime SVG do kit só sabe transladar peças (é o que o
+drill-down usa). Para desenhar uma dobra real, a folha é gerada **já dobrada**, como um
+**prisma rodada** em torno do eixo da dobradiça (`A.prism` / `G.prismOf` do kit): o perfil
+da chapa é varrido em torno de um eixo no plano do painel. O resultado é geometria de verdade
+— a folha tem espessura, a dobradiça tem eixo, e o ângulo é um número, não um desenho.
+
+**[inferência] O ângulo de 60° é uma escolha de desenho, não uma medição.** Com a câmara de
+frente, uma folha aberta para além de 90° tapa o rack; uma folha a menos de 90° tapa o rack
+também. A dobradiça à esquerda a 60° põe a folha **à esquerda** do rack — o rack fica livre — e
+a face de fora virada para a câmara. A consequência aceite: a manopla fica na face de dentro (é
+onde a manopla fica num painel real) e a bota de emergência passou para o **aro**, que é onde
+fica visível.
+
+**[observado] A dobra animada é de outra figura.** A cena WebGL
+(`docs/pitch/composicao-servicos-3d.html`) tem rotação real; o SVG não. A porta dobrada que se
+vê aqui é o **estado final** do gesto: a figura não anima a abertura. É a lacuna 13 (§9).
+
+## 8. Como se compila (e como se audita)
 
 ```bash
 npx skills add wheresryan22/anatomy -g -a minimax-code   # instala o kit (MIT)
@@ -302,9 +375,11 @@ node "$HOME/.minimax/skills/anatomy/scripts/lines.mjs" docs/pitch/anatomia/motob
 ```
 
 O código comum vive em `docs/pitch/anatomia/tw-kit.mjs` (resolução do kit, registo de peças,
-runtime das camadas, câmaras, folha de estilo). Cada figura é só a sua geometria. O `--audit`
-fecha com `audit passed` nas três, e o `lines.mjs` fecha com `line ends: 0` nas três (nos dois
-temas).
+runtime das camadas, câmaras, folha de estilo, paleta e as rotinas de cota). Os números de
+catálogo vivem em `docs/pitch/anatomia/cotas.mjs`, e é lá que se muda uma medida: os três
+generadores importam o módulo e não escrevem cotas a olho. Cada figura é só a sua geometria. O
+`--audit` fecha com `audit passed` nas três, e o `lines.mjs` fecha com `line ends: 0` nas
+três (nos dois temas).
 
 **[observado] A câmara é derivada, não escrita à mão.** Cada nível declara as peças que abre, e a
 câmara enquadra essas peças **nas posições em que ficam nesse nível** — a soma dos movimentos de
@@ -325,7 +400,7 @@ outra em espaço de tela*, porque o pintor não consegue ordenar o que se escond
 decisões honestas: o **rotor da bomba não é modelado** (está dentro da carcaca fechada) e a
 **vedação é desenhada em seccionada**, com as faces, o anel e a mola como peças irmãs.
 
-### 7.1 A mesma figura dentro da cena 3D
+### 8.1 A mesma figura dentro da cena 3D
 
 ```bash
 node docs/pitch/anatomia/build-fig1-motobomba.mjs --cena   # -> docs/pitch/cena/anatomia-motobomba.js
@@ -349,7 +424,7 @@ os parafusos da tampa, o texto da placa) são desenho 2D e não passam para a ma
 superfície, não volume. O rotor da bomba continua por modelar, pela mesma razão de sempre:
 está dentro da carcaça fechada.
 
-## 8. Lacunas — o que a visita técnica tem de fechar
+## 9. Lacunas — o que a visita técnica tem de fechar
 
 | # | Pergunta | Para que serve na figura |
 |---|---|---|
@@ -363,10 +438,14 @@ está dentro da carcaça fechada.
 | 8 | Há renderes/fotos de skids entregues que se possam usar só como referência visual? | Aumenta a fidelidade sem violar sigilo |
 | 9 | A chapa de montagem da Fig 2 deve ser landscape, como um painel real de 1900 × 1620 mm? | Hoje é uma secção vertical de 640 × 800 mm: serve para o detalhe, mas a chapa domina a vista |
 | 10 | A vedação da Fig 1 sai pelo lado do alojamento ou é um cartucho montado no veio? | Fig 1 L3: muda o gesto desenhado e a peça que se factura |
+| 11 | As portas dos painéis da TW abrem a que ângulo? (60° é convenção de desenho) | Fig 2 e Fig 3: o setor do ângulo e o gesto da L3 |
+| 12 | O manómetro instalado é de 40, 50 ou 63 mm? O modelo WIKA exacto não é público | Fig 1 e Fig 3: o corpo do instrumento desenhado |
+| 13 | A dobra ganha animação na cena WebGL ou fica como estado final? | Fig 2 e Fig 3: a abertura da porta (hoje é geometria estática) |
 
 ## Sources
 
-Fontes externas acedidas em **2026-12-01**.
+Fontes externas acedidas em **2026-12-01**; as cotas de catálogo, a dobra e a paleta alargada,
+em **2026-12-02**.
 
 - [1] TW Automação — site institucional, secção "O que fazemos?" (as dez linhas de serviço) — `https://twautomacao.com.br/`
 - Anatomy (skill de figuras isométricas, MIT) — `https://github.com/wheresryan22/anatomy` · documentação e kit: `https://skills.wheresryan.sh/anatomy`
@@ -388,4 +467,19 @@ Fontes externas acedidas em **2026-12-01**.
 - [7] Grundfos DME — bombas dosadoras digitais (375 a 940 l/h até 10 bar; dimensões e curva anti-cavitação) — `https://api.grundfos.com/literature/Grundfosliterature-5153618.pdf`
 - [8] TW Automação — site institucional, secção "Central de Serviços" (a bancada de testes: 150 m³/h, 30 bar, tratamento automático de água) — `https://twautomacao.com.br/`
 - [9] STANDART — catálogo de bombas de incêndio conforme NFPA 20 (regra de dimensionamento da bomba jockey: 3% da vazão nominal, mínimo 1 GPM, 110% da pressão nominal) — `https://docuport.standartpompa.com/Home/Download?filePath=ftp://download.standartpompa.com/KATALOGLAR%20-%20CATALOGUES/30-NFPA%2020/NFPA20_KATALOG_(ENG).pdf`
+- [10] WEG — motor W22 IE3, frame 280 S/M, IP55, desenho dimensional 09018ET3Y280S/M (PDF de
+  27-09-2016; cotas A, AB, AC, AD, B, BA, BB, C, CA, **D = 75 m6**, E, EA, F, G, **H = 280**, K, L,
+  LC, **d1 = DM20**, **d2 = DM20**) — `https://dealerselectric.com/images/products/weg/Drawing_09018ET3Y280S-M-W22.pdf`
+- [11] Habonim — "Flange Dimensions" (ANSI B16.5, classes 150 e 300; DIN EN 1092, PN16 e PN40:
+  diâmetro exterior O, círculo de furos W, espessura Tf, furo d e número de furos) —
+  `https://habonim.com/wp-content/uploads/2024/08/Flange-Dimensions-v1.pdf`
+- [12] WIKA — manómetro Bourdon 101.12, folha de dados PM 01.30 (corpos de 40, 50 e 63 mm;
+  ligação G 1/4 B; EN 837-1; center back mount) —
+  `https://www.wika.com/media/Data-sheets/Pressure/Pressure-gauges/ds_pm0130_en_co.pdf`
+- [13] Weidmüller — trilho DIN TS 35 × 7,5 (35 × 7,5 × 1 mm, furos a cada 25 mm, DIN EN 60715) —
+  `https://www.mouser.com/datasheet/2/575/0514570000_TS_35X7_5_LL_6_2M_ST_ZN_en-2256566.pdf`
+- [14] IOPES/SETOP/ES — Instrução Básica para Especificação de Painéis de Baixa Tensão (2015: o
+  layout leva o nome do quadro, a placa de identificação, a disposição das unidades funcionais e
+  as placas de operação) —
+  `https://der.es.gov.br/media/Fa%C3%A7a%20Certo/PROJETO/INSTR_PAINEL_BT.pdf`
 - Dossiês internos: `docs/pesquisa/casos-instalacao-skids-brasil.md`, `docs/pitch/requisitos-simulacao-3d.md`

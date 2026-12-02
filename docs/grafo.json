@@ -1268,9 +1268,15 @@
     },
     {
       "de": "pitch/anatomia-3d",
+      "para": "pesquisa/fontes-planta-cad",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/anatomia-3d",
       "para": "pitch/composicao-servicos-3d",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 4
     },
     {
       "de": "pitch/anatomia-3d",
@@ -2082,7 +2088,7 @@
   "resumo": {
     "nos": 81,
     "arestas_declaradas": 91,
-    "citacoes": 163,
+    "citacoes": 164,
     "isolados": [
       "protegido/privado"
     ],
