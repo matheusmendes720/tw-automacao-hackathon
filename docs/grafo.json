@@ -39,6 +39,18 @@
       "o_que_e": "Mood board da peça de identidade visual: paleta, tipografia, luz, câmara, composição e frames de referência (cópia pública curada)"
     },
     {
+      "id": "artefato/figura-eta",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/eta.html",
+      "o_que_e": "Figura isométrica interativa da ETA compacta de 100 L/s em 4 módulos de 25 L/s (SAAE Amparo/SP), em quatro camadas (tema escuro)"
+    },
+    {
+      "id": "artefato/figura-eta-claro",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/eta-light.html",
+      "o_que_e": "A mesma ETA compacta de 100 L/s, no tema claro"
+    },
+    {
       "id": "artefato/figura-hydro-mpc",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/hydro-mpc.html",
@@ -288,7 +300,7 @@
       "id": "pitch/anatomia-3d",
       "tipo": "pitch",
       "caminho": "docs/pitch/anatomia-3d.md",
-      "o_que_e": "Modelagem 3D em camadas com o kit Anatomy: o método, as quatro figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga"
+      "o_que_e": "Modelagem 3D em camadas com o kit Anatomy: o método, as seis figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga"
     },
     {
       "id": "pitch/aviso",
@@ -573,6 +585,18 @@
       "tipo": "alimenta",
       "para": "artefato/plano-6vistas",
       "porque": "o mapa de processo e a curva de capacidade são a base do modelo do protótipo"
+    },
+    {
+      "de": "artefato/figura-eta-claro",
+      "tipo": "espelha",
+      "para": "artefato/figura-eta",
+      "porque": "a variante clara é a mesma geometria com a folha de estilo do tema claro"
+    },
+    {
+      "de": "artefato/figura-eta",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 6 materializa o método sobre a engenharia mais vasta que existe: a ETA de 100 L/s, da água bruta ao filtro"
     },
     {
       "de": "artefato/figura-hydro-mpc-claro",
@@ -2284,8 +2308,8 @@
     }
   ],
   "resumo": {
-    "nos": 87,
-    "arestas_declaradas": 102,
+    "nos": 89,
+    "arestas_declaradas": 104,
     "citacoes": 180,
     "isolados": [
       "protegido/privado"

@@ -37,7 +37,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ver o modelo em quatro leituras | `artefato/vistas-modelo` | `solucao/mercado` · `solucao/design` |
 | ler o valor de cada camada, em linguagem simples | `artefato/leitura-financeira` | `solucao/viabilidade` · `solucao/viabilidade-sistema` |
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
-| abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` |
+| abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` |
 | saber onde está a planta e a cota de uma peça | `pesquisa/fontes-planta-cad` | `pesquisa/casos-skids` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | ver o insert de 58 s, plano a plano | `artefato/storyboard-broll` | `artefato/roteiro-cinematico` |
@@ -111,7 +111,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/landing-3d` | pitch | `docs/pitch/landing-3d.html` | Landing page scroll-driven com cenário 3D do skid para introdução do pitch |
 | `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das seis linhas de serviço: skid, incêndio, dosagem, booster, painel e moto-bomba |
 | `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos |
-| `pitch/anatomia-3d` | pitch | `docs/pitch/anatomia-3d.md` | Modelagem 3D em camadas com o kit Anatomy: o método, as quatro figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga |
+| `pitch/anatomia-3d` | pitch | `docs/pitch/anatomia-3d.md` | Modelagem 3D em camadas com o kit Anatomy: o método, as seis figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga |
 | `artefato/figura-motobomba` | artefato | `docs/pitch/anatomia/motobomba.html` | Figura isométrica interativa do conjunto motobomba acoplado, em quatro camadas (tema escuro) |
 | `artefato/figura-motobomba-claro` | artefato | `docs/pitch/anatomia/motobomba-light.html` | A mesma figura do conjunto motobomba acoplado, no tema claro |
 | `artefato/figura-painel` | artefato | `docs/pitch/anatomia/painel.html` | Figura isométrica interativa da secção do painel de comando, em quatro camadas (tema escuro) |
@@ -122,6 +122,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/figura-hydro-mpc-claro` | artefato | `docs/pitch/anatomia/hydro-mpc-light.html` | O mesmo conjunto de pressurização, no tema claro |
 | `artefato/figura-v8` | artefato | `docs/pitch/anatomia/v8.html` | Figura isométrica interativa do motor V8 de 7 litros (big-block Chevrolet 427), em quatro camadas (tema escuro) |
 | `artefato/figura-v8-claro` | artefato | `docs/pitch/anatomia/v8-light.html` | A mesma figura do motor V8 de 7 litros, no tema claro |
+| `artefato/figura-eta` | artefato | `docs/pitch/anatomia/eta.html` | Figura isométrica interativa da ETA compacta de 100 L/s em 4 módulos de 25 L/s (SAAE Amparo/SP), em quatro camadas (tema escuro) |
+| `artefato/figura-eta-claro` | artefato | `docs/pitch/anatomia/eta-light.html` | A mesma ETA compacta de 100 L/s, no tema claro |
 | `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
 | `pitch/video-story` | pitch | `docs/pitch/video-story.md` | O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento |
 | `pitch/cenarios` | pitch | `docs/pitch/scenarios.md` | Catálogo de cenários do pitch: fábricas, rotinas de cliente, produtos e serviços, e o momento visual de cada um |
@@ -201,6 +203,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/figura-hydro-mpc-claro` | espelha | `artefato/figura-hydro-mpc` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
 | `artefato/figura-v8` | implementa | `pitch/anatomia-3d` | a Fig 5 materializa o método sobre a mecânica mais profunda que existe: o V8 de 7 litros, da entrega à peça de desgaste |
 | `artefato/figura-v8-claro` | espelha | `artefato/figura-v8` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
+| `artefato/figura-eta` | implementa | `pitch/anatomia-3d` | a Fig 6 materializa o método sobre a engenharia mais vasta que existe: a ETA de 100 L/s, da água bruta ao filtro |
+| `artefato/figura-eta-claro` | espelha | `artefato/figura-eta` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
 | `processo/publicacao` | documenta | `artefato/direcao-visual` | o registo da fronteira de publicação diz como o mood board volta à árvore em versão curada |
 | `processo/publicacao` | documenta | `artefato/wireframe-panorama` | o registo da fronteira de publicação diz como o wireframe volta à árvore em versão curada |
 | `pitch/cenarios` | deriva-de | `pitch/b-roll-5min` | os cenários saem do roteiro do insert, das suas âncoras e dos seus guardrails |
