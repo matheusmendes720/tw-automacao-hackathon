@@ -62,6 +62,10 @@ virada do diagnóstico (o método nunca foi escrito); BN-05 e BN-06 são o mecan
 BN-07 e BN-08 fecham a qualidade nas duas pontas (entrada e saída); BN-09 e BN-10 abrem a escala e
 fazem o *product show-up*.
 
+**No deck.** Quatro destes quadros entram também nas lâminas 3 e 4 do deck, em par antes/depois com
+legenda e KPI: **BN-03 → BN-07** (lâmina 3) e **BN-04 → BN-06** (lâmina 4). São os mesmos dez quadros,
+sem imagem nova: a gravação sintética substitui-se quadro a quadro quando a filmagem existir.
+
 ## 3. Stings: 6 recortes, 0 quadros novos
 
 Os stings são **recortes (push-in) dos mesmos 10 quadros** — é assim que se corta a sério: um master,

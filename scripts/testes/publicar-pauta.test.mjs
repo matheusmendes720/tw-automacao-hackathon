@@ -291,8 +291,12 @@ test('assetsDoArtefacto copia media versionada e nunca um .md', () => {
 test('as imagens reais do deck sao todas versionadas e reconhecidas', () => {
   const html = readFileSync(join(raiz, 'docs/pitch/deck.html'), 'utf8')
   const assets = assetsDoArtefacto('docs/pitch/deck.html', html, new Set(ficheirosVersionados()))
-  assert.equal(assets.length, 5, 'cinco ilustracoes, veio ' + assets.length)
+  /* Cinco ilustracoes + os quatro quadros do insert que entram nas laminas 3 e 4,
+   * com o par antes/depois, a legenda e o KPI. */
+  assert.equal(assets.length, 9, 'cinco ilustracoes e quatro quadros do insert, veio ' + assets.length)
   assert.ok(assets.every((a) => a.endsWith('.jpg')), 'todas .jpg')
+  assert.equal(assets.filter((a) => a.startsWith('docs/pitch/illustrations/')).length, 5, 'cinco ilustracoes')
+  assert.equal(assets.filter((a) => a.startsWith('docs/pitch/frames/')).length, 4, 'quatro quadros do insert')
 })
 
 /* O portao apanha nomes de pessoas pelo resumo criptografico — o nome nao
