@@ -281,7 +281,7 @@ vê?** Se a resposta for "nenhuma", a figura sai e o slide fica só com texto.
 | 6 | Waterfall de tempo + barra de retorno | **Data viz** (bridge chart) | "O ganho é aritmética, não retórica" | nova, com os números do business case |
 | 7 | Skid herói + três pedidos em mono | Composição | "O pedido é pequeno e é verificável" | `docs/pitch/frames/broll-10-skid-heroi.jpg` |
 
-### 5.2 As três figuras novas do pitch (S1 e S2 desenhadas)
+### 5.2 As três figuras novas do pitch (as três desenhadas)
 
 **S2 — Plot chart dos três números.** Barras horizontais, uma por número, sem eixo de valores
 decorativo: a régua é a escala 0–100% implícita no comprimento. Um hero number em `NUM` (60,6%) e os
@@ -304,12 +304,18 @@ denominador de cada número e a lista de regras que a figura cumpre.
   sugerir que a TW está na média. A legenda por baixo diz: "Amostras diferentes. Nenhum destes
   números é sobre a TW."
 
-**S6 — Waterfall do tempo.** Ponte de 9 degraus (o roteiro de 9 etapas do business case): 1.035 min
-relogio actuais → 695 min alvo, degrau a degrau, com o rótulo do tempo ganho em cada etapa. E à
-direita uma barra única de retorno: 11,3 h-homem por skid → R$ 508,50 por skid a R$ 45/h → R$ 3.591
-por mês no caso central → payback 0,8–1,3 mês. **Regra de honestidade visual**: a premissa escrita ao
-lado do número, nunca dentro dele; e o rótulo "números de modelo" no topo da figura, como já é no
-deck atual.
+**S6 — A ponte do tempo e a ponte do dinheiro.** Duas metades na mesma figura: em cima, as
+nove etapas do roteiro de montagem, cada uma com o tempo de hoje e o tempo com PAUTA (1.035 min →
+695 min no relógio; 34,5 → 23,2 h-homem por skid); em baixo, a cadeia que leva as horas devolvidas
+ao dinheiro: 11,3 h-homem por skid × R$ 45/h = 79,8 h por mês (6 skids + 2 quadros, um quadro por
+cada 3) = R$ 3.591 por mês no caso central → payback de 0,8–1,3 mês no pacote de R$ 2.700–4.600.
+**Regra de honestidade visual**: a premissa escrita ao lado do número, nunca dentro dele; o selo
+[estimativa] à vista; e o rótulo "números de modelo" no rodapé da figura.
+
+**Estado:** desenhada em `docs/pitch/figura-s6.html` — SVG inline, `viewBox 0 0 1180 1080`, a caixa
+da figura do slide 6 no deck. Uma correção que a construção impôs: a cadeia que estava escrita aqui
+estava errada — R$ 508,50 × 6 skids dá R$ 3.051, não R$ 3.591. O R$ 3.591 vem de 6 skids × 11,3 h
+**mais** 2 quadros × 6,0 h = 79,8 h a R$ 45/h. Sem o termo dos quadros, o número não fecha.
 
 **S1 — Composição de abertura.** Fundo grafite com a grelha técnica a 3%, o frame do chão de fábrica
 (`docs/pitch/frames/broll-01-chao-azul.jpg`) com scrim a 92%, o título em `h1` com fade, e as quatro
@@ -339,10 +345,10 @@ cliente — a regra de publicação vale para o deck do evento.
 | 3 | S3 — quatro rastos para um registo | `docs/knowledge-base/ciclo-os-logica.html` | a reaproveitar | Que a informação morre nas passagens: quatro rastos sem dono, sem data de revisão e sem histórico. |
 | 4 | S4 — os sete portões a acender | `docs/knowledge-base/ciclo-os-logica.html` | a reaproveitar | Que cada etapa escreve uma linha: estado, guarda escrita e responsável nomeado. |
 | 5 | S5 — captura do cockpit | `prototypes/ciclo-os/` | a reaproveitar | Que isto corre, e corre offline: o portão, a data e o responsável no mesmo ecrã. |
-| 6 | S6 — waterfall do tempo e barra de retorno | `docs/solucao/business-case.md` | **a desenhar** | Que o ganho é aritmética: cada degrau com o tempo ganho escrito e a premissa ao lado do número. |
+| 6 | S6 — a ponte do tempo e a ponte do dinheiro | `docs/pitch/figura-s6.html` | **desenhada** | Que o ganho é aritmética: as nove etapas com o tempo de hoje e o de com PAUTA, e a cadeia que fecha em R$ 3.591 por mês. |
 | 7 | S7 — o skid herói e os três pedidos | `docs/pitch/frames/broll-10-skid-heroi.jpg` | a reaproveitar | Que o pedido é pequeno e é verificável, com a condição de saída escrita no slide. |
 
-O que a construção do S1 e do S2 fixaram, e o que as outras figuras têm de respeitar:
+O que a construção do S1, do S2 e do S6 fixou, e o que as outras figuras têm de respeitar:
 
 - **Três barras, uma origem.** Sem eixo, sem marcas, sem escala decorativa: o comprimento é a régua.
 - **A medida separa, não a comparação.** Os dois números do IPEA medem a mesma coisa em amostras diferentes; o 76% mede outra. Por isso o gráfico tem dois grupos — e a barra de um grupo nunca fica lado a lado com a barra do outro como se fossem a mesma série.
@@ -350,6 +356,10 @@ O que a construção do S1 e do S2 fixaram, e o que as outras figuras têm de re
 - **O laranja não entra.** O S2 é contexto de mercado; a figura toda é aço.
 - **A fonte desce para a linha da barra**, em `mono 15` `--faint` — impressa, não referenciada.
 - **O S1 é o slide inteiro, não uma figura na caixa.** O slide 2 tem texto à esquerda e figura à direita; o slide 1 é uma composição de abertura a 1920×1080, com o quadro todo.
+- **O S6 fecha a aritmética, e fecha por partes.** R$ 3.591 = 6 skids × 11,3 h + 2 quadros × 6,0 h, a R$ 45/h. Sem o termo dos quadros, o número não bate — e um número que não bate morre na banca.
+- **O selo de [estimativa] vai impresso na figura,** não numa nota de rodapé: a banca pune promessa inflada mais do que estimativa declarada.
+- **O S6 fecha a aritmética, e fecha por partes.** R$ 3.591 = 6 skids × 11,3 h + 2 quadros × 6,0 h, a R$ 45/h. Sem o termo dos quadros, o número não bate — e um número que não bate morre na banca.
+- **O selo de [estimativa] vai impresso na figura,** não numa nota de rodapé: a banca pune promessa inflada mais do que estimativa declarada.
 
 ### 5.5 As figuras reaproveitadas: o que não pode mudar
 

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAUTA — figura S6: a ponte do tempo e a ponte do dinheiro</title>
+<meta name="description" content="A figura S6 do pitch: as nove etapas do roteiro de montagem, antes e depois, e a cadeia que leva as horas devolvidas ao retorno em reais.">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0b0d10; --bg2:#13161b; --line:#262b34; --line2:#3a414d;
+  --ink:#efece5; --dim:#99a1ad; --faint:#5d6673;
+  --tw:#f57f26; --amber:#e0a458; --green:#57a773; --steel:#6f7d8c;
+  --mono: ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --sans: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background-color:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.030) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.020) 47px 48px);
+}
+.envolucro{max-width:1240px;margin:0 auto;padding:0 24px 72px}
+.topo{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#12151a,#0b0d10)}
+.topo-linha{max-width:1240px;margin:0 auto;padding:34px 24px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between}
+.sobrancelha{font:700 13px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--tw);display:block;margin-bottom:10px}
+h1{font:650 26px/1.25 var(--sans);letter-spacing:-.01em;margin:0;max-width:28ch}
+h1 em{font-style:normal;color:var(--tw)}
+.sub{color:var(--dim);font-size:15px;max-width:80ch;margin:12px 0 0}
+.selo{font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line2);padding:8px 12px;white-space:nowrap}
+.selo b{color:var(--tw);font-weight:700}
+h2{font:700 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tw);margin:0 0 14px}
+p{color:var(--dim);margin:0 0 12px}
+p strong{color:var(--ink);font-weight:650}
+ul,ol{margin:0;padding-left:22px;color:var(--dim)}
+li{margin:0 0 9px}
+li strong{color:var(--ink);font-weight:650}
+code{font:500 13px var(--mono);color:var(--dim)}
+.palco{margin:32px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:14px}
+.fig{display:block;width:100%;height:auto;background:var(--bg);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+caption{text-align:left;color:var(--faint);font:600 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding-bottom:10px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+td.n{font:700 15px/1.2 var(--mono);color:var(--faint);width:44px}
+td.f{font:500 13px/1.45 var(--mono);color:var(--dim);white-space:nowrap}
+.aviso{border-left:3px solid var(--amber);padding:2px 0 2px 16px;color:var(--dim);font-size:14.5px;margin:14px 0 0}
+.aviso b{color:var(--ink);font-weight:650}
+.bloco{border-top:1px solid var(--line);margin-top:40px;padding-top:26px}
+.rodape{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;font:600 12px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* --- a figura S6 --- */
+.fig .g{font:600 15px/1 var(--mono);letter-spacing:.16em;fill:var(--faint)}
+.fig .frase{font:400 21px/1.4 var(--sans);fill:var(--dim)}
+.fig .frase .n{font-family:var(--mono);fill:var(--ink)}
+.fig .atual{fill:var(--steel)}
+.fig .alvo{fill:var(--tw)}
+.fig .eixo{stroke:var(--line2);stroke-width:1}
+.fig .fino{stroke:var(--line);stroke-width:1}
+.fig .passo{font:600 17px/1 var(--mono);fill:var(--faint);text-anchor:middle}
+.fig .ganho{font:600 16px/1 var(--mono);fill:var(--dim);text-anchor:middle}
+.fig .nome{font:400 15px/1.2 var(--sans);fill:var(--faint);text-anchor:middle}
+.fig .legenda{font:600 16px/1 var(--mono);fill:var(--dim)}
+.fig .op{font:400 26px/1 var(--mono);fill:var(--faint)}
+.fig .h30b{font:600 30px/1 var(--mono);letter-spacing:-.01em;fill:var(--dim);font-variant-numeric:tabular-nums}
+.fig .h44{font:700 44px/1 var(--mono);letter-spacing:-.025em;fill:var(--ink);font-variant-numeric:tabular-nums}
+.fig .rot{font:400 18px/1.3 var(--sans);fill:var(--dim)}
+.fig .fonte{font:400 17px/1.45 var(--sans);fill:var(--dim)}
+.fig .leg{font:600 18px/1.4 var(--mono);letter-spacing:.08em;fill:var(--dim)}
+</style>
+</head>
+<body>
+<div class="topo">
+  <div class="topo-linha">
+    <div>
+      <span class="sobrancelha">PAUTA · FIGURA S6 · SLIDE 6</span>
+      <h1>A ponte do tempo e a ponte do <em>dinheiro</em></h1>
+      <p class="sub">A figura do slide do negócio: as nove etapas do roteiro de montagem, antes e depois, e a cadeia que leva as horas devolvidas ao retorno em reais. Todos os números são de modelo — a premissa está escrita ao lado de cada um.</p>
+    </div>
+    <span class="selo">Slide 6 · <b>critério V</b> · atratividade</span>
+  </div>
+</div>
+
+<div class="envolucro">
+<div class="palco">
+<svg class="fig" viewBox="0 0 1180 1080" role="img" aria-labelledby="tit-s6 desc-s6">
+  <title id="tit-s6">As nove etapas do roteiro de montagem e a cadeia do retorno</title>
+  <desc id="desc-s6">Nove pares de barras, com o tempo atual e o tempo alvo de cada etapa de montagem: kit 45 para 25 minutos, base 60 para 40, motobombas 150 para 110, vedação 90 para 60, instrumentação 120 para 80, elétrica 150 para 100, quadro 180 para 120, testes 150 para 100, acabamento 90 para 60. Total: 1.035 minutos atuais e 695 minutos alvo, de 34,5 para 23,2 horas-homem por skid. A cadeia do retorno: 11,3 horas-homem devolvidas por skid, a 45 reais por hora, 79,8 horas por mês com seis skids e dois quadros, 3.591 reais por mês no caso central e payback de 0,8 a 1,3 mês. Nenhum destes números foi medido na TW.</desc>
+
+  <text class="g" x="64" y="64">A · O ROTEIRO DE 9 ETAPAS — O GANHO VEM DE AQUI</text>
+  <line class="eixo" x1="64" y1="86" x2="1116" y2="86"/>
+
+  <text class="frase" x="64" y="124"><tspan class="n">1.035 min</tspan> → <tspan class="n">695 min</tspan>; <tspan class="n">34,5</tspan> → <tspan class="n">23,2 h</tspan>-homem por skid.</text>
+  <rect class="atual" x="880" y="111" width="13" height="13"/>
+  <text class="legenda" x="901" y="123">atual</text>
+  <rect class="alvo" x="962" y="111" width="13" height="13"/>
+  <text class="legenda" x="983" y="123">com PAUTA</text>
+
+  <rect class="atual" x="72" y="360" width="44" height="70"/>
+  <rect class="alvo" x="126" y="391" width="44" height="39"/>
+  <rect class="atual" x="189" y="337" width="44" height="93"/>
+  <rect class="alvo" x="243" y="368" width="44" height="62"/>
+  <rect class="atual" x="306" y="197" width="44" height="233"/>
+  <rect class="alvo" x="360" y="259" width="44" height="171"/>
+  <rect class="atual" x="423" y="290" width="44" height="140"/>
+  <rect class="alvo" x="477" y="337" width="44" height="93"/>
+  <rect class="atual" x="540" y="243" width="44" height="187"/>
+  <rect class="alvo" x="594" y="306" width="44" height="124"/>
+  <rect class="atual" x="657" y="197" width="44" height="233"/>
+  <rect class="alvo" x="711" y="274" width="44" height="156"/>
+  <rect class="atual" x="774" y="150" width="44" height="280"/>
+  <rect class="alvo" x="828" y="243" width="44" height="187"/>
+  <rect class="atual" x="891" y="197" width="44" height="233"/>
+  <rect class="alvo" x="945" y="274" width="44" height="156"/>
+  <rect class="atual" x="1008" y="290" width="44" height="140"/>
+  <rect class="alvo" x="1062" y="337" width="44" height="93"/>
+
+  <line class="eixo" x1="64" y1="430" x2="1116" y2="430"/>
+  <text class="passo" x="122" y="456">01</text>
+  <text class="ganho" x="122" y="479">−20 min</text>
+  <text class="nome" x="122" y="503">Kit</text>
+  <text class="passo" x="239" y="456">02</text>
+  <text class="ganho" x="239" y="479">−20 min</text>
+  <text class="nome" x="239" y="503">Base</text>
+  <text class="passo" x="356" y="456">03</text>
+  <text class="ganho" x="356" y="479">−40 min</text>
+  <text class="nome" x="356" y="503">Motobombas</text>
+  <text class="passo" x="473" y="456">04</text>
+  <text class="ganho" x="473" y="479">−30 min</text>
+  <text class="nome" x="473" y="503">Vedação</text>
+  <text class="passo" x="590" y="456">05</text>
+  <text class="ganho" x="590" y="479">−40 min</text>
+  <text class="nome" x="590" y="503">Instrumentação</text>
+  <text class="passo" x="707" y="456">06</text>
+  <text class="ganho" x="707" y="479">−50 min</text>
+  <text class="nome" x="707" y="503">Elétrica</text>
+  <text class="passo" x="824" y="456">07</text>
+  <text class="ganho" x="824" y="479">−60 min</text>
+  <text class="nome" x="824" y="503">Quadro</text>
+  <text class="passo" x="941" y="456">08</text>
+  <text class="ganho" x="941" y="479">−50 min</text>
+  <text class="nome" x="941" y="503">Testes</text>
+  <text class="passo" x="1058" y="456">09</text>
+  <text class="ganho" x="1058" y="479">−30 min</text>
+  <text class="nome" x="1058" y="503">Acabamento</text>
+
+
+  <line class="eixo" x1="64" y1="548" x2="1116" y2="548"/>
+  <text class="g" x="64" y="584">B · O EFEITO — O QUE ISSO VALE</text>
+  <text class="h30b" x="118" y="626">11,3 h-homem</text>
+  <text class="rot" x="470" y="626">devolvidos por skid (34,5 → 23,2 h)</text>
+  <line class="fino" x1="64" y1="648" x2="1116" y2="648"/>
+  <text class="op" x="64" y="682">×</text>
+  <text class="h30b" x="118" y="682">R$ 45/h</text>
+  <text class="rot" x="470" y="682">premissa; banda de mercado R$ 30,40–53,93 (SINAPI/Caixa 2026-BA)</text>
+  <line class="fino" x1="64" y1="704" x2="1116" y2="704"/>
+  <text class="op" x="64" y="738">=</text>
+  <text class="h30b" x="118" y="738">79,8 h/mês</text>
+  <text class="rot" x="470" y="738">6 skids + 2 quadros (um quadro por cada 3 skids)</text>
+  <line class="fino" x1="64" y1="760" x2="1116" y2="760"/>
+  <text class="op" x="64" y="810">=</text>
+  <text class="h44" x="118" y="810">R$ 3.591/mês</text>
+  <text class="rot" x="470" y="810">caso central</text>
+  <line class="fino" x1="64" y1="832" x2="1116" y2="832"/>
+  <text class="op" x="64" y="874">→</text>
+  <text class="h30b" x="118" y="874">0,8–1,3 mês</text>
+  <text class="rot" x="470" y="874">payback do pacote completo (R$ 2.700–4.600)</text>
+
+
+  <text class="fonte" x="64" y="936">Todos os tempos e o valor-hora são [estimativa], a recalibrar pela cronometragem de 3 skids (8–16 h-homem de observação).</text>
+  <text class="fonte" x="64" y="962">O valor-hora está ancorado na tabela SINAPI/Caixa set. 2026 (Bahia), dentro da banda R$ 30,40–53,93. Nenhum destes números foi medido na TW.</text>
+
+  <line class="eixo" x1="64" y1="1000" x2="1116" y2="1000"/>
+  <text class="leg" x="64" y="1038">NÚMEROS DE MODELO. A ARITMÉTICA ESTÁ FEITA — A MEDIÇÃO ESTÁ POR FAZER.</text>
+</svg>
+</div>
+
+<div class="bloco">
+  <h2>Os dados da figura</h2>
+  <table>
+    <caption>As nove etapas, com o tempo atual, o alvo e o ganho</caption>
+    <thead>
+      <tr><th>#</th><th>Etapa</th><th>Atual</th><th>Alvo</th><th>Ganho</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="n">01</td><td>Conferência de kit e separação de peças</td><td class="f">45 min</td><td class="f">25 min</td><td class="f">−20 min</td></tr>
+      <tr><td class="n">02</td><td>Base: limpeza, nivelamento, marcação de furos</td><td class="f">60 min</td><td class="f">40 min</td><td class="f">−20 min</td></tr>
+      <tr><td class="n">03</td><td>Fixação de motobombas, alinhamento, aperto controlado</td><td class="f">150 min</td><td class="f">110 min</td><td class="f">−40 min</td></tr>
+      <tr><td class="n">04</td><td>Conexões de processo e vedação</td><td class="f">90 min</td><td class="f">60 min</td><td class="f">−30 min</td></tr>
+      <tr><td class="n">05</td><td>Instrumentação: suporte, furação, tubing</td><td class="f">120 min</td><td class="f">80 min</td><td class="f">−40 min</td></tr>
+      <tr><td class="n">06</td><td>Elétrica de campo: cabo, aterramento, identificação</td><td class="f">150 min</td><td class="f">100 min</td><td class="f">−50 min</td></tr>
+      <tr><td class="n">07</td><td>Quadro de comando: conferência, energização, setpoints</td><td class="f">180 min</td><td class="f">120 min</td><td class="f">−60 min</td></tr>
+      <tr><td class="n">08</td><td>Testes funcionais, laudo e assinatura</td><td class="f">150 min</td><td class="f">100 min</td><td class="f">−50 min</td></tr>
+      <tr><td class="n">09</td><td>Acabamento, identificação, expedição</td><td class="f">90 min</td><td class="f">60 min</td><td class="f">−30 min</td></tr>
+      <tr><td class="n">—</td><td><strong>Total (relógio, 2 pessoas)</strong></td><td class="f">1.035 min</td><td class="f">695 min</td><td class="f">−340 min</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:16px"><strong>Regra de leitura:</strong> as barras laranja são o que o PAUTA produz; as de aço são o que a operação faz hoje. A escala é a mesma nas nove etapas — a barra mais alta é o quadro de comando, com 180 minutos.</p>
+  <div class="aviso"><b>A cadeia fecha:</b> 6 skids × 11,3 h + 2 quadros × 6,0 h = 79,8 h por mês; a R$ 45/h, isso é R$ 3.591. O payback vem de dividir esse valor pelo pacote de R$ 2.700–4.600. O registo completo está em <code>docs/solucao/business-case.md</code> (§2 e §4) e o passo a passo em <code>docs/solucao/resumo-solucao.md</code> §2.1.</div>
+</div>
+
+<div class="bloco">
+  <h2>As regras que a figura cumpre</h2>
+  <ol>
+    <li><strong>Um número herói por quadro.</strong> O R$ 3.591 é o único em número grande; o resto é apoio.</li>
+    <li><strong>Laranja só para o que é nosso.</strong> As barras do alvo são laranja; o tempo de hoje é aço.</li>
+    <li><strong>A premissa ao lado do número, nunca dentro dele.</strong> O valor-hora, a banda de mercado, o volume e o pacote estão escritos junto.</li>
+    <li><strong>Sem eixo cortado, sem área, sem gradiente.</strong> Escala zero, barras compostas, sem 3D.</li>
+    <li><strong>O selo de estimativa à vista.</strong> A figura diz que são números de modelo — a banca pune promessa inflada mais do que estimativa declarada.</li>
+  </ol>
+</div>
+
+<div class="bloco">
+  <h2>O que esta figura não faz</h2>
+  <ul>
+    <li>Não promete −44,75%: esse é o número do estudo publicado e vive no slide, ao lado do nosso −33% — lado a lado, nunca medido.</li>
+    <li>Não mostra o Bloco B (retrabalho, R$ 78–155 por skid): é piso adicional e não entra na promessa principal.</li>
+    <li>Não usa o valor do custo de parada de multinacional: a escala não é a da TW.</li>
+    <li>Não promete bancada de testes, telemetria nem histórico de contratos públicos.</li>
+  </ul>
+</div>
+
+<div class="rodape">
+  <span>PAUTA · todos os direitos reservados</span>
+  <span>Figura S6 · slide 6 · 02/12/2026</span>
+</div>
+</div>
+</body>
+</html>
