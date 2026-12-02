@@ -111,6 +111,12 @@
       "o_que_e": "A figura S2 do pitch: o gráfico de barras dos três números de contexto de mercado, com a fonte impressa em cada barra e o aviso de que nenhum deles é sobre a TW"
     },
     {
+      "id": "artefato/figura-s6",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/figura-s6.html",
+      "o_que_e": "A figura S6 do pitch: as nove etapas do roteiro de montagem, antes e depois, e a cadeia que fecha em R$ 3.591 por mês"
+    },
+    {
       "id": "artefato/figura-v8",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/v8.html",
@@ -687,6 +693,18 @@
       "tipo": "implementa",
       "para": "pitch/roteiro-4min",
       "porque": "a figura executa a especificação do S2 do roteiro: origem comum, fonte impressa, dois grupos de medida e a legenda"
+    },
+    {
+      "de": "artefato/figura-s6",
+      "tipo": "deriva-de",
+      "para": "solucao/business-case",
+      "porque": "os números dos slides 6 e 7, com o selo de estimativa e a banda de mercado do valor-hora"
+    },
+    {
+      "de": "artefato/figura-s6",
+      "tipo": "implementa",
+      "para": "pitch/roteiro-4min",
+      "porque": "a figura executa a especificação do S6 do roteiro: as nove etapas e a cadeia do retorno"
     },
     {
       "de": "artefato/figura-v8-claro",
@@ -1273,6 +1291,18 @@
       "mencoes": 2
     },
     {
+      "de": "artefato/figura-s6",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-s6",
+      "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "artefato/leitura-financeira",
       "para": "solucao/blueprint",
       "tipo": "cita",
@@ -1742,6 +1772,12 @@
     },
     {
       "de": "pitch/roteiro-4min",
+      "para": "artefato/figura-s6",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/roteiro-4min",
       "para": "artefato/relatorio-ciclo-os",
       "tipo": "cita",
       "mencoes": 3
@@ -1786,7 +1822,7 @@
       "de": "pitch/roteiro-4min",
       "para": "solucao/business-case",
       "tipo": "cita",
-      "mencoes": 6
+      "mencoes": 5
     },
     {
       "de": "pitch/roteiro-4min",
@@ -2410,9 +2446,9 @@
     }
   ],
   "resumo": {
-    "nos": 92,
-    "arestas_declaradas": 110,
-    "citacoes": 188,
+    "nos": 93,
+    "arestas_declaradas": 112,
+    "citacoes": 191,
     "isolados": [
       "protegido/privado"
     ],
