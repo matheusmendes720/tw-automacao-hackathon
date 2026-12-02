@@ -40,7 +40,23 @@ const P = k.fitProjection(
 );
 const at = (point) => k.iso(point, P);
 
-const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["rack", "drive", "aux"] });
+/* A cor de cada peca (a paleta e a da cena 3D: ver tw-kit.mjs).
+ *
+ * O painel e RAL 7035, portanto cinza; os bornes e os disjuntores sao
+ * dourados; a IHM e azul (ecra colorida), o multimedidor verde, o teclado do
+ * inversor verde, a bota de emergencia vermelha, como manda a NR-10. A tampa
+ * transparente do CLP fica sem cor: e vidro, e nao cobre nada. */
+const MATERIAIS = {
+  "rack.plate": "metal", "rack.rail": "metal", "rack.duct": "metal",
+  "rack.terminals": "cinza",
+  "clp.cpu": "cinza", "clp.io": "cinza", "clp.terminals": "dourado",
+  "clp.cover": null,
+  "drive.body": "metal", "drive.sink": "cinza", "drive.keypad": "verde",
+  "aux.breakers": "dourado", "aux.meter": "verde", "aux.trafo": "metal",
+  "aux.ihm": "azul", "aux.door": "metal", "aux.handle": "dourado",
+  "aux.stop": "vermelho",
+};
+const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["rack", "drive", "aux"], materials: MATERIAIS });
 const put = sc.put;
 
 // Nivel 1: os dispositivos saem do trilho para a frente.

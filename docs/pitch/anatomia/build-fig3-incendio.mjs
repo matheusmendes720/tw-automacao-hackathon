@@ -40,7 +40,26 @@ const P = k.fitProjection(
 const at = (point) => k.iso(point, P);
 const Z = [0, 0, 1];
 
-const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["base", "pump", "jockey", "panel"] });
+/* A cor de cada peca (a paleta e a da cena 3D: ver tw-kit.mjs).
+ *
+ * A bomba de incendio e vermelha, como manda a NFPA 20; o motor e azul; a
+ * jockey e de bronze, com o painel RAL 7035 e o controlador azul. A base
+ * fica neutra: a lacuna 3 do doc ainda pergunta se o skid e pintado de
+ * vermelho. */
+const MATERIAIS = {
+  "base.plate": "metal", "base.foot0": "metal", "base.foot1": "metal",
+  "base.foot2": "metal", "base.foot3": "metal",
+  "pump.foot": "metal", "pump.flange": "metal",
+  "pump.stack": "vermelho", "pump.head": "vermelho",
+  "pump.coupling": "cinza", "pump.motor": "azul", "pump.fan": "azul",
+  "pump.box": "azul", "pump.discharge": "metal", "pump.check": "cinza",
+  "pump.gauge": "dourado",
+  "jockey.tank": "metal", "jockey.pump": "dourado", "jockey.motor": "azul",
+  "jockey.switch": "cinza",
+  "panel.body": "cinza", "panel.door": "cinza", "panel.controller": "azul",
+  "panel.bracket": "metal", "panel.bells": "dourado",
+};
+const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["base", "pump", "jockey", "panel"], materials: MATERIAIS });
 const put = sc.put;
 
 const L1 = { base: [0, 0, 0], pump: [-16, 0, 0], jockey: [0, 0, 0], panel: [16, 0, 0] };
@@ -157,7 +176,8 @@ const PANEL_X = 52;
 
   const bell1 = [PANEL_X + 6, -5, AXIS_Z + 43.6];
   const bell2 = [PANEL_X + 19, -5, AXIS_Z + 43.6];
-  const bellPart = G.sphereOf(bell1, 5, P) + G.sphereOf(bell2, 5, P);
+  /* As esferas do kit sao solidos, nao texto: sem o S() viravam "[object Object]". */
+  const bellPart = S(G.sphereOf(bell1, 5, P), { tone: "mid" }) + S(G.sphereOf(bell2, 5, P), { tone: "mid" });
   put("panel", "panel.bells", bellPart, A.ball(bell1, 5, { name: "panel.bells" }), { m1: L1.panel, m3: L3.bells, bias: 58 });
 }
 

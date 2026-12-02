@@ -36,10 +36,121 @@ export const A = await import(kitUrl("audit.mjs"));
 const { kitScript } = await import(pathToFileURL(join(KIT, "scripts", "inline-kit.mjs")).href);
 export { kitScript };
 
-export const S = (paths, style) => k.solidSvg(paths, style);
+/**
+ * Um solido do kit. As esferas (os sinos de alarme) nao tem face de cima: o
+ * kit deixa o caminho vazio, e um caminho vazio nao e um desenho.
+ */
+export const S = (paths, style) => k.solidSvg(paths, style).replace(/<path class="iso-top" d=""\/>/g, "");
 export const SS = (list, style) => list.map((paths) => k.solidSvg(paths, style)).join("");
 export const Ln = (d, style) => k.lineSvg(Array.isArray(d) ? d.join("") : d, style);
 export const Dots = (points, style) => k.dotsSvg(points, style);
+
+/* --------------------------------------------------- a paleta dos materiais */
+
+/**
+ * As cores base dos materiais: a mesma paleta da cena 3D
+ * (docs/pitch/composicao-servicos-3d.html), para as duas figuras 3D do pitch
+ * falarem a mesma lingua visual.
+ */
+export const MATERIAIS = {
+  metal: { base: "#4a5563", nome: "Metal" },
+  azul: { base: "#6fb3d2", nome: "Azul" },
+  cinza: { base: "#a8b2c1", nome: "Cinza" },
+  vermelho: { base: "#c65f5f", nome: "Vermelho" },
+  dourado: { base: "#e0a458", nome: "Dourado" },
+  verde: { base: "#8a9b6a", nome: "Verde" },
+  borracha: { base: "#39414a", nome: "Borracha" },
+};
+
+/**
+ * A rampa de cada material, por tema: quanto se mistura a cor base com o preto
+ * (as faces que nao apanham luz) e com o branco (as faces que apanham).
+ *
+ * O kit Anatomy vem com rampas quase iguais entre si (#dcdcd9 a #f4f4f1 no
+ * tema claro, #0f0f0f a #181818 no escuro): as faces da mesma peca nao se
+ * distinguem e a peca fica sem volume. Aqui a rampa e calculada a partir da
+ * cor base, para a peca ter volume a olho e as pecas vizinhas se separarem.
+ */
+const RAMPA = {
+  dark: {
+    s0: ["#000000", 0.58], s1: ["#000000", 0.4], s2: ["#000000", 0.22],
+    s3: ["#ffffff", 0.08], topo: ["#ffffff", 0.26], corpo: ["#000000", 0.26],
+    linhaFraca: ["#000000", 0.34], linha: ["#000000", 0.5], linhaMedia: ["#000000", 0.66],
+    contorno: ["#ffffff", 0.62], ponto: ["#ffffff", 0.62], texto: ["#ffffff", 0.74],
+  },
+  light: {
+    s0: ["#000000", 0.5], s1: ["#000000", 0.32], s2: ["#000000", 0.14],
+    s3: ["#ffffff", 0.18], topo: ["#ffffff", 0.4], corpo: ["#000000", 0.18],
+    linhaFraca: ["#000000", 0.24], linha: ["#000000", 0.38], linhaMedia: ["#000000", 0.52],
+    contorno: ["#000000", 0.62], ponto: ["#000000", 0.55], texto: ["#000000", 0.74],
+  },
+};
+
+/** Os tres canais de uma cor hexadecimal. */
+const canais = (cor) => [1, 3, 5].map((i) => parseInt(cor.slice(i, i + 2), 16));
+
+/** Uma cor hexadecimal a partir de tres canais. */
+const hexadecimal = (valores) =>
+  "#" + valores.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+
+/** Mistura a cor base com a cor alvo, na proporcao t (0 = base, 1 = alvo). */
+const misturar = (base, alvo, t) => {
+  const a = canais(base);
+  const b = canais(alvo);
+  return hexadecimal(a.map((valor, i) => valor + (b[i] - valor) * t));
+};
+
+/** As cores de um material no tema dado, com os nomes que o CSS usa. */
+function coresDoMaterial(nome, tema) {
+  const base = MATERIAIS[nome].base;
+  const saida = {};
+  for (const [chave, [alvo, t]] of Object.entries(RAMPA[tema])) saida[chave] = misturar(base, alvo, t);
+  return saida;
+}
+
+/** As variaveis de cor de cada material, por tema. */
+function variaveisDosMateriais() {
+  const linhas = [];
+  for (const tema of ["dark", "light"]) {
+    for (const nome of Object.keys(MATERIAIS)) {
+      const cores = coresDoMaterial(nome, tema);
+      const declaracoes = Object.entries(cores).map(([chave, cor]) => "--m-" + chave + ":" + cor).join(";");
+      linhas.push('.iso[data-theme="' + tema + '"] [data-material="' + nome + '"]{' + declaracoes + "}");
+    }
+  }
+  return linhas.join("\n");
+}
+
+/**
+ * As regras que aplicam a rampa ao desenho. A especificidade sobe de proposito:
+ * a figura e o CSS do kit partilham os mesmos nomes de classe, e o seletor do
+ * material tem de ganhar ao do kit, que vem antes no documento.
+ */
+const REGRAS_MATERIAL = `
+.iso-figure [data-material] .iso-solid>.iso-fill{fill:var(--m-corpo)}
+.iso-figure [data-material] .iso-solid>.iso-shade[data-shade="0"]{fill:var(--m-s0)}
+.iso-figure [data-material] .iso-solid>.iso-shade[data-shade="1"]{fill:var(--m-s1)}
+.iso-figure [data-material] .iso-solid>.iso-shade[data-shade="2"]{fill:var(--m-s2)}
+.iso-figure [data-material] .iso-solid>.iso-shade[data-shade="3"]{fill:var(--m-s3)}
+.iso-figure [data-material] .iso-solid>.iso-top{fill:var(--m-topo)}
+.iso-figure [data-material] .iso-solid>.iso-line.iso-edge{stroke:var(--m-contorno)}
+.iso-figure [data-material] .iso-solid>.iso-line.iso-crease,.iso-figure [data-material] .iso-solid>.iso-line.iso-bevel{stroke:var(--m-linha)}
+.iso-figure [data-material] .iso-line[data-tone="lo"]{stroke:var(--m-linha)}
+.iso-figure [data-material] .iso-line[data-tone="faint"]{stroke:var(--m-linhaFraca)}
+.iso-figure [data-material] .iso-line[data-tone="mid"]{stroke:var(--m-linhaMedia)}
+.iso-figure [data-material] .iso-line[data-tone="hi"]{stroke:var(--m-contorno)}
+.iso-figure [data-material] .iso-line[data-tone="lit"]{stroke:var(--m-contorno)}
+.iso-figure [data-material] .iso-line[data-tone="flat"]{stroke:var(--m-linha)}
+.iso-figure [data-material] .iso-dots circle{fill:var(--m-ponto)}
+.iso-figure [data-material] .iso-face-text{fill:var(--m-texto)}
+.iso-figure [data-material] .iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--m-s0)}
+.iso-figure [data-material] .iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--m-s1)}
+.iso-figure [data-material] .iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--m-s2)}
+.iso-figure [data-material] .iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--m-s3)}
+.iso-figure [data-material] .iso-solid[data-seamless]>.iso-top{stroke:var(--m-topo)}
+.iso-figure [data-material] .iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--m-topo)}
+.iso-figure [data-material] .iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--m-s3)}
+`;
 
 /**
  * Construtor de cena: guarda as pecas, os niveis de movimento e o audit.
@@ -47,14 +158,23 @@ export const Dots = (points, style) => k.dotsSvg(points, style);
  * `levels` e um array de { id, name, say, groups } onde cada grupo diz que
  * pecas se mexem nesse nivel e para onde.
  */
-export function scene({ width, height, P, pieces, levels, orders = [] }) {
+export function scene({ width, height, P, pieces, levels, orders = [], materials = {}, materialPadrao = "metal" }) {
   const R = A.recorder(P, { order: orders, spring: { stagger: 0.05, stiffness: 70, damping: 15, substeps: 4 } });
   const items = [];
 
-  /** Regista uma peca: desenho, forma verdadeira e o grupo a que pertence. */
-  function put(piece, name, svg, shape, { group = null, bias = 0, m1 = [0, 0, 0], m2 = [0, 0, 0], m3 = [0, 0, 0] } = {}) {
+  /**
+   * Regista uma peca: desenho, forma verdadeira, grupo a que pertence e o
+   * material (a cor). O material resolve-se por nome de peca, depois por
+   * grupo; `null` deixa a peca com a cor neutra do kit.
+   */
+  function put(piece, name, svg, shape, { group = null, bias = 0, m1 = [0, 0, 0], m2 = [0, 0, 0], m3 = [0, 0, 0], material } = {}) {
+    const escolhido = material !== undefined ? material : (Object.hasOwn(materials, name) ? materials[name] : (Object.hasOwn(materials, piece) ? materials[piece] : materialPadrao));
+    if (escolhido !== null && !Object.hasOwn(MATERIAIS, escolhido)) {
+      throw new Error("Material desconhecido: " + escolhido + " (peca " + name + ")");
+    }
     const item = R.put({ piece, name, svg, shapes: shape ? [shape] : [], move: [0, 0, 0], bias });
     item.group = group;
+    item.material = escolhido;
     item.m1 = m1.slice();
     item.m2 = m2.slice();
     item.m3 = m3.slice();
@@ -79,7 +199,7 @@ export function scene({ width, height, P, pieces, levels, orders = [] }) {
       const extra = [item.m2, item.m3]
         .map((move) => (move.some((value) => value !== 0) ? ` data-m${move === item.m2 ? "2" : "3"}="${vec(move)}"` : ""))
         .join("");
-      return `<g class="it" data-piece="${item.piece}" data-name="${item.name}" data-k="${item.key.toFixed(2)}" data-m1="${vec(item.m1)}"${extra} data-i="${index}">${item.svg}</g>`;
+      return `<g class="it" data-piece="${item.piece}" data-name="${item.name}"${item.material ? ` data-material="${item.material}"` : ""} data-k="${item.key.toFixed(2)}" data-m1="${vec(item.m1)}"${extra} data-i="${index}">${item.svg}</g>`;
     });
   }
 
@@ -414,7 +534,8 @@ export const CSS = `
 .tw-part:hover{border-color:var(--anatomy-mid);color:var(--anatomy-strong)}
 .tw-part[data-on]{border-color:var(--anatomy-lit);color:var(--anatomy-strong)}
 .tw-num{font-family:var(--anatomy-mono);font-size:.68rem;color:var(--anatomy-muted)}
-`;
+${variaveisDosMateriais()}
+${REGRAS_MATERIAL}`;
 
 /** Monta a pagina completa (ficha, legenda, legenda de pecas, runtime). */
 export function page({ title, theme, svg, pieces, levels, cameras, caption, fig = "Fig 1", hint = "Passa o rato para separar", root = "tw", width = 1060, P }) {
