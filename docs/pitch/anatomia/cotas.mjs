@@ -96,3 +96,65 @@ export const PAINEL = { largura: 1900, altura: 1620, profundidade: 600, cor: "RA
 
 /** A chapa da base do skid da Fig 1: 2,4 x 1,1 m com 100 mm de espessura. */
 export const BASE_SKID = { largura: 2400, fundo: 1100, espessura: 100 };
+
+/* ------------------------------------------------- o conjunto Hydro MPC */
+
+/**
+ * Grundfos Hydro MPC-F com CR 45, 6 bombas CR 45-4, desenho C (quadro no
+ * chao): a tabela de dados tecnicos da propria Grundfos.
+ *
+ * W e a largura, L1 o comprimento da seccao das bombas, L2 o comprimento da
+ * seccao do quadro, H1 a altura ate ao topo do motor, H2 a altura do topo da
+ * base da bomba, H3 a altura total do conjunto.
+ */
+export const HIDRO_MPC_6_CR45_4 = {
+  bombas: 6,
+  motor: 15,
+  corrente: 168,
+  peso: 1647,
+  ligacao: "DN 200",
+  tensao: "3 x 380-415 V, 50 Hz",
+  W: 1390,
+  L1: 3026,
+  L2: 1000,
+  H1: 1490,
+  H2: 250,
+  H3: 1500,
+  eixoColectores: 1050,
+  desenho: "C",
+  fonte: "Grundfos, Hydro MPC - dados tecnicos (50 Hz), Hydro MPC-F com CR 45",
+};
+
+/**
+ * A bomba CR 45-4 (15 kW): o esboco dimensional e a tabela de dimensoes e
+ * pesos do caderno CR/CRE 45.
+ *
+ * B1 e a altura ate a cabeca da bomba, B1+B2 a altura total (1380 mm).
+ * D1 e o comprimento da base no sentido da fila, D3 a largura maxima da
+ * base, D2 o diametro do motor. A altura do bloco da base (140 mm) vem do
+ * esboco dimensional.
+ */
+export const CR_45_4 = {
+  B1: 909,
+  altura: 1380,
+  D1: 314,
+  D2: 204,
+  D3: 350,
+  baseAltura: 140,
+  peso: 180,
+  motor: 15,
+  fonte: "Grundfos, CR/CRE 45 - esboco dimensional e dimensoes e pesos",
+};
+
+/**
+ * O flange dos colectores: DN 200 PN 16, EN 1092-2 (1,6 MPa). O circulo de
+ * furos e 295 mm, o exterior 340 mm, com 12 furos de 23 mm.
+ */
+export const FLANGE_DN200_PN16 = {
+  O: 340,
+  W: 295,
+  Tf: 20,
+  d: 23,
+  furos: 12,
+  fonte: "Grundfos, Hydro MPC - flange dimensions (PN 16, EN 1092-2)",
+};

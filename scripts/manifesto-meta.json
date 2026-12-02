@@ -96,7 +96,9 @@
     "docs/pitch/anatomia/painel.html": "figura isométrica da secção do painel de comando, em quatro camadas: versionada, indexada e auditada, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
     "docs/pitch/anatomia/painel-light.html": "variante de tema claro da secção do painel: fica versionada para impressão e apresentação, sem entrar no site público nem no pacote de entrega",
     "docs/pitch/anatomia/incendio.html": "figura isométrica do conjunto de incêndio, em quatro camadas: versionada, indexada e auditada, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
-    "docs/pitch/anatomia/incendio-light.html": "variante de tema claro do conjunto de incêndio: fica versionada para impressão e apresentação, sem entrar no site público nem no pacote de entrega"
+    "docs/pitch/anatomia/incendio-light.html": "variante de tema claro do conjunto de incêndio: fica versionada para impressão e apresentação, sem entrar no site público nem no pacote de entrega",
+    "docs/pitch/anatomia/hydro-mpc.html": "figura isométrica do conjunto de pressurização Hydro MPC-F com 6 bombas CR 45-4, em quatro camadas: versionada, indexada e auditada, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
+    "docs/pitch/anatomia/hydro-mpc-light.html": "variante de tema claro do conjunto de pressurização: fica versionada para impressão e apresentação, sem entrar no site público nem no pacote de entrega"
   },
   "foraDoGit": {
     "docs/privado/pitch/deck/deck.html": "material reservado: fora do git (sigilo), nenhum job de Actions o vê — decisão G2 do plano",
