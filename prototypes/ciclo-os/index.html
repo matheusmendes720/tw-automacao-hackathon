@@ -136,7 +136,7 @@ button,input{font:inherit;color:inherit}
 .gate.blocked{background:var(--risk-soft);border-color:#4a221d}
 .gate.done .t{color:var(--ink-2)}
 .cause{margin-top:6px;font-size:11px;color:var(--risk);display:block}
-.gate .own{position:absolute;bottom:9px;left:10px;font-family:var(--font-mono);font-size:10px;color:var(--ink-faint)}
+.gate .own{display:block;margin-top:7px;font-family:var(--font-mono);font-size:10px;color:var(--ink-faint)}
 
 /* ---------- barra de portões (móvel) ---------- */
 .gatebar{display:none}
@@ -370,9 +370,9 @@ body[data-view="pc"] .phone{display:none}
     </div>
     <div class="p-body" id="p-body"></div>
     <div class="p-nav" role="tablist" aria-label="Secções do telemóvel">
-      <button type="button" role="tab" aria-selected="true">Portões</button>
-      <button type="button" role="tab" aria-selected="false">Material</button>
-      <button type="button" role="tab" aria-selected="false">Decisões</button>
+      <button type="button" role="tab" data-alvo="p-portoes" aria-selected="true">Portões</button>
+      <button type="button" role="tab" data-alvo="p-material" aria-selected="false">Material</button>
+      <button type="button" role="tab" data-alvo="p-decisoes" aria-selected="false">Decisões</button>
     </div>
   </div>
 </div>
@@ -442,7 +442,7 @@ var OS = [
       {t:"09/12 11:04", m:"Orçamento aberto com 3 linhas de catálogo e 2 customizadas"},
       {t:"09/12 14:22", m:"Kit hidráulico reservado a esta OS"},
       {t:"10/12 08:15", m:"Customização de tubulação proposta e aceite pelo gestor"}
-    ]
+    ].reverse()
   },
 
   { codigo:"OS-4171", cliente:"Cliente B — conjunto de bombagem", porte:"Série",
@@ -477,7 +477,7 @@ var OS = [
       {t:"01/12 09:30", m:"Kit conferido e reservado"},
       {t:"06/12 16:40", m:"Pintura concluída"},
       {t:"08/12 07:12", m:"Portão de ensaios bloqueado: recurso ocupado"}
-    ]
+    ].reverse()
   },
 
   { codigo:"OS-4155", cliente:"Cliente C — quadro de comando", porte:"Série",
@@ -511,7 +511,7 @@ var OS = [
     log:[
       {t:"04/12 17:05", m:"Ensaios concluídos e libertados"},
       {t:"05/12 08:00", m:"Checklist de expedição aberta"}
-    ]
+    ].reverse()
   }
 ];
 
@@ -707,8 +707,9 @@ function pintarFiscal(){
 function pintarLog(){
   var o = osAtual();
   var linhas = [];
-  for (var i=0;i<o.log.length;i++) linhas.push({t:o.log[i].t, m:o.log[i].m});
+  /* o mais recente primeiro: o que acabou de acontecer fica no topo */
   for (var j=0;j<estado.log.length;j++) linhas.push({t:estado.log[j].t, m:estado.log[j].m});
+  for (var i=o.log.length-1;i>=0;i--) linhas.push({t:o.log[i].t, m:o.log[i].m});
   var html = "";
   for (var k=0;k<linhas.length;k++){
     html += '<li><span class="t">'+linhas[k].t+'</span>'+linhas[k].m+'</li>';
@@ -722,7 +723,7 @@ function pintarMovel(){
   document.getElementById("p-codigo").textContent = o.codigo;
   document.getElementById("p-cliente").textContent = o.cliente;
 
-  var html = '<div class="p-sec">Portão em aberto</div>';
+  var html = '<div class="p-sec" id="p-portoes">Portão em aberto</div>';
   var proximo = -1;
   for (var i=0;i<o.portoes.length;i++){
     if (o.portoes[i].e === "run"){ proximo = i; break; }
@@ -744,7 +745,7 @@ function pintarMovel(){
     '</div>';
   }
 
-  html += '<div class="p-sec">Decisões que dependem de ti</div>';
+  html += '<div class="p-sec" id="p-decisoes">Decisões que dependem de ti</div>';
   if (!o.decisoes.length) {
     html += '<div class="p-card"><div class="m" style="margin:0">Nada pendente.</div></div>';
   } else {
@@ -758,7 +759,7 @@ function pintarMovel(){
     }
   }
 
-  html += '<div class="p-sec">Material reservado</div>';
+  html += '<div class="p-sec" id="p-material">Material reservado</div>';
   for (var m2=0;m2<o.material.length;m2++){
     var mm = o.material[m2];
     html += '<div class="p-card"><div class="t" style="font-size:12.5px">'+mm.peca+'</div>'+
@@ -874,17 +875,34 @@ document.getElementById("btn-grelha").addEventListener("click", function(){
   this.setAttribute("aria-pressed", String(!on));
 });
 
-var tabs = document.querySelectorAll('[role="tab"]');
+/* So os separadores queTem painel: os botoes da navegacao movel tambem sao
+   role=tab, mas nao controlam um painel — se entrassem aqui, o getElementById
+   null rebentava o ciclo e nenhum separador abria. */
+var tabs = document.querySelectorAll('[role="tab"][aria-controls]');
 for (var t2=0;t2<tabs.length;t2++){
   tabs[t2].addEventListener("click", function(){
     var alvo = this.getAttribute("aria-controls");
     var painel = document.getElementById(alvo);
+    if (!painel) return;
     for (var i=0;i<tabs.length;i++){
       tabs[i].setAttribute("aria-selected","false");
-      document.getElementById(tabs[i].getAttribute("aria-controls")).hidden = true;
+      var p2 = document.getElementById(tabs[i].getAttribute("aria-controls"));
+      if (p2) p2.hidden = true;
     }
     this.setAttribute("aria-selected","true");
     painel.hidden = false;
+  });
+}
+
+/* A navegacao movel salta para a seccao — o registo e o mesmo, muda a densidade. */
+var navMovel = document.querySelectorAll('.p-nav button');
+for (var n2=0;n2<navMovel.length;n2++){
+  navMovel[n2].addEventListener("click", function(){
+    var alvo = this.getAttribute("data-alvo");
+    var sec = document.getElementById(alvo);
+    for (var i=0;i<navMovel.length;i++) navMovel[i].setAttribute("aria-selected","false");
+    this.setAttribute("aria-selected","true");
+    if (sec) sec.scrollIntoView({block:"start"});
   });
 }
 
