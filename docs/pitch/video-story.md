@@ -8,19 +8,19 @@
 
 ## TL;DR
 
-Há **dois artefactos** neste pacote, e a diferença entre eles é a diferença entre um
+Há **três artefactos** neste pacote, e a diferença entre eles é a diferença entre um
 storyboard e um plano rodado:
 
-| | Animatic | **Filme real** |
-|---|---|---|
-| O que é | stills com movimento de câmara (Ken Burns) | **vídeo gerado por IA**, com câmara em movimento |
-| Duração | 24,000 s = 4 beats × 6 s | **18,000 s** = 3 clipes × 6 s |
-| Imagem | os 10 quadros do storyboard | 3 clipes **Hailuo-2.3** em first-frame |
-| Ficheiro | `output/final_video.mp4` | `output/pauta-film.mp4` |
-| Legendado | `output/final_video-legendado.mp4` | `output/pauta-film-legendado.mp4` |
-| Legendas | `output/final_video.srt` (4 cues) | `output/pauta-film.srt` (3 cues) |
-| Áudio | locução + room tone sintético | locução + room tone sintético |
-| Pipeline | `animatic.ps1` | `montar-film.ps1` |
+| | Animatic | **Filme real** | **Filme DV** |
+|---|---|---|---|
+| O que é | stills com movimento de câmara (Ken Burns) | **vídeo gerado por IA**, com câmara em movimento | **vídeo gerado por IA**, noutro registo visual |
+| Duração | 24,000 s = 4 beats × 6 s | **18,000 s** = 3 clipes × 6 s | **18,000 s** = 3 clipes × 6 s |
+| Imagem | os 10 quadros do storyboard | 3 clipes **Hailuo-2.3** em first-frame | 3 clipes **Hailuo-2.3** sobre as cenas DV-01 a DV-03 |
+| Ficheiro | `output/final_video.mp4` | `output/pauta-film.mp4` | `output/pauta-film-dv.mp4` |
+| Legendado | `output/final_video-legendado.mp4` | `output/pauta-film-legendado.mp4` | `output/pauta-film-dv-legendado.mp4` |
+| Legendas | `output/final_video.srt` (4 cues) | `output/pauta-film.srt` (3 cues) | `output/pauta-film-dv.srt` (3 cues) |
+| Áudio | locução + room tone sintético | locução + room tone sintético | locução + room tone sintético |
+| Pipeline | `animatic.ps1` | `montar-film.ps1` | `montar-film.ps1 -Corte corte-dreamina.json` |
 
 Os dois: 1920×1080, 25 fps, H.264, estéreo 48 kHz, **−16,5 LUFS**, legendas PT-BR com tempos
 medidos (nunca estimados).
@@ -28,6 +28,10 @@ medidos (nunca estimados).
 **O filme real (18 s) é o que se projeta.** Três clipes de 6 s com movimento de câmara genuíno,
 gerados a partir dos quadros BN-01 (chão), BN-06 (dado vivo) e BN-10 (skid herói) — problema →
 mecanismo → resultado. O Hailuo-2.3 sai **mudo**, por isso a locução PT-BR entra por cima.
+
+**O filme DV é o mesmo insert noutro registo visual** (§11): as 3 cenas escritas para a Dreamina
+(plano alto do galpão → macro da medição → travessia de fecho), geradas no mesmo modelo e
+montadas com a mesma locução — 18,000 s, com ficheiro, legendas e receipts próprios.
 
 **Como foi possível:** o MiniMax-H3 está fechado por créditos (§7 mede o porquê) e o Bailian tem o
 pool mensal esgotado. O **Hailuo-2.3 é a única via que o Token Plan legado paga** — passou à
@@ -86,6 +90,9 @@ trilha — mas está fechado por créditos (§7).
 | `output/pauta-film.mp4` | **o filme real**: 18 s, 3 clipes Hailuo-2.3 com câmara em movimento, com som |
 | `output/pauta-film-legendado.mp4` | o mesmo com as legendas PT-BR queimadas |
 | `output/pauta-film.srt` | as legendas do filme (3 cues, tempos medidos) |
+| `output/pauta-film-dv.mp4` | **o segundo filme**: 18 s, 3 clipes sobre as cenas DV-01 a DV-03 (§11) |
+| `output/pauta-film-dv-legendado.mp4` | o mesmo com as legendas PT-BR queimadas |
+| `output/pauta-film-dv.srt` | as legendas do filme DV (3 cues, tempos medidos) |
 | `output/videos/*.mp4` | os 3 clipes brutos, como saíram do modelo |
 | `montar-film.ps1` | o pipeline do filme real: normaliza, concatena, mistura a locução, queima as legendas |
 | `output/vo-01.mp3` … `vo-04.mp3` | a locução, uma por segmento (fonte do mix) |
@@ -251,6 +258,8 @@ prompts acima são a versão de 6 s por segmento, que é a que encaixa neste cor
 | Tamanho | 14,8 MB (limpo) · 13,5 MB (legendado) |
 | **Filme real** | 18,000 s · 1920×1080 · 25 fps · H.264 + AAC estéreo 48 kHz · **−16,5 LUFS** · 15,0 MB (13,2 MB legendado) |
 | **Clipes brutos** | 5,875 s cada · 1890×1080 e 1924×1080 · 2,0 MB · 4,1 MB · 3,5 MB |
+| **Filme DV** | 18,000 s · 1920×1080 · 25 fps · H.264 + AAC estéreo 48 kHz · **−16,3 LUFS** · 16,3 MB (14,8 MB legendado) |
+| **Clipes DV brutos** | 5,875 s cada · 1912×1080 · 24 fps · 141 frames · 5,9 MB · 2,9 MB · 2,2 MB |
 
 ## 10. Lacunas
 
@@ -262,23 +271,47 @@ prompts acima são a versão de 6 s por segmento, que é a que encaixa neste cor
    precisa de um quarto vídeo, o segundo de um registo de áudio. O plano está na §8.
 4. **Vertical / 4:3.** O master é 16:9; se o projetor for 4:3, o recorte faz-se no editor, nunca
    no deck.
+5. **O DV-01 gerado na Dreamina.** O dono conseguiu rodar a primeira cena na plataforma, mas os
+   créditos acabaram e o ficheiro não chegou a este repo. Sem ele, a comparação entre as duas
+   vias fica por fazer — e o repo não tem como a medir.
 
-## 11. O segundo filme: os 3 clipes Dreamina (DV-01 a DV-03)
+## 11. O segundo filme: as 3 cenas DV-01 a DV-03, geradas no MiniMax
 
 - **O que é:** o mesmo insert de 18 s (3 beats de 6 s) noutro registo visual — plano alto de
-  *overview* do galpão inteiro, macro de medição e travessia rápida de fecho. Os prompts, as
-  specs do vendor (Seedance), o few-shot prompting e as 15 fontes estão em
-  `docs/pitch/dreamina-video.md`.
-- **O mesmo script monta os dois filmes:** o corte passou a ser lido de um ficheiro JSON, e o
-  `montar-film.ps1` tem um corte por filme:
+  *overview* do galpão inteiro, macro de medição e travessia rápida de fecho. As **cenas** foram
+  escritas para a Dreamina (Seedance); os prompts, as specs do vendor, o few-shot prompting e as
+  15 fontes estão em `docs/pitch/dreamina-video.md` §5.
+- **O que aconteceu na prática (01/12/2026):** a Dreamina **não tem via programática** — o
+  catálogo de connectors devolve vazio para `seedance`/`dreamina`/`volcengine`/`ark` e não há
+  chave Ark/Volcengine no ambiente — e a conta do dono ficou **sem créditos**: só foi possível
+  rodar o **DV-01** na plataforma, e esse ficheiro não chegou a este repo. Os três clipes do
+  filme saíram então do **MiniMax-Hailuo-2.3**, a mesma via do filme de 18 s, com **os prompts
+  da Dreamina tal e qual** e as mesmas imagens de referência da série nano.
+- **Medido:** cada clip sai com **5,875 s**, 1912×1080 e 24 fps; a montagem normaliza para
+  1920×1080 a 25 fps e fixa cada um a 6 s exactos. O filme final é **18,000 s**, H.264, AAC
+  estéreo 48 kHz, **−16,3 LUFS**, 16,3 MB (14,8 MB legendado), com 3 cues de legenda de tempos
+  medidos (5,16 / 5,41 / 5,76 s).
+- **Prova de que a câmara se mexeu:** o PSNR entre o quadro a 0,4 s e o quadro a 5,6 s é de
+  **8,55 dB** (DV-01), **8,53 dB** (DV-02) e **12,58 dB** (DV-03), contra os **10,24 dB** do clip
+  de referência do repo. Os quadros foram vistos: o DV-01 começa junto ao quadro de planeamento
+  e acaba em plano alto de toda a fábrica; o DV-02 é a macro do comparador na flange; o DV-03 é
+  a travessia noturna com a máquina parada.
+- **A única adaptação de texto:** o prompt do DV-03 perdeu a frase de som (*"Footsteps and the
+  hall hum fill the space"*), porque o Hailuo-2.3 sai **mudo** e a pista não se aplicaria. Todo o
+  resto — o prompt das três cenas — é o da §5 das specs.
+- **O mesmo script monta os dois filmes:** o corte é lido de um ficheiro JSON, e há um corte por
+  filme:
   `pwsh -File docs/pitch/video-story/montar-film.ps1 -Corte docs/pitch/video-story/corte-dreamina.json`
-- **O que falta:** os 3 clipes. A Dreamina **não tem via programática** — o catálogo de connectors
-  devolve vazio para `seedance`/`dreamina`/`volcengine`/`ark` e não há chave Ark/Volcengine no
-  ambiente — por isso a geração é manual. Quando os MP4s chegarem a
-  `docs/pitch/video-story/output/videos/` com os nomes do corte, o comando acima produz
-  `pauta-film-dv.mp4`, `pauta-film-dv-legendado.mp4` e `pauta-film-dv.srt`.
-- **A locução já está:** `vo-DV1.mp3` a `vo-DV3.mp3` (Matrix TTS, voz `Portuguese_Narrator`,
-  5,15 / 5,41 / 5,76 s — todas dentro do slot de 6 s; o `node_id` em `narracao-dv.json`).
+- **A locução já estava:** `vo-DV1.mp3` a `vo-DV3.mp3` (Matrix TTS, voz `Portuguese_Narrator`,
+  5,16 / 5,41 / 5,76 s — todas dentro do slot de 6 s; o `node_id` em `narracao-dv.json`).
+- **Os pedidos são receipts:** `docs/pitch/video-story/pedido-dv1.json` a
+  `docs/pitch/video-story/pedido-dv3.json` guardam o prompt exacto, o modelo, a duração, a
+  resolução e o `task_id`/`node_id` de cada clip. A URL temporária assinada que o serviço
+  devolveu **não está versionada** (expira em 1 h e leva a credencial): no lugar fica o URL
+  público do frame de referência, que é o mesmo ficheiro.
+- **O corte chama-se `corte-dreamina.json`** porque as cenas foram escritas para essa via; o
+  ficheiro em si é o corte das 3 cenas DV (clip + locução + fala de cada beat) e não depende do
+  modelo.
 - **Prova de que o refactor não mexeu no filme que já estava:** com o corte do Hailuo, o script
   refactorizado reproduz o stream de vídeo, o film legendado e o SRT **byte a byte** face ao que
   está commitado (`framemd5` do stream e comparação de bytes do `.srt`).

@@ -479,6 +479,35 @@ subtitulo; nenhuma mão com dedos a mais ou colados; nenhum quadro duplicado de 
 e o som — com `generate_audio: false` o clip tem de sair mudo, porque a locução PT-BR e o
 *room tone* entram por cima na montagem [1][11].
 
+### 5.6 O que aconteceu na prática (01/12/2026)
+
+[observado] A via Dreamina **não tem via programática** — o catálogo de connectors devolve vazio
+para `seedance`/`dreamina`/`volcengine`/`ark` e não há chave Ark/Volcengine no ambiente — e a
+conta do dono ficou **sem créditos**: só foi possível rodar o **DV-01** na plataforma, e esse
+ficheiro não chegou a este repo [1][2].
+
+[observado] Os **três clipes** que compõem o segundo filme do insert saíram do
+**MiniMax-Hailuo-2.3**, com **os prompts desta §5 tal e qual** e as mesmas imagens de referência
+da série nano (`nano-E4`, `nano-A4`, `nano-B2`). A única adaptação foi no DV-03: a frase de
+som (*"Footsteps and the hall hum fill the space"*) foi retirada, porque o Hailuo-2.3 sai mudo e
+a pista não se aplicaria [11].
+
+[observado] **O prompt é transportável:** o texto escrito para o Seedance, com uma imagem de
+referência como *first frame*, correu no Hailuo-2.3 sem reescrita e produziu o movimento pedido —
+*crane up* e *tilt down* no DV-01, arco em torno das mãos no DV-02, *dolly* à cintura no DV-03. O
+que o repo aprende é que **a direcção de cenas e o modelo são duas coisas separadas**: a
+primeira escreve-se uma vez; a segunda escolhe-se conforme a cota e o orçamento.
+
+| Cena | Modelo | `task_id` | `node_id` | Medido |
+|---|---|---|---|---|
+| DV-01 | MiniMax-Hailuo-2.3 · 1080P · 6 s | `469468099293548` | `469469898416351` | 5,875 s · 1912×1080 · 24 fps · PSNR 8,55 dB |
+| DV-02 | MiniMax-Hailuo-2.3 · 1080P · 6 s | `469468127318260` | `469469634814057` | 5,875 s · 1912×1080 · 24 fps · PSNR 8,53 dB |
+| DV-03 | MiniMax-Hailuo-2.3 · 1080P · 6 s | `469468384121067` | `469470438715587` | 5,875 s · 1912×1080 · 24 fps · PSNR 12,58 dB |
+
+[observado] O resultado está medido em `docs/pitch/video-story.md` §11 e no bloco `filme_dv` de
+`docs/pitch/video-story/story_script.json`; o filme montado tem 18,000 s, 1920×1080, 25 fps e
+−16,3 LUFS.
+
 ## 6. O que costuma correr mal
 
 [observado] Cada item abaixo é um problema documentado pelo vendor, com a causa e a
@@ -602,6 +631,10 @@ produz artefactos; a solução é partir em tarefas mais simples encadeadas [3].
    [inferência], não uma fatura.
 9. **Qual a via que o dono quer pagar**: a §2.4 mostra que o Dreamina sai do problema da
    quota e entra no da fatura. A decisão é do dono e não está tomada.
+   [observado] Actualização de 01/12/2026: a via Dreamina foi tentada e ficou bloqueada por falta
+   de créditos na conta; o segundo filme saiu no MiniMax. A decisão sobre a fatura do Dreamina
+   continua em aberto — e com ela a comparação entre as duas vias, que só fica feita quando o
+   DV-01 gerado na plataforma entrar no repo.
 10. **Material real de visita técnica**: ainda não existe, e não pode entrar como
     referência de imagem nas séries 2.0/2.5 por causa da restrição a rostos reais [1].
 
