@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TW Automação - Diagramas lógicos do ciclo da OS</title>
+<style>
+:root {
+  color-scheme: dark;
+
+  /* superfícies — grafite profundo */
+  --bg: #0b0d10;
+  --surface: #13161b;
+  --surface-2: #1a1e25;
+  --ink: #efece5;
+  --muted: #99a1ad;
+  --line: #262b34;
+
+  /* marca — o laranja é o acento único */
+  --accent: #f57f26;
+  --on-accent: #0b0d10;
+
+  /* estados semânticos — cor própria, nunca o único canal */
+  --ok: #57a773;
+  --warn: #e0a458;
+  --risk: #f2564a;
+
+  /* tipos de etapa — tons distintos entre si, legíveis sobre o grafite */
+  --t-prep: #7f8fa3;
+  --t-fab: #c98a3f;
+  --t-mont: #6f9e8f;
+  --t-acab: #a98bc4;
+  --t-test: #cf7f9b;
+
+  --shadow: 0 1px 2px rgba(0,0,0,.50), 0 12px 30px rgba(0,0,0,.42);
+  --radius: 12px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* grelha técnica de fundo — valores do mood board */
+  --grelha:
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.030) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.020) 47px 48px);
+  /* cabeçalho: a luz de marca entra pelo canto */
+  --hero:
+    radial-gradient(120% 140% at 88% -20%,rgba(245,127,38,.16),transparent 62%),
+    linear-gradient(180deg,#12151a,#0b0d10);
+  /* bloco de destaque */
+  --destaque: linear-gradient(180deg,rgba(245,127,38,.07),rgba(245,127,38,0) 55%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--grelha);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.pular {
+  position: absolute; left: -9999px; top: 0; z-index: 20;
+  background: var(--accent); color: var(--on-accent);
+  padding: .55rem .9rem; border-radius: 0 0 8px 0; text-decoration: none;
+}
+.pular:focus { left: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.envolucro { max-width: 1240px; margin: 0 auto; padding: 1rem .85rem 3rem; }
+.topo {
+  border-bottom: 1px solid var(--line);
+  background: var(--hero);
+}
+.topo-linha {
+  max-width: 1240px; margin: 0 auto; padding: 1.1rem .85rem .8rem;
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between;
+}
+.sobrancelha {
+  margin: 0 0 .25rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+h1 { margin: 0; font-size: clamp(1.2rem, 1rem + 1.1vw, 1.7rem); line-height: 1.25; }
+.sub { margin: .45rem 0 0; color: var(--muted); font-size: .92rem; max-width: 72ch; }
+.abas {
+  max-width: 1240px; margin: 0 auto; padding: 0 .85rem .85rem;
+  display: flex; flex-wrap: wrap; gap: .5rem;
+}
+.aba {
+  font-family: var(--mono); font-size: .78rem; letter-spacing: .05em; cursor: pointer;
+  padding: .5rem .85rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--muted);
+}
+.aba[aria-selected="true"] {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--on-accent); font-weight: 600;
+}
+.painel {
+  background:
+    linear-gradient(180deg,rgba(245,127,38,.05),rgba(245,127,38,0) 40%),
+    var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem; box-shadow: var(--shadow); margin-top: 1rem;
+}
+[hidden] { display: none !important; }
+h2 { margin: 0 0 .35rem; font-family: var(--mono); font-size: .88rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+h3 { margin: 1.2rem 0 .4rem; font-size: .96rem; letter-spacing: .02em; }
+.lead { margin: 0 0 .9rem; color: var(--muted); font-size: .92rem; max-width: 90ch; }
+.figura { margin: 0; }
+.svg-scroll {
+  overflow-x: auto; overflow-y: hidden;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+  padding: .35rem;
+}
+.diag { display: block; }
+.diag text { font-family: inherit; }
+.s-band { font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: var(--accent); }
+.s-tit { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.s-det { font-size: 10px; fill: var(--muted); }
+.s-num { font-size: 10px; font-weight: 700; fill: var(--muted); }
+.s-lbl { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.s-sm { font-size: 9.5px; fill: var(--muted); }
+.s-xs { font-size: 9px; fill: var(--muted); }
+.s-risk { font-size: 10px; font-weight: 600; fill: var(--risk); }
+.s-warn { font-size: 10px; font-weight: 600; fill: var(--warn); }
+.s-ok { font-size: 10px; font-weight: 600; fill: var(--ok); }
+.s-mk { font-size: 11px; font-weight: 700; fill: var(--surface); }
+.s-mw { font-size: 10px; font-weight: 700; fill: var(--surface); }
+.legenda { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+.legenda li {
+  display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem;
+  padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface-2); color: var(--ink);
+}
+.legenda .pt { width: 11px; height: 11px; border-radius: 3px; background: var(--c); flex: 0 0 auto; }
+.legenda .pt-linha { width: 18px; height: 0; border-top: 2px dashed var(--muted); flex: 0 0 auto; }
+.legenda .pt-cheia { width: 18px; height: 0; border-top: 2px solid var(--accent); flex: 0 0 auto; }
+.legenda .pt-risco {
+  width: 15px; height: 15px; border-radius: 50%; background: var(--risk); color: var(--on-accent);
+  font-size: .6rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+}
+.tabela-scroll {
+  overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  margin-top: .5rem;
+}
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .88rem; }
+caption { caption-side: top; text-align: left; font-size: .84rem; color: var(--muted); padding: .5rem .6rem; }
+th, td { padding: .5rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th {
+  background: var(--surface-2); font-family: var(--mono); font-size: .72rem; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--muted); font-weight: 700;
+}
+tbody tr:last-child td { border-bottom: 0; }
+code {
+  font-family: var(--mono); font-size: .84em; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 4px; padding: .05em .32em;
+  overflow-wrap: anywhere;
+}
+td code { white-space: nowrap; }
+.nota {
+  border-left: 4px solid var(--warn);
+  background: linear-gradient(180deg,rgba(245,127,38,.06),rgba(245,127,38,0) 55%), var(--surface-2);
+  padding: .6rem .85rem; border-radius: 0 8px 8px 0; margin: .55rem 0; font-size: .9rem;
+}
+.nota.risco { border-left-color: var(--risk); }
+.nota b { color: var(--ink); }
+.fontes {
+  margin-top: 1.1rem; border-top: 1px dashed var(--line); padding-top: .7rem;
+  font-size: .84rem; color: var(--muted);
+}
+.fontes p { margin: .25rem 0; }
+.fontes strong { color: var(--ink); }
+.pe { margin-top: 1.4rem; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .8rem; }
+.pe p { margin: .25rem 0; }
+@media (max-width: 560px) {
+  .painel { padding: .75rem; }
+  .topo-linha { padding: .9rem .7rem .7rem; }
+  .abas { padding: 0 .7rem .7rem; }
+  h1 { font-size: 1.12rem; }
+}
+@media print {
+  .abas, .pular { display: none; }
+  .painel { box-shadow: none; break-inside: avoid; }
+  .painel[hidden] { display: block !important; }
+}
+</style>
+
+</head>
+<body>
+<a class="pular" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <div>
+      <p class="sobrancelha">TW Automação - engenharia reversa do negócio</p>
+      <h1>O ciclo administrativo da ordem de serviço, em seis diagramas</h1>
+      <p class="sub">A espinha dos sete portões, os quatro rastos onde a informação morre, a árvore de causas do atrito administrativo, o modelo de dados do registo, a decisão dentro do portão e a regra de autonomia. Cada vista traz a tabela de dados equivalente ao desenho e a lista de fontes.</p>
+    </div>
+  </div>
+  <nav class="abas" role="tablist" aria-label="Vistas do diagrama">
+        <button class="aba" role="tab" id="aba-1" type="button" aria-controls="painel-1" aria-selected="true" tabindex="0" data-titulo="A espinha dos sete portões">1 - Os sete portões</button>
+        <button class="aba" role="tab" id="aba-2" type="button" aria-controls="painel-2" aria-selected="false" tabindex="-1" data-titulo="Onde a informação morre, no lado da administração">2 - Onde a informação morre</button>
+        <button class="aba" role="tab" id="aba-3" type="button" aria-controls="painel-3" aria-selected="false" tabindex="-1" data-titulo="Árvore de causas do atrito administrativo">3 - Árvore de causas</button>
+        <button class="aba" role="tab" id="aba-4" type="button" aria-controls="painel-4" aria-selected="false" tabindex="-1" data-titulo="O modelo de dados do registo único">4 - Modelo de dados</button>
+        <button class="aba" role="tab" id="aba-5" type="button" aria-controls="painel-5" aria-selected="false" tabindex="-1" data-titulo="A decisão dentro do portão">5 - Decisão do portão</button>
+        <button class="aba" role="tab" id="aba-6" type="button" aria-controls="painel-6" aria-selected="false" tabindex="-1" data-titulo="A regra de autonomia do produto">6 - Regra de autonomia</button>
+  </nav>
+  <p id="anuncio" class="sr-only" role="status" aria-live="polite"></p>
+</header>
+<main class="envolucro" id="conteudo">
+  <section class="painel" role="tabpanel" id="painel-1" aria-labelledby="aba-1" tabindex="0">
+    <h2>Vista 1 - A espinha dos sete portões</h2>
+    <p class="lead">Cada portão é uma pergunta que alguém tem de responder com verdade, com data. O portão tem três estados, uma guarda escrita e um responsável nomeado. O registo é <em>append-only</em>: corrigir é acrescentar um evento, nunca reescrever o anterior.</p>
+    <figure class="figura">
+      <div class="svg-scroll">
+      <svg class="diag" viewBox="0 0 1680 700" width="1680" height="700" role="img" aria-labelledby="v1-tit v1-desc">
+        <title id="v1-tit">Máquina de estados da ordem de serviço: sete portões com guarda, responsável e registo</title>
+        <desc id="v1-desc">Sete portões em linha - cotação, matéria, estrutura, pintura, elétrica, ensaios e expedição. Cada portão tem uma pergunta, uma guarda que tem de ser verdadeira para passar, quem responde e que registo nasce. Uma ligação a tracejado da pintura para a expedição mostra a dependência da classe B: a estrutura de nível entrega-se depois da pintura.</desc>
+        <defs><marker id="v1seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker><marker id="v1setaW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--warn)"/></marker></defs>
+        <text x="14" y="26" class="s-band">A ESPINHA DOS SETE PORTÕES - MÁQUINA DE ESTADOS DA ORDEM DE SERVIÇO</text>
+        <text x="14" y="46" class="s-sm">Três estados por portão (bloqueado · em curso · feito) e uma guarda escrita. O nome dos estados é o da operação: mudá-lo obriga a aprender de novo, e quem tem de aprender é quem não tem tempo.</text>
+        <g><rect x="1240" y="14" width="20" height="14" rx="3" fill="var(--risk)"/><text x="1266" y="25" class="s-xs">bloqueado - tem causa escrita</text><rect x="1420" y="14" width="20" height="14" rx="3" fill="var(--warn)"/><text x="1446" y="25" class="s-xs">em curso</text><rect x="1540" y="14" width="20" height="14" rx="3" fill="var(--ok)"/><text x="1566" y="25" class="s-xs">feito</text></g>
+        <g>
+          <rect x="30" y="80" width="210" height="215" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="40" y="90" width="42" height="22" rx="6" fill="var(--accent)"/>
+          <text x="61" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">P1</text>
+          <text x="90" y="106" class="s-lbl">Cotação</text>
+          <text x="40" y="128" class="s-sm">O orçamento está fechado, com </text>
+          <text x="40" y="140" class="s-sm">as customizações do cliente já dentro?</text>
+          <line x1="40" y1="152" x2="230" y2="152" stroke="var(--line)"/>
+          <text x="40" y="166" class="s-xs" font-weight="700">GUARDA</text>
+          <text x="40" y="180" class="s-sm">orçamento fechado; nenhuma</text>
+          <text x="40" y="192" class="s-sm">linha por confirmar</text>
+          <text x="40" y="212" class="s-xs" font-weight="700">RESPONDE</text>
+          <text x="40" y="224" class="s-sm">o gestor</text>
+          <text x="40" y="244" class="s-xs" font-weight="700">REGISTO QUE NASCE</text>
+          <text x="40" y="258" class="s-sm">o orçamento vivo: linhas, origem</text>
+          <text x="40" y="270" class="s-sm"> e total calculado</text>
+        </g>
+        <line x1="240" y1="130" x2="258" y2="130" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+        <g>
+          <rect x="262" y="80" width="210" height="215" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="272" y="90" width="42" height="22" rx="6" fill="var(--accent)"/>
+          <text x="293" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">P2</text>
+          <text x="322" y="106" class="s-lbl">Matéria</text>
+          <text x="272" y="128" class="s-sm">O kit está conferido e</text>
+          <text x="272" y="140" class="s-sm">reservado a esta OS?</text>
+          <line x1="272" y1="152" x2="462" y2="152" stroke="var(--line)"/>
+          <text x="272" y="166" class="s-xs" font-weight="700">GUARDA</text>
+          <text x="272" y="180" class="s-sm">lista conferida; cada peça</text>
+          <text x="272" y="192" class="s-sm">reservada a uma só OS</text>
+          <text x="272" y="212" class="s-xs" font-weight="700">RESPONDE</text>
+          <text x="272" y="224" class="s-sm">o almoxarifado</text>
+          <text x="272" y="244" class="s-xs" font-weight="700">REGISTO QUE NASCE</text>
+          <text x="272" y="258" class="s-sm">a reserva de cada peça, com o</text>
+          <text x="272" y="270" class="s-sm">prazo herdado</text>
+        </g>
+        <line x1="472" y1="130" x2="490" y2="130" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+        <g>
+          <rect x="494" y="80" width="210" height="215" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="504" y="90" width="42" height="22" rx="6" fill="var(--accent)"/>
+          <text x="525" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">P3</text>
+          <text x="554" y="106" class="s-lbl">Estrutura</text>
+          <text x="504" y="128" class="s-sm">As longarinas e a caixaria</text>
+          <text x="504" y="140" class="s-sm">estão feitas?</text>
+          <line x1="504" y1="152" x2="694" y2="152" stroke="var(--line)"/>
+          <text x="504" y="166" class="s-xs" font-weight="700">GUARDA</text>
+          <text x="504" y="180" class="s-sm">peça conferida e identificada</text>
+          <text x="504" y="192" class="s-sm"></text>
+          <text x="504" y="212" class="s-xs" font-weight="700">RESPONDE</text>
+          <text x="504" y="224" class="s-sm">a fabricação</text>
+          <text x="504" y="244" class="s-xs" font-weight="700">REGISTO QUE NASCE</text>
+          <text x="504" y="258" class="s-sm">a peça rastreada, com a sua</text>
+          <text x="504" y="270" class="s-sm">planta anexada</text>
+        </g>
+        <line x1="704" y1="130" x2="722" y2="130" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+        <g>
+          <rect x="726" y="80" width="210" height="215" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="736" y="90" width="42" height="22" rx="6" fill="var(--accent)"/>
+          <text x="757" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">P4</text>
+          <text x="786" y="106" class="s-lbl">Pintura</text>
+          <text x="736" y="128" class="s-sm">Saiu da pintura? fica</text>
+          <text x="736" y="140" class="s-sm">reservada? tem prazo?</text>
+          <line x1="736" y1="152" x2="926" y2="152" stroke="var(--line)"/>
+          <text x="736" y="166" class="s-xs" font-weight="700">GUARDA</text>
+          <text x="736" y="180" class="s-sm">acabamento conferido; reserva </text>
+          <text x="736" y="192" class="s-sm">registada</text>
+          <text x="736" y="212" class="s-xs" font-weight="700">RESPONDE</text>
+          <text x="736" y="224" class="s-sm">o acabamento</text>
+          <text x="736" y="244" class="s-xs" font-weight="700">REGISTO QUE NASCE</text>
+          <text x="736" y="258" class="s-sm">o estado da peça e o prazo que</text>
+          <text x="736" y="270" class="s-sm">herda</text>
+        </g>
+        <line x1="936" y1="130" x2="954" y2="130" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+        <g>
+          <rect x="958" y="80" width="210" height="215" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="968" y="90" width="42" height="22" rx="6" fill="var(--accent)"/>
+          <text x="989" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">P5</text>
+          <text x="1018" y="106" class="s-lbl">Elétrica</text>
+          <text x="968" y="128" class="s-sm">A estrutura elétrica está</text>
+          <text x="968" y="140" class="s-sm">montada e conferida?</text>
+          <line x1="968" y1="152" x2="1158" y2="152" stroke="var(--line)"/>
+          <text x="968" y="166" class="s-xs" font-weight="700">GUARDA</text>
+          <text x="968" y="180" class="s-sm">checklist de conferência</text>
+          <text x="968" y="192" class="s-sm">assinado</text>
+          <text x="968" y="212" class="s-xs" font-weight="700">RESPONDE</text>
+          <text x="968" y="224" class="s-sm">a elétrica</text>
+          <text x="968" y="244" class="s-xs" font-weight="700">REGISTO QUE NASCE</text>
+          <text x="968" y="258" class="s-sm">o checklist e a lista de</text>
+          <text x="968" y="270" class="s-sm">material da planta</text>
+        </g>
+        <line x1="1168" y1="130" x2="1186" y2="130" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+        <g>
+          <rect x="1190" y="80" width="210" height="215" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="1200" y="90" width="42" height="22" rx="6" fill="var(--accent)"/>
+          <text x="1221" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">P6</text>
+          <text x="1250" y="106" class="s-lbl">Ensaios</text>
+          <text x="1200" y="128" class="s-sm">O recurso escasso está livre? </text>
+          <text x="1200" y="140" class="s-sm">há fuga?</text>
+          <line x1="1200" y1="152" x2="1390" y2="152" stroke="var(--line)"/>
+          <text x="1200" y="166" class="s-xs" font-weight="700">GUARDA</text>
+          <text x="1200" y="180" class="s-sm">recurso reservado; nenhum</text>
+          <text x="1200" y="192" class="s-sm">bloqueio aberto</text>
+          <text x="1200" y="212" class="s-xs" font-weight="700">RESPONDE</text>
+          <text x="1200" y="224" class="s-sm">os ensaios</text>
+          <text x="1200" y="244" class="s-xs" font-weight="700">REGISTO QUE NASCE</text>
+          <text x="1200" y="258" class="s-sm">a fila do recurso e o resultado </text>
+          <text x="1200" y="270" class="s-sm">do ensaio</text>
+        </g>
+        <line x1="1400" y1="130" x2="1418" y2="130" stroke="var(--accent)" stroke-width="2" marker-end="url(#v1seta)"/>
+        <g>
+          <rect x="1422" y="80" width="210" height="215" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="1432" y="90" width="42" height="22" rx="6" fill="var(--accent)"/>
+          <text x="1453" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">P7</text>
+          <text x="1482" y="106" class="s-lbl">Expedição</text>
+          <text x="1432" y="128" class="s-sm">Nota emitida? entrada e saída </text>
+          <text x="1432" y="140" class="s-sm">registadas?</text>
+          <line x1="1432" y1="152" x2="1622" y2="152" stroke="var(--line)"/>
+          <text x="1432" y="166" class="s-xs" font-weight="700">GUARDA</text>
+          <text x="1432" y="180" class="s-sm">checklist fechado; nenhuma</text>
+          <text x="1432" y="192" class="s-sm">linha por confirmar</text>
+          <text x="1432" y="212" class="s-xs" font-weight="700">RESPONDE</text>
+          <text x="1432" y="224" class="s-sm">o gestor</text>
+          <text x="1432" y="244" class="s-xs" font-weight="700">REGISTO QUE NASCE</text>
+          <text x="1432" y="258" class="s-sm">a nota emitida, a entrada/saída </text>
+          <text x="1432" y="270" class="s-sm">e a conferência</text>
+        </g>
+        <path d="M831,295 V345 H1527 V300" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#v1setaW)"/>
+        <text x="1179" y="338" text-anchor="middle" class="s-warn">CLASSE B - a estrutura de nível entrega-se depois da pintura: o portão 4 tem de responder antes do portão 7</text>
+        <g><rect x="30" y="375" width="530" height="96" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="48" y="398" class="s-xs" font-weight="700">O BLOQUEIO TEM CAUSA ESCRITA</text><text x="48" y="416" class="s-sm">"Falta a reserva de duas peças" não chega: o bloqueio</text><text x="48" y="428" class="s-sm">diz o que falta, quem trata e desde quando.</text><text x="48" y="450" class="s-xs">regra do ciclo: nenhuma tela sem causa</text></g>
+        <g><rect x="575" y="375" width="530" height="96" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="593" y="398" class="s-xs" font-weight="700">A DATA PROMETIDA SÓ MUDA COM REVISÃO REGISTADA</text><text x="593" y="416" class="s-sm">Mudar a data é um evento com autor e motivo -</text><text x="593" y="428" class="s-sm">nunca uma edição silenciosa da célula.</text><text x="593" y="450" class="s-xs">regra do ciclo: a data só muda com revisão registada</text></g>
+        <g><rect x="1120" y="375" width="530" height="96" rx="10" fill="var(--surface-2)" stroke="var(--line)"/><text x="1138" y="398" class="s-xs" font-weight="700">O REGISTO É APPEND-ONLY</text><text x="1138" y="416" class="s-sm">Corrigir é acrescentar um evento. O que aconteceu</text><text x="1138" y="428" class="s-sm">continua escrito, com autor, hora e evidência.</text><text x="1138" y="450" class="s-xs">regra do ciclo: o registo é append-only</text></g>
+        <g><rect x="30" y="500" width="1620" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)"/><text x="48" y="524" class="s-band">A ESPINHA NÃO É INVENTADA</text><text x="48" y="546" class="s-sm">Os sete estados deste desenho já existem na coluna de estado da folha onde a operação regista cada OS - uma legenda de sete valores.</text><text x="48" y="560" class="s-sm">O produto não substitui um processo: dá-lhe data, responsável e causa, e mantém os nomes que a operação já usa.</text><text x="48" y="582" class="s-xs">evidência: visita técnica de 01/12/2026, observação directa da folha de status (material do cliente, fora do repositório)</text><text x="48" y="596" class="s-xs">os portões do produto são uma leitura destes estados por etapa - a correspondência é de nomes, não de números</text></g>
+        <g><rect x="30" y="630" width="1620" height="44" rx="8" fill="var(--surface-2)" stroke="var(--line)"/><text x="48" y="657" class="s-sm">LEGENDA - linha cheia: a passagem normal do portão · linha a tracejado: a dependência da classe B · a cor do estado nunca é o único canal: há sempre texto, causa e data.</text></g>
+      </svg>
+      </div>
+    </figure>
+    <div class="tabela-scroll">
+      <table>
+        <caption>Os sete portões: pergunta, guarda, quem responde e o registo que nasce. Fonte: visita técnica de 01/12/2026 (relato do dono e observação directa) e o wireframe do ciclo da OS (<code>prototypes/ciclo-os/product.md</code>).</caption>
+        <thead><tr><th scope="col">Portão</th><th scope="col">Pergunta</th><th scope="col">Guarda</th><th scope="col">Quem responde</th><th scope="col">Registo que nasce</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">P1 Cotação</th><td>O orçamento está fechado, com as customizações do cliente já dentro?</td><td>orçamento fechado; nenhumaha por confirmar</td><td>o gestor</td><td>o orçamento vivo: linhas, origem e total calculado</td></tr>
+          <tr><th scope="row">P2 Matéria</th><td>O kit está conferido edo a esta OS?</td><td>lista conferida; cada peça reservada a uma só OS</td><td>o almoxarifado</td><td>a reserva de cada peça, com oazo herdado</td></tr>
+          <tr><th scope="row">P3 Estrutura</th><td>As longarinas e a caixaria estão feitas?</td><td>peça conferida e identificada</td><td>a fabricação</td><td>a peça rastreada, com a suata anexada</td></tr>
+          <tr><th scope="row">P4 Pintura</th><td>Saiu da pintura? ficaa? tem prazo?</td><td>acabamento conferido; reserva registada</td><td>o acabamento</td><td>o estado da peça e o prazo queerda</td></tr>
+          <tr><th scope="row">P5 Elétrica</th><td>A estrutura elétrica estáada e conferida?</td><td>checklist de conferênciaado</td><td>a elétrica</td><td>o checklist e a lista del da planta</td></tr>
+          <tr><th scope="row">P6 Ensaios</th><td>O recurso escasso está livre? há fuga?</td><td>recurso reservado; nenhumueio aberto</td><td>os ensaios</td><td>a fila do recurso e o resultado do ensaio</td></tr>
+          <tr><th scope="row">P7 Expedição</th><td>Nota emitida? entrada e saída registadas?</td><td>checklist fechado; nenhumaha por confirmar</td><td>o gestor</td><td>a nota emitida, a entrada/saída e a conferência</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A regra de ouro do portão:</b> a passagem escreve <em>facto, data e responsável</em>. O que não está escrito não aconteceu - e o que não aconteceu bloqueia a etapa seguinte com causa visível.</div>
+  </section>
+  <section class="painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" tabindex="0" hidden>
+    <h2>Vista 2 - Onde a informação morre, no lado da administração</h2>
+    <p class="lead">A OS não tem um registo: tem quatro rastos, e uma pessoa só a liga. Cada passagem entre rastos é um ponto onde a informação morre - e a pergunta que ninguém consegue responder é "onde está a planta?".</p>
+    <figure class="figura"><div class="svg-scroll">
+      <svg class="diag" viewBox="0 0 1680 780" width="1680" height="780" role="img" aria-labelledby="v2-tit v2-desc">
+        <title id="v2-tit">Os quatro rastos da administração de uma OS e os cinco pontos onde a informação morre</title>
+        <desc id="v2-desc">À esquerda, quatro fontes de informação - papel e caneta, folha de cálculo, email e PDF, e pastas de ficheiros. Ao centro, uma única pessoa, o gestor, que é o único fio entre as quatro. À direita, o registo único da OS, alimentado por ficheiros. Ao fim, o que passa a existir: dono, data de revisão, histórico e resposta à pergunta onde está. Cinco marcas numeradas assinalam os pontos de morte da informação.</desc>
+        <defs><marker id="v2seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker><marker id="v2setaW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--warn)"/></marker></defs>
+        <text x="14" y="26" class="s-band">OS QUATRO RASTOS DA ADMINISTRAÇÃO E ONDE A INFORMAÇÃO MORRE</text>
+        <text x="14" y="46" class="s-sm">Nenhum dos quatro rastos tem dono, data de revisão nem histórico. A ligação entre eles é humana - e por isso é lenta, cara e impossível de auditar.</text>
+        <g><rect x="20" y="90" width="340" height="125" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="20" y="90" width="5" height="125" rx="2" fill="var(--accent)"/>
+          <text x="38" y="114" class="s-lbl">PAPEL E CANETA</text>
+          <text x="38" y="136" class="s-sm">· o orçamento impresso</text>
+          <text x="38" y="154" class="s-sm">· o total escrito à mão</text>
+          <text x="38" y="172" class="s-sm">· as cotas da peça customizada</text>
+          <g><rect x="300" y="104" width="26" height="20" rx="10" fill="var(--risk)"/><text x="313" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">M1</text></g>
+          <path d="M360,152 H395 V360 H430" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#v2setaW)"/>
+        </g>
+        <g><rect x="20" y="235" width="340" height="125" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="20" y="235" width="5" height="125" rx="2" fill="var(--accent)"/>
+          <text x="38" y="259" class="s-lbl">FOLHA DE CÁLCULO</text>
+          <text x="38" y="281" class="s-sm">· o estado da OS</text>
+          <text x="38" y="299" class="s-sm">· a nota fiscal como coluna</text>
+          <text x="38" y="317" class="s-sm">· o responsável pela OS</text>
+          <g><rect x="300" y="249" width="26" height="20" rx="10" fill="var(--risk)"/><text x="313" y="263" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">M4</text></g>
+          <path d="M360,297 H395 V360 H430" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#v2setaW)"/>
+        </g>
+        <g><rect x="20" y="380" width="340" height="125" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="20" y="380" width="5" height="125" rx="2" fill="var(--accent)"/>
+          <text x="38" y="404" class="s-lbl">E-MAIL E PDF</text>
+          <text x="38" y="426" class="s-sm">· o preço, muitas vezes 'a combinar'</text>
+          <text x="38" y="444" class="s-sm">· as instruções de montagem</text>
+          <text x="38" y="462" class="s-sm">· a planta e a lista de material</text>
+          <g><rect x="300" y="394" width="26" height="20" rx="10" fill="var(--risk)"/><text x="313" y="408" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">M2</text></g>
+          <g><rect x="300" y="418" width="26" height="20" rx="10" fill="var(--risk)"/><text x="313" y="432" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">M3</text></g>
+          <path d="M360,442 H395 V360 H430" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#v2setaW)"/>
+        </g>
+        <g><rect x="20" y="525" width="340" height="125" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <rect x="20" y="525" width="5" height="125" rx="2" fill="var(--accent)"/>
+          <text x="38" y="549" class="s-lbl">PASTAS DE FICHEIROS</text>
+          <text x="38" y="571" class="s-sm">· a OS como pasta</text>
+          <text x="38" y="589" class="s-sm">· a árvore de contratos</text>
+          <text x="38" y="607" class="s-sm">· os exemplares finalizados em fotos</text>
+          <g><rect x="300" y="539" width="26" height="20" rx="10" fill="var(--risk)"/><text x="313" y="553" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">M5</text></g>
+          <path d="M360,587 H395 V360 H430" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#v2setaW)"/>
+        </g>
+        <g><rect x="430" y="270" width="250" height="180" rx="10" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="448" y="296" class="s-band">O GESTOR</text>
+          <text x="448" y="322" class="s-lbl">uma pessoa só</text>
+          <text x="448" y="344" class="s-sm">é o único fio entre os quatro</text>
+          <text x="448" y="360" class="s-sm">rastos, e por isso o gargalo</text>
+          <line x1="448" y1="374" x2="662" y2="374" stroke="var(--line)"/>
+          <text x="448" y="392" class="s-xs">o cronómetro mede três tempos:</text>
+          <text x="448" y="408" class="s-sm">activo · espera · interrupção</text>
+          <text x="448" y="430" class="s-xs">o business case usa o activo</text>
+        </g>
+        <path d="M680,360 H760" fill="none" stroke="var(--accent)" stroke-width="3" marker-end="url(#v2seta)"/>
+        <text x="720" y="350" text-anchor="middle" class="s-sm">a mesma OS</text>
+        <g><rect x="760" y="150" width="420" height="430" rx="10" fill="var(--surface)" stroke="var(--accent)"/>
+          <text x="778" y="176" class="s-band">O REGISTO ÚNICO DA OS</text>
+          <text x="778" y="196" class="s-sm">um só lugar, com dono e data</text>
+          <rect x="778" y="214" width="124" height="34" rx="6" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="788" y="235" class="s-sm">Cotação</text>
+          <rect x="910" y="214" width="124" height="34" rx="6" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="920" y="235" class="s-sm">Matéria</text>
+          <rect x="1042" y="214" width="124" height="34" rx="6" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="1052" y="235" class="s-sm">Estrutura</text>
+          <rect x="778" y="258" width="124" height="34" rx="6" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="788" y="279" class="s-sm">Pintura</text>
+          <rect x="910" y="258" width="124" height="34" rx="6" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="920" y="279" class="s-sm">Elétrica</text>
+          <rect x="1042" y="258" width="124" height="34" rx="6" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="1052" y="279" class="s-sm">Ensaios</text>
+          <rect x="778" y="302" width="124" height="34" rx="6" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="788" y="323" class="s-sm">Expedição</text>
+          <line x1="778" y1="322" x2="1162" y2="322" stroke="var(--line)"/>
+          <text x="778" y="344" class="s-xs" font-weight="700">LÊ E ESCREVE FICHEIROS</text>
+          <text x="778" y="364" class="s-sm">lista de material · orçamento · preços</text>
+          <text x="778" y="382" class="s-sm">plantas e anexos · registos de entrada/saída</text>
+          <line x1="778" y1="400" x2="1162" y2="400" stroke="var(--line)"/>
+          <text x="778" y="422" class="s-xs" font-weight="700">NÃO DEPENDE DO ERP</text>
+          <text x="778" y="442" class="s-sm">nenhuma tela exige integração, exportação</text>
+          <text x="778" y="460" class="s-sm">nova ou customização - regra do produto</text>
+          <line x1="778" y1="478" x2="1162" y2="478" stroke="var(--line)"/>
+          <text x="778" y="500" class="s-xs" font-weight="700">REGRAS QUE NÃO SE QUEBRAM</text>
+          <text x="778" y="520" class="s-sm">uma peça não é reservada a duas OS</text>
+          <text x="778" y="538" class="s-sm">a customização é proposta, nunca herdada</text>
+          <text x="778" y="556" class="s-sm">o registo é append-only</text>
+        </g>
+        <path d="M1180,360 H1240" fill="none" stroke="var(--accent)" stroke-width="3" marker-end="url(#v2seta)"/>
+        <g><rect x="1240" y="210" width="410" height="300" rx="10" fill="var(--surface-2)" stroke="var(--ok)"/>
+          <text x="1258" y="236" class="s-ok" font-size="12">O QUE PASSA A EXISTIR</text>
+          <text x="1258" y="268" class="s-sm">· dono nomeado em cada linha</text>
+          <text x="1258" y="292" class="s-sm">· data de revisão e quem mudou</text>
+          <text x="1258" y="316" class="s-sm">· histórico: o que aconteceu continua escrito</text>
+          <text x="1258" y="340" class="s-sm">· evidência anexada: a planta, a foto, a nota</text>
+          <line x1="1258" y1="360" x2="1632" y2="360" stroke="var(--line)"/>
+          <text x="1258" y="384" class="s-xs" font-weight="700">E O QUE NÃO MUDA</text>
+          <text x="1258" y="404" class="s-sm">· o ERP continua a ser o ERP da contabilidade</text>
+          <text x="1258" y="424" class="s-sm">· a nota é emitida no sistema homologado</text>
+          <text x="1258" y="444" class="s-sm">· a contabilidade continua a ser do contador</text>
+          <text x="1258" y="476" class="s-xs">o produto entra por ficheiro e sai por ficheiro</text>
+          <text x="1258" y="492" class="s-xs">- nenhum custo de integração a pedir</text>
+        </g>
+        <g><rect x="20" y="635" width="1630" height="120" rx="10" fill="var(--surface)" stroke="var(--risk)"/>
+          <text x="40" y="662" class="s-risk" font-size="12">A PERGUNTA QUE HOJE NÃO TEM RESPOSTA</text>
+          <text x="40" y="690" class="s-lbl">"Onde está a planta desta OS?"</text>
+          <text x="40" y="712" class="s-sm">O ficheiro está em várias nuvens; a mesma OS pode ter vários contratos dentro da mesma pasta; a estrutura é genérica; os dados reais estão fora do repositório.</text>
+          <text x="40" y="736" class="s-sm">O cockpit passa a ser o índice: a pasta deixa de ser a fonte e passa a ser consequência do registo. Sem dono e sem data de revisão, um índice não resolve - por isso o registo os exige.</text>
+        </g>
+      </svg></div></figure>
+    <div class="tabela-scroll"><table>
+      <caption>Os cinco pontos onde a informação morre. Fonte: visita técnica de 01/12/2026 (observação directa das folhas de trabalho do cliente - material fora do repositório) e o registo de requisitos da visita (material reservado, fora do repositório).</caption>
+      <thead><tr><th scope="col">Marca</th><th scope="col">Rastro</th><th scope="col">O que se perde na passagem</th><th scope="col">O que o registo devolve</th></tr></thead><tbody>
+        <tr><th scope="row">M1</th><td>Papel → OS</td><td>O total e as quantidades existem só na folha; a folha fotografada não tem dono nem versão</td><td>Linhas de orçamento com origem, autor, data e total calculado</td></tr>
+        <tr><th scope="row">M2</th><td>E-mail → orçamento</td><td>O preço chega por email e fica "a combinar": sem dono e sem prazo</td><td>Linha por confirmar, com responsável e data-limite; a expedição não fecha</td></tr>
+        <tr><th scope="row">M3</th><td>PDF → matéria</td><td>A planta e a lista de material vivem num PDF que não está ligado à OS</td><td>Planta anexada à OS e lista de material prevista no registo da matéria</td></tr>
+        <tr><th scope="row">M4</th><td>Folha → expedição</td><td>A nota fiscal é uma coluna: a expedição fecha sem documentogado</td><td>Checklist de expedição com cada item datado e a nota registada</td></tr>
+        <tr><th scope="row">M5</th><td>Pasta → exemplar</td><td>O exemplar do que já foi feito vive em fotos; a mesma OS pode ter vários contratos</td><td>Índice: exemplares do mesmo código e a árvore de contratos da OS</td></tr>
+      </tbody></table></div>
+    <div class="nota"><b>Por que a pessoa é o gargalo e não um ponto de Vista:</b> se os quatro rastos tivessem dono, data de revisão e um índice, o trabalho de uma pessoa passava a ser executável por duas. É esse o argumento do slide 7 - e o número que o sustenta ainda não está medido (instrumento privado, fora do repositório).</div>
+  </section>
+  <section class="painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" tabindex="0" hidden>
+    <h2>Vista 3 - Árvore de causas do atrito administrativo</h2>
+    <p class="lead">A mesma estrutura da árvore de causas da produção, mas do lado da administração: o efeito de topo é o tempo do gestor, a causa-raiz é o registo que só existe depois de impresso, e cada ramo tem um ponto de otimização com o seu requisito.</p>
+    <figure class="figura"><div class="svg-scroll">
+      <svg class="diag" viewBox="0 0 1680 800" width="1680" height="800" role="img" aria-labelledby="v3-tit v3-desc">
+        <title id="v3-tit">Árvore de causas do atrito administrativo da ordem de serviço</title>
+        <desc id="v3-desc">No topo, o efeito: a administração consome o tempo que falta para produzir. Abaixo, a causa-raiz: o registo da ordem de serviço só existe depois de impresso. Daí cinco ramos - o orçamento em papel, a customização que não se acumula, a reserva que não é registo, a nota fiscal como célula e a rotina fiscal sem versão - cada um com a forma como se manifesta e o ponto de otimização que o ataca.</desc>
+        <defs><marker id="v3seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker><marker id="v3setaT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--muted)"/></marker></defs>
+        <text x="14" y="26" class="s-band">ÁRVORE DE CAUSAS DO ATRITO ADMINISTRATIVO</text>
+        <text x="14" y="46" class="s-sm">O efeito de topo é tempo de gestor, não tempo de máquina. Os cinco ramos são os cinco lugares onde o registo não existe.</text>
+        <g><rect x="30" y="80" width="800" height="76" rx="10" fill="var(--surface)" stroke="var(--risk)" stroke-width="2"/>
+          <text x="430" y="106" text-anchor="middle" class="s-risk">EFEITO DE TOPO</text>
+          <text x="430" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">A administração consome o tempo que falta para produzir</text>
+        </g>
+        <line x1="430" y1="156" x2="430" y2="200" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/>
+        <text x="442" y="184" class="s-sm">explica-se por</text>
+        <g><rect x="30" y="202" width="800" height="76" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="430" y="228" text-anchor="middle" class="s-band">CAUSA-RAIZ</text>
+          <text x="430" y="256" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">O registo da ordem de serviço só existe depois de impresso</text>
+        </g>
+        <path d="M430,278 V318 M180,318 H1480" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <path d="M175,318 V352" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/>
+        <g><rect x="20" y="354" width="310" height="104" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="34" y="376" class="s-xs" font-weight="700">RAMO A</text>
+          <text x="34" y="398" class="s-lbl">O orçamento é papel e caneta</text>
+          <text x="34" y="416" class="s-xs">manifesta-se:</text>
+          <text x="34" y="432" class="s-sm">o total só existe escrito à mão; o</text>
+          <text x="34" y="446" class="s-sm"> preço fecha-se tarde</text>
+        </g>
+        <g><rect x="20" y="490" width="310" height="86" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="34" y="512" class="s-xs" font-weight="700">PONTO DE OTIMIZAÇÃO</text>
+          <text x="34" y="532" class="s-sm">O1 · o orçamento entra como tabela</text>
+          <text x="34" y="546" class="s-sm">viva</text>
+          <text x="34" y="566" class="s-xs">ata o ramo correspondente</text>
+        </g>
+        <path d="M505,318 V352" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/>
+        <g><rect x="350" y="354" width="310" height="104" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="364" y="376" class="s-xs" font-weight="700">RAMO B</text>
+          <text x="364" y="398" class="s-lbl">A customização não se acumula</text>
+          <text x="364" y="416" class="s-xs">manifesta-se:</text>
+          <text x="364" y="432" class="s-sm">a mesma peça é redimensionada</text>
+          <text x="364" y="446" class="s-sm">de novo para o cliente seguinte</text>
+        </g>
+        <g><rect x="350" y="490" width="310" height="86" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="364" y="512" class="s-xs" font-weight="700">PONTO DE OTIMIZAÇÃO</text>
+          <text x="364" y="532" class="s-sm">O2 · a customização fica registada e</text>
+          <text x="364" y="546" class="s-sm"> reutilizável</text>
+          <text x="364" y="566" class="s-xs">ata o ramo correspondente</text>
+        </g>
+        <path d="M835,318 V352" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/>
+        <g><rect x="680" y="354" width="310" height="104" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="694" y="376" class="s-xs" font-weight="700">RAMO C</text>
+          <text x="694" y="398" class="s-lbl">A reserva não é um registo</text>
+          <text x="694" y="416" class="s-xs">manifesta-se:</text>
+          <text x="694" y="432" class="s-sm">ninguém sabe a quem está reservada</text>
+          <text x="694" y="446" class="s-sm"> uma peça, nem há quanto tempo</text>
+        </g>
+        <g><rect x="680" y="490" width="310" height="86" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="694" y="512" class="s-xs" font-weight="700">PONTO DE OTIMIZAÇÃO</text>
+          <text x="694" y="532" class="s-sm">O3 · a reserva liga a peça à OS</text>
+          <text x="694" y="546" class="s-sm">e herda o prazo</text>
+          <text x="694" y="566" class="s-xs">ata o ramo correspondente</text>
+        </g>
+        <path d="M1165,318 V352" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/>
+        <g><rect x="1010" y="354" width="310" height="104" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="1024" y="376" class="s-xs" font-weight="700">RAMO D</text>
+          <text x="1024" y="398" class="s-lbl">A nota fiscal é uma célula</text>
+          <text x="1024" y="416" class="s-xs">manifesta-se:</text>
+          <text x="1024" y="432" class="s-sm">a expedição fecha sem documento</text>
+          <text x="1024" y="446" class="s-sm">ligado à OS</text>
+        </g>
+        <g><rect x="1010" y="490" width="310" height="86" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="1024" y="512" class="s-xs" font-weight="700">PONTO DE OTIMIZAÇÃO</text>
+          <text x="1024" y="532" class="s-sm">O4 · a checklist de expedição fecha </text>
+          <text x="1024" y="546" class="s-sm">com tudo datado</text>
+          <text x="1024" y="566" class="s-xs">ata o ramo correspondente</text>
+        </g>
+        <path d="M1495,318 V352" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v3seta)"/>
+        <g><rect x="1340" y="354" width="310" height="104" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="1354" y="376" class="s-xs" font-weight="700">RAMO E</text>
+          <text x="1354" y="398" class="s-lbl">A rotina fiscal não tem versão</text>
+          <text x="1354" y="416" class="s-xs">manifesta-se:</text>
+          <text x="1354" y="432" class="s-sm">uma mudança de política por email </text>
+          <text x="1354" y="446" class="s-sm">parte a rotina mensal</text>
+        </g>
+        <g><rect x="1340" y="490" width="310" height="86" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="1354" y="512" class="s-xs" font-weight="700">PONTO DE OTIMIZAÇÃO</text>
+          <text x="1354" y="532" class="s-sm">O5 · a rotina é um registo</text>
+          <text x="1354" y="546" class="s-sm">versionado, com diff</text>
+          <text x="1354" y="566" class="s-xs">ata o ramo correspondente</text>
+        </g>
+        <g><rect x="30" y="620" width="1620" height="150" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="48" y="646" class="s-band">A LEITURA QUE FICA PARA A BANCA</text>
+          <text x="48" y="670" class="s-sm">Nenhum dos cinco ramos se resolve com mais software: resolvem-se com registo. O produto não substitui o ERP nem o contabilista - devolve as quatro rotinas que</text>
+          <text x="48" y="686" class="s-sm">mais tempo comem a quem administra (orçamento, reserva de material, expedição e rotina fiscal) e torna visível o portão que hoje só se responde indo ao chão perguntar.</text>
+          <text x="48" y="712" class="s-xs">O número que fecha este ramo é o tempo de gestor por OS, em minutos, medido - hoje é uma lacuna dita em voz alta (instrumento pronto, fora do repositório).</text>
+          <text x="48" y="734" class="s-xs">Evidência de origem: visita técnica de 01/12/2026 - relato do dono e observação directa de folhas de trabalho do cliente (material fora do repositório).</text>
+        </g>
+      </svg></div></figure>
+    <div class="tabela-scroll"><table>
+      <caption>Os cinco ramos da árvore, como se manifestam e o ponto de otimização que os ataca. Fonte: visita técnica de 01/12/2026 (relato do dono) e o registo de requisitos (material reservado, fora do repositório).</caption>
+      <thead><tr><th scope="col">Ramo</th><th scope="col">Como se manifesta</th><th scope="col">Ponto de otimização</th><th scope="col">O que passa a existir</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A · O orçamento é papel e caneta</th><td>o total só existe escrito à mão; o preço fecha-se tarde</td><td>O1 · o orçamento entra como tabela viva</td><td>linhas com origem, autor, data e total calculado</td></tr>
+        <tr><th scope="row">B · A customização não se acumula</th><td>a mesma peça é redesenhada de novo para o cliente seguinte</td><td>O2 · a customização fica registada e reutilizável</td><td>a linha custom nasce com a medida, a origem e a data</td></tr>
+        <tr><th scope="row">C · A reserva não é um registo</th><td>ninguém sabe a quem está reservada a peça, nem há quanto tempo</td><td>O3 · a reserva liga a peça à OS e herda o prazo</td><td>a reserva é exclusiva, datada e transferível com histórico</td></tr>
+        <tr><th scope="row">D · A nota fiscal é uma célula</th><td>a expedição fecha sem documento ligado à OS</td><td>O4 · a checklist de expedição fecha com tudo datado</td><td>cada item datado, com a nota ligada à OS</td></tr>
+        <tr><th scope="row">E · A rotina fiscal não tem versão</th><td>uma mudança de política por email parte a rotina mensal</td><td>O5 · a rotina é um registo versionado, com diff</td><td>owner, data e a diferença quando a política muda</td></tr>
+      </tbody></table></div>
+    <div class="nota"><b>Nota de sigilo:</b> esta árvore é uma leitura nossa do que a operação descreve; as fontes primárias (folhas de trabalho, e-mail de instruções, lista de materiais) são material do cliente e não são reproduzidas aqui.</div>
+  </section>
+  <section class="painel" role="tabpanel" id="painel-4" aria-labelledby="aba-4" tabindex="0" hidden>
+    <h2>Vista 4 - O modelo de dados do registo único</h2>
+    <p class="lead">Nove entidades, as chaves que as ligam e as cinco invariantes que o produto não pode quebrar. O que não é registo - com dono, data e histórico - não entra no modelo.</p>
+    <figure class="figura"><div class="svg-scroll">
+      <svg class="diag" viewBox="0 0 1680 880" width="1680" height="880" role="img" aria-labelledby="v4-tit v4-desc">
+        <title id="v4-tit">Modelo de dados do registo único da ordem de serviço</title>
+        <desc id="v4-desc">Três camadas: o que se comercializa - cliente, contrato, linha de orçamento e customização; o ciclo - OS, portão e peça; e a evidência - anexo e recurso escasso. A OS liga ao contrato numa relação de vários para vários, o portão liga à peça e ao recurso, e cada entidade tem a sua chave. Em baixo, cinco invariantes que o produto não pode quebrar: uma peça tem uma OS, a customização é proposta, o registo é append-only, a reserva tem prazo e o anexo tem dono.</desc>
+        <defs><marker id="v4seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker></defs>
+        <text x="14" y="26" class="s-band">MODELO DE DADOS DO REGISTO ÚNICO DA OS</text>
+        <text x="14" y="46" class="s-sm">Nove entidades e as chaves que as ligam. A relação menos óbvia é a da OS com o contrato: a mesma OS pode ter vários.</text>
+        <text x="30" y="76" class="s-xs">CAMADA 1 - O QUE SE COMERCIALIZA</text>
+        <g><rect x="30" y="88" width="300" height="108" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="46" y="112" class="s-lbl">CLIENTE</text>
+          <text x="46" y="134" class="s-sm">o que comprou e quem decide</text>
+          <text x="46" y="152" class="s-sm">o destinatário da OS</text>
+          <text x="46" y="170" class="s-sm">o contacto fica no contrato</text>
+          <text x="46" y="188" class="s-xs">chave: código do cliente</text>
+        </g>
+        <g><rect x="390" y="88" width="340" height="108" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="406" y="112" class="s-lbl">CONTRATO</text>
+          <text x="406" y="134" class="s-sm">o que se combinou por escrito</text>
+          <text x="406" y="152" class="s-sm">os preços e os prazos</text>
+          <text x="406" y="170" class="s-sm">a referência que liga à OS</text>
+          <text x="406" y="188" class="s-xs">chave: número do contrato</text>
+        </g>
+        <g><rect x="790" y="88" width="380" height="108" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="806" y="112" class="s-lbl">LINHA DE ORÇAMENTO</text>
+          <text x="806" y="134" class="s-sm">uma linha por item orçado</text>
+          <text x="806" y="152" class="s-sm">origem: catálogo, customização ou material</text>
+          <text x="806" y="170" class="s-sm">total calculado, nunca escrito à mão</text>
+          <text x="806" y="188" class="s-xs">chave: OS + contrato + linha</text>
+        </g>
+        <g><rect x="1230" y="88" width="420" height="108" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="1246" y="112" class="s-lbl">CUSTOMIZAÇÃO</text>
+          <text x="1246" y="134" class="s-sm">a peça redesenhada para este cliente</text>
+          <text x="1246" y="152" class="s-sm">é uma proposta, com desenho e versão</text>
+          <text x="1246" y="170" class="s-sm">nunca herdada em silêncio para a OS seguinte</text>
+          <text x="1246" y="188" class="s-xs">chave: peça + versão</text>
+        </g>
+        <line x1="330" y1="142" x2="386" y2="142" stroke="var(--accent)" stroke-width="2" marker-end="url(#v4seta)"/>
+        <text x="358" y="132" text-anchor="middle" class="s-xs">1:N</text>
+        <line x1="730" y1="142" x2="786" y2="142" stroke="var(--accent)" stroke-width="2" marker-end="url(#v4seta)"/>
+        <text x="758" y="132" text-anchor="middle" class="s-xs">1:N</text>
+        <line x1="1170" y1="142" x2="1226" y2="142" stroke="var(--accent)" stroke-width="2" marker-end="url(#v4seta)"/>
+        <text x="1198" y="132" text-anchor="middle" class="s-xs">N:0..1</text>
+        <text x="30" y="228" class="s-xs">CAMADA 2 - O CICLO</text>
+        <g><rect x="390" y="240" width="340" height="120" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="406" y="266" class="s-lbl">OS (ORDEM DE SERVIÇO)</text>
+          <text x="406" y="290" class="s-sm">a unidade que o cockpit abre</text>
+          <text x="406" y="308" class="s-sm">o registo que liga contrato, portões,</text>
+          <text x="406" y="326" class="s-sm">material, prazo e evidência</text>
+          <text x="406" y="348" class="s-xs">chave: código de OS + data de entrada</text>
+        </g>
+        <g><rect x="860" y="240" width="380" height="120" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="876" y="266" class="s-lbl">PORTAO (ETAPA)</text>
+          <text x="876" y="290" class="s-sm">um registo por portão: estado, data,</text>
+          <text x="876" y="308" class="s-sm">responsável e causa do bloqueio</text>
+          <text x="876" y="326" class="s-sm">a guarda é escrita, nunca implícita</text>
+          <text x="876" y="348" class="s-xs">chave: OS + portão</text>
+        </g>
+        <g><rect x="1330" y="240" width="320" height="120" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="1346" y="266" class="s-lbl">PEÇA</text>
+          <text x="1346" y="290" class="s-sm">o material, com classe e origem</text>
+          <text x="1346" y="308" class="s-sm">reservada a uma OS, com prazo</text>
+          <text x="1346" y="326" class="s-sm">herdado do portão que a consome</text>
+          <text x="1346" y="348" class="s-xs">chave: código de material</text>
+        </g>
+        <line x1="560" y1="196" x2="560" y2="236" stroke="var(--accent)" stroke-width="2" marker-end="url(#v4seta)"/>
+        <text x="572" y="214" class="s-xs">N:N</text>
+        <text x="572" y="230" class="s-xs">a mesma OS pode ter vários contratos</text>
+        <line x1="730" y1="300" x2="856" y2="300" stroke="var(--accent)" stroke-width="2" marker-end="url(#v4seta)"/>
+        <text x="793" y="288" text-anchor="middle" class="s-xs">1:N - um registo por portão</text>
+        <line x1="1240" y1="300" x2="1326" y2="300" stroke="var(--accent)" stroke-width="2" marker-end="url(#v4seta)"/>
+        <text x="1283" y="288" text-anchor="middle" class="s-xs">1:1 - reserva</text>
+        <text x="30" y="392" class="s-xs">CAMADA 3 - A EVIDÊNCIA E O RECURSO</text>
+        <g><rect x="390" y="404" width="340" height="104" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="406" y="430" class="s-lbl">ANEXO</text>
+          <text x="406" y="452" class="s-sm">a planta, a nota, a foto, a folha</text>
+          <text x="406" y="470" class="s-sm">entram com autor e data</text>
+          <text x="406" y="488" class="s-sm">sem isso são pistas, não registos</text>
+          <text x="406" y="502" class="s-xs">chave: OS + tipo + autor + data</text>
+        </g>
+        <g><rect x="860" y="404" width="380" height="104" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="876" y="430" class="s-lbl">RECURSO ESCASSO</text>
+          <text x="876" y="452" class="s-sm">a bancada de ensaio: uma fila, não um stock</text>
+          <text x="876" y="470" class="s-sm">duas OS podem disputá-lo; a ordem é escrita</text>
+          <text x="876" y="488" class="s-sm">um bloqueio por fuga vê-se nas OS que esperam</text>
+          <text x="876" y="502" class="s-xs">chave: recurso + OS + data</text>
+        </g>
+        <line x1="560" y1="360" x2="560" y2="400" stroke="var(--accent)" stroke-width="2" marker-end="url(#v4seta)"/>
+        <text x="572" y="386" class="s-xs">1:N - planta, foto, nota</text>
+        <line x1="1050" y1="360" x2="1050" y2="400" stroke="var(--accent)" stroke-width="2" marker-end="url(#v4seta)"/>
+        <text x="1062" y="386" class="s-xs">N:1 - fila do recurso</text>
+        <g><rect x="30" y="528" width="1620" height="78" rx="10" fill="var(--surface-2)" stroke="var(--accent)"/>
+          <text x="48" y="552" class="s-band">O REGISTO É APPEND-ONLY - TUDO O QUE MUDA É UM EVENTO</text>
+          <text x="48" y="574" class="s-sm">quem, quando, o quê, porquê e com que evidência. Corrigir é acrescentar; nada é reescrito por cima.</text>
+          <text x="48" y="592" class="s-sm">A troca de código de uma OS, a mudança de data prometida e a transferência de reserva são eventos com autor - não são edições de célula.</text>
+        </g>
+        <text x="30" y="634" class="s-xs">AS CINCO INVARIANTES - O QUE O PRODUTO NÃO PODE QUEBRAR</text>
+        <g><rect x="30" y="646" width="310" height="132" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <circle cx="52" cy="670" r="10" fill="var(--accent)"/><text x="52" y="674" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">I1</text>
+          <text x="70" y="674" class="s-lbl">UMA PEÇA, UMA OS</text>
+          <text x="46" y="700" class="s-sm">uma peça reservada a uma OS não</text>
+          <text x="46" y="718" class="s-sm">pode ser reservada a outra;</text>
+          <text x="46" y="736" class="s-sm">a reserva tem dono e data</text>
+          <text x="46" y="762" class="s-xs">uma transferência deixa histórico</text>
+        </g>
+        <g><rect x="360" y="646" width="310" height="132" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <circle cx="382" cy="670" r="10" fill="var(--accent)"/><text x="382" y="674" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">I2</text>
+          <text x="400" y="674" class="s-lbl">A CUSTOMIZAÇÃO É PROPOSTA</text>
+          <text x="376" y="700" class="s-sm">quem reutiliza uma customização</text>
+          <text x="376" y="718" class="s-sm">assina a proposta: nada é</text>
+          <text x="376" y="736" class="s-sm">herdado em silêncio</text>
+          <text x="376" y="762" class="s-xs">a origem fica escrita na linha</text>
+        </g>
+        <g><rect x="690" y="646" width="310" height="132" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <circle cx="712" cy="670" r="10" fill="var(--accent)"/><text x="712" y="674" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">I3</text>
+          <text x="730" y="674" class="s-lbl">O REGISTO É APPEND-ONLY</text>
+          <text x="706" y="700" class="s-sm">corrigir é acrescentar um evento;</text>
+          <text x="706" y="718" class="s-sm">o que aconteceu continua</text>
+          <text x="706" y="736" class="s-sm">escrito, com autor e hora</text>
+          <text x="706" y="762" class="s-xs">a auditoria precisa do histórico</text>
+        </g>
+        <g><rect x="1020" y="646" width="310" height="132" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <circle cx="1042" cy="670" r="10" fill="var(--accent)"/><text x="1042" y="674" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">I4</text>
+          <text x="1060" y="674" class="s-lbl">A RESERVA TEM PRAZO</text>
+          <text x="1036" y="700" class="s-sm">quem reserva herda o prazo;</text>
+          <text x="1036" y="718" class="s-sm">a data prometida só muda</text>
+          <text x="1036" y="736" class="s-sm">com revisão registada</text>
+          <text x="1036" y="762" class="s-xs">prometer é um evento, não um campo</text>
+        </g>
+        <g><rect x="1350" y="646" width="310" height="132" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <circle cx="1372" cy="670" r="10" fill="var(--accent)"/><text x="1372" y="674" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-accent)">I5</text>
+          <text x="1390" y="674" class="s-lbl">O ANEXO TEM DONO</text>
+          <text x="1366" y="700" class="s-sm">a planta, a nota e a foto entram</text>
+          <text x="1366" y="718" class="s-sm">com autor e data; sem isso</text>
+          <text x="1366" y="736" class="s-sm">são pistas, não registos</text>
+          <text x="1366" y="762" class="s-xs">a evidência entra com o registo</text>
+        </g>
+        <g><rect x="30" y="800" width="1620" height="56" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="48" y="824" class="s-sm">LEGENDA - linha cheia com seta: a relação que o registo garante · etiqueta 1:N: cardinalidade · a cor nunca é o único canal: cada regra escreve-se por extenso.</text>
+          <text x="48" y="846" class="s-xs">O modelo é do produto. A evidência que o sustenta é da visita técnica de 01/12/2026 (folhas de trabalho e ecrã do cliente, fora do repositório).</text>
+        </g>
+      </svg></div></figure>
+    <div class="tabela-scroll"><table>
+      <caption>As nove entidades do registo, a chave de cada uma e o que passa a existir com elas. Fonte: visita técnica de 01/12/2026 (observação directa) e o wireframe do ciclo da OS (<code>prototypes/ciclo-os/product.md</code>).</caption>
+      <thead><tr><th scope="col">Entidade</th><th scope="col">O que guarda</th><th scope="col">Chave</th><th scope="col">O que passa a existir</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Cliente</th><td>o que comprou, quem decide, o destinatário</td><td>código do cliente</td><td>a OS deixa de ser anónima: sabe-se a quem pertence</td></tr>
+        <tr><th scope="row">Contrato</th><td>o combinado por escrito: preços e prazos</td><td>número do contrato</td><td>a referência que liga a OS ao que foi prometido</td></tr>
+        <tr><th scope="row">Linha de orçamento</th><td>uma linha por item, com origem</td><td>OS + contrato + linha</td><td>o total calculado, e a linha que fica por confirmar com dono e prazo</td></tr>
+        <tr><th scope="row">Customização</th><td>a peça redesenhada, com desenho e versão</td><td>peça + versão</td><td>o reaproveitamento com autoria, em vez da memória</td></tr>
+        <tr><th scope="row">OS</th><td>a unidade do ciclo: contratos, portões, prazos</td><td>código de OS + data de entrada</td><td>a tela principal, com a sua espinha de portões</td></tr>
+        <tr><th scope="row">Portão</th><td>estado, data, responsável e causa</td><td>OS + portão</td><td>a etapa com data e com motivo quando para</td></tr>
+        <tr><th scope="row">Peça</th><td>material com classe, origem e reserva</td><td>código de material</td><td>a reserva exclusiva, com o prazo herdado</td></tr>
+        <tr><th scope="row">Anexo</th><td>planta, nota, foto, folha - com autor e data</td><td>OS + tipo + autor + data</td><td>a evidência dentro do registo, não numa pasta</td></tr>
+        <tr><th scope="row">Recurso escasso</th><td>a fila de quem espera e porquê</td><td>recurso + OS + data</td><td>a espera visível e ordenada, não adivinhada</td></tr>
+      </tbody></table></div>
+    <div class="nota"><b>A relação que o papel não aguenta:</b> a OS e o contrato são de vários para vários. Uma OS pode ter vários contratos e um contrato vários códigos de produto. É por isso que a pasta de ficheiros não pode ser a fonte: a árvore tem de viver no registo.</div>
+  </section>  <section class="painel" role="tabpanel" id="painel-5" aria-labelledby="aba-5" tabindex="0" hidden>
+    <h2>Vista 5 - A decisão dentro do portão</h2>
+    <p class="lead">Cada portão faz uma pergunta. Se a resposta é sim, escreve o registo; se é não, escreve a causa. Nunca há um estado sem causa - e nunca há um bloqueio sem responsável.</p>
+    <figure class="figura"><div class="svg-scroll">
+      <svg class="diag" viewBox="0 0 1680 860" width="1680" height="860" role="img" aria-labelledby="v5-tit v5-desc">
+        <title id="v5-tit">Lógica de decisão de dois portões: a pintura e o ensaio</title>
+        <desc id="v5-desc">À esquerda, o portão da pintura: a pergunta se a peça saiu da pintura leva a dois caminhos - se sim, registar o estado e a reserva e depois confirmar se a reserva tem dono e prazo, passando ao portão seguinte; se não, a resposta é uma causa, entre material em falta, fila do acabamento ou defeito de execução, e a etapa fica bloqueada com causa escrita. À direita, o portão do ensaio: a pergunta se o recurso escasso está livre leva a reservar para esta OS ou a entrar em fila, e nesse caso a decisão é se outra OS tem prioridade maior. Em baixo, três regras de decisão.</desc>
+        <defs><marker id="v5seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker><marker id="v5setaRisco" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--risk)"/></marker><marker id="v5setaEspera" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--warn)"/></marker></defs>
+        <text x="14" y="26" class="s-band">A DECISÃO DENTRO DO PORTÃO</text>
+        <text x="14" y="46" class="s-sm">Cada portão faz uma pergunta. Se a resposta é sim, escreve o registo; se é não, escreve a causa. Nunca há um estado sem causa.</text>
+        <line x1="840" y1="80" x2="840" y2="640" stroke="var(--line)"/>
+        <text x="40" y="104" class="s-band">O PORTÃO DA PINTURA - PORQUE É O MAIS CARO</text>
+        <g><rect x="110" y="126" width="440" height="60" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="330" y="152" text-anchor="middle" class="s-lbl">A PEÇA SAIU DA PINTURA?</text>
+          <text x="330" y="170" text-anchor="middle" class="s-xs">uma pergunta, uma resposta</text>
+        </g>
+        <path d="M330,186 V206 H160 V226" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v5seta)"/>
+        <text x="168" y="200" class="s-xs">NÃO</text>
+        <path d="M330,186 V206 H620 V226" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v5seta)"/>
+        <text x="628" y="200" class="s-xs">SIM</text>
+        <g><rect x="40" y="230" width="320" height="120" rx="10" fill="var(--surface)" stroke="var(--risk)"/>
+          <text x="56" y="254" class="s-risk">A RESPOSTA É UMA CAUSA</text>
+          <text x="56" y="276" class="s-sm">não é um estado: é o que falta</text>
+          <text x="56" y="296" class="s-sm">· material em falta</text>
+          <text x="56" y="314" class="s-sm">· fila do acabamento</text>
+          <text x="56" y="332" class="s-sm">· defeito de execução</text>
+        </g>
+        <g><rect x="520" y="230" width="320" height="120" rx="10" fill="var(--surface)" stroke="var(--accent)"/>
+          <text x="536" y="254" class="s-lbl">REGISTAR ESTADO E RESERVA</text>
+          <text x="536" y="276" class="s-sm">a peça fica identificada</text>
+          <text x="536" y="296" class="s-sm">a reserva é datada</text>
+          <text x="536" y="314" class="s-sm">o prazo fica escrito</text>
+          <text x="536" y="332" class="s-sm">o histórico regista quem e quando</text>
+        </g>
+        <path d="M200,350 V374" fill="none" stroke="var(--risk)" stroke-width="2" marker-end="url(#v5setaRisco)"/>
+        <g><rect x="40" y="378" width="320" height="72" rx="10" fill="var(--surface-2)" stroke="var(--risk)"/>
+          <text x="56" y="402" class="s-risk">BLOQUEIO COM CAUSA ESCRITA</text>
+          <text x="56" y="422" class="s-sm">a etapa fica parada; a causa diz o que</text>
+          <text x="56" y="438" class="s-sm">falta, quem trata e desde quando</text>
+        </g>
+        <path d="M680,350 V374" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v5seta)"/>
+        <g><rect x="520" y="378" width="320" height="72" rx="10" fill="var(--surface)" stroke="var(--accent)"/>
+          <text x="536" y="402" class="s-lbl">A RESERVA TEM DONO E PRAZO?</text>
+          <text x="536" y="422" class="s-sm">a guarda do portão: não passa sem</text>
+          <text x="536" y="438" class="s-sm">os dois</text>
+        </g>
+        <path d="M595,450 V474" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#v5seta)"/>
+        <text x="603" y="466" class="s-xs">SIM</text>
+        <g><rect x="520" y="478" width="150" height="72" rx="10" fill="var(--surface-2)" stroke="var(--ok)"/>
+          <text x="534" y="502" class="s-ok">PASSA AO PORTÃO</text>
+          <text x="534" y="520" class="s-xs">SEGUINTE, COM DATA</text>
+          <text x="534" y="538" class="s-xs">E COM RESPONSÁVEL</text>
+        </g>
+        <path d="M760,450 V474" fill="none" stroke="var(--risk)" stroke-width="2" marker-end="url(#v5setaRisco)"/>
+        <text x="768" y="466" class="s-xs">NÃO</text>
+        <g><rect x="680" y="478" width="150" height="72" rx="10" fill="var(--surface-2)" stroke="var(--risk)"/>
+          <text x="694" y="502" class="s-risk">BLOQUEIO</text>
+          <text x="694" y="520" class="s-xs">COM CAUSA</text>
+          <text x="694" y="538" class="s-xs">E COM RESPONSÁVEL</text>
+        </g>
+        <g><rect x="40" y="570" width="780" height="60" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="56" y="594" class="s-sm">A SAÍDA DO PORTÃO ESCREVE SEMPRE: estado, data, responsável e evidência.</text>
+          <text x="56" y="616" class="s-xs">O que não está escrito não aconteceu - e o que não aconteceu bloqueia a etapa seguinte.</text>
+        </g>
+        <text x="880" y="104" class="s-band">O PORTÃO DO ENSAIO - O RECURSO ESCASSO</text>
+        <g><rect x="980" y="126" width="440" height="60" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="1200" y="152" text-anchor="middle" class="s-lbl">O RECURSO ESCASSO ESTÁ LIVRE?</text>
+          <text x="1200" y="170" text-anchor="middle" class="s-xs">a bancada de ensaio tem fila, não stock</text>
+        </g>
+        <path d="M1200,186 V206 H1020 V226" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v5seta)"/>
+        <text x="1028" y="200" class="s-xs">NÃO</text>
+        <path d="M1200,186 V206 H1400 V226" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v5seta)"/>
+        <text x="1408" y="200" class="s-xs">SIM</text>
+        <g><rect x="880" y="230" width="300" height="100" rx="10" fill="var(--surface)" stroke="var(--warn)"/>
+          <text x="896" y="254" class="s-lbl">EM FILA</text>
+          <text x="896" y="276" class="s-sm">a espera entra no tempo do gestor</text>
+          <text x="896" y="294" class="s-sm">e vê-se nas OS que esperam</text>
+          <text x="896" y="314" class="s-xs">o recurso é uma entidade, não um stock</text>
+        </g>
+        <g><rect x="1290" y="230" width="320" height="100" rx="10" fill="var(--surface)" stroke="var(--accent)"/>
+          <text x="1306" y="254" class="s-lbl">RESERVAR PARA ESTA OS</text>
+          <text x="1306" y="276" class="s-sm">a fila fica datada</text>
+          <text x="1306" y="294" class="s-sm">a data prometida é escrita</text>
+          <text x="1306" y="314" class="s-xs">o portão abre com a reserva</text>
+        </g>
+        <path d="M1030,330 V354" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#v5seta)"/>
+        <g><rect x="880" y="358" width="300" height="72" rx="10" fill="var(--surface)" stroke="var(--accent)"/>
+          <text x="896" y="382" class="s-lbl">OUTRA OS TEM PRIORIDADE MAIOR?</text>
+          <text x="896" y="402" class="s-sm">ordem: data prometida e, em empate,</text>
+          <text x="896" y="420" class="s-sm">data de entrada - nunca quem perguntou</text>
+        </g>
+        <path d="M1030,430 V460" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#v5setaEspera)"/>
+        <text x="1038" y="450" class="s-xs">SIM</text>
+        <g><rect x="880" y="464" width="300" height="80" rx="10" fill="var(--surface-2)" stroke="var(--warn)"/>
+          <text x="896" y="488" class="s-warn">A OS ESPERA</text>
+          <text x="896" y="508" class="s-sm">a data prometida é revista e registada</text>
+          <text x="896" y="528" class="s-xs">a espera entra no tempo do gestor</text>
+        </g>
+        <path d="M1180,394 H1420 V460" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#v5setaEspera)"/>
+        <text x="1196" y="386" class="s-xs">NÃO</text>
+        <g><rect x="1250" y="464" width="340" height="80" rx="10" fill="var(--surface-2)" stroke="var(--warn)"/>
+          <text x="1266" y="488" class="s-warn">A OS ESPERA NA FILA</text>
+          <text x="1266" y="508" class="s-sm">a posição na fila é visível</text>
+          <text x="1266" y="528" class="s-xs">a data prometida fica escrita</text>
+        </g>
+        <g><rect x="880" y="560" width="760" height="68" rx="10" fill="var(--surface-2)" stroke="var(--risk)"/>
+          <text x="896" y="584" class="s-risk">CONFLITO - DUAS OS DISPUTAM O MESMO RECURSO</text>
+          <text x="896" y="606" class="s-sm">a ordem é pela data prometida e, em empate, pela data de entrada.</text>
+          <text x="896" y="622" class="s-xs">A fila é partilhada; a reserva nunca é: uma peça e um recurso não podem estar em duas OS.</text>
+        </g>
+        <g><rect x="30" y="650" width="1620" height="120" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="48" y="676" class="s-band">TRÊS REGRAS DE DECISÃO</text>
+          <g><rect x="48" y="690" width="510" height="68" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+            <text x="64" y="712" class="s-lbl">R1 - UMA PERGUNTA POR VEZ</text>
+            <text x="64" y="730" class="s-sm">o portão faz uma pergunta; sem resposta verdadeira,</text>
+            <text x="64" y="746" class="s-sm">a etapa fica bloqueada - e o bloqueio é visível</text>
+          </g>
+          <g><rect x="580" y="690" width="510" height="68" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+            <text x="596" y="712" class="s-lbl">R2 - SEM CAUSA, SEM BLOQUEIO</text>
+            <text x="596" y="730" class="s-sm">um bloqueio sem causa escrita não entra no cockpit;</text>
+            <text x="596" y="746" class="s-sm">o motivo é sempre o que falta, quem e desde quando</text>
+          </g>
+          <g><rect x="1112" y="690" width="510" height="68" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+            <text x="1128" y="712" class="s-lbl">R3 - A DATA É UMA DECISÃO</text>
+            <text x="1128" y="730" class="s-sm">prometer, revisar e corrigir a data são eventos</text>
+            <text x="1128" y="746" class="s-sm">registados com autor e motivo - nunca edição de célula</text>
+          </g>
+        </g>
+        <g><rect x="30" y="790" width="1620" height="50" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="48" y="812" class="s-sm">LEGENDA - caixa com contorno: uma pergunta ou uma guarda · seta cheia: o caminho que a resposta abre · o texto escreve sempre o motivo.</text>
+          <text x="48" y="830" class="s-xs">As perguntas e as guardas são o esqueleto do wireframe do ciclo da OS (prototypes/ciclo-os/product.md); a gramática é a mesma nos sete portões.</text>
+        </g>
+      </svg></div></figure>
+    <div class="tabela-scroll"><table>
+      <caption>Os dois caminhos de cada portão e o que fica escrito em cada um. Fonte: visita técnica de 01/12/2026 (relato do dono) e o wireframe do ciclo da OS (<code>prototypes/ciclo-os/product.md</code>).</caption>
+      <thead><tr><th scope="col">Portão</th><th scope="col">A pergunta</th><th scope="col">Se a resposta é sim</th><th scope="col">Se a resposta é não</th><th scope="col">O que fica escrito</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 Cotação</th><td>o orçamento está fechado, com as customizações dentro?</td><td>o total é calculado e datado</td><td>a linha por confirmar fica visível, com dono e data-limite</td><td>o orçamento vivo, com a origem de cada linha</td></tr>
+        <tr><th scope="row">2 Matéria</th><td>o kit está conferido e reservado?</td><td>cada peça fica reservada a uma só OS</td><td>a reserva é recusada: a peça já pertence a outra OS</td><td>a reserva com prazo herdado do portão</td></tr>
+        <tr><th scope="row">3 Estrutura</th><td>as longarinas e a caixaria estão feitas?</td><td>a peça é identificada e datada</td><td>o bloqueio diz o que falta: material, fila ou defeito</td><td>a peça rastreada, com a planta anexada</td></tr>
+        <tr><th scope="row">4 Pintura</th><td>a peça saiu da pintura?</td><td>regista-se o estado, a reserva e o prazo</td><td>a resposta é uma causa, e a etapa fica bloqueada com ela</td><td>o estado da peça e o prazo que herda</td></tr>
+        <tr><th scope="row">5 Elétrica</th><td>a estrutura elétrica está montada e conferida?</td><td>o checklist fica assinado</td><td>a conferência volta com a pendência escrita</td><td>o checklist e a lista de material da planta</td></tr>
+        <tr><th scope="row">6 Ensaios</th><td>o recurso escasso está livre?</td><td>reserva-se o recurso e data-se a fila</td><td>a OS entra na fila, com a data prometida revista</td><td>a fila do recurso e o resultado do ensaio</td></tr>
+        <tr><th scope="row">7 Expedição</th><td>a nota foi emitida e a entrada e saída estão registadas?</td><td>a OS fecha e fica datada</td><td>o checklist de expedição fica aberto, item a item</td><td>a nota emitida, a entrada e saída e a conferência</td></tr>
+      </tbody></table></div>
+    <div class="nota"><b>Por que a pergunta é única:</b> um portão que faz duas perguntas tem duas respostas parciais, e uma resposta parcial é um bloqueio disfarçado. A gramática é a mesma nos sete - e a mesma no telemóvel: a próxima acção, com a causa.</div>
+  </section>  <section class="painel" role="tabpanel" id="painel-6" aria-labelledby="aba-6" tabindex="0" hidden>
+    <h2>Vista 6 - A regra de autonomia do produto</h2>
+    <p class="lead">O produto entra por ficheiro, se entrar. Nenhuma tela pode depender de integração, de exportação nova ou de customização do ERP - e é essa regra que torna o ganho auditável, porque nada se promete sem registo.</p>
+    <figure class="figura"><div class="svg-scroll">
+      <svg class="diag" viewBox="0 0 1680 880" width="1680" height="880" role="img" aria-labelledby="v6-tit v6-desc">
+        <title id="v6-tit">A regra de autonomia do produto e as âncoras económicas</title>
+        <desc id="v6-desc">Três colunas: o que o produto faz - lê ficheiros, escreve ficheiros, trabalha offline, não pede licença e abre por uma OS; os quatro limites duros - nenhuma tela depende de integração, nenhuma exige customização, o produto não emite nota nem recalcula tributo nem assina, e a integração é uma leitura e nunca um bloqueio; e o que a regra desbloqueia - instalar sem integração, reversibilidade, um número que se mede e a prova que se pode mostrar. Em baixo, as âncoras económicas: o custo-hora de customização do ERP e o custo mensal do assistente administrativo, com a ressalva de que o segundo é um alvo e não um ganho.</desc>
+        <defs><marker id="v6seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker></defs>
+        <text x="14" y="26" class="s-band">A REGRA DE AUTONOMIA DO PRODUTO</text>
+        <text x="14" y="46" class="s-sm">O produto entra por ficheiro, se entrar. Nenhuma tela pode depender de integração, de exportação nova ou de customização do ERP.</text>
+        <g><rect x="30" y="70" width="530" height="430" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="48" y="96" class="s-band">O QUE O PRODUTO FAZ</text>
+          <text x="48" y="126" class="s-lbl">Lê ficheiros</text>
+          <text x="64" y="144" class="s-sm">listas de material, orçamentos, plantas em PDF,</text>
+          <text x="64" y="158" class="s-sm">preços e registos de entrada e saída</text>
+          <text x="48" y="194" class="s-lbl">Escreve ficheiros</text>
+          <text x="64" y="212" class="s-sm">o orçamento, a reserva e a fila saem como tabela:</text>
+          <text x="64" y="226" class="s-sm">o registo nasce do ficheiro, não de uma integração</text>
+          <text x="48" y="262" class="s-lbl">Trabalha offline</text>
+          <text x="64" y="280" class="s-sm">no chão da fábrica não há rede garantida:</text>
+          <text x="64" y="294" class="s-sm">o registo abre, fecha e sincroniza depois</text>
+          <text x="48" y="330" class="s-lbl">Não pede licença</text>
+          <text x="64" y="348" class="s-sm">nenhum módulo novo no ERP, nenhum perfil novo</text>
+          <text x="64" y="362" class="s-sm">comprado, nenhuma tela bloqueada por permissões</text>
+          <text x="48" y="398" class="s-lbl">Abre por uma OS</text>
+          <text x="64" y="416" class="s-sm">a tela principal é a OS, com os seus portões;</text>
+          <text x="64" y="430" class="s-sm">o ficheiro é o que entra, não uma integração</text>
+          <text x="48" y="466" class="s-xs">regra herdada do módulo de PCP: o que se lê num ficheiro</text>
+          <text x="48" y="482" class="s-xs">pode ser escrito num ficheiro - e vice-versa</text>
+        </g>
+        <g><rect x="610" y="70" width="520" height="430" rx="10" fill="var(--surface-2)" stroke="var(--risk)"/>
+          <text x="628" y="96" class="s-risk">OS LIMITES DUROS</text>
+          <text x="628" y="126" class="s-lbl">1 - Nenhuma tela depende de integração</text>
+          <text x="644" y="144" class="s-sm">se o ERP não responde, o ciclo continua:</text>
+          <text x="644" y="158" class="s-sm">o ficheiro entra e sai, e o registo fecha-se</text>
+          <text x="628" y="194" class="s-lbl">2 - Nenhuma tela exige customização</text>
+          <text x="644" y="212" class="s-sm">o ERP continua como está; o produto lê e escreve</text>
+          <text x="644" y="226" class="s-sm">ficheiros em vez de mexer no motor fiscal</text>
+          <text x="628" y="262" class="s-lbl">3 - Não emite, não recalcula, não assina</text>
+          <text x="644" y="280" class="s-sm">a nota continua emitida no sistema homologado;</text>
+          <text x="644" y="294" class="s-sm">tributo não se recalcula sem tabela versionada;</text>
+          <text x="644" y="308" class="s-sm">o contabilista continua responsável</text>
+          <text x="628" y="344" class="s-lbl">4 - A integração é uma leitura, nunca um bloqueio</text>
+          <text x="644" y="362" class="s-sm">se um dia existir integração, ela é lida como mais</text>
+          <text x="644" y="376" class="s-sm">uma fonte - o caminho crítico não muda</text>
+          <text x="628" y="416" class="s-xs">fonte: docs/pesquisa/ancoras-fiscais-custo.md - o custo de</text>
+          <text x="628" y="432" class="s-xs">customizar o ERP é oficial e mensurável</text>
+          <text x="628" y="466" class="s-xs">a regra não é uma restrição do produto: é o que</text>
+          <text x="628" y="482" class="s-xs">torna o ganho auditável</text>
+        </g>
+        <g><rect x="1180" y="70" width="470" height="430" rx="10" fill="var(--surface)" stroke="var(--ok)"/>
+          <text x="1198" y="96" class="s-ok">O QUE A REGRA DESBLOQUEIA</text>
+          <text x="1198" y="128" class="s-lbl">Instalar sem integração</text>
+          <text x="1198" y="148" class="s-sm">o custo de entrada é o registo, não o</text>
+          <text x="1198" y="162" class="s-sm">orçamento de integração</text>
+          <text x="1198" y="196" class="s-lbl">Reversibilidade</text>
+          <text x="1198" y="216" class="s-sm">se o produto não serve, o ficheiro continua</text>
+          <text x="1198" y="230" class="s-sm">legível e o ERP fica intacto</text>
+          <text x="1198" y="264" class="s-lbl">Um número que se mede</text>
+          <text x="1198" y="284" class="s-sm">o tempo de gestor por OS, cronometrado no</text>
+          <text x="1198" y="298" class="s-sm">chão - sem depender de nenhum sistema</text>
+          <text x="1198" y="332" class="s-lbl">A prova que se mostra</text>
+          <text x="1198" y="352" class="s-sm">o registo é a prova: o histórico, a causa e</text>
+          <text x="1198" y="366" class="s-sm">a data podem ser mostrados ao cliente</text>
+          <text x="1198" y="410" class="s-xs">é esta regra que permite entrar no evento</text>
+          <text x="1198" y="426" class="s-xs">sem pedir orçamento de integração</text>
+          <text x="1198" y="466" class="s-xs">e sem pedir uma decisão que ninguém</text>
+          <text x="1198" y="482" class="s-xs">took tempo de responder</text>
+        </g>
+        <g><rect x="30" y="520" width="1620" height="150" rx="10" fill="var(--surface-2)" stroke="var(--accent)"/>
+          <text x="48" y="548" class="s-band">AS ÂNCORAS ECONÓMICAS - DE ONDE VEM O NÚMERO DO SLIDE 7</text>
+          <g><rect x="48" y="560" width="770" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+            <text x="64" y="584" class="s-lbl">O QUE A CUSTOMIZAÇÃO DO ERP CUSTA</text>
+            <text x="64" y="604" class="s-sm">R$ 41 a R$ 98 por hora - custo unitário de referência oficial</text>
+            <text x="64" y="620" class="s-sm">(Portaria SGD/MGI nº 750/2023), com a jornada de 160 h como premissa nossa.</text>
+            <text x="64" y="644" class="s-xs">derivado: inferência sobre dado oficial - é o custo de mexer, não de usar</text>
+          </g>
+          <g><rect x="840" y="560" width="790" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+            <text x="856" y="584" class="s-lbl">O QUE O PRODUTO LIBERTA</text>
+            <text x="856" y="604" class="s-sm">Um assistente administrativo custa cerca de R$ 2.268 por mês, com</text>
+            <text x="856" y="620" class="s-sm">encargos (salário R$ 1.771,69 × 1,28). É esse o valor que o produto</text>
+            <text x="856" y="644" class="s-xs">precisa bater - e o número que falta é o tempo de gestor por OS.</text>
+          </g>
+        </g>
+        <g><rect x="30" y="690" width="1620" height="92" rx="10" fill="var(--surface)" stroke="var(--risk)"/>
+          <text x="48" y="718" class="s-risk">O QUE ESTE NÚMERO NÃO É</text>
+          <text x="48" y="740" class="s-sm">R$ 2.268 é um alvo, não um ganho. Sem a medição dos minutos de gestor por OS, o business case fica sem o número que o sustenta -</text>
+          <text x="48" y="758" class="s-sm">e a honestidade do pitch obriga a dizê-lo em voz alta. O instrumento de medição está pronto; a sessão ainda não foi feita.</text>
+          <text x="48" y="774" class="s-xs">Regra do registo: um número sem medição é uma meta. Uma meta pode ser apresentada na pré-banca; medições não se apresentam antes de existirem.</text>
+        </g>
+        <g><rect x="30" y="800" width="1620" height="56" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="48" y="824" class="s-sm">LEGENDA - caixa contornada a verde: o que a regra produz · caixa contornada a vermelho: o que a regra proíbe · a regra é o desenho; o ERP é a instalação existente.</text>
+          <text x="48" y="846" class="s-xs">Fontes: docs/pesquisa/ancoras-fiscais-custo.md (Portaria SGD/MGI nº 750/2023; CBO 4110-10; IN RFB 1.863/2018) - acedidas em 01/12/2026.</text>
+        </g>
+      </svg></div></figure>
+    <div class="tabela-scroll"><table>
+      <caption>Os quatro limites duros, o que cada um proíbe e de onde vem. Fonte: <code>docs/pesquisa/ancoras-fiscais-custo.md</code> (normas e tabela de custos unitários, acedidas em 01/12/2026) e o wireframe do ciclo da OS (<code>prototypes/ciclo-os/product.md</code>).</caption>
+      <thead><tr><th scope="col">Limite</th><th scope="col">O que proíbe</th><th scope="col">Porquê</th><th scope="col">Fonte</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 - Sem integração</th><td>nenhuma tela pode depender de o ERP responder</td><td>no chão da fábrica não há rede nem disponibilidade garantida, e a customização é lenta e cara</td><td>Portaria SGD/MGI nº 750/2023: R$ 41 a R$ 98 por hora de customização</td></tr>
+        <tr><th scope="row">2 - Sem customização</th><td>nenhuma tela pode exigir mudar o ERP</td><td>mexer no motor fiscal é mexer no núcleo do ERP, e é o que trava a operação</td><td>Portaria SGD/MGI nº 750/2023; IN RFB 1.863/2018</td></tr>
+        <tr><th scope="row">3 - Não emite, não recalcula, não assina</th><td>o produto não assina nota, não recalcula tributo e não substitui o contador</td><td>emissão exige credenciamento e certificado; tributo exige tabela versionada; ECD e ECF exigem contador com CRC</td><td>IN RFB 1.863/2018; IN RFB 2.003/2021; IN RFB 2.004/2021; LC 214/2025</td></tr>
+        <tr><th scope="row">4 - A integração é uma leitura</th><td>se existir integração, ela nunca entra no caminho crítico</td><td>o produto tem de ser instalável antes de haver orçamento de integração</td><td>regra de desenho do produto (wireframe do ciclo da OS)</td></tr>
+      </tbody></table></div>
+    <div class="nota"><b>A honestidade que este diagrama obriga:</b> o custo-hora da customização é um número oficial; o R$ 2.268 é um alvo derivado; e o ganho - os minutos de gestor por OS - ainda não foi medido. São três coisas diferentes, e a banca vai fazer as perguntas na ordem certa.</div>
+  </section>
+  <footer class="pe">
+    <p>Peça de trabalho para a visita técnica. Desenhado à mão em SVG, sem rede e sem dependências externas: CSS e JavaScript inline, sem CDN, sem fontes remotas, sem canvas.</p>
+    <p>As seis vistas são uma leitura do que a operação descreve. Onde o valor ainda não foi medido - os minutos de gestor por OS - o texto escreve "por medir" em vez de inventar um número.</p>
+    <p>Esta é a cópia pública do desenho: não contém qualquer material do cliente. As fotografias da visita vivem só na cópia reservada, fora do repositório.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  var anuncio = document.getElementById('anuncio');
+  var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var paineis = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+  function activar(indice, moverFoco) {
+    abas.forEach(function (aba, i) {
+      var activa = (i === indice);
+      aba.setAttribute('aria-selected', activa ? 'true' : 'false');
+      aba.setAttribute('tabindex', activa ? '0' : '-1');
+      if (paineis[i]) { paineis[i].hidden = !activa; }
+    });
+    if (moverFoco && abas[indice]) { abas[indice].focus(); }
+    if (anuncio && abas[indice]) {
+      var t = abas[indice].getAttribute('data-titulo') || abas[indice].textContent;
+      anuncio.textContent = 'Vista activa: ' + t;
+    }
+  }
+
+  abas.forEach(function (aba, i) {
+    aba.addEventListener('click', function () { activar(i, false); });
+    aba.addEventListener('keydown', function (ev) {
+      var proximo = null;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { proximo = (i + 1) % abas.length; }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { proximo = (i - 1 + abas.length) % abas.length; }
+      else if (ev.key === 'Home') { proximo = 0; }
+      else if (ev.key === 'End') { proximo = abas.length - 1; }
+      if (proximo !== null) { ev.preventDefault(); activar(proximo, true); }
+    });
+  });
+  activar(0, false);
+})();
+</script>
+</body>
+</html>

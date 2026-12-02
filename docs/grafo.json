@@ -27,6 +27,12 @@
       "o_que_e": "Quatro vistas da engenharia reversa: cadeia de valor, processo, causas, capacidade"
     },
     {
+      "id": "artefato/diagramas-ciclo-os",
+      "tipo": "artefato",
+      "caminho": "docs/knowledge-base/ciclo-os-logica.html",
+      "o_que_e": "Os seis diagramas do ciclo administrativo da OS, navegáveis e sem rede, com a tabela de dados equivalente a cada vista"
+    },
+    {
       "id": "artefato/direcao-visual",
       "tipo": "artefato",
       "caminho": "docs/panorama/mood-board.html",
@@ -453,6 +459,12 @@
       "o_que_e": "Design system dos artefactos: princípios, tokens, componentes e estados"
     },
     {
+      "id": "spec/diagramas-ciclo-os",
+      "tipo": "spec",
+      "caminho": "docs/knowledge-base/ciclo-os-logica.md",
+      "o_que_e": "Destilado escrito das seis vistas lógicas do ciclo administrativo da OS: os portões, os rastos, as causas, o modelo de dados, a decisão e a autonomia"
+    },
+    {
       "id": "spec/plano-product",
       "tipo": "spec",
       "caminho": "prototypes/plano/product.md",
@@ -501,6 +513,24 @@
       "tipo": "implementa",
       "para": "spec/ciclo-os",
       "porque": "o wireframe é a materialização da spec: sete portões, três vistas e as quatro acções carregadas"
+    },
+    {
+      "de": "artefato/diagramas-ciclo-os",
+      "tipo": "deriva-de",
+      "para": "artefato/ciclo-os",
+      "porque": "a mesma espinha de sete portões, lida do lado da administração e com o modelo de dados que o wireframe só esboça"
+    },
+    {
+      "de": "artefato/diagramas-ciclo-os",
+      "tipo": "deriva-de",
+      "para": "pesquisa/ancoras-fiscais",
+      "porque": "a regra de autonomia e as âncoras económicas vêm do dossiê verificado"
+    },
+    {
+      "de": "artefato/diagramas-ciclo-os",
+      "tipo": "implementa",
+      "para": "spec/diagramas-ciclo-os",
+      "porque": "os seis diagramas são a materialização visual do destilado escrito"
     },
     {
       "de": "artefato/diagramas",
@@ -989,6 +1019,12 @@
       "porque": "os tokens do design system gainham a regra que faltava: o laranja é o estado em curso, não um acento decorativo"
     },
     {
+      "de": "spec/diagramas-ciclo-os",
+      "tipo": "deriva-de",
+      "para": "artefato/ciclo-os",
+      "porque": "o destilado parte do esqueleto de sete portões, das três vistas e das quatro acções carregadas do wireframe"
+    },
+    {
       "de": "spec/product-ux",
       "tipo": "espelha",
       "para": "artefato/produto-pauta",
@@ -1013,6 +1049,12 @@
       "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 1
+    },
+    {
+      "de": "artefato/diagramas-ciclo-os",
+      "para": "pesquisa/ancoras-fiscais",
+      "tipo": "cita",
+      "mencoes": 3
     },
     {
       "de": "artefato/diagramas",
@@ -1921,6 +1963,30 @@
       "mencoes": 1
     },
     {
+      "de": "spec/diagramas-ciclo-os",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "spec/diagramas-ciclo-os",
+      "para": "artefato/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "spec/diagramas-ciclo-os",
+      "para": "pesquisa/ancoras-fiscais",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "spec/diagramas-ciclo-os",
+      "para": "spec/product-ux",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "spec/plano-product",
       "para": "dataset/catalogo",
       "tipo": "cita",
@@ -2014,9 +2080,9 @@
     }
   ],
   "resumo": {
-    "nos": 79,
-    "arestas_declaradas": 87,
-    "citacoes": 158,
+    "nos": 81,
+    "arestas_declaradas": 91,
+    "citacoes": 163,
     "isolados": [
       "protegido/privado"
     ],
