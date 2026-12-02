@@ -1,6 +1,6 @@
 # Modelagem 3D em camadas — o passo atrás, e o que sai dali
 
-> **Data:** 2026-12-02. **Estado:** três figuras construídas, auditadas, **cotadas de
+> **Data:** 2026-12-02. **Estado:** quatro figuras construídas, auditadas, **cotadas de
 > catálogo** e com **dobra real**.
 > **Ferramenta:** [Anatomy](https://github.com/wheresryan22/anatomy) (MIT), skill de figuras
 > isométricas interativas. **Números:** todos ancorados em fontes públicas citadas em
@@ -15,20 +15,22 @@
 2. **O drill-down não é um efeito: é o catálogo de serviços da TW.** Cada camada é uma linha de
    negócio — L0 é o que se entrega, L1 são os conjuntos, L2 são os componentes, L3 é a peça de
    desgaste que a Garantia e a Manutenção de Bombas vendem.
-3. **Três artefactos, escolhidos por volume de serviço, dor do cliente, disponibilidade de planta
+3. **Quatro artefactos, escolhidos por volume de serviço, dor do cliente, disponibilidade de planta
    pública e riqueza de camadas:** Fig 1 o conjunto motobomba acoplado, Fig 2 a secção do painel de
-   comando, Fig 3 o conjunto de incêndio (NFPA 20 / NBR 16704).
+   comando, Fig 3 o conjunto de incêndio (NFPA 20 / NBR 16704) e Fig 4 o conjunto de pressurização
+   Grundfos Hydro MPC-F com 6 bombas CR 45-4.
 4. **Regra que a geometria impôs:** nada pode estar *dentro* de outra peça em espaço de tela. O
    rotor da bomba, por isso, **não é modelado**; a vedação é desenhada em seccionada, como num
    desenho técnico. Isto não é limitação do desenho: é o que torna a figura honesta.
-5. **As três figuras passam os dois portões do kit**: `audit passed` (clearance, ordem de
+5. **As quatro figuras passam os dois portões do kit**: `audit passed` (clearance, ordem de
    profundidade, suporte, terminais, dobragens: 0 problemas) e `line ends: 0` (nenhuma ponta de
    linha a flutuar) — em repouso e nos dois temas.
 6. **A 2.ª vaga está especificada, não adivinhada**: a ETA de dosagem, o booster Grundfos e a
    **bancada de testes da própria TW** já têm números públicos; a §5.2 dá o que cada uma rende em
    camadas — e a bancada é a única cuja peça de L3 é um instrumento de calibração, não uma peça
-   mecânica.
-7. **A cor deixou de ser tom de cinza e passou a ser material.** As três figuras usam a paleta da
+   mecânica. **O booster subiu a Fig 4**, porque tem planta pública *com medidas*; a bancada só tem
+   especificações, e a regra do caderno é que sem cotas verificáveis a figura vira ficção.
+7. **A cor deixou de ser tom de cinza e passou a ser material.** As quatro figuras usam a paleta da
    cena 3D (metal, inox, azul, cinza, vermelho, dourado, verde, preto, borracha), com a rampa
    de sombras de cada peça calculada a partir da cor base: as quatro faces de uma peça deixam de
    se confundir e as peças vizinhas separam-se. A §6 diz como, e porquê.
@@ -42,6 +44,13 @@
    cada quadro**, com a mesma função que gerou o desenho. A porta está fechada no painel como
    se entrega e abre com a camada que mostra o rack: a dobra é o gesto, não um enfeite. A §7
    explica.
+10. **A Fig 4 é um conjunto com seis bombas — e isso é um portfólio novo.** O Hydro MPC-F
+    da Grundfos com **6 bombas CR 45-4** sobre base comum (desenho C, quadro de comando no chão) é
+    o primeiro artefacto que a TW industrializa com **seis bombas num skid só**: o portfolio
+    anterior eram skids unitários. E todos os números do desenho saíram da literatura técnica do
+    fabricante — **3026** mm de comprimento, **1390** mm de largura, **H 1490** até ao topo do
+    motor, **DN 200** nos colectores, **15 kW** por bomba, **168 A**, **1647 kg**. A §5.1 diz de
+    onde vem cada um.
 
 ## 1. Por que foi preciso dar um passo atrás
 
@@ -69,7 +78,7 @@ O que muda com o método Anatomy:
    do SAMAE — nunca de um palpite.
 3. **A geometria é auditada.** O kit vem com um audit que prova, em repouso, desmontado e em cada
    quadro da animação, que nada passa através de nada, que todas as ordens de desenho estão certas
-   e que nenhuma peça está a ar. As três figuras fecham com **`audit passed`**.
+   e que nenhuma peça está a ar. As quatro figuras fecham com **`audit passed`**.
 
 ## 3. Que artefactos se podem modelar (e porquê estes três)
 
@@ -85,7 +94,7 @@ pública), que ancora o mapeamento camada → linha de serviço.
 | 2 | **Painel de comando** (rack DIN: CLP, I/O, inversor, disjuntores, bornes, IHM, porta) | Quadros de Comando · Partidas de Equipamentos | 4 | Descritivo técnico do painel do SAMAE Jaraguá do Sul: 1900×1620×600 mm, RAL 7035, IP-55, NR-10 / NBR IEC 60439 / NBR 5410, CLP CodeSys, 2 inversores ≥24 A + 1 ≥16 A, IHM 7" | **Sim** (Fig 2) |
 | 3 | **Conjunto de incêndio** (bomba principal, jockey, painel, sinos, chave de pressão, retenção) | Governo · Industrialização · Combate a incêndio | 4 | FB Bombas FBFS: NFPA 20 e NBR 16704, conjunto com bomba principal (elétrica/diesel), jockey e painel; CNAE 4322-3/03 | **Sim** (Fig 3) |
 | 4 | Skid de dosagem química (tanque, agitador, bomba injetora, linha de dose) | Tratamento de água | 3 | ETA compacta do PNCP (SAAE Amparo), 4 módulos | Não (2.ª vaga) |
-| 5 | Booster / pressurização (3 conjuntos verticais, inversor, manifold) | Sistemas de pressurização | 3 | Grundfos Hydro MPC sixplex 3,2×1,9×1,6 m | Não (2.ª vaga) |
+| 5 | **Conjunto de pressurização** (base comum, 6 bombas CR 45-4, 2 colectores DN 200, quadro no chão) | Sistemas de pressurização · Garantia | 4 | Grundfos Hydro MPC-F 6 CR 45-4, desenho C: 3026 × 1390 mm, H 1490, DN 200 PN 16, 6 × 15 kW, 168 A, 1647 kg; bomba CR 45-4: 1380 mm (B1 909), base 314 × 350 × 140 mm [5][6][15] | **Sim** (Fig 4) |
 | 6 | Base soldada / jig de montagem (matriz, apoios, pinos) | Industrialização | 3 | Referência setorial: solda automática, hidrojateamento, pintura em costado | Não (2.ª vaga) |
 | 7 | **Bancada de testes da TW** (reservatório, grupo de ensaio, instrumentos) | Consultoria e Análise · Visitas Técnicas | 4 | Site da TW: bancada para bombas centrífugas e de deslocamento positivo, 150 m³/h e 30 bar, com tratamento automático de água | Não (2.ª vaga) |
 
@@ -96,16 +105,22 @@ aprovação do cliente (90 dias da ordem à instalação no caso VISAN); (3) **e
 pública** — sem medidas verificáveis a figura vira ficção; (4) **riquez de camadas** — quantos
 níveis o objecto rende sem repetir o mesmo gesto.
 
+**[inferência] O critério (3) foi o que decidiu a Fig 4.** A bancada de testes da TW tem
+especificações públicas (150 m³/h, 30 bar) mas **nenhuma planta com medidas**, e por isso **não
+pode ser figura** — fica como lacuna, à espera do desenho real. O Hydro MPC-F tem o oposto:
+catálogo com esboço dimensional, tabela de dimensões e a folha dimensional da bomba. Um activo
+que se documenta vale mais aqui do que um activo que se vende: é o que a banca consegue auditar.
+
 ## 4. As camadas: o drill-down é o catálogo de serviços
 
 Cada figura tem quatro níveis. O leitor abre um por clique; a câmara acompanha a peça aberta.
 
-| Nível | Fig 1 — motobomba | Fig 2 — painel | Fig 3 — incêndio | Linha de serviço que a camada serve |
-|---|---|---|---|---|
-| **L0** | conjunto montado, como a TW entrega | painel montado, **com a porta fechada**, como a TW entrega | conjunto montado, como é entregue (porta fechada) | Industrialização de Sistemas |
-| **L1** | base, motor, acoplamento e bomba separados | **a porta dobra** e os dispositivos saem do trilho DIN | bomba, jockey e painel separados | Contrato de Manutenção (o que se desmonta na manutenção) |
-| **L2** | a bomba abre: carcaca e tampa sobem, mancal e vedação recuam | o inversor abre: teclado e dissipador fora | a bomba abre: o motor sobe e revela o acoplamento | Partidas de Equipamentos (o que se comissiona) |
-| **L3** | a vedação mecânica sai do mancal | o CLP abre: a tampa revela os bornes | o painel abre: a porta abre e o controlador sai | **Garantia e Manutenção de Bombas** (a peça de desgaste) |
+| Nível | Fig 1 — motobomba | Fig 2 — painel | Fig 3 — incêndio | Fig 4 — pressurização | Linha de serviço que a camada serve |
+|---|---|---|---|---|---|
+| **L0** | conjunto montado, como a TW entrega | painel montado, **com a porta fechada**, como a TW entrega | conjunto montado, como é entregue (porta fechada) | o conjunto de 6 bombas sobre o chassi, com o quadro no chão (**porta fechada**) | Industrialização de Sistemas |
+| **L1** | base, motor, acoplamento e bomba separados | **a porta dobra** e os dispositivos saem do trilho DIN | bomba, jockey e painel separados | as 6 bombas saem do chassi e **a porta do quadro dobra** | Contrato de Manutenção (o que se desmonta na manutenção) |
+| **L2** | a bomba abre: carcaca e tampa sobem, mancal e vedação recuam | o inversor abre: teclado e dissipador fora | a bomba abre: o motor sobe e revela o acoplamento | o motor sobe e deixa a cabeça da bomba à vista | Partidas de Equipamentos (o que se comissiona) |
+| **L3** | a vedação mecânica sai do mancal | o CLP abre: a tampa revela os bornes | o painel abre: a porta abre e o controlador sai | o cartucho da vedação HQQE sai da cabeça | **Garantia e Manutenção de Bombas** (a peça de desgaste) |
 
 **[inferência]** É esta a coluna que a banca pode vender: as três camadas de cima são o que a TW
 **entrega e garante**; a camada L3 é exatamente o que a **Garantia** cobre e o que a **Manutenção
@@ -146,9 +161,26 @@ a ser a estrutura de receita.
 | Retenção e medição | retenção na descarga e manômetro | FB Bombas FBFS; NBR 16704 |
 | Jockey (regra de dimensionamento) | 3% da vazão nominal da bomba principal (mínimo 1 GPM) e 110% da pressão nominal, para repor a pressão da rede em 10 minutos depois de detectar a fuga | STANDART, catálogo NFPA 20 [9] |
 
+### Fig 4 — conjunto de pressurização Grundfos Hydro MPC-F 6 CR 45-4
+
+| Elemento | Especificação modelada | Fonte |
+|---|---|---|
+| Configuração | 6 bombas CR 45-4 de 15 kW em paralelo sobre base comum, **desenho C** (quadro de comando no chão, ao lado do chassi) | Grundfos, Hydro MPC-F com CR 45 [5] |
+| Colectores | sucção e descarga **DN 200 PN 16** (EN 1092-2), Ø 340, círculo de furos 295, 12 furos de Ø 23, a **1050 mm** um do outro | Grundfos, Hydro MPC [5] |
+| Quadro de comando | invólucro no chão com a unidade de controlo **CU 352**; a porta abre 60° e mostra a unidade | Grundfos, Hydro MPC [5] |
+| Bomba CR 45-4 | **1380 mm** de altura (B1 909 mm até à cabeça), base 314 × 350 mm e 140 mm de altura, motor IEC de 15 kW a dois polos arrefecido por leque, 180 kg | Grundfos, CR/CRE 45 [15] |
+| Vedação | mecânica **HQQE de cartucho** (SiC/SiC, EPDM): troca-se sem desmontar a bomba e, a partir de 11 kW, sem retirar o motor | Grundfos, Hydro MPC [5]; CR 45 [15] |
+| Componentes do sistema | quadro, plaqueta, colector de sucção, 2 válvulas de isolamento por bomba, chassi em **inox AISI 304**, 1 retenção por bomba, colector de descarga, transmissor de pressão, tanque de diafragma (opcional) | Grundfos, Hydro MPC, fig. 8 [5] |
+| Alimentação e peso | 3 × 380-415 V, 50 Hz; **168 A**; **1647 kg** | Grundfos [5] |
+
+**[observado] O peso e a corrente estão em contradição entre as duas fontes, e ficam assim.** A
+tabela técnica da Grundfos dá **168 A** e **1647 kg** [5]; a ficha do revendedor dá **164 A** e
+**1800 kg** [6]. Os dois valores ficam lado a lado, sem média: o desenho usa os da Grundfos, porque
+a folha da Grundfos é que vem o esboço dimensional [5] — o mesmo documento de onde saem as cotas.
+
 ### 5.1 As cotas que o desenho mostra
 
-**[observado]** As três figuras passaram a levar **cotas de catálogo**, e cada número vive num
+**[observado]** As quatro figuras passaram a levar **cotas de catálogo**, e cada número vive num
 único sítio: `docs/pitch/anatomia/cotas.mjs`. O módulo guarda, por peça, o valor em
 milímetros e a folha de onde saiu; os geradores importam dali e não escrevem números a olho.
 A escala continua 1 unidade = 10 mm.
@@ -164,6 +196,20 @@ A escala continua 1 unidade = 10 mm.
 | **Fig 2 — painel** | trilho DIN | **TS35** (35 × 7,5 × 1 mm, furos a cada 25 mm) | DIN EN 60715, catálogo Weidmüller [13] |
 | | placa de identificação | **PAINEL BOMBAS** | IOPES/ES: o layout leva o nome do quadro [14] |
 | **Fig 3 — incêndio** | porta do painel | **120°** de abertura (dobradiça à direita) | convenção de desenho; o valor real depende do painel |
+| **Fig 4 — pressurização** | comprimento da secção das bombas | **3026** | Grundfos, Hydro MPC-F com CR 45, desenho C [5] |
+| | largura do conjunto | **1390** | Grundfos, Hydro MPC-F com CR 45 [5] |
+| | altura até ao topo do motor | **H 1490** | Grundfos, Hydro MPC-F com CR 45 [5] |
+| | altura do topo da base da bomba | **H 250** | Grundfos, Hydro MPC-F com CR 45 [5] |
+| | ligação dos colectores | **DN 200** | Grundfos, Hydro MPC-F com CR 45 [5] |
+| | porta do quadro | **60°** de abertura | convenção de desenho, como as Fig 2 e Fig 3 |
+
+**[observado] Uma cota que é derivação, não fonte.** A altura do chassi (110 mm) não vem
+de nenhuma folha: é **H 1490 − 1380**, a diferença entre a altura do conjunto e a altura da bomba CR
+45-4 [5][15]. É a única leitura que faz as duas cotas do catálogo baterem certo — e reproduz o
+**H 250** da base (110 + 140 da base da bomba), que é a cota que a Grundfos publica. O **passo de
+500 mm** entre bombas vem da tabela (o comprimento da secção das bombas cresce 500 mm por bomba:
+1526 para 3, 2026 para 4, 2526 para 5, 3026 para 6) [5]; a folga de 26 mm em cada extremo do
+chassi é repartida e é **[inferência]**.
 
 **[observado] As cotas são anotação, não peça.** Vivem num grupo `<g class="cotas">` à parte
 do registo de peças: não entram no audit (não colidem com nada, não precisam de apoios) e
@@ -178,7 +224,10 @@ com a chave que a folha lhe dá. É a diferença entre uma cota que se pode cita
 ### 5.2 A 2.ª vaga: o que está especificado e o que rende em camadas
 
 A pesquisa continua sobre artefactos que a TW industrializa, com a mesma regra: **sem planta
-pública com medidas, a figura vira ficção.** As duas candidatos abaixo já a têm.
+pública com medidas, a figura vira ficção.** O booster Grundfos tinha essa planta e **subiu a
+Fig 4**. Ficam dois candidatos abaixo: a ETA de dosagem, que tem especificações e desenho
+públicos, e a bancada de testes da TW, que **só tem especificações** — e por isso fica como
+lacuna, não como figura.
 
 #### Candidato 4 — ETA compacta com 4 módulos de dosagem (SAAE Amparo)
 
@@ -219,7 +268,12 @@ repetidos dão um ritmo de desmontagem que as outras não têm, e a L3 é a bomb
 peça que a TW calibra e factura. A figura é também a que melhor prova a competência do
 comissionamento (Portaria 888/2021, G de 700 a 1000 s⁻¹ na mistura rápida [4]).
 
-#### Candidato 5 — conjunto de pressurização Grundfos Hydro MPC
+#### Candidato 5 — conjunto de pressurização Grundfos Hydro MPC (agora a Fig 4)
+
+**[observado] Este candidato deixou de ser candidato: é a Fig 4.** A folha técnica do Hydro MPC
+[5] deu as cotas do conjunto, a tabela dimensional do modelo de 6 bombas CR 45-4 [6] deu o peso e
+a potência, e o catálogo da CR 45 [15] deu a geometria da bomba cota a cota. A §5 traz a figura em
+especificação e a §5.1 as cotas; abaixo fica a história do candidato e o que ele rende.
 
 **[observado]** A folha técnica do Hydro MPC [5] dá: **2 a 6 bombas** CR/CRI/CRE em paralelo
 sobre base comum, **0 a 1080 m³/h**, altura máxima **155 m**, pressão de workings **16 bar**,
@@ -232,6 +286,9 @@ completo: **270 m³/h** nominais (348 m³/h máx.), **79,6 m** de altura nominal
 **6 bombas CR 45-4** de **15 kW**, colector de entrada e saída **DN 200 PN 16**, **IP54**,
 **164 A** a 3×380-415 V, partida **S/D**, **1800 kg** de peso líquido (1940 kg bruto) e
 **retentor na descarga**.
+
+**[observado] O peso contradiz a ficha da Grundfos**, que dá **1647 kg** para o mesmo conjunto [5]
+(e **168 A**): os dois números ficam lado a lado, sem média, e o desenho usa o da Grundfos (§5).
 
 | Camada | O que a figura mostraria | Linha de serviço servida |
 |---|---|---|
@@ -253,6 +310,11 @@ de testes para bombas centrífugas e de deslocamento positivo: **vazão máxima 
 TW já declarado publicamente — e é o que fecha o ciclo: a mesma peça que a TW entrega é a peça
 que a TW ensaia antes de sair.
 
+**[observado] A bancada é o candidato que fica de fora, e a regra diz porquê.** Tem
+e specificações, mas **não tem planta pública com medidas** — e a regra desta secção é que sem
+cotas verificáveis a figura vira ficção. Fica como lacuna (§9) à espera do desenho real, que é
+material da TW e não é público.
+
 | Camada | O que a figura mostraria | Linha de serviço servida |
 |---|---|---|
 | **L0** | a bancada completa: reservatório de tratamento, grupo de ensaio, painel de medição | Consultoria e Análise · Visitas Técnicas |
@@ -269,12 +331,12 @@ a única cuja L3 é um **instrumento** e não uma peça mecânica: o que se cali
 
 | Lacuna | Porque bloqueia |
 |---|---|
-| A TW instala ETAs de 100 L/s ou mais? | A escala da Fig 4 (4 módulos de 25 L/s) define o número de módulos desenhados |
-| As bombas dosadoras da TW são peristálticas, helicoidais ou de diafragma? | muda a forma da L3 em Fig 4; o catálogo com dimensões já está [7] |
-| A TW monta Hydro MPC ou conjuntos vertical de 3 bombas? | decide entre a base comum de 6 e um skid próprio |
-| A bancada de testes da TW entra no pitch? | decide se é a quarta figura; a escala e as specs já são públicas [8] |
+| A TW instala ETAs de 100 L/s ou mais? | A escala da Fig 5 (a ETA, 4 módulos de 25 L/s) define o número de módulos desenhados |
+| As bombas dosadoras da TW são peristálticas, helicoidais ou de diafragma? | muda a forma da L3 da Fig 5; o catálogo com dimensões já está [7] |
+| A bancada de testes da TW entra no pitch? | decide se é a Fig 6; as specs já são públicas [8], mas **sem planta com medidas não há figura** |
+| A TW monta Hydro MPC ou conjuntos verticais de 3 bombas? | resolvido pela Fig 4: o Hydro MPC-F com 6 bombas tem planta pública com medidas [5] e ganhou a vaga |
 
-### As três figuras, camada a camada
+### As quatro figuras, camada a camada
 
 As imagens são as capturas das figuras em cada nível (tema claro, 2144 px de largura; a altura segue a
 figura). São a evidência de que
@@ -285,6 +347,7 @@ o drill-down funciona: cada nível é uma montagem diferente, com a câmara a se
 | **Fig 1 — motobomba** | ![Fig 1, L0](anatomia/shots/fig1-l0.png) | ![Fig 1, L1](anatomia/shots/fig1-l1.png) | ![Fig 1, L2](anatomia/shots/fig1-l2.png) | ![Fig 1, L3](anatomia/shots/fig1-l3.png) |
 | **Fig 2 — painel** | ![Fig 2, L0](anatomia/shots/fig2-l0.png) | ![Fig 2, L1](anatomia/shots/fig2-l1.png) | ![Fig 2, L2](anatomia/shots/fig2-l2.png) | ![Fig 2, L3](anatomia/shots/fig2-l3.png) |
 | **Fig 3 — incêndio** | ![Fig 3, L0](anatomia/shots/fig3-l0.png) | ![Fig 3, L1](anatomia/shots/fig3-l1.png) | ![Fig 3, L2](anatomia/shots/fig3-l2.png) | ![Fig 3, L3](anatomia/shots/fig3-l3.png) |
+| **Fig 4 — pressurização** | ![Fig 4, L0](anatomia/shots/fig4-l0.png) | ![Fig 4, L1](anatomia/shots/fig4-l1.png) | ![Fig 4, L2](anatomia/shots/fig4-l2.png) | ![Fig 4, L3](anatomia/shots/fig4-l3.png) |
 
 **[observado]** Duas decisões de desenho nasceram do portão de geometria, não do gosto:
 
@@ -319,6 +382,7 @@ paleta faz o build falhar (`Material desconhecido`).
 | **Fig 1 — motobomba** | base, acoplamento e veio em `metal`; motor em `azul` (WEG W22); bomba e flange da descarga em `vermelho`; banda do acoplamento em `borracha`; eixo do selo e placa do motor em `cinza`; anel de apoio, manometro e PT100 em `dourado`; parafusos do flange em `inox` |
 | **Fig 2 — painel** | chapa, calha e inversores em `metal`; trilho TS35 e dobradicas em `inox`; CLP, bornes de campo e porta em `cinza` (RAL 7035); bornes do CLP, disjuntores e manopla em `dourado`; IHM em `azul`; multimedidor e teclado do inversor em `verde`; bota de emergencia em `vermelho` (NR-10); placa de identificacao em `preto` |
 | **Fig 3 — incendio** | base, descarga e retencao em `metal`; bomba principal em `vermelho` (convencao NFPA 20); motor e controlador em `azul`; painel e porta em `cinza` (RAL 7035), dobradicas em `inox`; jockey, sinos e manometro em `dourado` |
+| **Fig 4 — pressurização** | chassi, vigas, colectores, flanges, corpo da bomba e ramais em `inox` (AISI 304); base da bomba, quadro e porta em `cinza`; motor e caixa de bornes em `azul`; CU 352 em `azul`; acoplamento, transmissor de pressão e parafusos em `metal`; cartucho da vedação HQQE em `dourado`; dobradiças da porta em `inox`; placa de identificação em `preto` |
 
 **[observado] A base fica neutra, de proposito.** A lacuna 3 (§9) ainda pergunta se o skid e
 pintado de vermelho em todos os casos ou so no incendio. Enquanto a resposta nao vem, a
@@ -331,11 +395,13 @@ que punha a string `[object Object]` dentro do SVG. Agora o sino passa pelo mesm
 outras pecas e e desenhado como um solido.
 ## 7. A dobra: uma rotação de verdade, a cada quadro
 
-**[observado]** As portas das Fig 2 e Fig 3 não deslizam: **dobram**. E dobram-se à frente do
-leitor. A folha da Fig 2 abre a **60°** sobre o eixo das dobradiças (lado esquerdo, três
-dobradiças de inox, aro rebatido, manopla na folha, setor do ângulo no chão com o rótulo
+**[observado]** As portas das Fig 2, Fig 3 e Fig 4 não deslizam: **dobram**. E dobram-se
+à frente do leitor. A folha da Fig 2 abre a **60°** sobre o eixo das dobradiças (lado esquerdo,
+três dobradiças de inox, aro rebatido, manopla na folha, setor do ângulo no chão com o rótulo
 `60`); a do painel de incêndio abre a **120°**, porque está dobrada à direita do quadro (duas
-dobradiças, setor no topo com o rótulo `120`).
+dobradiças, setor no topo com o rótulo `120`); a do quadro do Hydro MPC abre a **60°**, com o
+exo das dobradiças do lado de trás — a câmara vê as faces +x e +y do quadro, por isso a folha
+vive na face +y.
 
 **A diferença entre deslizar e dobrar.** Deslizar é uma translação: a porta sai do plano e
 passa à frente do rack. Dobrar é uma **rotação**: a folha continua presa ao eixo da dobradiça e
@@ -358,11 +424,23 @@ põe-a por cima do rack, que é o que uma porta fechada faz.
 rato ou carregar abre a porta; Escape fecha-a. É a revelação: o painel fechado é a entrega, o
 painel aberto é o serviço.
 
+**[observado] A Fig 4 fecha o inventário das dobradiças.** É a terceira porta dobrável do
+repo — Fig 2, Fig 3, Fig 4 — e sai do **mesmo módulo** (`dobra.mjs`): a geometria da folha é
+calculada uma vez e serve ao gerador e à animação, como nas outras duas. Duas diferenças: a Fig
+4 é a única em que a **porta do quadro** dobra (as outras duas são a porta do painel), e é a única
+que **dobra com a camada 1** (as outras duas dobram na camada que mostra o que há lá dentro).
+
 **[observado] O que o audit vê e o que o leitor vê.** O ficheiro guarda a folha **aberta**: é
 o estado auditado (o audit mede a geometria desenhada). A folha fechada é o mesmo prisma noutro
 ângulo — e foi testada: com a porta fechada no ficheiro, o audit falha com **732 problemas** de
 ordem de profundidade, porque a folha fechada tapa o rack e o pintor não consegue ordená-lo.
 Por isso o ficheiro fica com a folha aberta, e é a página que a fecha ao arrancar.
+
+**[observado] A Fig 4 é a excepção, e é por um motivo do desenho.** O quadro do Hydro MPC é um
+invólucro (fundo, dois lados, tampo e base) e a folha fica 3 mm à frente da face, sem o
+atravessar — por isso o ficheiro pode guardá-la **fechada**, que é o conjunto como se entrega, e
+o audit continua a passar com 0 problemas. A Fig 2 e a Fig 3 não podem: a folha fechada tapa o
+rack e o pintor não a consegue ordenar (os 732 problemas de que se fala acima).
 
 **[inferência] O ângulo é uma escolha de desenho, não uma medição.** Com a câmara de frente,
 uma folha aberta para além de 90° tapa o rack; uma folha a menos de 90° tapa o rack também. A
@@ -379,6 +457,7 @@ npx skills add wheresryan22/anatomy -g -a minimax-code   # instala o kit (MIT)
 node docs/pitch/anatomia/build-fig1-motobomba.mjs --audit   # Fig 1 + audit
 node docs/pitch/anatomia/build-fig2-painel.mjs      --audit   # Fig 2 + audit
 node docs/pitch/anatomia/build-fig3-incendio.mjs    --audit   # Fig 3 + audit
+node docs/pitch/anatomia/build-fig4-hydro-mpc.mjs  --audit   # Fig 4 + audit
 node docs/pitch/anatomia/build-fig1-motobomba.mjs --light      # tema claro
 
 # os dois portões do kit (a geometria e as linhas):
@@ -389,10 +468,10 @@ node "$HOME/.minimax/skills/anatomy/scripts/lines.mjs" docs/pitch/anatomia/motob
 
 O código comum vive em `docs/pitch/anatomia/tw-kit.mjs` (resolução do kit, registo de peças,
 runtime das camadas, câmaras, folha de estilo, paleta e as rotinas de cota). Os números de
-catálogo vivem em `docs/pitch/anatomia/cotas.mjs`, e é lá que se muda uma medida: os três
+catálogo vivem em `docs/pitch/anatomia/cotas.mjs`, e é lá que se muda uma medida: os quatro
 generadores importam o módulo e não escrevem cotas a olho. Cada figura é só a sua geometria. O
-`--audit` fecha com `audit passed` nas três, e o `lines.mjs` fecha com `line ends: 0` nas
-três (nos dois temas).
+`--audit` fecha com `audit passed` nas quatro, e o `lines.mjs` fecha com `line ends: 0` nas
+quatro (nos dois temas).
 
 **[observado] A câmara é derivada, não escrita à mão.** Cada nível declara as peças que abre, e a
 câmara enquadra essas peças **nas posições em que ficam nesse nível** — a soma dos movimentos de
@@ -443,22 +522,25 @@ está dentro da carcaça fechada.
 |---|---|---|
 | 1 | O rotor é de fundição ou usinado? Qual o diâmetro e o material da impelente? | Fig 1 L3: hoje o rotor não existe na figura |
 | 2 | A vedação é de cartucho (montada no veio) ou de selo (montada no alojamento)? | Fig 1 L3: a secção muda conforme a resposta |
-| 3 | O skid é pintado de vermelho em todos os casos ou só no incêndio? | A cor de base das três figuras |
+| 3 | O skid é pintado de vermelho em todos os casos ou só no incêndio? | A cor de base das quatro figuras |
 | 4 | Quais as marcas predominantes de CLP e de inversor nos painéis atuais? | Fig 2: a forma do rack e do dissipador |
 | 5 | O IHM vai no painel ou no painel remoto? | Fig 2 L1: a posição da IHM |
 | 6 | A bomba de incêndio é de eixo vertical ou horizontal nos projetos atuais? | Fig 3: o arranjo do conjunto |
-| 7 | A bancada de testes (150 m³/h, 30 bar) entra no pitch? | Resolvido quanto à existência e às specs: o site da TW anuncia a bancada [8]. Falta a decisão do dono sobre a figura |
+| 7 | A bancada de testes (150 m³/h, 30 bar) entra no pitch? | Resolvido quanto à existência e às specs: o site da TW anuncia a bancada [8]. **Sem planta pública com medidas não há figura** — fica como lacuna até haver desenho real |
 | 8 | Há renderes/fotos de skids entregues que se possam usar só como referência visual? | Aumenta a fidelidade sem violar sigilo |
 | 9 | A chapa de montagem da Fig 2 deve ser landscape, como um painel real de 1900 × 1620 mm? | Hoje é uma secção vertical de 640 × 800 mm: serve para o detalhe, mas a chapa domina a vista |
 | 10 | A vedação da Fig 1 sai pelo lado do alojamento ou é um cartucho montado no veio? | Fig 1 L3: muda o gesto desenhado e a peça que se factura |
 | 11 | As portas dos painéis da TW abrem a que ângulo? (60° é convenção de desenho) | Fig 2 e Fig 3: o setor do ângulo e o gesto da L3 |
 | 12 | O manómetro instalado é de 40, 50 ou 63 mm? O modelo WIKA exacto não é público | Fig 1 e Fig 3: o corpo do instrumento desenhado |
-| 13 | A dobra animada entra também na cena WebGL? | Fig 2 e Fig 3: a cena 3D ainda mostra a porta estática |
+| 13 | A dobra animada entra também na cena WebGL? | Fig 2, Fig 3 e Fig 4: a cena 3D ainda mostra a porta estática — e a Fig 4 ainda não foi exportada para a cena (`--cena`) |
+| 14 | O chassi do Hydro MPC é mesmo em inox AISI 304, ou pintado como os skids da TW? | Fig 4: o material e o acabamento do chassi |
+| 15 | A vedação da CR 45-4 é o cartucho HQQE montado no veio ou no alojamento? | Fig 4 L3: o gesto desenhado da peça de stock |
+| 16 | A porta do quadro de comando do Hydro MPC abre a 60° ou a 90°? (60° é convenção de desenho) | Fig 4: o setor do ângulo |
 
 ## Sources
 
-Fontes externas acedidas em **2026-12-01**; as cotas de catálogo, a dobra e a paleta alargada,
-em **2026-12-02**.
+Fontes externas acedidas em **2026-12-01**; as cotas de catálogo, a dobra, a paleta alargada e o
+Hydro MPC, em **2026-12-02**.
 
 - [1] TW Automação — site institucional, secção "O que fazemos?" (as dez linhas de serviço) — `https://twautomacao.com.br/`
 - Anatomy (skill de figuras isométricas, MIT) — `https://github.com/wheresryan22/anatomy` · documentação e kit: `https://skills.wheresryan.sh/anatomy`
@@ -475,7 +557,10 @@ em **2026-12-02**.
 - [2] PNCP — SAAE Amparo/SP, especificações técnicas de ETA compacta de 100 L/s com 4 módulos e UAP 2000 — `https://pncp.gov.br/pncp-api/v1/orgaos/43465459000173/compras/2026/333/arquivos/5`
 - [3] PNCP — SAAE Amparo/SP, projeto básico da ETA com 50 L/s (tanques de 2500 L, agitadores, bombas dosadoras) — `https://pncp.gov.br/pncp-api/v1/orgaos/82636028000184/compras/2025/19/arquivos/3`
 - [4] PNCP — memorial descritivo de ETA compacta de 5 L/s (mistura rápida, G de 700 a 1000 s⁻¹) — `https://pncp.gov.br/pncp-api/v1/orgaos/94702818000108/compras/2026/11/arquivos/2`
-- [5] Grundfos — Hydro MPC, sistemas de pressurização com 2 a 6 bombas (dados técnicos e tabela dimensional) — `https://api.grundfos.com/literature/Grundfosliterature-2838787.pdf`
+- [5] Grundfos — Hydro MPC, sistemas de pressurização com 2 a 6 bombas (dados técnicos 50 Hz, lista de
+  componentes do sistema fig. 8, tabela do Hydro MPC-F com CR 45 e esboço dimensional fig. 64, tabela
+  de flanges DN 200 PN 16 EN 1092-2) — `https://api.grundfos.com/literature/Grundfosliterature-2838787.pdf`
+  (espelho lido: `https://hidrotom.hu/pdf/Grundfos/HydroMPC.pdf`)
 - [6] Grundfos Hydro MPC-F 6 CR 45-4 (dados do conjunto completo: 270 m³/h, 79,6 m, DN 200, 1800 kg) — `https://waterials.com/pumps/booster-sets-systems/grundfos/hydro-mpc-f/grundfos-hydro-mpc-f-6-cr-45-4-95009061/`
 - [7] Grundfos DME — bombas dosadoras digitais (375 a 940 l/h até 10 bar; dimensões e curva anti-cavitação) — `https://api.grundfos.com/literature/Grundfosliterature-5153618.pdf`
 - [8] TW Automação — site institucional, secção "Central de Serviços" (a bancada de testes: 150 m³/h, 30 bar, tratamento automático de água) — `https://twautomacao.com.br/`
@@ -495,4 +580,7 @@ em **2026-12-02**.
   layout leva o nome do quadro, a placa de identificação, a disposição das unidades funcionais e
   as placas de operação) —
   `https://der.es.gov.br/media/Fa%C3%A7a%20Certo/PROJETO/INSTR_PAINEL_BT.pdf`
+- [15] Grundfos — CR, CRI, CRN, CRE, CRIE, CRNE: esboço dimensional e tabela de dimensões e pesos da
+  CR 45 (B1 909, B1+B2 1380, D1 314, D2 204, D3 350, base de 140 mm, 180 kg; vedação HQQE de cartucho,
+  SiC/SiC com EPDM) — `https://pureaqua.com/content/pdf/grundfos-vertical-multistage-centrifugal-pumps-cr-cri-crn-cre-crie-crne-50hz.pdf`
 - Dossiês internos: `docs/pesquisa/casos-instalacao-skids-brasil.md`, `docs/pitch/requisitos-simulacao-3d.md`
