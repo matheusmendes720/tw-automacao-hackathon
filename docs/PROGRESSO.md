@@ -610,3 +610,31 @@ etlify para publico (o
 - **O que fica pendente**: as figuras da Fig 1 a Fig 3 continuam fora do site público (decisão do
   dono, uma linha no manifesto); e a promoção não fecha a lacuna do preço por skid (M2) nem
   as quatro esperas com baseline, que o estudo ainda precisa.
+
+## 2026-12-01 — O segundo filme do insert fica real: as 3 cenas DV em vídeo (PR #113)
+
+- **O que é**: as 3 cenas escritas para a Dreamina (`docs/pitch/dreamina-video.md` §5) — plano alto
+  do galpão, macro da medição, travessia de fecho — passaram de *preparadas* a **reais**: 3 clipes
+  do **MiniMax-Hailuo-2.3** (1080P, 6 s pedidos; 5,875 s saídos, 1912×1080, 24 fps) montados num
+  **filme de 18,000 s** (1920×1080, 25 fps, H.264, AAC estéreo 48 kHz, **−16,3 LUFS**, 16,3 MB;
+  14,8 MB legendado) com a locução PT-BR (`vo-DV1..03`) e 3 cues de legenda de tempos medidos.
+- **A via, medida**: a Dreamina **não tem via programática** (o catálogo de connectors devolve
+  vazio para `seedance`/`dreamina`/`volcengine`/`ark`; não há chave Ark/Volcengine no ambiente) e a
+  conta do dono ficou **sem créditos** — só foi possível rodar o **DV-01** na plataforma, e esse
+  ficheiro não chegou a este repo. Os 3 clipes saíram então do **MiniMax-Hailuo-2.3**, a mesma
+  via do filme de 18 s, com **os prompts da Dreamina tal e qual** e as mesmas referências nano
+  (`nano-E4`, `nano-A4`, `nano-B2`). Única adaptação: o DV-03 perdeu a frase de som, porque o
+  Hailuo sai mudo.
+- **A prova de que a câmara se mexeu**: PSNR entre 0,4 s e 5,6 s = **8,55 / 8,53 / 12,58 dB**
+  (referência do repo: 10,24 dB). Os quadros foram vistos: o DV-01 acaba em plano alto de toda a
+  fábrica, o DV-02 é a macro do comparador, o DV-03 é a travessia noturna.
+- **Os receipts**: `docs/pitch/video-story/pedido-dv1.json` a `docs/pitch/video-story/pedido-dv3.json`
+  guardam prompt, modelo, duração, resolução e `task_id`/`node_id`. A **URL temporária assinada**
+  que o serviço devolveu **não foi versionada** (expira em 1 h e leva a credencial): no lugar fica
+  o URL público do frame de referência, que é o mesmo ficheiro.
+- **O que a experiência mostra**: a direcção de cenas e o modelo são duas coisas separadas — a
+  primeira escreve-se uma vez; a segunda escolhe-se conforme a cota e o orçamento.
+- **O que fica pendente**: o **DV-01 gerado na Dreamina** (pela mão do dono) ainda não entrou no
+  repo — sem ele, a comparação entre as duas vias fica por fazer; e o som de oficina continua
+  sintético (o H3 traria áudio nativo, mas a cota medida deu 402 e a skill exige confirmação
+  explícita de cobrança).

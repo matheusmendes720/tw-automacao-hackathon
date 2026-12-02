@@ -1,8 +1,8 @@
 {
-  "versao": 3,
+  "versao": 4,
   "data": "2026-12-01",
   "projeto": "PAUTA — insert do pitch de 5 minutos",
-  "tipo": "tres artefactos: um animatic (stills + Ken Burns), um filme real (3 clipes Hailuo-2.3) e um segundo filme preparado (3 clipes Dreamina, por gerar)",
+  "tipo": "tres artefactos: um animatic (stills + Ken Burns), um filme real (3 clipes Hailuo-2.3) e um segundo filme real (3 clipes MiniMax sobre as cenas DV-01 a DV-03)",
   "ficheiro_animatic": "docs/pitch/video-story/output/final_video.mp4",
   "ficheiro_filme": "docs/pitch/video-story/output/pauta-film.mp4",
   "ficheiro_legendado": "docs/pitch/video-story/output/pauta-film-legendado.mp4",
@@ -60,13 +60,15 @@
       }
     ]
   },
-  "filme_dreamina": {
-    "estado": "preparado; os 3 clipes estao por gerar (a Dreamina nao tem via programatica — geracao manual)",
+  "filme_dv": {
+    "estado": "montado e medido",
+    "cenas": "DV-01 a DV-03 — a direccao de cenas escrita para a Dreamina (docs/pitch/dreamina-video.md §5), gerada no MiniMax",
+    "via": "MiniMax-Hailuo-2.3 — a Dreamina ficou sem creditos: so foi possivel rodar o DV-01 na plataforma, e esse ficheiro nao chegou a este repo",
     "duracao_s": 18,
     "fps": 25,
     "resolucao": "1920x1080",
-    "modelo": "Dreamina Seedance 2.5 (I2V first frame)",
-    "resolucao_pedida": "1080p (o filme e 1080p, como o de 18 s)",
+    "modelo": "MiniMax-Hailuo-2.3 (I2V first frame)",
+    "resolucao_pedida": "1080P, 6 s por clip (o filme e 1080p, como o de 18 s)",
     "corte": "docs/pitch/video-story/corte-dreamina.json",
     "pipeline": "docs/pitch/video-story/montar-film.ps1 -Corte docs/pitch/video-story/corte-dreamina.json",
     "saidas": [
@@ -74,11 +76,76 @@
       "docs/pitch/video-story/output/pauta-film-dv-legendado.mp4",
       "docs/pitch/video-story/output/pauta-film-dv.srt"
     ],
+    "medido": {
+      "duracao_s": 18.0,
+      "largura_px": 1920,
+      "altura_px": 1080,
+      "fps": 25,
+      "frames": 450,
+      "video": "h264",
+      "audio": "aac, 48000 Hz, 2 canais",
+      "loudness_lufs": -16.3,
+      "bytes": 16312821,
+      "bytes_legendado": 14793635,
+      "srt_bytes": 314,
+      "medido_em": "2026-12-01, com ffprobe e ebur128"
+    },
     "audio": "saida do modelo muda: locucao PT-BR (vo-DV1..03) + room tone sintetico por cima",
+    "clipes": [
+      {
+        "id": "DV-01",
+        "ancora": "nano-E4-ponte-do-plano-a-obra.jpg",
+        "beat": "o galpao inteiro (plano alto de overview)",
+        "camara": "crane up + tilt down ate overhead",
+        "clip": "output/videos/pauta-DV1-galpao-alto.mp4",
+        "task_id": "469468099293548",
+        "node_id": "469469898416351",
+        "duracao_s": 5.875,
+        "largura_px": 1912,
+        "bytes": 5900321,
+        "psnr_db": 8.55
+      },
+      {
+        "id": "DV-02",
+        "ancora": "nano-A4-manutencao-preventiva.jpg",
+        "beat": "a medicao (macro nas maos)",
+        "camara": "arc lento continuo + rack focus",
+        "clip": "output/videos/pauta-DV2-medicao-macro.mp4",
+        "task_id": "469468127318260",
+        "node_id": "469469634814057",
+        "duracao_s": 5.875,
+        "largura_px": 1912,
+        "bytes": 2889863,
+        "psnr_db": 8.53
+      },
+      {
+        "id": "DV-03",
+        "ancora": "nano-B2-paragem-nao-planeada.jpg",
+        "beat": "a travessia (fecho dinamico)",
+        "camara": "dolly rapido a cintura, handheld",
+        "clip": "output/videos/pauta-DV3-travessia.mp4",
+        "task_id": "469468384121067",
+        "node_id": "469470438715587",
+        "duracao_s": 5.875,
+        "largura_px": 1912,
+        "bytes": 2171838,
+        "psnr_db": 12.58
+      }
+    ],
+    "voz": [
+      { "arquivo": "vo-DV1.mp3", "node_id": "469299889217840", "duracao_s": 5.155, "texto": "A fábrica inteira cabe num método: cada bancada tem a sua etapa." },
+      { "arquivo": "vo-DV2.mp3", "node_id": "469300252995853", "duracao_s": 5.41, "texto": "Cada etapa mede-se com instrumento: o método fica escrito na bancada." },
+      { "arquivo": "vo-DV3.mp3", "node_id": "469299915743577", "duracao_s": 5.759, "texto": "Quando a linha para, o método escrito diz o que fazer a seguir." }
+    ],
     "referencias": [
       { "id": "DV-01", "cena": "o galpao inteiro (plano alto de overview)", "frame": "nano-E4-ponte-do-plano-a-obra.jpg", "url": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-E4-ponte-do-plano-a-obra.jpg", "camara": "crane up + tilt down ate overhead" },
       { "id": "DV-02", "cena": "a medicao (macro nas maos)", "frame": "nano-A4-manutencao-preventiva.jpg", "url": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-A4-manutencao-preventiva.jpg", "camara": "arc lento continuo + rack focus" },
       { "id": "DV-03", "cena": "a travessia (fecho dinamico)", "frame": "nano-B2-paragem-nao-planeada.jpg", "url": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-B2-paragem-nao-planeada.jpg", "camara": "dolly rapido a cintura, handheld" }
+    ],
+    "pedidos": [
+      "docs/pitch/video-story/pedido-dv1.json",
+      "docs/pitch/video-story/pedido-dv2.json",
+      "docs/pitch/video-story/pedido-dv3.json"
     ],
     "prompt_e_specs": "docs/pitch/dreamina-video.md"
   },
@@ -126,13 +193,41 @@
         "animatic 04",
         "filme V3"
       ]
+    },
+    {
+      "arquivo": "vo-DV1.mp3",
+      "node_id": "469299889217840",
+      "duracao_s": 5.155,
+      "texto": "A fábrica inteira cabe num método: cada bancada tem a sua etapa.",
+      "usado_em": [
+        "filme DV-01"
+      ]
+    },
+    {
+      "arquivo": "vo-DV2.mp3",
+      "node_id": "469300252995853",
+      "duracao_s": 5.41,
+      "texto": "Cada etapa mede-se com instrumento: o método fica escrito na bancada.",
+      "usado_em": [
+        "filme DV-02"
+      ]
+    },
+    {
+      "arquivo": "vo-DV3.mp3",
+      "node_id": "469299915743577",
+      "duracao_s": 5.759,
+      "texto": "Quando a linha para, o método escrito diz o que fazer a seguir.",
+      "usado_em": [
+        "filme DV-03"
+      ]
     }
   ],
   "custo_medido": {
     "MiniMax-H3 2K 15s": 1950,
     "MiniMax-H3 768P 15s": 1200,
     "MiniMax-H3 768P 6s": 480,
-    "MiniMax-Hailuo-2.3 1080P 6s": "aceite",
+    "MiniMax-Hailuo-2.3 1080P 6s": "aceite (3 clipes DV a 1080P, pagos pelo Token Plan legado)",
+    "Dreamina Seedance 2.5 (web)": "creditos esgotados — so foi possivel rodar o DV-01 na plataforma; via sem chave no ambiente",
     "Bailian wan3.0-video 5s": "429 — pool mensal ate 23/12"
   },
   "guardrails": [
