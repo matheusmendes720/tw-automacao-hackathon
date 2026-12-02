@@ -99,6 +99,12 @@
       "o_que_e": "A mesma secção do painel de comando, no tema claro"
     },
     {
+      "id": "artefato/figura-s2",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/figura-s2.html",
+      "o_que_e": "A figura S2 do pitch: o gráfico de barras dos três números de contexto de mercado, com a fonte impressa em cada barra e o aviso de que nenhum deles é sobre a TW"
+    },
+    {
       "id": "artefato/figura-v8",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/v8.html",
@@ -651,6 +657,18 @@
       "tipo": "implementa",
       "para": "pitch/anatomia-3d",
       "porque": "a Fig 2 materializa o método sobre a secção do painel de comando"
+    },
+    {
+      "de": "artefato/figura-s2",
+      "tipo": "deriva-de",
+      "para": "pitch/deck",
+      "porque": "os tokens, a escala tipográfica e a caixa da figura (1180 × 1080) são os do deck público"
+    },
+    {
+      "de": "artefato/figura-s2",
+      "tipo": "implementa",
+      "para": "pitch/roteiro-4min",
+      "porque": "a figura executa a especificação do S2 do roteiro: origem comum, fonte impressa, dois grupos de medida e a legenda"
     },
     {
       "de": "artefato/figura-v8-claro",
@@ -1207,6 +1225,18 @@
       "mencoes": 4
     },
     {
+      "de": "artefato/figura-s2",
+      "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-s2",
+      "para": "pitch/roteiro-4min",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
       "de": "artefato/leitura-financeira",
       "para": "solucao/blueprint",
       "tipo": "cita",
@@ -1661,6 +1691,12 @@
       "para": "artefato/direcao-visual",
       "tipo": "cita",
       "mencoes": 3
+    },
+    {
+      "de": "pitch/roteiro-4min",
+      "para": "artefato/figura-s2",
+      "tipo": "cita",
+      "mencoes": 4
     },
     {
       "de": "pitch/roteiro-4min",
@@ -2326,9 +2362,9 @@
     }
   ],
   "resumo": {
-    "nos": 90,
-    "arestas_declaradas": 106,
-    "citacoes": 180,
+    "nos": 91,
+    "arestas_declaradas": 108,
+    "citacoes": 183,
     "isolados": [
       "protegido/privado"
     ],
