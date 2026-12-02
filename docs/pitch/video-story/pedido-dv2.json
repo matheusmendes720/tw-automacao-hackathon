@@ -1,0 +1,22 @@
+{
+  "cena": "DV-02",
+  "model": "MiniMax-Hailuo-2.3",
+  "prompt": "Extreme close-up, macro. The camera makes one slow continuous arc around gloved hands and racks focus from the nearest knuckle to the dial indicator needle. Oil-stained work gloves hold a dial gauge pressed against a metal flange on a pump; the needle settles and the mechanic's wrist steadies. A warm handheld work light rakes from the side, catching fine dust on the steel, while the dim machine hall behind falls into deep teal shadow and soft bokeh. Skin, glove seams, knurled grip and scratched metal read in sharp detail. Natural skin tones, teal and amber grade, 35 mm anamorphic rendering, very shallow depth of field, fine film grain, blank unprinted surfaces throughout, pure photography.",
+  "input_image": {
+    "frame": "nano-A4-manutencao-preventiva.jpg",
+    "url": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-A4-manutencao-preventiva.jpg",
+    "mime_type": "image/jpeg"
+  },
+  "duration": 6,
+  "resolution": "1080P",
+  "task_id": "469468127318260",
+  "node_id": "469469634814057",
+  "submetido_em": "2026-12-01",
+  "clip": "docs/pitch/video-story/output/videos/pauta-DV2-medicao-macro.mp4",
+  "bytes": 2889863,
+  "notas": [
+    "pedido tal como submetido ao MiniMax-Hailuo-2.3 (first frame + prompt, 1080P, 6 s); o url temporario assinado que o servico devolveu foi substituido pelo url publico do frame de referencia — a assinatura expira em 1 h e nao pode ser versionada num repo publico",
+    "a submissao nao leva audio: o Hailuo-2.3 sai mudo e a locucao entra na montagem (docs/pitch/video-story/montar-film.ps1)",
+    "o prompt e o da cena escrita para a Dreamina (docs/pitch/dreamina-video.md §5), sem alteracao de texto"
+  ]
+}

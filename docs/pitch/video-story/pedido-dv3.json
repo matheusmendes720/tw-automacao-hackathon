@@ -1,0 +1,22 @@
+{
+  "cena": "DV-03",
+  "model": "MiniMax-Hailuo-2.3",
+  "prompt": "Low tracking shot at night. The camera dollies fast down the factory floor at waist height and follows the technician, handheld-feel with slight motion blur at the frame edges. A single overhead lamp throws a hard pool of warm light on the wet concrete and deep teal darkness swallows the rest of the corridor. On the right a large machine stands stopped and dark, its silhouette cutting the light; ahead, a technician in navy coveralls, yellow hard hat and gloves walks toward it with a tool bag swinging at his side. Shallow depth of field, teal and amber grade, 35 mm anamorphic rendering, fine film grain, high contrast, blank unprinted surfaces throughout, pure photography.",
+  "input_image": {
+    "frame": "nano-B2-paragem-nao-planeada.jpg",
+    "url": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-B2-paragem-nao-planeada.jpg",
+    "mime_type": "image/jpeg"
+  },
+  "duration": 6,
+  "resolution": "1080P",
+  "task_id": "469468384121067",
+  "node_id": "469470438715587",
+  "submetido_em": "2026-12-01",
+  "clip": "docs/pitch/video-story/output/videos/pauta-DV3-travessia.mp4",
+  "bytes": 2171838,
+  "notas": [
+    "pedido tal como submetido ao MiniMax-Hailuo-2.3 (first frame + prompt, 1080P, 6 s); o url temporario assinado que o servico devolveu foi substituido pelo url publico do frame de referencia — a assinatura expira em 1 h e nao pode ser versionada num repo publico",
+    "a submissao nao leva audio: o Hailuo-2.3 sai mudo e a locucao entra na montagem (docs/pitch/video-story/montar-film.ps1)",
+    "o prompt e o da cena escrita para a Dreamina (docs/pitch/dreamina-video.md §5), com uma unica adaptacao: a frase de som da cena foi retirada, porque o Hailuo-2.3 sai mudo e a pista nao se aplica"
+  ]
+}

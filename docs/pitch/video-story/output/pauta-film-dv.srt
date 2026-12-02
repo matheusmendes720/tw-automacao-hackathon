@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:05,155
+A fábrica inteira cabe num método: cada bancada tem a sua etapa.
+
+2
+00:00:06,000 --> 00:00:11,410
+Cada etapa mede-se com instrumento: o método fica escrito na bancada.
+
+3
+00:00:12,000 --> 00:00:17,759
+Quando a linha para, o método escrito diz o que fazer a seguir.
+

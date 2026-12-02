@@ -1,0 +1,22 @@
+{
+  "cena": "DV-01",
+  "model": "MiniMax-Hailuo-2.3",
+  "prompt": "Extreme wide shot of an industrial assembly hall. The camera cranes straight upward from beside the planning board at the factory entrance and tilts down into a high bird's-eye view of the whole floor, in one continuous movement. The board's card slots are blank and unmarked, and the frame resolves into long rows of steel workbenches, a crane rail, a half-assembled pumping skid on wheeled carts, and two small figures in navy coveralls and yellow hard hats walking between the benches. Cool daylight pours through tall windows on the left; warm pendant lamps run down the centre; dust hangs in the air so the light reads volumetric. Wet concrete reflects both sources. Teal and amber grade, 35 mm anamorphic rendering, fine film grain, blank unprinted surfaces throughout, pure photography.",
+  "input_image": {
+    "frame": "nano-E4-ponte-do-plano-a-obra.jpg",
+    "url": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-E4-ponte-do-plano-a-obra.jpg",
+    "mime_type": "image/jpeg"
+  },
+  "duration": 6,
+  "resolution": "1080P",
+  "task_id": "469468099293548",
+  "node_id": "469469898416351",
+  "submetido_em": "2026-12-01",
+  "clip": "docs/pitch/video-story/output/videos/pauta-DV1-galpao-alto.mp4",
+  "bytes": 5900321,
+  "notas": [
+    "pedido tal como submetido ao MiniMax-Hailuo-2.3 (first frame + prompt, 1080P, 6 s); o url temporario assinado que o servico devolveu foi substituido pelo url publico do frame de referencia — a assinatura expira em 1 h e nao pode ser versionada num repo publico",
+    "a submissao nao leva audio: o Hailuo-2.3 sai mudo e a locucao entra na montagem (docs/pitch/video-story/montar-film.ps1)",
+    "o prompt e o da cena escrita para a Dreamina (docs/pitch/dreamina-video.md §5), sem alteracao de texto"
+  ]
+}
