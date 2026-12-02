@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAUTA — figura S2: o gráfico de barras dos três números</title>
+<meta name="description" content="A figura S2 do pitch de 4 minutos: o gráfico de barras dos três números de contexto de mercado, com a fonte impressa em cada barra e o aviso de que nenhum deles é sobre a TW.">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0b0d10; --bg2:#13161b; --line:#262b34; --line2:#3a414d;
+  --ink:#efece5; --dim:#99a1ad; --faint:#5d6673;
+  --tw:#f57f26; --amber:#e0a458; --green:#57a773; --steel:#6f7d8c;
+  --mono: ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --sans: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background-color:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.030) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.020) 47px 48px);
+}
+.envolucro{max-width:1240px;margin:0 auto;padding:0 24px 72px}
+.topo{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#12151a,#0b0d10)}
+.topo-linha{max-width:1240px;margin:0 auto;padding:34px 24px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between}
+.sobrancelha{font:700 13px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--tw);display:block;margin-bottom:10px}
+h1{font:650 26px/1.25 var(--sans);letter-spacing:-.01em;margin:0;max-width:24ch}
+h1 em{font-style:normal;color:var(--tw)}
+.sub{color:var(--dim);font-size:15px;max-width:76ch;margin:12px 0 0}
+.selo{font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line2);padding:8px 12px;white-space:nowrap}
+.selo b{color:var(--tw);font-weight:700}
+h2{font:700 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tw);margin:0 0 14px}
+p{color:var(--dim);margin:0 0 12px}
+p strong{color:var(--ink);font-weight:650}
+ul,ol{margin:0;padding-left:22px;color:var(--dim)}
+li{margin:0 0 9px}
+li strong{color:var(--ink);font-weight:650}
+code{font:500 13px var(--mono);color:var(--dim)}
+.palco{margin:32px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:14px}
+.fig{display:block;width:100%;height:auto;background:var(--bg);border-radius:6px}
+.bloco{border-top:1px solid var(--line);margin-top:44px;padding-top:26px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+caption{text-align:left;color:var(--faint);font:600 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding-bottom:10px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+td.n{font:700 17px/1.2 var(--mono);color:var(--ink);white-space:nowrap}
+td.f{font:500 13px/1.45 var(--mono);color:var(--dim)}
+.aviso{border-left:3px solid var(--amber);padding:2px 0 2px 16px;color:var(--dim);font-size:14.5px;margin:14px 0 0}
+.aviso b{color:var(--ink);font-weight:650}
+.rodape{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;font:600 12px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* --- a figura S2: o SVG e a folha de estilo que vai para o deck --- */
+.fig .g{font:600 15px/1 var(--mono);letter-spacing:.16em;fill:var(--faint)}
+.fig .rot{font:400 21px/1.35 var(--sans);fill:var(--dim)}
+.fig .num{font:700 64px/1 var(--mono);letter-spacing:-.02em;fill:var(--ink);font-variant-numeric:tabular-nums}
+.fig .pct{font:700 34px/1 var(--mono);fill:var(--dim)}
+.fig .apoio{font:600 30px/1 var(--mono);letter-spacing:-.01em;fill:var(--dim);font-variant-numeric:tabular-nums}
+.fig .apoio-p{font:600 20px/1 var(--mono);fill:var(--dim)}
+.fig .apoio-s{font:600 26px/1 var(--mono);fill:var(--dim);font-variant-numeric:tabular-nums}
+.fig .apoio-r{font:400 19px/1.3 var(--sans);fill:var(--dim)}
+.fig .fonte{font:400 15px/1 var(--mono);letter-spacing:.02em;fill:var(--faint)}
+.fig .leg{font:600 18px/1.4 var(--mono);letter-spacing:.08em;fill:var(--dim)}
+.fig .barra{fill:var(--steel)}
+.fig .regra{stroke:var(--line);stroke-width:1}
+.fig .caixa{fill:rgba(255,255,255,.022);stroke:var(--line);stroke-width:1}
+@media print{body{background:#fff}.palco{border-color:#ccc}}
+</style>
+</head>
+<body>
+<div class="topo">
+  <div class="topo-linha">
+    <div>
+      <span class="sobrancelha">PAUTA · FIGURA S2 · SLIDE 2</span>
+      <h1>O gráfico de barras dos três <em>números</em></h1>
+      <p class="sub">A figura que acompanha o slide "Não é um caso isolado". Três barras a partir da mesma origem zero, a fonte impressa na linha de cada barra e o aviso, no pé, de que nenhum destes números é sobre a TW. Desenhada à mão, offline, sem dependência nenhuma — na mesma gramática do deck público.</p>
+    </div>
+    <span class="selo">Slide 2 · <b>critério I</b> · aderência</span>
+  </div>
+</div>
+
+<div class="envolucro">
+
+<div class="palco">
+<svg class="fig" viewBox="0 0 1180 1080" role="img" aria-labelledby="tit-s2 desc-s2">
+  <title id="tit-s2">Gráfico de barras de três números de contexto de mercado</title>
+  <desc id="desc-s2">Três barras horizontais com origem comum: 60,6 por cento das empresas brasileiras não adotam nenhuma tecnologia de Indústria 4,0; 30,5 por cento entre as empresas que já têm área de TI; 76 por cento das pequenas e médias empresas brasileiras não usam sistema de gestão. Em apoio, 15 por cento ainda fazem a contabilidade em papel e caneta e 61 por cento das que se dizem informatizadas ainda usam planilha. Os três números vêm de amostras diferentes e nenhum deles é sobre a TW.</desc>
+
+  <!-- grupo A -->
+  <text class="g" x="64" y="64">A · ADOÇÃO DE TECNOLOGIA DE FÁBRICA · EMPRESAS BRASILEIRAS</text>
+  <line class="regra" x1="64" y1="86" x2="1116" y2="86"/>
+
+  <text class="rot" x="64" y="142">das empresas brasileiras não adotam nenhuma tecnologia de Indústria 4.0</text>
+  <rect class="barra" x="64" y="158" width="638" height="44"/>
+  <text class="num" x="722" y="202">60,6<tspan class="pct" dx="8">%</tspan></text>
+  <text class="fonte" x="64" y="232">IPEA / NIC.br · TIC Empresas 2021 · 4.064 empresas entrevistadas</text>
+
+  <text class="rot" x="64" y="316">o mesmo, entre as empresas que já têm área de TI</text>
+  <rect class="barra" x="64" y="332" width="321" height="44"/>
+  <text class="apoio" x="405" y="364">30,5<tspan class="apoio-p" dx="6">%</tspan></text>
+  <text class="fonte" x="64" y="406">mesma fonte · amostra restrita às empresas com área de TI</text>
+
+  <!-- grupo B -->
+  <text class="g" x="64" y="470">B · GESTÃO DA EMPRESA · PEQUENAS E MÉDIAS EMPRESAS BRASILEIRAS</text>
+  <line class="regra" x1="64" y1="492" x2="1116" y2="492"/>
+
+  <text class="rot" x="64" y="548">das pequenas e médias empresas brasileiras não usam sistema de gestão</text>
+  <rect class="barra" x="64" y="564" width="800" height="44"/>
+  <text class="apoio" x="884" y="596">76<tspan class="apoio-p" dx="6">%</tspan></text>
+  <text class="fonte" x="64" y="638">SEBRAE, com dados do Gartner</text>
+
+  <!-- faixa de apoio -->
+  <rect class="caixa" x="64" y="672" width="1052" height="140"/>
+  <text class="fonte" x="88" y="702">APOIO · OUTROS DENOMINADORES</text>
+  <text class="apoio-s" x="88" y="744">15%</text>
+  <text class="apoio-r" x="152" y="744">das PMEs ainda fazem a contabilidade em papel e caneta</text>
+  <text class="apoio-s" x="88" y="788">61%</text>
+  <text class="apoio-r" x="152" y="788">das empresas que se dizem informatizadas ainda usam planilha</text>
+
+  <!-- legenda -->
+  <line class="regra" x1="64" y1="940" x2="1116" y2="940"/>
+  <text class="leg" x="64" y="980">AMOSTRAS DIFERENTES. NENHUM DESTES NÚMEROS É SOBRE A TW.</text>
+</svg>
+</div>
+
+<div class="bloco">
+  <h2>Os dados da figura</h2>
+  <table>
+    <caption>Cada linha com o número, o que mede, o denominador e a fonte</caption>
+    <thead>
+      <tr><th>Número</th><th>O que mede</th><th>Amostra e denominador</th><th>Fonte</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="n">60,6%</td>
+        <td>Empresas brasileiras que não adotam nenhuma tecnologia de Indústria 4.0</td>
+        <td>Amostra completa da pesquisa: 4.064 empresas</td>
+        <td class="f">IPEA / NIC.br — TIC Empresas 2021</td>
+      </tr>
+      <tr>
+        <td class="n">30,5%</td>
+        <td>O mesmo número, restrito às empresas que já têm área de TI</td>
+        <td>Subamostra da mesma pesquisa: empresas com TI</td>
+        <td class="f">IPEA / NIC.br — TIC Empresas 2021</td>
+      </tr>
+      <tr>
+        <td class="n">76%</td>
+        <td>Pequenas e médias empresas brasileiras que não usam sistema de gestão</td>
+        <td>Todas as MPES da amostra</td>
+        <td class="f">SEBRAE, com dados do Gartner</td>
+      </tr>
+      <tr>
+        <td class="n">15%</td>
+        <td>MPES que ainda fazem a contabilidade em papel e caneta</td>
+        <td>Todas as MPES — denominador diferente da barra</td>
+        <td class="f">SEBRAE, com dados do Gartner</td>
+      </tr>
+      <tr>
+        <td class="n">61%</td>
+        <td>Empresas que se dizem informatizadas e ainda usam planilha</td>
+        <td>As que se dizem informatizadas — denominador diferente da barra</td>
+        <td class="f">SEBRAE, com dados do Gartner</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-top:16px"><strong>Regra de leitura:</strong> as três barras partem a mesma origem zero, mas não medem a mesma coisa — por isso o gráfico está separado em dois grupos. Os dois números de apoio têm denominadores diferentes das barras e nunca podem ser lidos como partes do 76%.</p>
+  <div class="aviso"><b>Ressalva do dado do SEBRAE:</b> a peça primária não respondeu ao acesso em 02/12/2026; os números foram verificados em dois relatos independentes que citam Gartner e SEBRAE. O registo completo está em <code>docs/pitch/roteiro-4min.md</code> (§8, lacuna 2).</div>
+</div>
+
+<div class="bloco">
+  <h2>As regras que a figura cumpre</h2>
+  <ol>
+    <li><strong>Um número herói por quadro.</strong> O 60,6% é o único em número grande; os outros três são apoio.</li>
+    <li><strong>Toda a fonte impressa na figura.</strong> Em mono 15, na linha de cada barra — um número sem a sua fonte é uma opinião.</li>
+    <li><strong>Contexto em aço; laranja só para o que é nosso.</strong> As três barras são aço. Este slide não tem nenhum dado nosso, portanto não tem laranja na figura.</li>
+    <li><strong>Sem eixo cortado, sem área, sem 3D.</strong> Sem eixo: a régua é a escala 0–100% implícita no comprimento, e as barras partem a mesma origem.</li>
+    <li><strong>HTML à mão, offline, sem dependências.</strong> Nenhuma imagem, nenhuma fonte externa, nenhuma chamada de rede.</li>
+  </ol>
+</div>
+
+<div class="bloco">
+  <h2>O que esta figura não faz</h2>
+  <ul>
+    <li>Não coloca a TW na média: não há marcador nem barra nossa, porque nenhum destes números é sobre a TW.</li>
+    <li>Não compara o 76% com o 60,6%: medem coisas diferentes. A separação em dois grupos é o que impede essa leitura.</li>
+    <li>Não pinta nenhum número como bom ou mau: é contexto de mercado, não julgamento.</li>
+    <li>Não mostra os 15% e os 61% como partes do 76%: têm denominadores diferentes e estão numa faixa de apoio, sem barra.</li>
+    <li>Não usa eixo com corte, área, gradiente ou cor de estado.</li>
+  </ul>
+</div>
+
+<div class="bloco">
+  <h2>Como entra no deck</h2>
+  <p>O SVG tem <strong>viewBox 0 0 1180 1080</strong>, que é exatamente a caixa da figura do slide 2 no deck. Entra por cópia direta do SVG para dentro do <code>div.figura</code> — sem <code>img</code>, sem ficheiro externo. A folha de estilo da figura está à mão nesta página, em classes com nome próprio, para não colidir com a do deck.</p>
+  <p>Os tokens são os do deck público: <code>--bg #0b0d10</code> · <code>--line #262b34</code> · <code>--ink #efece5</code> · <code>--dim #99a1ad</code> · <code>--faint #5d6673</code> · <code>--steel #6f7d8c</code>. A especificação da figura e o texto do slide estão em <code>docs/pitch/roteiro-4min.md</code> (§5.2); a gramática do slide vem de <code>docs/pitch/deck.html</code>.</p>
+</div>
+
+<div class="rodape">
+  <span>PAUTA · todos os direitos reservados</span>
+  <span>Figura S2 · slide 2 · 02/12/2026</span>
+</div>
+
+</div>
+</body>
+</html>

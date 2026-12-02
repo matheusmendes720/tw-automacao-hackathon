@@ -44,6 +44,7 @@
 | Números | `docs/solucao/business-case.md` | A origem de todo o número com premissa (slides 6 e 7). |
 | Critérios da banca | `docs/edital/avaliacao.md` | A regra de **um slide por critério** (I–V) que a estrutura mantém. |
 | Insert de vídeo | `docs/pitch/b-roll-pauta-5min.md` | O único elemento que não cabe em 4 minutos — §7. |
+| Figura S2 | `docs/pitch/figura-s2.html` | O plot chart do slide 2, com a fonte impressa em cada barra |
 
 **O que este documento não faz**: não escreve o CSS do deck, não redesenha slides, não mexe nos
 números do business case, e não fecha o escopo da solução. A proposta de valor e o mecanismo ficam
@@ -233,19 +234,23 @@ vê?** Se a resposta for "nenhuma", a figura sai e o slide fica só com texto.
 | Slide | Figura | Tipo | Que crença muda | Origem |
 |---|---|---|---|---|
 | 1 | Sete portões apagados, uma pessoa no centro | Composição tipográfica + silhueta | "Isto é uma pessoa, não um sistema" | nova |
-| 2 | Três barras com fonte ao lado | **Plot chart** (barras horizontais) | "O problema é geral e a barreira é custo" | nova |
+| 2 | Três barras com fonte ao lado | **Plot chart** (barras horizontais) | "O problema é geral e a barreira é custo" | desenhada: `docs/pitch/figura-s2.html` |
 | 3 | Quatro rastos → um registo | **Diagrama** de fluxos paralelos | "A informação morre nas passagens" | reaproveitar `docs/knowledge-base/ciclo-os-logica.html` |
 | 4 | Sete portões a acender, com estado | **Diagrama** de estados | "Cada etapa escreve uma linha" | reaproveitar `ciclo-os-logica.html` |
 | 5 | Captura do cockpit | Captura de ecrã real | "Isto corre, e corre offline" | `prototypes/ciclo-os/` |
 | 6 | Waterfall de tempo + barra de retorno | **Data viz** (bridge chart) | "O ganho é aritmética, não retórica" | nova, com os números do business case |
 | 7 | Skid herói + três pedidos em mono | Composição | "O pedido é pequeno e é verificável" | `docs/pitch/frames/broll-10-skid-heroi.jpg` |
 
-### 5.2 As três figuras novas que têm de ser desenhadas
+### 5.2 As três figuras novas do pitch (S2 já desenhada)
 
 **S2 — Plot chart dos três números.** Barras horizontais, uma por número, sem eixo de valores
 decorativo: a régua é a escala 0–100% implícita no comprimento. Um hero number em `NUM` (60,6%) e os
 outros dois em `TAG` grande, com **fonte impressa na própria barra** (`mono 15`, `--faint`), porque
 a regra do repo é que um número sem a sua fonte é uma opinião.
+
+**Estado:** desenhada em `docs/pitch/figura-s2.html` — SVG inline, `viewBox 0 0 1180 1080`, que é
+exatamente a caixa da figura do slide 2 no deck. A página traz a figura, a tabela dos dados com o
+denominador de cada número e a lista de regras que a figura cumpre.
 
 - Dado A: **60,6%** — empresas brasileiras sem nenhuma tecnologia de Indústria 4.0 (IPEA/NIC.br, TIC
   Empresas 2021, 4.064 entrevistas).
@@ -253,7 +258,7 @@ a regra do repo é que um número sem a sua fonte é uma opinião.
   empresas que já têm TI".
 - Dado C: **76%** — PMEs brasileiras sem sistema de gestão; com **15%** em papel e **61%** em planilha
   (SEBRAE, com dados do Gartner).
-- Regra de cor: as três barras em `--steel`; o que é nosso (o registo) em `--tw`. Nenhum valor é
+- Regra de cor: as três barras em `--steel`; o que é nosso. Este slide não tem nenhum dado nosso, portanto a figura não tem laranja: o laranja do slide fica no kicker e no título. Nenhum valor é
   colorido como "bom" ou "mau" — é contexto de mercado, não julgamento.
 - **O que este gráfico não pode fazer**: não pode ter eixo com corte, não pode usar área, e não pode
   sugerir que a TW está na média. A legenda por baixo diz: "Amostras diferentes. Nenhum destes
@@ -283,6 +288,21 @@ cliente — a regra de publicação vale para o deck do evento.
 
 ---
 
+### 5.4 As figuras desenhadas
+
+| Figura | Ficheiro | Estado | O que a figura decide |
+|---|---|---|---|
+| S2 — plot chart dos três números | `docs/pitch/figura-s2.html` | **desenhada** | A origem comum, a fonte impressa em cada barra, a separação em dois grupos de medida, a faixa de apoio dos 15% e 61% com o denominador escrito e a legenda que desliga a figura da TW. |
+
+O que a construção do S2 fixou, e o que as outras duas figuras têm de respeitar:
+
+- **Três barras, uma origem.** Sem eixo, sem marcas, sem escala decorativa: o comprimento é a régua.
+- **A medida separa, não a comparação.** Os dois números do IPEA medem a mesma coisa em amostras diferentes; o 76% mede outra. Por isso o gráfico tem dois grupos — e a barra de um grupo nunca fica lado a lado com a barra do outro como se fossem a mesma série.
+- **Denominador à vista.** Os 15% e os 61% não são barras: são uma faixa de apoio, porque os seus denominadores não são os da barra de 76%.
+- **O laranja não entra.** O S2 é contexto de mercado; a figura toda é aço.
+- **A fonte desce para a linha da barra**, em `mono 15` `--faint` — impressa, não referenciada.
+
+---
 ## 6. Riscos de ensaio
 
 | Risco | Como se manifesta | Corte de emergência |
