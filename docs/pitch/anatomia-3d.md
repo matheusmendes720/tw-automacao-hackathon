@@ -1,6 +1,6 @@
 # Modelagem 3D em camadas — o passo atrás, e o que sai dali
 
-> **Data:** 2026-12-02. **Estado:** quatro figuras construídas, auditadas, **cotadas de
+> **Data:** 2026-12-02. **Estado:** cinco figuras construídas, auditadas, **cotadas de
 > catálogo** e com **dobra real**.
 > **Ferramenta:** [Anatomy](https://github.com/wheresryan22/anatomy) (MIT), skill de figuras
 > isométricas interativas. **Números:** todos ancorados em fontes públicas citadas em
@@ -15,14 +15,15 @@
 2. **O drill-down não é um efeito: é o catálogo de serviços da TW.** Cada camada é uma linha de
    negócio — L0 é o que se entrega, L1 são os conjuntos, L2 são os componentes, L3 é a peça de
    desgaste que a Garantia e a Manutenção de Bombas vendem.
-3. **Quatro artefactos, escolhidos por volume de serviço, dor do cliente, disponibilidade de planta
+3. **Cinco artefactos, escolhidos por volume de serviço, dor do cliente, disponibilidade de planta
    pública e riqueza de camadas:** Fig 1 o conjunto motobomba acoplado, Fig 2 a secção do painel de
-   comando, Fig 3 o conjunto de incêndio (NFPA 20 / NBR 16704) e Fig 4 o conjunto de pressurização
-   Grundfos Hydro MPC-F com 6 bombas CR 45-4.
+   comando, Fig 3 o conjunto de incêndio (NFPA 20 / NBR 16704), Fig 4 o conjunto de pressurização
+   Grundfos Hydro MPC-F com 6 bombas CR 45-4 e Fig 5 o motor V8 de 7 litros — a única que não é
+   produto da TW: é o demonstrador do método.
 4. **Regra que a geometria impôs:** nada pode estar *dentro* de outra peça em espaço de tela. O
    rotor da bomba, por isso, **não é modelado**; a vedação é desenhada em seccionada, como num
    desenho técnico. Isto não é limitação do desenho: é o que torna a figura honesta.
-5. **As quatro figuras passam os dois portões do kit**: `audit passed` (clearance, ordem de
+5. **As cinco figuras passam os dois portões do kit**: `audit passed` (clearance, ordem de
    profundidade, suporte, terminais, dobragens: 0 problemas) e `line ends: 0` (nenhuma ponta de
    linha a flutuar) — em repouso e nos dois temas.
 6. **A 2.ª vaga está especificada, não adivinhada**: a ETA de dosagem, o booster Grundfos e a
@@ -30,7 +31,7 @@
    camadas — e a bancada é a única cuja peça de L3 é um instrumento de calibração, não uma peça
    mecânica. **O booster subiu a Fig 4**, porque tem planta pública *com medidas*; a bancada só tem
    especificações, e a regra do caderno é que sem cotas verificáveis a figura vira ficção.
-7. **A cor deixou de ser tom de cinza e passou a ser material.** As quatro figuras usam a paleta da
+7. **A cor deixou de ser tom de cinza e passou a ser material.** As cinco figuras usam a paleta da
    cena 3D (metal, inox, azul, cinza, vermelho, dourado, verde, preto, borracha), com a rampa
    de sombras de cada peça calculada a partir da cor base: as quatro faces de uma peça deixam de
    se confundir e as peças vizinhas separam-se. A §6 diz como, e porquê.
@@ -51,6 +52,13 @@
     fabricante — **3026** mm de comprimento, **1390** mm de largura, **H 1490** até ao topo do
     motor, **DN 200** nos colectores, **15 kW** por bomba, **168 A**, **1647 kg**. A §5.1 diz de
     onde vem cada um.
+11. **A Fig 5 é o motor V8 de 7 litros, e é o demonstrador do método.** O
+    big-block V8 de 427 cu in da Chevrolet é a mecânica mais profunda que existe — e é o
+    motor dos hot rods. **Não é produto da TW**: é a figura que mostra até onde a
+    isométrica chega, com o **eixo da secção de perfil** e o **fole a meio canal** para o
+    pistão se ver dentro do cilindro. A primeira versão fechava o portão de geometria
+    com **764 problemas** de ordem de profundidade; com estas duas decisões fecha com
+    **0**. A §5.3 diz o que é e o que a figura mede.
 
 ## 1. Por que foi preciso dar um passo atrás
 
@@ -78,9 +86,9 @@ O que muda com o método Anatomy:
    do SAMAE — nunca de um palpite.
 3. **A geometria é auditada.** O kit vem com um audit que prova, em repouso, desmontado e em cada
    quadro da animação, que nada passa através de nada, que todas as ordens de desenho estão certas
-   e que nenhuma peça está a ar. As quatro figuras fecham com **`audit passed`**.
+   e que nenhuma peça está a ar. As cinco figuras fecham com **`audit passed`**.
 
-## 3. Que artefactos se podem modelar (e porquê estes três)
+## 3. Que artefactos se podem modelar (e porquê estes cinco)
 
 **[observado]** As dez linhas de serviço da TW são: Consultoria e Análise, Contrato de Manutenção,
 Garantia, Governo, Industrialização de Sistemas, Locação, Manutenção de Bombas, Partidas de
@@ -97,6 +105,7 @@ pública), que ancora o mapeamento camada → linha de serviço.
 | 5 | **Conjunto de pressurização** (base comum, 6 bombas CR 45-4, 2 colectores DN 200, quadro no chão) | Sistemas de pressurização · Garantia | 4 | Grundfos Hydro MPC-F 6 CR 45-4, desenho C: 3026 × 1390 mm, H 1490, DN 200 PN 16, 6 × 15 kW, 168 A, 1647 kg; bomba CR 45-4: 1380 mm (B1 909), base 314 × 350 × 140 mm [5][6][15] | **Sim** (Fig 4) |
 | 6 | Base soldada / jig de montagem (matriz, apoios, pinos) | Industrialização | 3 | Referência setorial: solda automática, hidrojateamento, pintura em costado | Não (2.ª vaga) |
 | 7 | **Bancada de testes da TW** (reservatório, grupo de ensaio, instrumentos) | Consultoria e Análise · Visitas Técnicas | 4 | Site da TW: bancada para bombas centrífugas e de deslocamento positivo, 150 m³/h e 30 bar, com tratamento automático de água | Não (2.ª vaga) |
+| 8 | **Motor V8 de 7 litros** (bloco em V, cabeças, admissão, escapes e secção do cilindro) | *Demonstrador do método* — não é linha de serviço | 4 | Chevrolet Performance, ZZ427/480: 427 cu in, furação × curso, altura do tampo, biela, comando [16]; página de catálogo do 427 [17] | **Sim** (Fig 5) |
 
 **[inferência]** Os critérios de escolha foram, por esta ordem: (1) **volume da linha de serviço** —
 Manutenção de Bombas e Quadros de Comando são as duas linhas que o site lista com prova de entrega;
@@ -105,7 +114,7 @@ aprovação do cliente (90 dias da ordem à instalação no caso VISAN); (3) **e
 pública** — sem medidas verificáveis a figura vira ficção; (4) **riquez de camadas** — quantos
 níveis o objecto rende sem repetir o mesmo gesto.
 
-**[inferência] O critério (3) foi o que decidiu a Fig 4.** A bancada de testes da TW tem
+**[inferência] O critério (3) foi o que decidiu a Fig 4, e o motor V8 é a excepção que o critério não decide.** A bancada de testes da TW tem
 especificações públicas (150 m³/h, 30 bar) mas **nenhuma planta com medidas**, e por isso **não
 pode ser figura** — fica como lacuna, à espera do desenho real. O Hydro MPC-F tem o oposto:
 catálogo com esboço dimensional, tabela de dimensões e a folha dimensional da bomba. Um activo
@@ -115,12 +124,12 @@ que se documenta vale mais aqui do que um activo que se vende: é o que a banca 
 
 Cada figura tem quatro níveis. O leitor abre um por clique; a câmara acompanha a peça aberta.
 
-| Nível | Fig 1 — motobomba | Fig 2 — painel | Fig 3 — incêndio | Fig 4 — pressurização | Linha de serviço que a camada serve |
-|---|---|---|---|---|---|
-| **L0** | conjunto montado, como a TW entrega | painel montado, **com a porta fechada**, como a TW entrega | conjunto montado, como é entregue (porta fechada) | o conjunto de 6 bombas sobre o chassi, com o quadro no chão (**porta fechada**) | Industrialização de Sistemas |
-| **L1** | base, motor, acoplamento e bomba separados | **a porta dobra** e os dispositivos saem do trilho DIN | bomba, jockey e painel separados | as 6 bombas saem do chassi e **a porta do quadro dobra** | Contrato de Manutenção (o que se desmonta na manutenção) |
-| **L2** | a bomba abre: carcaca e tampa sobem, mancal e vedação recuam | o inversor abre: teclado e dissipador fora | a bomba abre: o motor sobe e revela o acoplamento | o motor sobe e deixa a cabeça da bomba à vista | Partidas de Equipamentos (o que se comissiona) |
-| **L3** | a vedação mecânica sai do mancal | o CLP abre: a tampa revela os bornes | o painel abre: a porta abre e o controlador sai | o cartucho da vedação HQQE sai da cabeça | **Garantia e Manutenção de Bombas** (a peça de desgaste) |
+| Nível | Fig 1 — motobomba | Fig 2 — painel | Fig 3 — incêndio | Fig 4 — pressurização | Fig 5 — motor V8 | Linha de serviço que a camada serve |
+|---|---|---|---|---|---|---|
+| **L0** | conjunto montado, como a TW entrega | painel montado, **com a porta fechada**, como a TW entrega | conjunto montado, como é entregue (porta fechada) | o conjunto de 6 bombas sobre o chassi, com o quadro no chão (**porta fechada**) | V8 montado, com o cilindro em secção à frente | Industrialização de Sistemas |
+| **L1** | base, motor, acoplamento e bomba separados | **a porta dobra** e os dispositivos saem do trilho DIN | bomba, jockey e painel separados | as 6 bombas saem do chassi e **a porta do quadro dobra** | bloco, cabeças, admissão e escapes separados | Contrato de Manutenção (o que se desmonta na manutenção) |
+| **L2** | a bomba abre: carcaca e tampa sobem, mancal e vedação recuam | o inversor abre: teclado e dissipador fora | a bomba abre: o motor sobe e revela o acoplamento | o motor sobe e deixa a cabeça da bomba à vista | a cabeça direita sobe: a linha de válvulas à vista | Partidas de Equipamentos (o que se comissiona) |
+| **L3** | a vedação mecânica sai do mancal | o CLP abre: a tampa revela os bornes | o painel abre: a porta abre e o controlador sai | o cartucho da vedação HQQE sai da cabeça | o pistão, os anéis e a biela saem do cilindro | **Garantia e Manutenção de Bombas** (a peça de desgaste) |
 
 **[inferência]** É esta a coluna que a banca pode vender: as três camadas de cima são o que a TW
 **entrega e garante**; a camada L3 é exatamente o que a **Garantia** cobre e o que a **Manutenção
@@ -178,9 +187,27 @@ tabela técnica da Grundfos dá **168 A** e **1647 kg** [5]; a ficha do revended
 **1800 kg** [6]. Os dois valores ficam lado a lado, sem média: o desenho usa os da Grundfos, porque
 a folha da Grundfos é que vem o esboço dimensional [5] — o mesmo documento de onde saem as cotas.
 
+### Fig 5 — motor V8 de 7 litros (427 cu in)
+
+| Elemento | Medida modelada | Fonte |
+|---|---|---|
+| Cilindrada | 427 cu in (7,0 L), V8 Gen IV | [16][17] |
+| Furação x curso | 4,250" x 3,70" na guia de instalação; 4,250" x 3,750" na página de catálogo — lado a lado, nunca promediados | [16][17] |
+| Altura do tampo | 9,80" desde o eixo do virabrequim | [16] |
+| Biela | 6,135" entre centros | [16] |
+| Comando | LSA 110 graus, curso da válvula 224/234 graus @ 0,050", relação do balancim 1,7:1 | [16] |
+| Potência | 480 cv @ 6000 rpm (ZZ427/480) | [17] |
+| Bloco | ferro fundido com travessas de 4 parafusos | [17] |
+| Geometria dos bancos | V de 90 graus, dois bancos a 45 graus da vertical, passo de 5,70" entre cilindros | [16][18] |
+
+**[inferência] O V de 90 graus vem do LSA.** Um LSA de 110 graus [16] só faz sentido com os
+dois bancos a 45 graus da vertical, e é assim que o bloco está desenhado. O passo
+entre cilindros (5,70") e o envelope exterior do motor são proporcionais ao catálogo: a
+figura é fiel no que o catálogo dá por escrito, e proporcional no que não dá.
+
 ### 5.1 As cotas que o desenho mostra
 
-**[observado]** As quatro figuras passaram a levar **cotas de catálogo**, e cada número vive num
+**[observado]** As cinco figuras passaram a levar **cotas de catálogo**, e cada número vive num
 único sítio: `docs/pitch/anatomia/cotas.mjs`. O módulo guarda, por peça, o valor em
 milímetros e a folha de onde saiu; os geradores importam dali e não escrevem números a olho.
 A escala continua 1 unidade = 10 mm.
@@ -202,6 +229,9 @@ A escala continua 1 unidade = 10 mm.
 | | altura do topo da base da bomba | **H 250** | Grundfos, Hydro MPC-F com CR 45 [5] |
 | | ligação dos colectores | **DN 200** | Grundfos, Hydro MPC-F com CR 45 [5] |
 | | porta do quadro | **60°** de abertura | convenção de desenho, como as Fig 2 e Fig 3 |
+| **Fig 5 — motor V8** | altura do tampo | **H 248,9** | Chevrolet Performance, ZZ427/480: 9,80" desde o eixo do virabrequim [16] |
+| | diâmetro do cilindro | **Ø 107,95** | Chevrolet Performance, ZZ427/480: furação de 4,250" [16] |
+| | passo entre cilindros | **144,8** | Chevrolet Performance, ZZ427/480: 5,70" entre cilindros [16] |
 
 **[observado] Uma cota que é derivação, não fonte.** A altura do chassi (110 mm) não vem
 de nenhuma folha: é **H 1490 − 1380**, a diferença entre a altura do conjunto e a altura da bomba CR
@@ -331,15 +361,15 @@ a única cuja L3 é um **instrumento** e não uma peça mecânica: o que se cali
 
 | Lacuna | Porque bloqueia |
 |---|---|
-| A TW instala ETAs de 100 L/s ou mais? | A escala da Fig 5 (a ETA, 4 módulos de 25 L/s) define o número de módulos desenhados |
-| As bombas dosadoras da TW são peristálticas, helicoidais ou de diafragma? | muda a forma da L3 da Fig 5; o catálogo com dimensões já está [7] |
-| A bancada de testes da TW entra no pitch? | decide se é a Fig 6; as specs já são públicas [8], mas **sem planta com medidas não há figura** |
+| A TW instala ETAs de 100 L/s ou mais? | A escala da Fig 6 (a ETA, 4 módulos de 25 L/s) define o número de módulos desenhados |
+| As bombas dosadoras da TW são peristálticas, helicoidais ou de diafragma? | muda a forma da L3 da Fig 6; o catálogo com dimensões já está [7] |
+| A bancada de testes da TW entra no pitch? | decide se é a Fig 7; as specs já são públicas [8], mas **sem planta com medidas não há figura** |
 | A TW monta Hydro MPC ou conjuntos verticais de 3 bombas? | resolvido pela Fig 4: o Hydro MPC-F com 6 bombas tem planta pública com medidas [5] e ganhou a vaga |
 
-### As quatro figuras, camada a camada
+### 5.3 As cinco figuras, camada a camada
 
 As imagens são as capturas das figuras em cada nível (tema claro, 2144 px de largura — 2760 px na Fig 4,
-que é mais larga; a altura segue a figura). São a evidência de que
+que é mais larga, e 2264 px na Fig 5; a altura segue a figura). São a evidência de que
 o drill-down funciona: cada nível é uma montagem diferente, com a câmara a seguir a peça que abriu.
 
 | | L0 — como se entrega | L1 — o que se desmonta | L2 — o que se comissiona | L3 — a peça de desgaste |
@@ -348,6 +378,7 @@ o drill-down funciona: cada nível é uma montagem diferente, com a câmara a se
 | **Fig 2 — painel** | ![Fig 2, L0](anatomia/shots/fig2-l0.png) | ![Fig 2, L1](anatomia/shots/fig2-l1.png) | ![Fig 2, L2](anatomia/shots/fig2-l2.png) | ![Fig 2, L3](anatomia/shots/fig2-l3.png) |
 | **Fig 3 — incêndio** | ![Fig 3, L0](anatomia/shots/fig3-l0.png) | ![Fig 3, L1](anatomia/shots/fig3-l1.png) | ![Fig 3, L2](anatomia/shots/fig3-l2.png) | ![Fig 3, L3](anatomia/shots/fig3-l3.png) |
 | **Fig 4 — pressurização** | ![Fig 4, L0](anatomia/shots/fig4-l0.png) | ![Fig 4, L1](anatomia/shots/fig4-l1.png) | ![Fig 4, L2](anatomia/shots/fig4-l2.png) | ![Fig 4, L3](anatomia/shots/fig4-l3.png) |
+| **Fig 5 — motor V8** | ![Fig 5, L0](anatomia/shots/fig5-l0.png) | ![Fig 5, L1](anatomia/shots/fig5-l1.png) | ![Fig 5, L2](anatomia/shots/fig5-l2.png) | ![Fig 5, L3](anatomia/shots/fig5-l3.png) |
 
 **[observado]** Duas decisões de desenho nasceram do portão de geometria, não do gosto:
 
@@ -358,6 +389,12 @@ o drill-down funciona: cada nível é uma montagem diferente, com a câmara a se
 - **A tampa do CLP desliza para o lado, não para a frente.** Na frente, a tampa passava por
   cima do inversor e a ordem de desenho invertia-se no nível 3; de lado, os bornes ficam
   à vista e a profundidade mantém-se coerente em todos os quadros da animação.
+- **A secção do V8 é de perfil, e o fole é um meio canal.** A primeira versão fechava o
+  portão de geometria com **764 problemas** de ordem de profundidade: o eixo do
+  cilindro estava virado para o observador (43° entre o eixo e a visão), o cilindro
+  fechava-se, o pistão desaparecia e a ordem invertia-se a cada quadro da animação. De
+  perfil (97°), o fole fica com metade da parede (o sector de 135° a 315°, virado para
+  longe da câmara) e o pistão vê-se dentro dele — e o portão fecha com **0**.
 
 ## 6. A cor: cada peca com o seu material
 
@@ -383,6 +420,7 @@ paleta faz o build falhar (`Material desconhecido`).
 | **Fig 2 — painel** | chapa, calha e inversores em `metal`; trilho TS35 e dobradicas em `inox`; CLP, bornes de campo e porta em `cinza` (RAL 7035); bornes do CLP, disjuntores e manopla em `dourado`; IHM em `azul`; multimedidor e teclado do inversor em `verde`; bota de emergencia em `vermelho` (NR-10); placa de identificacao em `preto` |
 | **Fig 3 — incendio** | base, descarga e retencao em `metal`; bomba principal em `vermelho` (convencao NFPA 20); motor e controlador em `azul`; painel e porta em `cinza` (RAL 7035), dobradicas em `inox`; jockey, sinos e manometro em `dourado` |
 | **Fig 4 — pressurização** | chassi, vigas, colectores, flanges, corpo da bomba e ramais em `inox` (AISI 304); base da bomba, quadro e porta em `cinza`; motor e caixa de bornes em `azul`; CU 352 em `azul`; acoplamento, transmissor de pressão e parafusos em `metal`; cartucho da vedação HQQE em `dourado`; dobradiças da porta em `inox`; placa de identificação em `preto` |
+| **Fig 5 — motor V8** | bloco e os dois bancos em `vermelho` (ferro fundido); cabeças em `cinza` (alumínio); tampas, primários, colectores e fole em `metal`; carburador e andipe em `dourado`; filtro de óleo em `azul`; na secção: pistão e válvula em `cinza`, anéis e retentor em `dourado` (as peças de desgaste), biela e mola em `metal` |
 
 **[observado] A base fica neutra, de proposito.** A lacuna 3 (§9) ainda pergunta se o skid e
 pintado de vermelho em todos os casos ou so no incendio. Enquanto a resposta nao vem, a
@@ -458,7 +496,9 @@ node docs/pitch/anatomia/build-fig1-motobomba.mjs --audit   # Fig 1 + audit
 node docs/pitch/anatomia/build-fig2-painel.mjs      --audit   # Fig 2 + audit
 node docs/pitch/anatomia/build-fig3-incendio.mjs    --audit   # Fig 3 + audit
 node docs/pitch/anatomia/build-fig4-hydro-mpc.mjs  --audit   # Fig 4 + audit
+node docs/pitch/anatomia/build-fig5-v8.mjs        --audit   # Fig 5 + audit
 node docs/pitch/anatomia/build-fig1-motobomba.mjs --light      # tema claro
+node docs/pitch/anatomia/build-fig5-v8.mjs      --rapido     # so os estados 0 e 1 (iteracao)
 
 # os dois portões do kit (a geometria e as linhas):
 node docs/pitch/anatomia/build-fig1-motobomba.mjs --audit    # -> audit passed
@@ -468,14 +508,15 @@ node "$HOME/.minimax/skills/anatomy/scripts/lines.mjs" docs/pitch/anatomia/motob
 
 O código comum vive em `docs/pitch/anatomia/tw-kit.mjs` (resolução do kit, registo de peças,
 runtime das camadas, câmaras, folha de estilo, paleta e as rotinas de cota). Os números de
-catálogo vivem em `docs/pitch/anatomia/cotas.mjs`, e é lá que se muda uma medida: os quatro
+catálogo vivem em `docs/pitch/anatomia/cotas.mjs`, e é lá que se muda uma medida: os cinco
 generadores importam o módulo e não escrevem cotas a olho. Cada figura é só a sua geometria. O
-`--audit` fecha com `audit passed` nas quatro, e o `lines.mjs` fecha com `line ends: 0` nas
-quatro (nos dois temas).
+`--audit` fecha com `audit passed` nas cinco, e o `lines.mjs` fecha com `line ends: 0` nas
+cinco (nos dois temas). O `--rapido` (só a Fig 5) restringe o audit aos estados de repouso e
+de montagem: o audit completo varre as dezenas de estados da animação e demora minutos.
 
-**[observado] Um defeito que o canto da figura denunciava.** As quatro levavam no canto o rótulo
+**[observado] Um defeito que o canto da figura denunciava.** As cinco levavam no canto o rótulo
 `Fig 1` — o valor por omissão do kit — porque nenhum gerador passava o número da figura à
-página. A correcção é um parâmetro por gerador (`fig: "Fig N"`); depois da mudança as quatro
+página. A correcção é um parâmetro por gerador (`fig: "Fig N"`); depois da mudança as cinco
 voltam a compilar com `audit passed`, e o canto diz o que cada figura é.
 
 **[observado] A câmara é derivada, não escrita à mão.** Cada nível declara as peças que abre, e a
@@ -527,7 +568,7 @@ está dentro da carcaça fechada.
 |---|---|---|
 | 1 | O rotor é de fundição ou usinado? Qual o diâmetro e o material da impelente? | Fig 1 L3: hoje o rotor não existe na figura |
 | 2 | A vedação é de cartucho (montada no veio) ou de selo (montada no alojamento)? | Fig 1 L3: a secção muda conforme a resposta |
-| 3 | O skid é pintado de vermelho em todos os casos ou só no incêndio? | A cor de base das quatro figuras |
+| 3 | O skid é pintado de vermelho em todos os casos ou só no incêndio? | A cor de base das cinco figuras |
 | 4 | Quais as marcas predominantes de CLP e de inversor nos painéis atuais? | Fig 2: a forma do rack e do dissipador |
 | 5 | O IHM vai no painel ou no painel remoto? | Fig 2 L1: a posição da IHM |
 | 6 | A bomba de incêndio é de eixo vertical ou horizontal nos projetos atuais? | Fig 3: o arranjo do conjunto |
@@ -541,11 +582,12 @@ está dentro da carcaça fechada.
 | 14 | O chassi do Hydro MPC é mesmo em inox AISI 304, ou pintado como os skids da TW? | Fig 4: o material e o acabamento do chassi |
 | 15 | A vedação da CR 45-4 é o cartucho HQQE montado no veio ou no alojamento? | Fig 4 L3: o gesto desenhado da peça de stock |
 | 16 | A porta do quadro de comando do Hydro MPC abre a 60° ou a 90°? (60° é convenção de desenho) | Fig 4: o setor do ângulo |
+| 17 | A Fig 5 (motor V8) entra no pitch? | **Demonstrador do método, não produto da TW**: a decisão é do dono |
 
 ## Sources
 
-Fontes externas acedidas em **2026-12-01**; as cotas de catálogo, a dobra, a paleta alargada e o
-Hydro MPC, em **2026-12-02**.
+Fontes externas acedidas em **2026-12-01**; as cotas de catálogo, a dobra, a paleta alargada, o
+Hydro MPC e o motor V8, em **2026-12-02**.
 
 - [1] TW Automação — site institucional, secção "O que fazemos?" (as dez linhas de serviço) — `https://twautomacao.com.br/`
 - Anatomy (skill de figuras isométricas, MIT) — `https://github.com/wheresryan22/anatomy` · documentação e kit: `https://skills.wheresryan.sh/anatomy`
@@ -588,4 +630,7 @@ Hydro MPC, em **2026-12-02**.
 - [15] Grundfos — CR, CRI, CRN, CRE, CRIE, CRNE: esboço dimensional e tabela de dimensões e pesos da
   CR 45 (B1 909, B1+B2 1380, D1 314, D2 204, D3 350, base de 140 mm, 180 kg; vedação HQQE de cartucho,
   SiC/SiC com EPDM) — `https://pureaqua.com/content/pdf/grundfos-vertical-multistage-centrifugal-pumps-cr-cri-crn-cre-crie-crne-50hz.pdf`
+- [16] Chevrolet Performance — ZZ427/480 High Performance Engine Specifications and Key Component Details (guia de instalação, PDF: cilindrada, furação × curso, altura do tampo, biela, comando, LSA) — `https://www.chevrolet.com/content/dam/chevrolet/na/us/english/index/performance/resources/installation-guides/crate-engines/01-images/zz427-480-crate-engine-installation-guide-19166393.pdf`
+- [17] Chevrolet Performance — 427 Big-Block Crate Engine (página de catálogo: Gen IV V8, 427 cu in / 7,0 L, furação × curso, potência, bloco) — `https://www.chevrolet.com/performance-parts/crate-engines/big-block-engines/427-engine`
+- [18] RedVIN — Chevrolet Big Block 427 (Mark IV, 1966–1969: 4,251" × 3,76", 335–435 cv) — `https://www.redvin.codes/engine/bbc-427`
 - Dossiês internos: `docs/pesquisa/casos-instalacao-skids-brasil.md`, `docs/pitch/requisitos-simulacao-3d.md`

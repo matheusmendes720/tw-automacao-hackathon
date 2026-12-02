@@ -35,7 +35,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ver o modelo em quatro leituras | `artefato/vistas-modelo` | `solucao/mercado` · `solucao/design` |
 | ler o valor de cada camada, em linguagem simples | `artefato/leitura-financeira` | `solucao/viabilidade` · `solucao/viabilidade-sistema` |
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
-| abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` |
+| abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` |
 | saber onde está a planta e a cota de uma peça | `pesquisa/fontes-planta-cad` | `pesquisa/casos-skids` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | ver o insert de 58 s, plano a plano | `artefato/storyboard-broll` | `artefato/roteiro-cinematico` |
@@ -116,6 +116,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/figura-incendio-claro` | artefato | `docs/pitch/anatomia/incendio-light.html` | O mesmo conjunto de incêndio, no tema claro |
 | `artefato/figura-hydro-mpc` | artefato | `docs/pitch/anatomia/hydro-mpc.html` | Figura isométrica interativa do conjunto de pressurização Grundfos Hydro MPC-F com 6 bombas CR 45-4, em quatro camadas (tema escuro) |
 | `artefato/figura-hydro-mpc-claro` | artefato | `docs/pitch/anatomia/hydro-mpc-light.html` | O mesmo conjunto de pressurização, no tema claro |
+| `artefato/figura-v8` | artefato | `docs/pitch/anatomia/v8.html` | Figura isométrica interativa do motor V8 de 7 litros (big-block Chevrolet 427), em quatro camadas (tema escuro) |
+| `artefato/figura-v8-claro` | artefato | `docs/pitch/anatomia/v8-light.html` | A mesma figura do motor V8 de 7 litros, no tema claro |
 | `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
 | `pitch/video-story` | pitch | `docs/pitch/video-story.md` | O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento |
 | `pitch/cenarios` | pitch | `docs/pitch/scenarios.md` | Catálogo de cenários do pitch: fábricas, rotinas de cliente, produtos e serviços, e o momento visual de cada um |
@@ -186,6 +188,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/figura-incendio-claro` | espelha | `artefato/figura-incendio` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
 | `artefato/figura-hydro-mpc` | implementa | `pitch/anatomia-3d` | a Fig 4 materializa o método sobre o conjunto de pressurização: seis bombas CR 45-4 sobre base comum, da entrega à peça de stock |
 | `artefato/figura-hydro-mpc-claro` | espelha | `artefato/figura-hydro-mpc` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
+| `artefato/figura-v8` | implementa | `pitch/anatomia-3d` | a Fig 5 materializa o método sobre a mecânica mais profunda que existe: o V8 de 7 litros, da entrega à peça de desgaste |
+| `artefato/figura-v8-claro` | espelha | `artefato/figura-v8` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
 | `processo/publicacao` | documenta | `artefato/direcao-visual` | o registo da fronteira de publicação diz como o mood board volta à árvore em versão curada |
 | `processo/publicacao` | documenta | `artefato/wireframe-panorama` | o registo da fronteira de publicação diz como o wireframe volta à árvore em versão curada |
 | `pitch/cenarios` | deriva-de | `pitch/b-roll-5min` | os cenários saem do roteiro do insert, das suas âncoras e dos seus guardrails |
