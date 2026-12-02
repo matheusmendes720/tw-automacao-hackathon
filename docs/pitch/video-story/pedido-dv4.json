@@ -1,0 +1,48 @@
+{
+  "cena": "DV-04",
+  "titulo": "a doca — o skid chega",
+  "frame": "docs/pitch/frames/nano-A3-doca-skid-a-chegar.jpg",
+  "url_publico": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-A3-doca-skid-a-chegar.jpg",
+  "clip": "docs/pitch/video-story/output/videos/pauta-DV4-doca-skid.mp4",
+  "gerado": {
+    "model": "MiniMax-Hailuo-2.3",
+    "prompt": "Wide shot at an industrial assembly hall loading dock at blue hour. The camera makes one slow continuous dolly forward toward two workers in yellow hi-vis vests and hard hats standing talking beside the empty flatbed trailer ramp on the right, while on the left a yellow-and-black forklift with its mast raised lowers a large bare steel skid frame in one steady, controlled descent until the steel settles onto the trailer bed. Cold blue dusk light floods in through the open dock door on the far left with a hazy skyline beyond, warm pendant lamps recede deep into the hall on the right, and the wet concrete holds both colours. Teal and amber grade, 35 mm anamorphic rendering, fine film grain, blank unprinted surfaces throughout, pure photography.",
+    "input_image": {
+      "frame": "nano-A3-doca-skid-a-chegar.jpg",
+      "url": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-A3-doca-skid-a-chegar.jpg",
+      "mime_type": "image/jpeg"
+    },
+    "reference_type": "first_frame",
+    "duration": 6,
+    "resolution": "1080P",
+    "task_id": "469787439214790",
+    "node_id": "469787515060344",
+    "submetido_em": "2026-12-02",
+    "bytes": 3255302,
+    "medido": {
+      "duracao_s": 5.875,
+      "largura_px": 1912,
+      "altura_px": 1080,
+      "fps": 24,
+      "frames": 141,
+      "psnr_db": 9.14
+    }
+  },
+  "tentativa_h3": {
+    "model": "MiniMax-H3",
+    "resolution": "2K",
+    "duration": 10,
+    "ratio": "adaptive",
+    "prompt": "I2VA:\nFor the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Cinematic hyper-realistic industrial photography, teal and amber colour grade, 35 mm anamorphic rendering, fine film grain, volumetric haze. Wide shot at an assembly hall loading dock at blue hour: a yellow-and-black forklift stands left of frame with its mast raised, carrying a large bare steel skid frame on its forks; two workers in yellow hi-vis vests and hard hats stand mid-frame talking beside an empty low-loader trailer ramp; warm pendant lamps recede into the hall on the right while cold daylight pours through the open dock door on the left, the wet concrete holding both colours. The camera makes one slow continuous dolly forward toward the two workers, keeping the forklift and the raised frame at the left edge of the frame. The forklift lowers the steel frame in one slow steady descent until the steel settles onto the trailer bed; the two workers turn to follow the descent and one lifts a hand to point at the frame. The last visible state is the frame resting on the trailer with the workers watching it and the cold dock light rimming the steel edges. No legible words, letters or numbers appear on any label, screen or drawing; every surface marking is an abstract unreadable shape.\n\noverall_soundscape: The open dock door lets the outside in: a low compressor hum, distant traffic beyond the yard, a gust of wind across the dock, the steady hydraulic whine of the forklift mast as the steel frame comes down ending in a dull metal contact against the trailer bed, and boots scuffing on wet concrete. No speech and no voices of any kind.\n\nnon_diegetic_music: There is no audience-only score in this video; every sound is diegetic and comes from the dock and the hall.",
+    "resultado": "402 recusado — o servico devolveu que a tarefa custa 1300 creditos e que o limite restante do M Plan somado aos creditos da conta nao a cobre",
+    "task_id": null,
+    "node_id": null,
+    "cobranca": "nenhuma — o servico rejeita antes de criar a task",
+    "nota": "prompt no formato oficial do H3, pronto a re-submeter depois do reset das 21:00, quando a cota repor: traria 2K e audio nativo de oficina"
+  },
+  "notas": [
+    "o url temporario assinado que o servico devolveu nao e versionado (expira em 1 h e leva a credencial): no lugar fica o url publico do frame de referencia, que e o mesmo ficheiro",
+    "a submissao do Hailuo nao leva audio: o modelo sai mudo",
+    "o frame e a cena A3 do catalogo (docs/pitch/scenarios.md §3) — a unica parte do arquivo que nao e synthetica e o proprio quadro gerado"
+  ]
+}
