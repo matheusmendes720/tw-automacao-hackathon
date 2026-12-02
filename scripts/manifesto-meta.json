@@ -90,6 +90,13 @@
       "link": "/ciclo-os-logica.html",
       "titulo": "Diagramas lógicos do ciclo da OS",
       "descricao": "Seis diagramas do ciclo administrativo da OS: a espinha dos sete portões, onde a informação morre, a árvore de causas do atrito administrativo, o modelo de dados, a decisão dentro do portão e a regra de autonomia."
+    },
+    "docs/knowledge-base/relatorio-ciclo-os.html": {
+      "ordem": 12,
+      "host": "pages",
+      "link": "/relatorio-ciclo-os.html",
+      "titulo": "A leitura da operação",
+      "descricao": "Onze peças observadas lidas uma a uma — o que se vê, o que prova, que portão fecha, o que não prova — com o mapa dos quatro rastos, o diagnóstico do cenário administrativo e as lacunas."
     }
   },
   "exclusoes": {

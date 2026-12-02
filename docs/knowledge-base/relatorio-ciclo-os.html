@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TW Automação - O ciclo administrativo da OS: a leitura da operação</title>
+<style>
+:root {
+  color-scheme: dark;
+
+  /* superfícies — grafite profundo */
+  --bg: #0b0d10;
+  --surface: #13161b;
+  --surface-2: #1a1e25;
+  --ink: #efece5;
+  --muted: #99a1ad;
+  --line: #262b34;
+
+  /* marca — o laranja é o acento único */
+  --accent: #f57f26;
+  --on-accent: #0b0d10;
+
+  /* estados semânticos — cor própria, nunca o único canal */
+  --ok: #57a773;
+  --warn: #e0a458;
+  --risk: #f2564a;
+
+  /* tipos de etapa — tons distintos entre si, legíveis sobre o grafite */
+  --t-prep: #7f8fa3;
+  --t-fab: #c98a3f;
+  --t-mont: #6f9e8f;
+  --t-acab: #a98bc4;
+  --t-test: #cf7f9b;
+
+  --shadow: 0 1px 2px rgba(0,0,0,.50), 0 12px 30px rgba(0,0,0,.42);
+  --radius: 12px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* grelha técnica de fundo — valores do mood board */
+  --grelha:
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.030) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.020) 47px 48px);
+  /* cabeçalho: a luz de marca entra pelo canto */
+  --hero:
+    radial-gradient(120% 140% at 88% -20%,rgba(245,127,38,.16),transparent 62%),
+    linear-gradient(180deg,#12151a,#0b0d10);
+  /* bloco de destaque */
+  --destaque: linear-gradient(180deg,rgba(245,127,38,.07),rgba(245,127,38,0) 55%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--grelha);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.pular {
+  position: absolute; left: -9999px; top: 0; z-index: 20;
+  background: var(--accent); color: var(--on-accent);
+  padding: .55rem .9rem; border-radius: 0 0 8px 0; text-decoration: none;
+}
+.pular:focus { left: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.envolucro { max-width: 1240px; margin: 0 auto; padding: 1rem .85rem 3rem; }
+.topo {
+  border-bottom: 1px solid var(--line);
+  background: var(--hero);
+}
+.topo-linha {
+  max-width: 1240px; margin: 0 auto; padding: 1.1rem .85rem .8rem;
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between;
+}
+.sobrancelha {
+  margin: 0 0 .25rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+h1 { margin: 0; font-size: clamp(1.2rem, 1rem + 1.1vw, 1.7rem); line-height: 1.25; }
+.sub { margin: .45rem 0 0; color: var(--muted); font-size: .92rem; max-width: 72ch; }
+.abas {
+  max-width: 1240px; margin: 0 auto; padding: 0 .85rem .85rem;
+  display: flex; flex-wrap: wrap; gap: .5rem;
+}
+.aba {
+  font-family: var(--mono); font-size: .78rem; letter-spacing: .05em; cursor: pointer;
+  padding: .5rem .85rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--muted);
+}
+.aba[aria-selected="true"] {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--on-accent); font-weight: 600;
+}
+.painel {
+  background:
+    linear-gradient(180deg,rgba(245,127,38,.05),rgba(245,127,38,0) 40%),
+    var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem; box-shadow: var(--shadow); margin-top: 1rem;
+}
+[hidden] { display: none !important; }
+h2 { margin: 0 0 .35rem; font-family: var(--mono); font-size: .88rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+h3 { margin: 1.2rem 0 .4rem; font-size: .96rem; letter-spacing: .02em; }
+.lead { margin: 0 0 .9rem; color: var(--muted); font-size: .92rem; max-width: 90ch; }
+.figura { margin: 0; }
+.svg-scroll {
+  overflow-x: auto; overflow-y: hidden;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+  padding: .35rem;
+}
+.diag { display: block; }
+.diag text { font-family: inherit; }
+.s-band { font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: var(--accent); }
+.s-tit { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.s-det { font-size: 10px; fill: var(--muted); }
+.s-num { font-size: 10px; font-weight: 700; fill: var(--muted); }
+.s-lbl { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.s-sm { font-size: 9.5px; fill: var(--muted); }
+.s-xs { font-size: 9px; fill: var(--muted); }
+.s-risk { font-size: 10px; font-weight: 600; fill: var(--risk); }
+.s-warn { font-size: 10px; font-weight: 600; fill: var(--warn); }
+.s-ok { font-size: 10px; font-weight: 600; fill: var(--ok); }
+.s-mk { font-size: 11px; font-weight: 700; fill: var(--surface); }
+.s-mw { font-size: 10px; font-weight: 700; fill: var(--surface); }
+.legenda { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+.legenda li {
+  display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem;
+  padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface-2); color: var(--ink);
+}
+.legenda .pt { width: 11px; height: 11px; border-radius: 3px; background: var(--c); flex: 0 0 auto; }
+.legenda .pt-linha { width: 18px; height: 0; border-top: 2px dashed var(--muted); flex: 0 0 auto; }
+.legenda .pt-cheia { width: 18px; height: 0; border-top: 2px solid var(--accent); flex: 0 0 auto; }
+.legenda .pt-risco {
+  width: 15px; height: 15px; border-radius: 50%; background: var(--risk); color: var(--on-accent);
+  font-size: .6rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+}
+.tabela-scroll {
+  overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  margin-top: .5rem;
+}
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .88rem; }
+caption { caption-side: top; text-align: left; font-size: .84rem; color: var(--muted); padding: .5rem .6rem; }
+th, td { padding: .5rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th {
+  background: var(--surface-2); font-family: var(--mono); font-size: .72rem; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--muted); font-weight: 700;
+}
+tbody tr:last-child td { border-bottom: 0; }
+code {
+  font-family: var(--mono); font-size: .84em; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 4px; padding: .05em .32em;
+  overflow-wrap: anywhere;
+}
+td code { white-space: nowrap; }
+.nota {
+  border-left: 4px solid var(--warn);
+  background: linear-gradient(180deg,rgba(245,127,38,.06),rgba(245,127,38,0) 55%), var(--surface-2);
+  padding: .6rem .85rem; border-radius: 0 8px 8px 0; margin: .55rem 0; font-size: .9rem;
+}
+.nota.risco { border-left-color: var(--risk); }
+.nota b { color: var(--ink); }
+.fontes {
+  margin-top: 1.1rem; border-top: 1px dashed var(--line); padding-top: .7rem;
+  font-size: .84rem; color: var(--muted);
+}
+.fontes p { margin: .25rem 0; }
+.fontes strong { color: var(--ink); }
+.pe { margin-top: 1.4rem; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .8rem; }
+.pe p { margin: .25rem 0; }
+@media (max-width: 560px) {
+  .painel { padding: .75rem; }
+  .topo-linha { padding: .9rem .7rem .7rem; }
+  .abas { padding: 0 .7rem .7rem; }
+  h1 { font-size: 1.12rem; }
+}
+@media print {
+  .abas, .pular { display: none; }
+  .painel { box-shadow: none; break-inside: avoid; }
+  .painel[hidden] { display: block !important; }
+}
+
+/* --- relatorio: blocos de evidencia, diagnostico e lacunas --- */
+.evidencias { display: grid; gap: .9rem; }
+.evidencia { border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); padding: .85rem .95rem; }
+.evidencia h3 { margin: .1rem 0 .4rem; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; font-size: 1rem; }
+.ev-id { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; color: var(--on-accent); background: var(--accent); border-radius: 4px; padding: .12rem .42rem; font-weight: 700; flex: 0 0 auto; }
+.ev-meta { margin: 0 0 .55rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .05em; color: var(--muted); }
+.ev-meta .tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: .05rem .5rem; margin: 0 .3rem .25rem 0; background: var(--surface); }
+.evidencia p { margin: .38rem 0; font-size: .92rem; }
+.evidencia b { color: var(--ink); }
+.diagnostico { display: grid; gap: .7rem; }
+.diagnostico article { border-left: 3px solid var(--accent); padding: .05rem 0 .05rem .85rem; }
+.diagnostico h3 { margin: .1rem 0 .3rem; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; font-size: .98rem; }
+.diagnostico p { margin: .15rem 0 .55rem; font-size: .93rem; }
+.lacunas { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.lacunas article { border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); padding: .7rem .85rem; }
+.lacunas h3 { margin: .1rem 0 .35rem; font-size: .95rem; }
+.lacunas p { margin: .2rem 0; font-size: .9rem; }
+ol.numerada { margin: .3rem 0 0; padding-left: 1.35rem; }
+ol.numerada li { margin: .35rem 0; font-size: .93rem; }
+</style>
+
+</head>
+<body>
+<a class="pular" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <div>
+      <p class="sobrancelha">TW Automação - engenharia reversa do negócio</p>
+      <h1>O ciclo administrativo da ordem de serviço: a leitura da operação</h1>
+      <p class="sub">Onze peças observadas no ambiente de trabalho da administração, lidas uma a uma com a mesma gramática — o que se vê, o que prova, que portão fecha, o que não prova. Depois: os quatro rastos onde a informação morre, o diagnóstico do que aprendemos e o que continua por medir. As fontes primárias são do cliente e não são reproduzidas aqui; o que fica registado é a leitura, não a imagem.</p>
+    </div>
+  </div>
+  <nav class="abas" role="tablist" aria-label="Secções do relatório">
+    <button class="aba" role="tab" id="aba-1" type="button" aria-controls="painel-1" aria-selected="true" tabindex="0" data-titulo="Como a evidência foi lida">1 - O método</button>
+    <button class="aba" role="tab" id="aba-2" type="button" aria-controls="painel-2" aria-selected="false" tabindex="-1" data-titulo="As onze peças observadas, uma a uma">2 - A evidência</button>
+    <button class="aba" role="tab" id="aba-3" type="button" aria-controls="painel-3" aria-selected="false" tabindex="-1" data-titulo="Dos quatro rastos para os portões que fecham">3 - O mapa</button>
+    <button class="aba" role="tab" id="aba-4" type="button" aria-controls="painel-4" aria-selected="false" tabindex="-1" data-titulo="O diagnóstico do cenário administrativo">4 - O diagnóstico</button>
+    <button class="aba" role="tab" id="aba-5" type="button" aria-controls="painel-5" aria-selected="false" tabindex="-1" data-titulo="O que a evidência não fecha">5 - O que falta</button>
+    <button class="aba" role="tab" id="aba-6" type="button" aria-controls="painel-6" aria-selected="false" tabindex="-1" data-titulo="Fontes e reserva">6 - Fontes</button>
+  </nav>
+  <p id="anuncio" class="sr-only" role="status" aria-live="polite"></p>
+</header>
+<main class="envolucro" id="conteudo">
+
+  <section class="painel" role="tabpanel" id="painel-1" aria-labelledby="aba-1" tabindex="0">
+    <h2>Como a evidência foi lida</h2>
+    <p class="lead">A visita à operação rendeu onze peças observadas no ambiente de trabalho da administração — papel, folha de cálculo, correio, pastas. Cada uma foi lida com a mesma gramática, e a gramática é o que torna o texto fiável: separa o que se vê do que se conclui, e nomeia o que a peça não diz.</p>
+    <div class="tabela-scroll">
+      <table>
+        <caption>As quatro perguntas de cada evidência</caption>
+        <thead><tr><th>Pergunta</th><th>O que responde</th><th>Regra</th></tr></thead>
+        <tbody>
+          <tr><td><b>O que se vê</b></td><td>o que está no papel, no registo ou no ecrã</td><td>descreve-se, não se interpreta: nada de leitura de intenção</td></tr>
+          <tr><td><b>O que prova</b></td><td>a confirmação ou a inferência que a peça sustenta</td><td>só entra o que a peça mostra; o resto vai para as lacunas</td></tr>
+          <tr><td><b>Que portão fecha</b></td><td>a etapa do registo que passa a existir com isto</td><td>o portão é a etapa; a peça indica onde a etapa deixa de ser conversa</td></tr>
+          <tr><td><b>O que não prova</b></td><td>a pergunta que esta peça não responde</td><td>nunca se extrapola: a peça que não fala é escrita como silêncio</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>O que este relatório é, e o que não é</h3>
+    <p>É a <b>leitura</b> de um conjunto de peças observadas: o que elas mostram sobre o ciclo administrativo da ordem de serviço, e o que o registo tem de passar a guardar. Não é a reprodução das peças — as folhas de trabalho, o correio, as listas de materiais e as fotografias do cliente não saem do material reservado, e nenhuma delas é copiada, citada ou resumida aqui.</p>
+    <p>Nenhum número de ordem, nenhuma data manuscrita, nenhum nome e nenhum código de material aparece neste relatório. Onde a leitura dependia de um identificador, o texto diz <em>a folha</em>, <em>a ordem</em>, <em>a peça</em>: a forma do registo, não o registo.</p>
+<p>As peças mantêm o número que têm no registo privado da visita, para que a leitura e a documentação falem da mesma coisa. A imagem não vem aqui: o que vem é a leitura.</p>
+    <div class="nota"><b>Proveniência:</b> visita à operação em 01/12/2026, janela de cerca de uma hora no ambiente de trabalho da administração, mais o relato do dono na mesma noite. A leitura que se segue é nossa; onde o relato é incerto, o texto diz <em>a confirmar</em>; onde não há prova, diz <em>não está medido</em>.</div>
+    <div class="nota risco"><b>O que este relatório não faz: não mede.</b> O número que decide o business case — os minutos de gestor por ordem de serviço — continua por medir. Este texto não o substitui nem o estima.</div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" tabindex="0" hidden>
+    <h2>As onze peças observadas, uma a uma</h2>
+    <p class="lead">Cada peça é lida com a gramática da aba anterior. A etiqueta diz o rastro onde a peça vive e o portão que ela fecha.</p>
+    <div class="evidencias">
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F01</span> A folha de orçamento, fotografada para circular</h3>
+        <p class="ev-meta"><span class="tag">Papel</span><span class="tag">Portão 1 — Cotação</span></p>
+        <p><b>O que se vê.</b> O visor de imagens de um portátil a mostrar a fotografia de uma folha impressa de orçamento, assente sobre uma peça pintada. A folha tem colunas de stock, nota fiscal, descrição, código e quantidade; na moldura do portátil há etiquetas manuscritas com números de peça.</p>
+        <p><b>O que prova.</b> O orçamento não é um documento: é uma imagem que circula. Não tem dono, nem versão, nem data de revisão — e ninguém sabe se a folha fotografada é a última. É o atrito número um no seu estado mais bruto.</p>
+        <p><b>Que portão fecha.</b> Cotação — a linha de orçamento passa a ter origem, autor, data e total calculado, em vez de uma fotografia de papel.</p>
+        <p><b>O que não prova.</b> Nada sobre o tempo gasto; nada sobre se o que está no papel bate com o que foi faturado.</p>
+      </article>
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F02</span> O orçamento impresso, com o preço escrito à mão</h3>
+        <p class="ev-meta"><span class="tag">Papel</span><span class="tag">Portões 1 e 2 — Cotação e Matéria</span></p>
+        <p><b>O que se vê.</b> Folha de orçamento impressa com quadros de comando; os campos de ordem, cliente e data preenchidos à mão, e post-its com anotações de serviço. Ao lado, uma lista de códigos internos de material com quantidades e total escritos à mão.</p>
+        <p><b>O que prova.</b> O total da ordem só existe no papel — e a lista de códigos de material é uma linguagem interna que não aparece em lado nenhum do ERP. Peça, quantidade e preço vivem em três lugares diferentes.</p>
+        <p><b>Que portão fecha.</b> Cotação e Matéria — o livro de material passa a ter quantidade, origem (catálogo ou customização) e total calculados, com a customização registada com cliente e data.</p>
+        <p><b>O que não prova.</b> Se o total manuscrito bate com o faturado; quem escreveu e quando.</p>
+      </article>
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F03</span> O cockpit de hoje: uma folha de doze colunas e sete estados</h3>
+        <p class="ev-meta"><span class="tag">Folha de cálculo</span><span class="tag">Portões 1 a 7</span></p>
+        <p><b>O que se vê.</b> Folha de cálculo aberta no portátil, com doze colunas — ordem e OS, cliente final, ordem de produção, ordem de serviço, código de material, equipamento, vendedor responsável, confirmado em, pré-visão e detalhes, última atualização, nota fiscal, e estado com observação — e uma legenda de sete valores de estado a cores. A nota fiscal é uma coluna; o estado é uma célula. Vários livros de cálculo abertos ao mesmo tempo, e uma nota de serviço manuscrita na moldura do portátil.</p>
+        <p><b>O que prova.</b> Três coisas, por ordem de força. Primeira: a espinha real do ciclo já existe — os sete estados da folha são as sete etapas do registo; o produto não inventa um processo novo, dá-lhe forma. Segunda: a nota fiscal é uma célula e não um documento ligado à ordem — a expedição de hoje é um carimbo numa coluna. Terceira: a dependência de TI entra na mesma mesa do orçamento.</p>
+        <p><b>Que portão fecha.</b> Todos — é a mesma espinha, com datas e responsáveis.</p>
+        <p><b>O que não prova.</b> Se a folha é a fonte ou apenas o espelho do ERP: a peça não decide isso — o relato do dono resolve, e fica escrito no diagnóstico (D12).</p>
+      </article>
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F04</span> O preço do painel chega por correio, e fica a combinar</h3>
+        <p class="ev-meta"><span class="tag">Correio e PDF</span><span class="tag">Portão 1 — Cotação</span></p>
+        <p><b>O que se vê.</b> E-mail impresso com orientações de montagem e de painel, anexos de planta em PDF e uma tabela do painel com potência, tensão, partida e bateria. O faturamento aponta para um pedido em anexo com valor, e três das suas linhas estão todas a combinar. Ao lado, cálculos de corrente manuscritos.</p>
+        <p><b>O que prova.</b> Duas coisas. Primeira: a especificação executiva do conjunto vive num e-mail — a electricidade e a montagem leem correio. Segunda, e é o achado novo: a cotação tem linhas que só se fecham depois. A combinar não é campo vazio: é um estado com dono e prazo.</p>
+        <p><b>Que portão fecha.</b> Cotação — a linha a combinar fica visível, com responsável e data-limite; e a expedição não fecha com linhas por confirmar.</p>
+        <p><b>O que não prova.</b> Quem fecha o preço e em que momento.</p>
+      </article>
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F05</span> As cotas do cliente, desenhadas à mão</h3>
+        <p class="ev-meta"><span class="tag">Papel</span><span class="tag">Portão 3 — Estrutura</span></p>
+        <p><b>O que se vê.</b> Folha usada com um perfil curvo desenhado a lápis, com cotas manuscritas e um raio marcado.</p>
+        <p><b>O que prova.</b> A customização que torna cada ordem diferente nasce num papel e vive num PDF, sem ligação à ordem nem ao código de produto. Redimensionar peça por cliente é o que torna o orçamento irrepetível — e é papel.</p>
+        <p><b>Que portão fecha.</b> Estrutura — a customização entra como linha do orçamento com a planta anexada, para a oficina não ler o papel.</p>
+        <p><b>O que não prova.</b> Quanto tempo de engenharia custa cada customização.</p>
+      </article>
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F06</span> A flange do cliente, desenhada à mão</h3>
+        <p class="ev-meta"><span class="tag">Papel</span><span class="tag">Portões 3 e 1 — Estrutura e Cotação</span></p>
+        <p><b>O que se vê.</b> Folha usada com uma flange circular desenhada à mão, com diâmetros anotados, furos de aperto e cotas.</p>
+        <p><b>O que prova.</b> O mesmo que a peça anterior, noutra peça: cada customização nasce como desenho em papel — e a lista dessas peças é o que o gestor tem de cotar antes de orçamentar. É a origem física da coluna de customização no livro de material.</p>
+        <p><b>Que portão fecha.</b> Estrutura e Cotação — a linha de customização nasce com a sua medida e a sua origem, não de memória.</p>
+        <p><b>O que não prova.</b> Se o desenho é o final ou se há CAD por trás: não se vê.</p>
+      </article>
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F07</span> A operação é uma árvore de pastas</h3>
+        <p class="ev-meta"><span class="tag">Pastas de ficheiros</span><span class="tag">Todos os portões</span></p>
+        <p><b>O que se vê.</b> Explorador de ficheiros: uma pasta com subpastas numeradas, misturadas com nomes de cliente; na barra lateral, várias origens — nuvens de organizações diferentes e uma área de trabalho partilhada — e pastas de negócio (compras, nota fiscal, preços).</p>
+        <p><b>O que prova.</b> O código de produto abre uma pasta — confirmado. E acrescenta o que o relato não disse: o ficheiro partilha-se entre várias nuvens. Logo a pergunta onde está a planta de uma ordem não tem resposta única, que é o oposto de um registo vivo.</p>
+        <p><b>Que portão fecha.</b> Todos — o registo passa a ser o índice; a pasta passa a ser consequência do registo, não a sua fonte.</p>
+        <p><b>O que não prova.</b> Quantas pastas existem, nem o volume total.</p>
+      </article>
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F08</span> Uma ordem, vários contratos</h3>
+        <p class="ev-meta"><span class="tag">Pastas de ficheiros</span><span class="tag">Portões 1 e 2 — Cotação e Matéria</span></p>
+        <p><b>O que se vê.</b> Dentro de uma pasta de ordem há uma subpasta por contrato e por cliente final, com registos de anos diferentes, e uma entrada que regista uma troca de código: a operação antiga e o código novo, com a marca da troca.</p>
+        <p><b>O que prova.</b> A ordem não é uma linha: é uma árvore de contratos. O mesmo código de produto serve vários clientes e vários contratos, e a reclassificação não é só um estado — é uma mudança de código com histórico.</p>
+        <p><b>Que portão fecha.</b> Cotação e Matéria — a ordem carrega os seus contratos; e a reclassificação fica registada como evento com origem e destino.</p>
+        <p><b>O que não prova.</b> Se a troca de código foi decisão comercial ou erro de registo.</p>
+      </article>
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F09</span> A composição da ordem é um PDF de oito páginas</h3>
+        <p class="ev-meta"><span class="tag">Correio e PDF</span><span class="tag">Portões 2 e 5 — Matéria e Elétrica</span></p>
+        <p><b>O que se vê.</b> Leitor de PDF a abrir um documento de oito páginas: o desenho do painel com cotas e quadros de lista de material. Na barra de tarefas, o PDF, a folha de cálculo e as pastas de ordem abertos ao mesmo tempo.</p>
+        <p><b>O que prova.</b> A composição do conjunto tem uma fonte de verdade gráfica — e essa fonte é um PDF que ninguém versiona. O registo tem de anexar a planta à ordem e trazer a lista de material para dentro do registo da matéria.</p>
+        <p><b>Que portão fecha.</b> Matéria e Elétrica — a lista de material da planta aparece como material previsto, com a planta anexada e datada.</p>
+        <p><b>O que não prova.</b> Se a lista de material do PDF está sincronizada com o ERP.</p>
+      </article>
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F10</span> A memória do produto são fotografias</h3>
+        <p class="ev-meta"><span class="tag">Pastas de ficheiros</span><span class="tag">Portão 1 — Cotação</span></p>
+        <p><b>O que se vê.</b> Pasta de imagens de uma ordem, com miniaturas de painéis finalizados, carimbados, todos datados no mesmo dia e partilhados.</p>
+        <p><b>O que prova.</b> O exemplar já finalizado é real — e o que falta fica visível: a referência do que foi feito está em fotos, não num catálogo. Ao abrir uma ordem do mesmo código, o registo deve abrir com esses exemplares como referência.</p>
+        <p><b>Que portão fecha.</b> Cotação — a ordem abre com os exemplares do mesmo código, e com a customização anterior disponível como sugestão.</p>
+        <p><b>O que não prova.</b> Se há registo estruturado do que foi realmente entregue em cada ordem.</p>
+      </article>
+
+      <article class="evidencia">
+        <h3><span class="ev-id">F11</span> A folha de orçamento com a lista de material impressa</h3>
+        <p class="ev-meta"><span class="tag">Papel</span><span class="tag">Portões 1 e 2 — Cotação e Matéria</span></p>
+        <p><b>O que se vê.</b> Duas folhas impressas do orçamento, presas com um clipe e seguradas à mão. O cabeçalho impresso traz o número da ordem de produção, o número da OS impresso como vazio, o nome do cliente e uma referência de ordem anterior. Os campos do formulário — ordem, cliente, vendedor, data e descrição — estão preenchidos à mão; os totais estão escritos a tinta, em duas cores diferentes. Por baixo do formulário corre a lista de material impressa: cerca de trinta códigos internos com a respetiva descrição, sem quantidades e sem preços unitários.</p>
+        <p><b>O que prova.</b> Três coisas de uma vez. Primeira: a lista de material da ordem é uma folha impressa à parte, e as quantidades e os preços não estão nela — estão noutro sítio, escritos à mão. Segunda: o total da ordem não existe em nenhum campo calculável; é tinta. Terceira, e é a mais dura: a folha imprime um número de ordem de produção e deixa o campo da OS vazio — a ordem que o registo quer indexar não existe no rastro de papel.</p>
+        <p><b>Que portão fecha.</b> Cotação e Matéria — o orçamento e a lista de material passam a ser linhas do registo, com origem, autor, data e total calculado; e a ordem ganha o número que hoje só existe na cabeça de quem a gere.</p>
+        <p><b>O que não prova.</b> Nada sobre o tempo gasto; nada sobre quem escreveu os totais; e nada sobre se a lista de material impressa bate com o que foi faturado.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" tabindex="0" hidden>
+    <h2>Dos quatro rastos para os portões que fecham</h2>
+    <p class="lead">A administração da ordem de serviço não corre num sistema: corre em <b>quatro rastos paralelos</b>, ligados por <b>uma pessoa só</b>. Nenhum dos quatro tem dono, data de revisão nem histórico.</p>
+    <div class="tabela-scroll">
+      <table>
+        <caption>De cada rastro para o portão do registo que o fecha</caption>
+        <thead><tr><th>Rastro</th><th>Onde vive</th><th>O que guarda</th><th>Peças</th><th>Portão que fecha</th><th>O que passa a existir</th></tr></thead>
+        <tbody>
+          <tr><td>Papel — orçamento</td><td>folha impressa e caneta</td><td>orçamento e total</td><td>F01 · F02 · F11</td><td>1 Cotação</td><td>linha com origem, autor, data e total <b>calculado</b></td></tr>
+          <tr><td>Papel — cotas</td><td>folha usada e lápis</td><td>cotas da peça customizada</td><td>F05 · F06</td><td>3 Estrutura</td><td>customização registada, com a planta anexada</td></tr>
+          <tr><td>Papel — material</td><td>lista impressa</td><td>lista de material da ordem</td><td>F11</td><td>2 Matéria</td><td>a lista entra no registo, com quantidades e origem</td></tr>
+          <tr><td>Folha de cálculo — estado</td><td>folha aberta no portátil</td><td>estado, nota fiscal, responsável</td><td>F03</td><td>2 a 7</td><td>portão com data, responsável e causa do bloqueio</td></tr>
+          <tr><td>Correio e PDF — preço e planta</td><td>correio e leitor de PDF</td><td>preço, instruções, planta, lista</td><td>F04 · F09</td><td>1 Cotação · 5 Elétrica</td><td>linha a confirmar com prazo; lista da planta trazida para a matéria</td></tr>
+          <tr><td>Pastas — ordem e exemplares</td><td>várias nuvens</td><td>a ordem como pasta, contratos, exemplares</td><td>F07 · F08 · F10</td><td>1 Cotação · 7 Expedição</td><td>ordem com contratos; exemplares como referência</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>Por que a pessoa é o gargalo e não um ponto de vista:</b> se os quatro rastos tivessem dono, data de revisão e um índice, o trabalho de uma pessoa passava a ser executável por duas. É esse o argumento do slide 7 — e o número que o sustenta ainda não está medido (instrumento privado, fora do repositório).</div>
+    <h3>Três perguntas que a evidência impõe ao wireframe</h3>
+    <ol class="numerada">
+      <li><b>Uma ordem pode ter vários contratos.</b> O modelo de dados tem de ligar a ordem ao contrato e ao cliente, e registar a troca de código como evento datado.</li>
+      <li><b>Uma linha de cotação pode ficar por confirmar</b>, com dono e data-limite — e a expedição não fecha enquanto houver.</li>
+      <li><b>A planta e a lista de material são anexos da ordem,</b> não ficheiros soltos numa pasta.</li>
+    </ol>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-4" aria-labelledby="aba-4" tabindex="0" hidden>
+    <h2>O diagnóstico do cenário administrativo</h2>
+    <p class="lead">Doze leituras que a evidência sustenta. Cada uma é uma afirmação sobre como a administração corre hoje — e sobre o que o registo tem de mudar para deixar de depender de uma pessoa só.</p>
+    <div class="diagnostico">
+      <article><h3><span class="ev-id">D1</span> A administração corre em quatro rastos e liga-os uma pessoa</h3><p>Nenhum dos quatro rastos tem dono, data de revisão nem histórico. A pergunta onde está a planta de uma ordem não tem resposta única porque o ficheiro está espalhado por várias nuvens; a resposta mora na cabeça de quem gere. O registo não é um ERP novo: é a proposta de colar os quatro num registo só.</p></article>
+      <article><h3><span class="ev-id">D2</span> O papel ganha porque é reconfigurável de graça</h3><p>Entre imprimir uma folha e rabiscar, e operar uma interface, a operação escolhe o papel. A barra de usabilidade do produto não é ser melhor que o ERP: é ser mais rápido que a folha impressa — e poder ser moldado pelo próprio gestor, sem chamado.</p></article>
+      <article><h3><span class="ev-id">D3</span> O atrito número um é o orçamento impresso</h3><p>Imprimir a folha de orçamento entre as listas de peças e rabiscar é mais prático do que clicar. A evidência mostra-o três vezes: a folha fotografada para circular, o total manuscrito e a lista de material impressa ao lado.</p></article>
+      <article><h3><span class="ev-id">D4</span> A nota fiscal é uma célula, não um documento</h3><p>A expedição de hoje é um carimbo numa coluna da folha de cálculo. O registo liga o documento à ordem, com quem o emitiu e quando — e a expedição não fecha sem histórico.</p></article>
+      <article><h3><span class="ev-id">D5</span> Uma ordem é uma árvore de contratos, não uma linha</h3><p>O mesmo código de produto serve vários clientes e vários contratos, e a reclassificação é uma mudança de código com histórico. O registo é append-only: a troca fica como evento, com origem e destino.</p></article>
+      <article><h3><span class="ev-id">D6</span> A composição tem fonte de verdade gráfica — e essa fonte não tem versão</h3><p>A planta e a lista de material vivem num PDF de oito páginas que ninguém versiona. O registo tem de anexar a planta à ordem e trazer a lista de material para dentro da matéria.</p></article>
+      <article><h3><span class="ev-id">D7</span> A memória do produto são fotografias</h3><p>O que já foi feito e pode servir de referência está em fotos partilhadas, não num catálogo. A ordem abre com os exemplares do mesmo código, e a customização anterior fica disponível como sugestão.</p></article>
+      <article><h3><span class="ev-id">D8</span> A cotação tem linhas que só se fecham depois</h3><p>A combinar não é campo vazio: é um estado com dono e prazo. E a expedição não fecha com linhas por confirmar.</p></article>
+      <article><h3><span class="ev-id">D9</span> O recurso escasso não é a pessoa: é o ensaio</h3><p>Um só equipamento de ensaio, com um circuito de diâmetros diferentes: uma fuga deixa qualquer outro serviço à espera, e o bloqueio não tem duração prevista. É a fila dentro da fila — por isso o recurso de ensaio tem de ser entidade de primeira classe no registo, não um carimbo.</p></article>
+      <article><h3><span class="ev-id">D10</span> A dependência de TI entra na mesma mesa do orçamento</h3><p>A nota de serviço manuscrita na moldura do portátil é a prova: o mesmo ecrã que tem o orçamento tem a dependência do servidor de ficheiros. E a rotina fiscal é mensal e frágil — uma mudança de política avisada por correio automático parte-a sem que ninguém tenha mudado o processo. Daí a regra de autonomia: o ERP fora do caminho crítico.</p></article>
+      <article><h3><span class="ev-id">D11</span> Os prazos de hoje são só entrada e saída</h3><p>O acompanhamento de estado tem data de entrada e data de saída esperada. Não há micro-gestão de prazos por etapa: o progresso exacto de cada fase não existe em lado nenhum. Daí a regra do registo — a data prometida só se torna data quando a etapa escreve quando aconteceu.</p></article>
+      <article><h3><span class="ev-id">D12</span> O ERP mantém as tabelas; o papel é a fonte</h3><p>O ERP contratado é usado para manter as tabelas dinâmicas, não como fonte do trabalho: o orçamento, a nota e a baixa de material são feitas em papel e só depois recalculadas. A folha de cálculo é o espelho de trabalho, não a fonte — e é por isso que o registo vive ao lado do ERP, e não dentro dele.</p></article>
+    </div>
+    <div class="nota"><b>O que esta leitura obriga a dizer:</b> o produto não substitui o ERP nem a folha — dá-lhes data, responsável e causa. Onde a folha ganha hoje, é porque é mais rápida e configurável; o registo só entra quando passa nesses dois testes.</div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-5" aria-labelledby="aba-5" tabindex="0" hidden>
+    <h2>O que a evidência não fecha</h2>
+    <p class="lead">Uma leitura honesta escreve também o que não viu. Estas são as perguntas que as peças não respondem — e que valem a pena levar ao terreno.</p>
+    <div class="lacunas">
+      <article><h3>O espaço físico não está documentado</h3><p>A visita passou pelo ambiente de trabalho da administração. O espaço de fabrico, o armazenamento e a área de ensaio não foram fotografados: o que se sabe do espaço vem de relato, e relato não é imagem. Falta apanhar.</p></article>
+      <article><h3>O tempo não está medido</h3><p>As peças mostram o meio, não a duração. Os minutos de gestor por ordem de serviço — o número que decide o business case — continuam por medir, e é o pedido que fica feito ao terreno.</p></article>
+      <article><h3>A rotina fiscal não está observada</h3><p>O papel mensal não aparece em nenhuma das peças, e é a rotina que parte com uma mudança de política.</p></article>
+      <article><h3>A duração de um ensaio não está medida</h3><p>Sem ela, a reserva do recurso de ensaio é uma ordem de grandeza e não um número; o histórico de fugas dos últimos meses também não foi apanhado.</p></article>
+      <article><h3>Quem emite as ordens não está identificado</h3><p>As peças mostram o trabalho de quem recebe e trata, não o de quem emite. A leitura admite duas hipóteses muito diferentes — e nenhuma foi confirmada.</p></article>
+      <article><h3>Duas peças ficam sem resposta</h3><p>Se a folha de cálculo é a fonte ou o espelho do ERP; e se a lista de material impressa bate com o que foi faturado. A peça não decide, e a decisão muda o desenho do registo.</p></article>
+    </div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-6" aria-labelledby="aba-6" tabindex="0" hidden>
+    <h2>Fontes e reserva</h2>
+    <p class="lead">O que sustenta este texto, e o que fica de fora de propósito.</p>
+    <div class="fontes">
+      <p><strong>Fontes primárias (reservadas).</strong> As onze peças observadas na visita à operação de 01/12/2026 e o relato do dono na mesma noite. São material do cliente: não são reproduzidas, citadas nem resumidas aqui. Onde a leitura dependia de um identificador, o texto escreve a forma do registo — ordem, peça, folha — e não o registo.</p>
+      <p><strong>Fontes públicas.</strong> Os seis diagramas do ciclo da OS (<code>docs/knowledge-base/ciclo-os-logica.html</code>) e o seu destilado escrito (<code>docs/knowledge-base/ciclo-os-logica.md</code>); a engenharia reversa do negócio (<code>docs/knowledge-base/diagramas.html</code>); o wireframe do ciclo e a sua spec (<code>prototypes/ciclo-os/</code>); as âncoras fiscais e de custo (<code>docs/pesquisa/ancoras-fiscais-custo.md</code>).</p>
+      <p><strong>Regra de leitura.</strong> <em>Observado</em> é o que se vê; <em>inferência</em> é a nossa leitura; onde não há prova, o texto escreve que não está medido. Nenhum número deste relatório é estimado: os que não foram medidos estão nomeados como tal.</p>
+    </div>
+    <div class="nota"><b>Esta peça ao lado dos diagramas:</b> os seis diagramas mostram a estrutura do ciclo; este relatório mostra o que se viu e o que se conclui. A estrutura está no diagrama; a leitura está aqui.</div>
+  </section>
+
+  <footer class="pe">
+    <p>Relatório público do ciclo administrativo da ordem de serviço. HTML autossuficiente: CSS e JavaScript inline, sem rede e sem dependências externas — sem CDN, sem fontes remotas, sem imagens.</p>
+    <p>Esta é a cópia pública: não contém material do cliente. As peças observadas na visita e as fotografias vivem só na cópia reservada, fora do repositório.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  var anuncio = document.getElementById('anuncio');
+  var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var paineis = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+  function activar(indice, moverFoco) {
+    abas.forEach(function (aba, i) {
+      var activa = (i === indice);
+      aba.setAttribute('aria-selected', activa ? 'true' : 'false');
+      aba.setAttribute('tabindex', activa ? '0' : '-1');
+      if (paineis[i]) { paineis[i].hidden = !activa; }
+    });
+    if (moverFoco && abas[indice]) { abas[indice].focus(); }
+    if (anuncio && abas[indice]) {
+      var t = abas[indice].getAttribute('data-titulo') || abas[indice].textContent;
+      anuncio.textContent = 'Vista activa: ' + t;
+    }
+  }
+
+  abas.forEach(function (aba, i) {
+    aba.addEventListener('click', function () { activar(i, false); });
+    aba.addEventListener('keydown', function (ev) {
+      var proximo = null;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { proximo = (i + 1) % abas.length; }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { proximo = (i - 1 + abas.length) % abas.length; }
+      else if (ev.key === 'Home') { proximo = 0; }
+      else if (ev.key === 'End') { proximo = abas.length - 1; }
+      if (proximo !== null) { ev.preventDefault(); activar(proximo, true); }
+    });
+  });
+  activar(0, false);
+})();
+</script>
+</body>
+</html>

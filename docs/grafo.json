@@ -141,6 +141,12 @@
       "o_que_e": "Protótipo de baixa fidelidade do PAUTA, autossuficiente, na raiz"
     },
     {
+      "id": "artefato/relatorio-ciclo-os",
+      "tipo": "artefato",
+      "caminho": "docs/knowledge-base/relatorio-ciclo-os.html",
+      "o_que_e": "A leitura da operação: o método, as onze peças observadas lidas uma a uma, o mapa dos quatro rastos, o diagnóstico do cenário administrativo e o que continua por medir"
+    },
+    {
       "id": "artefato/roteiro-cinematico",
       "tipo": "artefato",
       "caminho": "docs/artifacts/roteiro-cinematico-pauta.html",
@@ -677,6 +683,18 @@
       "porque": "as abas espelham RN-01, RN-02 e RN-03 (fila, FIFO, capacidade)"
     },
     {
+      "de": "artefato/relatorio-ciclo-os",
+      "tipo": "deriva-de",
+      "para": "artefato/ciclo-os",
+      "porque": "os portões que cada peça observada fecha são os mesmos que o wireframe do ciclo desenha"
+    },
+    {
+      "de": "artefato/relatorio-ciclo-os",
+      "tipo": "deriva-de",
+      "para": "artefato/diagramas-ciclo-os",
+      "porque": "a leitura apoia-se na mesma espinha de sete portões que os seis diagramas desenham"
+    },
+    {
       "de": "artefato/roteiro-cinematico",
       "tipo": "implementa",
       "para": "solucao/requisitos-pcp",
@@ -1149,6 +1167,30 @@
     {
       "de": "artefato/leitura-financeira",
       "para": "solucao/viabilidade-sistema",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/relatorio-ciclo-os",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/relatorio-ciclo-os",
+      "para": "artefato/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/relatorio-ciclo-os",
+      "para": "pesquisa/ancoras-fiscais",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/relatorio-ciclo-os",
+      "para": "spec/diagramas-ciclo-os",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -2134,9 +2176,9 @@
     }
   ],
   "resumo": {
-    "nos": 85,
-    "arestas_declaradas": 95,
-    "citacoes": 164,
+    "nos": 86,
+    "arestas_declaradas": 97,
+    "citacoes": 168,
     "isolados": [
       "protegido/privado"
     ],
