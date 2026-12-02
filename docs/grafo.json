@@ -225,6 +225,12 @@
       "o_que_e": "Casos de instalação de skids e quadros: as cinco fases, requisitos e lead times"
     },
     {
+      "id": "pesquisa/fontes-planta-cad",
+      "tipo": "pesquisa",
+      "caminho": "docs/pesquisa/fontes-planta-cad-catalogo.md",
+      "o_que_e": "Onde está, online, a planta e a cota de catálogo de cada peça do skid e do quadro, verificadas por download"
+    },
+    {
       "id": "pesquisa/lingbot-map",
       "tipo": "pesquisa",
       "caminho": "docs/pesquisa/lingbot-map.md",
@@ -651,6 +657,18 @@
       "tipo": "deriva-de",
       "para": "edital/procedimento",
       "porque": "o backlog B1–B8 é um dos produtos do mesmo procedimento"
+    },
+    {
+      "de": "pesquisa/fontes-planta-cad",
+      "tipo": "deriva-de",
+      "para": "pesquisa/casos-skids",
+      "porque": "as famílias de peça a cotar são as oito do BOM de skid que o dossiê de casos já mediu"
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "tipo": "deriva-de",
+      "para": "pesquisa/fontes-planta-cad",
+      "porque": "cada cota das figuras sai de uma fonte de catálogo verificada, listada por peça no dossiê"
     },
     {
       "de": "pitch/anatomia-3d",
@@ -1161,6 +1179,18 @@
     {
       "de": "edital/submissao",
       "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pesquisa/fontes-planta-cad",
+      "para": "pesquisa/casos-skids",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pesquisa/fontes-planta-cad",
+      "para": "pitch/anatomia-3d",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -1984,9 +2014,9 @@
     }
   ],
   "resumo": {
-    "nos": 78,
-    "arestas_declaradas": 85,
-    "citacoes": 156,
+    "nos": 79,
+    "arestas_declaradas": 87,
+    "citacoes": 158,
     "isolados": [
       "protegido/privado"
     ],
