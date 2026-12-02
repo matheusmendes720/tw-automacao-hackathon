@@ -184,6 +184,7 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `dataset/catalogo` | alimenta | `app/pcp` | o catálogo diz que os CSV alimentam `forecastOrders` em `apps/pcp` |
 | `solucao/business-case` | deriva-de | `solucao/resumo` | o bloco B do business case segue os números do resumo §3 |
 | `pitch/deck` | deriva-de | `solucao/business-case` | os números do slide 6 vêm do business case, com premissa declarada |
+| `pitch/deck` | deriva-de | `pitch/b-roll-5min` | as lâminas 3 e 4 levam os quadros do insert em par antes/depois, com legenda e KPI |
 | `pitch/guia` | documenta | `pitch/deck` | o guia diz como abrir o deck e o que fica de fora |
 | `pitch/aviso` | documenta | `pitch/guia` | o aviso de direitos reservados é a regra que o guia cita |
 | `pitch/slide6` | deriva-de | `solucao/business-case` | o roteiro declara a fonte dos números |

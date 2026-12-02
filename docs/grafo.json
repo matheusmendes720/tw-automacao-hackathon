@@ -907,6 +907,12 @@
     {
       "de": "pitch/deck",
       "tipo": "deriva-de",
+      "para": "pitch/b-roll-5min",
+      "porque": "as lâminas 3 e 4 levam os quadros do insert em par antes/depois, com legenda e KPI"
+    },
+    {
+      "de": "pitch/deck",
+      "tipo": "deriva-de",
       "para": "solucao/business-case",
       "porque": "os números do slide 6 vêm do business case, com premissa declarada"
     },
@@ -2489,7 +2495,7 @@
   ],
   "resumo": {
     "nos": 93,
-    "arestas_declaradas": 112,
+    "arestas_declaradas": 113,
     "citacoes": 198,
     "isolados": [
       "protegido/privado"
