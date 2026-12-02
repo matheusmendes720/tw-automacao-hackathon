@@ -7,7 +7,7 @@
  * outra em espaco de tela (o audit nao consegue ordenar o que se esconde).
  */
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -35,6 +35,36 @@ export const G = await import(kitUrl("lathe.mjs"));
 export const A = await import(kitUrl("audit.mjs"));
 const { kitScript } = await import(pathToFileURL(join(KIT, "scripts", "inline-kit.mjs")).href);
 export { kitScript };
+
+/* Os nomes de que a pagina precisa: o codigo da dobra e sourado para o
+ * browser e usa estes nomes como globais. */
+export const { frameOf, prismOf, solidOf, arcOf, arcPoints } = G;
+export const { iso, pathOf, lineSvg, solidSvg } = k;
+
+/**
+ * O kit de revolucao (lathe) sourado para a pagina: e o que redesenha a
+ * folha da porta a cada quadro da animacao. Vai dentro de uma funcao para
+ * nao colidir com os nomes que o iso-kit ja traz.
+ */
+export function latheScript() {
+  const fonte = readFileSync(join(KIT, "kit", "lathe.mjs"), "utf8")
+    .replace(/^import .*$/m, "")
+    .replace(/^export /gm, "");
+  return "const LATHE = (() => {\n" + fonte + "\nreturn { frameOf, prismOf, solidOf, arcOf, arcPoints };\n})();\n"
+    + "const { frameOf, prismOf, solidOf, arcOf, arcPoints } = LATHE;";
+}
+
+/**
+ * O codigo da dobra, sourado do mesmo modulo que o gerador usa: assim o
+ * desenho estatico e o desenho animado saem da mesma funcao e nao podem
+ * discordar.
+ */
+export function dobraScript() {
+  const ficheiro = join(dirname(fileURLToPath(import.meta.url)), "dobra.mjs");
+  return readFileSync(ficheiro, "utf8")
+    .replace(/^import .*$/m, "")
+    .replace(/^export /gm, "");
+}
 
 /**
  * Um solido do kit. As esferas (os sinos de alarme) nao tem face de cima: o
@@ -417,6 +447,39 @@ const nodes = [...svg.querySelectorAll(".it")].map((el) => ({
   m3: el.dataset.m3 ? el.dataset.m3.split(",").map(Number) : null,
 }));
 
+/* As dobras: pecas que mudam de forma porque rodam. Cada dobra tem a sua
+ * mola (0 = fechada, 1 = aberta) e as suas pecas a redesenhar a cada
+ * quadro — a folha e a manopla que viaja com ela. */
+const dobras = D.dobras ?? [];
+const dobrado = dobras.map((dobra) => ({
+  x: 0,
+  v: 0,
+  target: 0,
+  angulo: null,
+  pecas: dobra.pecas.map((pedaco) => ({
+    tipo: pedaco.tipo,
+    el: svg.querySelector('[data-name="' + pedaco.id + '"]'),
+  })),
+}));
+
+function redesenharDobras() {
+  for (let index = 0; index < dobras.length; index += 1) {
+    const dobra = dobras[index];
+    const estado = dobrado[index];
+    const angulo = dobra.fechado + estado.x * (dobra.aberto - dobra.fechado);
+    if (angulo === estado.angulo) continue;
+    estado.angulo = angulo;
+    for (const pedaco of estado.pecas) {
+      if (!pedaco.el) continue;
+      pedaco.el.innerHTML = peca(dobra.cfg, pedaco.tipo, angulo);
+      /* A folha que fecha tapa o rack: por isso vai para o fim do grupo,
+       * a ser desenhada por cima. Na posicao aberta e a mesma ordem que o
+       * audit validou — a folha nao sobrepoe nada ai. */
+      pedaco.el.parentNode.appendChild(pedaco.el);
+    }
+  }
+}
+
 const levels = [0, 0, 0];
 const targets = [0, 0, 0];
 const rates = [0, 0, 0];
@@ -442,6 +505,11 @@ function setLevel(next) {
   if (next === level) return;
   level = next;
   for (let index = 0; index < 3; index += 1) targets[index] = level > index ? 1 : 0;
+  /* A porta dobra com a camada: fechada enquanto o quadro esta como se
+   * entrega, aberta a partir do momento em que o rack se ve. */
+  for (let index = 0; index < dobras.length; index += 1) {
+    dobrado[index].target = level >= (dobras[index].nivel ?? 1) ? 1 : 0;
+  }
   buttons.forEach((button) => {
     const on = D.levels[level].pieces.includes(button.dataset.part);
     button.toggleAttribute("data-on", on);
@@ -451,6 +519,7 @@ function setLevel(next) {
 }
 
 function draw() {
+  redesenharDobras();
   for (const node of nodes) {
     const v = add(add(node.m1.map((value) => value * levels[0]), node.m2 ? node.m2.map((value) => value * levels[1]) : null), node.m3 ? node.m3.map((value) => value * levels[2]) : null);
     node.el.setAttribute("transform", translateAlong(P, v));
@@ -486,6 +555,12 @@ function tick(now) {
   }
   [cam, camRate] = step(cam, camRate, level, dt);
   if (cam !== level) moving = true;
+  for (const estado of dobrado) {
+    const [valor, taxa] = step(estado.x, estado.v, estado.target, dt);
+    estado.x = valor;
+    estado.v = taxa;
+    if (valor !== estado.target) moving = true;
+  }
   draw();
   frame = visible && moving ? requestAnimationFrame(tick) : 0;
 }
@@ -597,7 +672,7 @@ ${variaveisDosMateriais()}
 ${REGRAS_MATERIAL}`;
 
 /** Monta a pagina completa (ficha, legenda, legenda de pecas, runtime). */
-export function page({ title, theme, svg, pieces, levels, cameras, caption, fig = "Fig 1", hint = "Passa o rato para separar", root = "tw", width = 1060, P }) {
+export function page({ title, theme, svg, pieces, levels, cameras, caption, fig = "Fig 1", hint = "Passa o rato para separar", root = "tw", width = 1060, P, dobras = [] }) {
   const buttons = Object.entries(pieces)
     .map(([id, piece], index) => `<button type="button" class="tw-part" data-part="${id}"><span class="tw-num">${String(index + 1).padStart(2, "0")}</span>${piece.name}</button>`)
     .join("");
@@ -619,6 +694,11 @@ export function page({ title, theme, svg, pieces, levels, cameras, caption, fig 
     levels: levels.map((level) => ({ say: level.say, pieces: level.pieces ?? [] })),
     cameras,
     click: { default: "next", ...(levels.click ?? {}) },
+    dobras,
   };
-  return k.pageHtml({ title, theme, body: `<style>${CSS}</style>${body}`, script: kitScript() + liveScript({ ...data, root, stageClass: "tw-stage", buttonClass: "tw-part" }), width });
+  /* O codigo da dobra so entra na pagina quando ha dobras: a figura sem
+   * porta dobrada nao paga os 50 KB do kit de revolucao. */
+  const scripts = kitScript() + (dobras.length ? latheScript() + dobraScript() : "")
+    + liveScript({ ...data, root, stageClass: "tw-stage", buttonClass: "tw-part" });
+  return k.pageHtml({ title, theme, body: `<style>${CSS}</style>${body}`, script: scripts, width });
 }

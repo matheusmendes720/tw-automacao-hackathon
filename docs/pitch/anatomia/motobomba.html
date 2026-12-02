@@ -854,7 +854,7 @@ const ISO_CSS = `
 @media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
 `;
 
-const D = {"P":{"origin":[616.5990967713523,590.0456804863501],"scale":2.737672859389693,"azimuth":38,"elevation":27},"levels":[{"say":"Montado · o conjunto como a TW entrega","pieces":[]},{"say":"4 conjuntos separados: base, motor, acoplamento, bomba","pieces":["base","motor","coupling","pump"]},{"say":"Bomba aberta: carcaca e tampa sobem, mancal e vedacao recuam","pieces":["pump"]},{"say":"Vedacao fora do mancal · a peca que a Garantia cobre","pieces":["pump"]}],"cameras":[[0,0,1020,760],[-29.61406360563791,17.20621877200506,1079.228127211276,804.130761451539],[343.34598174996125,122.95757236913562,713.0346234941063,531.2806998583537],[568.2086000423371,374.67644560051485,95.92695629275974,71.47498704166412]],"click":{"default":"next"},"root":"tw","stageClass":"tw-stage","buttonClass":"tw-part"};
+const D = {"P":{"origin":[616.5990967713523,590.0456804863501],"scale":2.737672859389693,"azimuth":38,"elevation":27},"levels":[{"say":"Montado · o conjunto como a TW entrega","pieces":[]},{"say":"4 conjuntos separados: base, motor, acoplamento, bomba","pieces":["base","motor","coupling","pump"]},{"say":"Bomba aberta: carcaca e tampa sobem, mancal e vedacao recuam","pieces":["pump"]},{"say":"Vedacao fora do mancal · a peca que a Garantia cobre","pieces":["pump"]}],"cameras":[[0,0,1020,760],[-29.61406360563791,17.20621877200506,1079.228127211276,804.130761451539],[343.34598174996125,122.95757236913562,713.0346234941063,531.2806998583537],[568.2086000423371,374.67644560051485,95.92695629275974,71.47498704166412]],"click":{"default":"next"},"dobras":[],"root":"tw","stageClass":"tw-stage","buttonClass":"tw-part"};
 const P = {"origin":[616.5990967713523,590.0456804863501],"scale":2.737672859389693,"azimuth":38,"elevation":27};
 const root = document.querySelector(".tw");
 const stage = root.querySelector(".tw-stage");
@@ -871,6 +871,39 @@ const nodes = [...svg.querySelectorAll(".it")].map((el) => ({
   m2: el.dataset.m2 ? el.dataset.m2.split(",").map(Number) : null,
   m3: el.dataset.m3 ? el.dataset.m3.split(",").map(Number) : null,
 }));
+
+/* As dobras: pecas que mudam de forma porque rodam. Cada dobra tem a sua
+ * mola (0 = fechada, 1 = aberta) e as suas pecas a redesenhar a cada
+ * quadro — a folha e a manopla que viaja com ela. */
+const dobras = D.dobras ?? [];
+const dobrado = dobras.map((dobra) => ({
+  x: 0,
+  v: 0,
+  target: 0,
+  angulo: null,
+  pecas: dobra.pecas.map((pedaco) => ({
+    tipo: pedaco.tipo,
+    el: svg.querySelector('[data-name="' + pedaco.id + '"]'),
+  })),
+}));
+
+function redesenharDobras() {
+  for (let index = 0; index < dobras.length; index += 1) {
+    const dobra = dobras[index];
+    const estado = dobrado[index];
+    const angulo = dobra.fechado + estado.x * (dobra.aberto - dobra.fechado);
+    if (angulo === estado.angulo) continue;
+    estado.angulo = angulo;
+    for (const pedaco of estado.pecas) {
+      if (!pedaco.el) continue;
+      pedaco.el.innerHTML = peca(dobra.cfg, pedaco.tipo, angulo);
+      /* A folha que fecha tapa o rack: por isso vai para o fim do grupo,
+       * a ser desenhada por cima. Na posicao aberta e a mesma ordem que o
+       * audit validou — a folha nao sobrepoe nada ai. */
+      pedaco.el.parentNode.appendChild(pedaco.el);
+    }
+  }
+}
 
 const levels = [0, 0, 0];
 const targets = [0, 0, 0];
@@ -897,6 +930,11 @@ function setLevel(next) {
   if (next === level) return;
   level = next;
   for (let index = 0; index < 3; index += 1) targets[index] = level > index ? 1 : 0;
+  /* A porta dobra com a camada: fechada enquanto o quadro esta como se
+   * entrega, aberta a partir do momento em que o rack se ve. */
+  for (let index = 0; index < dobras.length; index += 1) {
+    dobrado[index].target = level >= (dobras[index].nivel ?? 1) ? 1 : 0;
+  }
   buttons.forEach((button) => {
     const on = D.levels[level].pieces.includes(button.dataset.part);
     button.toggleAttribute("data-on", on);
@@ -906,6 +944,7 @@ function setLevel(next) {
 }
 
 function draw() {
+  redesenharDobras();
   for (const node of nodes) {
     const v = add(add(node.m1.map((value) => value * levels[0]), node.m2 ? node.m2.map((value) => value * levels[1]) : null), node.m3 ? node.m3.map((value) => value * levels[2]) : null);
     node.el.setAttribute("transform", translateAlong(P, v));
@@ -941,6 +980,12 @@ function tick(now) {
   }
   [cam, camRate] = step(cam, camRate, level, dt);
   if (cam !== level) moving = true;
+  for (const estado of dobrado) {
+    const [valor, taxa] = step(estado.x, estado.v, estado.target, dt);
+    estado.x = valor;
+    estado.v = taxa;
+    if (valor !== estado.target) moving = true;
+  }
   draw();
   frame = visible && moving ? requestAnimationFrame(tick) : 0;
 }

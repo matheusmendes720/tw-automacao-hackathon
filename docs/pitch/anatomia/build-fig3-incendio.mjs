@@ -21,6 +21,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { A, Dots, G, Ln, S, camerasFor, k, page, scene } from "./tw-kit.mjs";
+import { folha, perfilFolha, referencial } from "./dobra.mjs";
 import { MANOMETRO_WIKA_101_12, u } from "./cotas.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -66,8 +67,10 @@ const put = sc.put;
 
 const L1 = { base: [0, 0, 0], pump: [-16, 0, 0], jockey: [0, 0, 0], panel: [16, 0, 0] };
 /* O arco da dobradica e anotacao: vive fora do bloco para poder entrar no
- * grupo das cotas da figura. */
+ * grupo das cotas da figura. A geometria da porta tambem, porque a pagina
+ * precisa dela para redesenhar a folha a cada quadro da animacao. */
 let ANGULO_PORTA = "";
+let CFG_PORTA = null;
 const L2 = { motor: [0, 0, 34] };
 const L3 = { controller: [0, 14, 0], bells: [0, 0, 18] };
 
@@ -171,13 +174,22 @@ const PANEL_X = 52;
    * eixo da dobradica, nao uma folha que desliza para a frente. */
   const DOBRA = (60 * Math.PI) / 180;
   const EIXO = [PANEL_X + 26.4, 10.6];
-  const DIR = [Math.cos(DOBRA), Math.sin(DOBRA)];
-  const NORMAL = [-Math.sin(DOBRA), Math.cos(DOBRA)];
   const FOLGA = 26;
   const ESPESSURA = 0.8;
-  const PORTA = G.frameOf([EIXO[0], EIXO[1], AXIS_Z], [0, 0, 1], [DIR[0], DIR[1], 0], [NORMAL[0], NORMAL[1], 0]);
-  const PERFIL = [[0.4, 0], [0.4, ESPESSURA], [0.4 + FOLGA, ESPESSURA], [0.4 + FOLGA, 0]];
-  put("panel", "panel.porta", S(G.prismOf(PORTA, PERFIL, 0, 34, P), { tone: "hi" }), A.prism(PORTA, PERFIL, 0, 34, { name: "panel.porta" }), { m1: L1.panel, bias: 52 });
+  /* A geometria da folha vive em dobra.mjs: o gerador faz o desenho e a
+   * pagina redesenha-o a cada quadro da animacao, com a mesma funcao. */
+  CFG_PORTA = {
+    eixo: EIXO,
+    z0: AXIS_Z,
+    comprimento: FOLGA,
+    dafolga: 0.4,
+    espessura: ESPESSURA,
+    altura: 34,
+    P,
+  };
+  const PORTA = referencial(CFG_PORTA, DOBRA);
+  const PERFIL = perfilFolha(CFG_PORTA);
+  put("panel", "panel.porta", folha(CFG_PORTA, DOBRA), A.prism(PORTA, PERFIL, 0, 34, { name: "panel.porta" }), { m1: L1.panel, bias: 52 });
 
   // As dobradicas do eixo e o arco do angulo de abertura.
   const eixoDobradica = G.frameOf([EIXO[0], EIXO[1], AXIS_Z], [0, 0, 1], [1, 0, 0], [0, 1, 0]);
@@ -185,10 +197,14 @@ const PANEL_X = 52;
     const perfil = [ [altura[0], 0.5], [altura[1], 0.5] ];
     put("panel", "panel.dobradica" + index, S(G.solidOf(perfil, eixoDobradica, P, { smooth: true }), { tone: "hi" }), A.solid(eixoDobradica, perfil, { name: "panel.dobradica" + index }), { m1: L1.panel, bias: 51 + index });
   });
+  /* A porta e dobrada a direita do quadro: fechada aponta para -x, aberta
+   * aponta para a frente e para a direita. O sector mede o que a folha
+   * percorre — 120 graus, nao 60. */
+  const ABERTURA = (120 * Math.PI) / 180;
   const arco = G.frameOf([EIXO[0], EIXO[1], AXIS_Z + 34.4], [0, 0, 1], [-1, 0, 0], [0, 1, 0]);
-  const setor = [[EIXO[0], EIXO[1], AXIS_Z + 34.4], ...G.arcPoints(arco, 0, 11, 0, DOBRA, 24), [EIXO[0], EIXO[1], AXIS_Z + 34.4]];
+  const setor = [[EIXO[0], EIXO[1], AXIS_Z + 34.4], ...G.arcPoints(arco, 0, 11, 0, ABERTURA, 24), [EIXO[0], EIXO[1], AXIS_Z + 34.4]];
   ANGULO_PORTA = Ln(k.pathOf(setor.map((ponto) => k.iso(ponto, P)), true), { tone: "hi" })
-    + k.faceTextSvg(k.topMatrix([EIXO[0] - 12, EIXO[1] + 6], AXIS_Z + 34.4, P, "x"), "60", { size: 4.4, tone: "hi", anchor: "middle" });
+    + k.faceTextSvg(k.topMatrix([EIXO[0] - 12, EIXO[1] + 6], AXIS_Z + 34.4, P, "x"), "120", { size: 4.4, tone: "hi", anchor: "middle" });
 
   const controller = { x: PANEL_X + 3, y: 10.4, w: 12, d: 4, r: 1 };
   const controllerPart = S(k.slabOf(controller, AXIS_Z + 8, 18, P, 3, 0.4), { tone: "mid" }) + Ln(k.planOutline(k.insetPlan(controller, 1), AXIS_Z + 26, P), { tone: "faint" });
@@ -225,7 +241,7 @@ const PIECES = {
 };
 
 const LEVELS = [
-  { say: "Montado · o conjunto como e entregue", pieces: [] },
+  { say: "Montado · o conjunto como se entrega, com a porta fechada", pieces: [] },
   { say: "Tres conjuntos separados: bomba, jockey e painel", pieces: ["pump", "jockey", "panel"] },
   { say: "Bomba aberta · o motor sobe e revela o acoplamento", pieces: ["pump"] },
   { say: "Painel aberto · a porta dobrada e o controlador sai", pieces: ["panel"] },
@@ -242,6 +258,17 @@ const CAM = camerasFor(sc.items, W, H, at, [
 const CAPTION =
   "Conjunto de combate a incendio da TW Automacao conforme NFPA 20 e NBR 16704: bomba principal eletrica de eixo vertical com motor, retencao e manometro na descarga (WIKA 101.12 de 63 mm); bomba jockey com reservatorio e chave de presao para manter a rede pressurizada; painel de comando com controlador e dois sinos de alarme. A porta do painel esta dobrada a 60 graus sobre as dobradicas: e geometria, nao um desenho de porta fechada. O painel e o conjunto sao montados e testados em fabrica antes da instalacao.";
 
+/* A dobra da porta: a folha roda em torno do eixo da dobradica. O angulo 1 e
+ * a porta aberta (o estado auditado); a pagina abre-a quando carrega e
+ * volta a fecha-la quando clicas na folha. */
+const DOBRAS = [{
+  fechado: Math.PI,
+  aberto: (60 * Math.PI) / 180,
+  nivel: 3,
+  cfg: CFG_PORTA,
+  pecas: [{ id: "panel.porta", tipo: "folha" }],
+}];
+
 const html = page({
   title: "Conjunto de incêndio · TW Automacao",
   theme: THEME,
@@ -253,6 +280,7 @@ const html = page({
   root: "tw",
   width: 1060,
   P,
+  dobras: DOBRAS,
 });
 
 const NAME = THEME === "light" ? "incendio-light.html" : "incendio.html";

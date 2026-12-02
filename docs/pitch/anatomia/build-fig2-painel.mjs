@@ -21,6 +21,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { A, Dots, G, Ln, S, camerasFor, k, page, scene } from "./tw-kit.mjs";
+import { folha, macaco, perfilFolha, referencial, referencialMacaco } from "./dobra.mjs";
 import { TRILHO_TS35, u } from "./cotas.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -35,8 +36,10 @@ const RAIL_Z = 30;
 const RAIL_ALTO = u(TRILHO_TS35.altura);
 const RAIL_FUNDO = u(TRILHO_TS35.profundidade);
 /* O arco da dobradica e anotacao: vive fora do bloco para poder entrar no
- * grupo das cotas da figura. */
+ * grupo das cotas da figura. A geometria da porta tambem, porque a pagina
+ * precisa dela para redesenhar a folha a cada quadro da animacao. */
 let ANGULO_PORTA = "";
+let CFG_PORTA = null;
 const DEVICE_Y = 1.6 + RAIL_FUNDO;
 
 const P = k.fitProjection(
@@ -187,13 +190,26 @@ const L3 = { cover: [18, 0, 0] };
    * vivem a manopla e a bota — fica virada para a camara. */
   const DOBRA = (60 * Math.PI) / 180;
   const EIXO = [-35.2, 19.2];
-  const DIR = [Math.cos(DOBRA), Math.sin(DOBRA)];
-  const NORMAL = [-Math.sin(DOBRA), Math.cos(DOBRA)];
   const FOLGA = 65;
   const ESPESSURA = 1.2;
-  const PORTA = G.frameOf([EIXO[0], EIXO[1], 0], [0, 0, 1], [DIR[0], DIR[1], 0], [NORMAL[0], NORMAL[1], 0]);
-  const PERFIL = [[0.6, 0], [0.6, ESPESSURA], [0.6 + FOLGA, ESPESSURA], [0.6 + FOLGA, 0]];
-  put("aux", "aux.porta", S(G.prismOf(PORTA, PERFIL, 0, 80, P), { tone: "hi" }), A.prism(PORTA, PERFIL, 0, 80, { name: "aux.porta" }), { bias: 87 });
+  /* A geometria da folha vive em dobra.mjs: o gerador faz o desenho e a
+   * pagina redesenha-o a cada quadro da animacao, com a mesma funcao. */
+  CFG_PORTA = {
+    eixo: EIXO,
+    comprimento: FOLGA,
+    dafolga: 0.6,
+    espessura: ESPESSURA,
+    altura: 80,
+    distancia: 52,
+    alturaMacaco: 66,
+    raioMacaco: 3.4,
+    comprimentoMacaco: 3,
+    salto: 0.6,
+    P,
+  };
+  const PORTA = referencial(CFG_PORTA, DOBRA);
+  const PERFIL = perfilFolha(CFG_PORTA);
+  put("aux", "aux.porta", folha(CFG_PORTA, DOBRA), A.prism(PORTA, PERFIL, 0, 80, { name: "aux.porta" }), { bias: 87 });
 
 
   // O arco da dobradica: diz o angulo a que a porta esta aberta.
@@ -219,14 +235,8 @@ const L3 = { cover: [18, 0, 0] };
 
   // A manopla rotativa do disjuntor geral e a bota de emergencia vao na
   // folha: e onde vivem num quadro real, e e a face que se ve aberta.
-  const naFolha = (distancia, altura) => [
-    EIXO[0] + DIR[0] * distancia + NORMAL[0] * (ESPESSURA + 0.6),
-    EIXO[1] + DIR[1] * distancia + NORMAL[1] * (ESPESSURA + 0.6),
-    altura,
-  ];
-  const handleFrame = G.frameOf(naFolha(52, 66), [NORMAL[0], NORMAL[1], 0], [DIR[0], DIR[1], 0], [0, 0, 1]);
-  const handlePart = S(G.solidOf([ [0, 3.4], [3, 3.4] ], handleFrame, P, { smooth: true }), { tone: "hi" }) + Ln(G.arcOf(handleFrame, 3, 3.4, P, { slope: 0 }), { tone: "lo" });
-  put("aux", "aux.handle", handlePart, A.solid(handleFrame, [ [0, 3.4], [3, 3.4] ], { name: "aux.handle" }), { bias: 90 });
+  const handleFrame = referencialMacaco(CFG_PORTA, DOBRA);
+  put("aux", "aux.handle", macaco(CFG_PORTA, DOBRA), A.solid(handleFrame, [ [0, 3.4], [3, 3.4] ], { name: "aux.handle" }), { bias: 90 });
 
   const stopFrame = G.frameOf([-31.2, 21, 56], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
   const stopPart = S(G.solidOf([ [0, 1.2], [2.4, 1.2] ], stopFrame, P, { smooth: true }), { tone: "lit" });
@@ -255,8 +265,8 @@ const PIECES = {
 };
 
 const LEVELS = [
-  { say: "Painel montado · o rack como a TW entrega", pieces: [] },
-  { say: "Os dispositivos saem do trilho DIN", pieces: ["clp", "drive", "breakers", "aux"] },
+  { say: "Painel montado · a porta fechada, como a TW entrega", pieces: [] },
+  { say: "A porta dobra e os dispositivos saem do trilho DIN", pieces: ["clp", "drive", "breakers", "aux"] },
   { say: "Inversor aberto · teclado e dissipador fora", pieces: ["drive"] },
   { say: "CLP aberto · a tampa revela os bornes", pieces: ["clp"] },
 ];
@@ -272,6 +282,19 @@ const CAM = camerasFor(sc.items, W, H, at, [
 const CAPTION =
   "Secao do painel de comando de bombeamento da TW Automacao: CLP com 60 entradas digitais, 40 saidas a transistor, 12 entradas e 6 saidas analogicas, Modbus RTU e Ethernet; inversores de frequencia por bomba; multimedidor de energia; transformador isolador com nobreak de 800 VA; IHM touch de 7 polegadas; disjuntor geral com manopla rotativa na porta do quadro e bota de emergencia no aro. Trilho DIN TS35 (35 x 7,5 mm). A porta esta dobrada a 60 graus sobre as dobradicas: e geometria, nao um desenho de porta fechada. Painel modular RAL 7035 IP-55, conforme NR-10 e NBR IEC 60439.";
 
+/* A dobra da porta: a folha roda em torno do eixo da dobradica e a manopla
+ * viaja com ela. O angulo 1 e a porta aberta (o estado auditado); a pagina
+ * abre-a quando carrega e volta a fechá-la quando clicas na folha. */
+const DOBRAS = [{
+  fechado: 0,
+  aberto: (60 * Math.PI) / 180,
+  cfg: CFG_PORTA,
+  pecas: [
+    { id: "aux.porta", tipo: "folha" },
+    { id: "aux.handle", tipo: "macaco" },
+  ],
+}];
+
 const html = page({
   title: "Painel de comando · secção do rack · TW Automacao",
   theme: THEME,
@@ -282,6 +305,7 @@ const html = page({
   caption: CAPTION,
   root: "tw",
   width: 1060,
+  dobras: DOBRAS,
   P,
 });
 

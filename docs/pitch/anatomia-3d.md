@@ -37,10 +37,11 @@
    ANSI B16.5 [11], o manómetro WIKA 101.12 [12] e o trilho TS35 [13] — e vive num módulo
    único. No papel: **H 280** (altura do eixo), **Ø75** (veio), **Ø375** e **12 × Ø30** (flange
    DN200 PN40), **Ø63** (manómetro) e **2400** (chapa do skid). A §5.1 diz de onde vem cada uma.
-9. **A porta abre a dobrar, não a deslizar.** Nas Fig 2 e Fig 3 a folha do painel está dobrada a
-   **60°** sobre as dobradiças, com o setor do ângulo desenhado no chão. É geometria de verdade
-   — uma folha rodada em torno do eixo da dobradiça — e não um deslize: a §7 explica a
-   diferença.
+9. **A porta abre a dobrar, e a dobrar-se.** Nas Fig 2 e Fig 3 a folha do painel roda em torno
+   do eixo das dobradiças — 60° na Fig 2, 120° na Fig 3 — e **a animação reconstrói a folha a
+   cada quadro**, com a mesma função que gerou o desenho. A porta está fechada no painel como
+   se entrega e abre com a camada que mostra o rack: a dobra é o gesto, não um enfeite. A §7
+   explica.
 
 ## 1. Por que foi preciso dar um passo atrás
 
@@ -101,8 +102,8 @@ Cada figura tem quatro níveis. O leitor abre um por clique; a câmara acompanha
 
 | Nível | Fig 1 — motobomba | Fig 2 — painel | Fig 3 — incêndio | Linha de serviço que a camada serve |
 |---|---|---|---|---|
-| **L0** | conjunto montado, como a TW entrega | rack montado, como a TW entrega | conjunto montado, como é entregue | Industrialização de Sistemas |
-| **L1** | base, motor, acoplamento e bomba separados | os dispositivos saem do trilho DIN | bomba, jockey e painel separados | Contrato de Manutenção (o que se desmonta na manutenção) |
+| **L0** | conjunto montado, como a TW entrega | painel montado, **com a porta fechada**, como a TW entrega | conjunto montado, como é entregue (porta fechada) | Industrialização de Sistemas |
+| **L1** | base, motor, acoplamento e bomba separados | **a porta dobra** e os dispositivos saem do trilho DIN | bomba, jockey e painel separados | Contrato de Manutenção (o que se desmonta na manutenção) |
 | **L2** | a bomba abre: carcaca e tampa sobem, mancal e vedação recuam | o inversor abre: teclado e dissipador fora | a bomba abre: o motor sobe e revela o acoplamento | Partidas de Equipamentos (o que se comissiona) |
 | **L3** | a vedação mecânica sai do mancal | o CLP abre: a tampa revela os bornes | o painel abre: a porta abre e o controlador sai | **Garantia e Manutenção de Bombas** (a peça de desgaste) |
 
@@ -162,7 +163,7 @@ A escala continua 1 unidade = 10 mm.
 | | comprimento da chapa do skid | **2400** | 2,4 × 1,1 m com 100 mm de chapa (BOM do conjunto) |
 | **Fig 2 — painel** | trilho DIN | **TS35** (35 × 7,5 × 1 mm, furos a cada 25 mm) | DIN EN 60715, catálogo Weidmüller [13] |
 | | placa de identificação | **PAINEL BOMBAS** | IOPES/ES: o layout leva o nome do quadro [14] |
-| **Fig 3 — incêndio** | porta do painel | **60°** de abertura | convenção de desenho; o valor real depende do painel |
+| **Fig 3 — incêndio** | porta do painel | **120°** de abertura (dobradiça à direita) | convenção de desenho; o valor real depende do painel |
 
 **[observado] As cotas são anotação, não peça.** Vivem num grupo `<g class="cotas">` à parte
 do registo de peças: não entram no audit (não colidem com nada, não precisam de apoios) e
@@ -328,12 +329,13 @@ ninguem perguntou.
 desenhados: o `sphereOf` do kit devolve um solido, e o builder somava dois solidos com `+`, o
 que punha a string `[object Object]` dentro do SVG. Agora o sino passa pelo mesmo `S()` das
 outras pecas e e desenhado como um solido.
-## 7. A dobra: geometria, não animação
+## 7. A dobra: uma rotação de verdade, a cada quadro
 
-**[observado]** As portas das Fig 2 e Fig 3 não deslizam: estão **dobradas**. A folha da Fig 2
-abre a **60°** sobre o eixo da dobradiça, do lado esquerdo, com três dobradiças de inox, o aro
-rebatido, a manopla na folha e o setor do ângulo desenhado no chão, com o rótulo `60`. Na Fig 3
-o painel de incêndio dobra do mesmo modo, com duas dobradiças.
+**[observado]** As portas das Fig 2 e Fig 3 não deslizam: **dobram**. E dobram-se à frente do
+leitor. A folha da Fig 2 abre a **60°** sobre o eixo das dobradiças (lado esquerdo, três
+dobradiças de inox, aro rebatido, manopla na folha, setor do ângulo no chão com o rótulo
+`60`); a do painel de incêndio abre a **120°**, porque está dobrada à direita do quadro (duas
+dobradiças, setor no topo com o rótulo `120`).
 
 **A diferença entre deslizar e dobrar.** Deslizar é uma translação: a porta sai do plano e
 passa à frente do rack. Dobrar é uma **rotação**: a folha continua presa ao eixo da dobradiça e
@@ -342,22 +344,33 @@ que está desenhada é a que é verdade: a folha nasce na chapa, na aresta da do
 setor do ângulo mostra o ângulo verdadeiro. É o que um técnico reconhece: uma porta de painel
 que *desliza* não existe.
 
-**Como é que o runtime sabe.** O runtime SVG do kit só sabe transladar peças (é o que o
-drill-down usa). Para desenhar uma dobra real, a folha é gerada **já dobrada**, como um
-**prisma rodada** em torno do eixo da dobradiça (`A.prism` / `G.prismOf` do kit): o perfil
-da chapa é varrido em torno de um eixo no plano do painel. O resultado é geometria de verdade
-— a folha tem espessura, a dobradiça tem eixo, e o ângulo é um número, não um desenho.
+**[observado] A dobra é animada, e é geometria a cada quadro.** O runtime SVG do kit só sabe
+transladar peças (é o que o drill-down usa). Para uma dobra que se vê mexer, a folha é
+**reconstruída a cada quadro** com a mesma função que o gerador usou para o desenho estático
+(`docs/pitch/anatomia/dobra.mjs`): a folha é um prisma rodada em torno do eixo da dobradiça
+(`prismOf` do kit) e a manopla que viaja com ela é um sólido no mesmo referencial. O módulo
+vai sourado para a página, por isso **o desenho e a animação não podem discordar** — não há
+duas implementações da mesma folha. A folha fechada é a mesma folha noutro ângulo, e o runtime
+põe-a por cima do rack, que é o que uma porta fechada faz.
 
-**[inferência] O ângulo de 60° é uma escolha de desenho, não uma medição.** Com a câmara de
-frente, uma folha aberta para além de 90° tapa o rack; uma folha a menos de 90° tapa o rack
-também. A dobradiça à esquerda a 60° põe a folha **à esquerda** do rack — o rack fica livre — e
-a face de fora virada para a câmara. A consequência aceite: a manopla fica na face de dentro (é
-onde a manopla fica num painel real) e a bota de emergência passou para o **aro**, que é onde
-fica visível.
+**A dobra é o gesto da camada.** A porta está fechada enquanto o quadro está como se entrega
+(L0) e abre com a camada que mostra o que há lá dentro (L1 na Fig 2, L3 na Fig 3). Passar o
+rato ou carregar abre a porta; Escape fecha-a. É a revelação: o painel fechado é a entrega, o
+painel aberto é o serviço.
 
-**[observado] A dobra animada é de outra figura.** A cena WebGL
-(`docs/pitch/composicao-servicos-3d.html`) tem rotação real; o SVG não. A porta dobrada que se
-vê aqui é o **estado final** do gesto: a figura não anima a abertura. É a lacuna 13 (§9).
+**[observado] O que o audit vê e o que o leitor vê.** O ficheiro guarda a folha **aberta**: é
+o estado auditado (o audit mede a geometria desenhada). A folha fechada é o mesmo prisma noutro
+ângulo — e foi testada: com a porta fechada no ficheiro, o audit falha com **732 problemas** de
+ordem de profundidade, porque a folha fechada tapa o rack e o pintor não consegue ordená-lo.
+Por isso o ficheiro fica com a folha aberta, e é a página que a fecha ao arrancar.
+
+**[inferência] O ângulo é uma escolha de desenho, não uma medição.** Com a câmara de frente,
+uma folha aberta para além de 90° tapa o rack; uma folha a menos de 90° tapa o rack também. A
+dobradiça à esquerda a 60° põe a folha **à esquerda** do rack — o rack fica livre — e a face
+de fora virada para a câmara. A consequência aceite: a manopla fica na face de dentro (é onde
+a manopla fica num painel real) e a bota de emergência passou para o **aro**, que é onde fica
+visível. Na Fig 3 a dobradiça está à direita do quadro, e por isso a folha abre 120° — o que
+serve a uma porta de incêndio, que se abre de lado para não tapar o quadro.
 
 ## 8. Como se compila (e como se audita)
 
@@ -440,7 +453,7 @@ está dentro da carcaça fechada.
 | 10 | A vedação da Fig 1 sai pelo lado do alojamento ou é um cartucho montado no veio? | Fig 1 L3: muda o gesto desenhado e a peça que se factura |
 | 11 | As portas dos painéis da TW abrem a que ângulo? (60° é convenção de desenho) | Fig 2 e Fig 3: o setor do ângulo e o gesto da L3 |
 | 12 | O manómetro instalado é de 40, 50 ou 63 mm? O modelo WIKA exacto não é público | Fig 1 e Fig 3: o corpo do instrumento desenhado |
-| 13 | A dobra ganha animação na cena WebGL ou fica como estado final? | Fig 2 e Fig 3: a abertura da porta (hoje é geometria estática) |
+| 13 | A dobra animada entra também na cena WebGL? | Fig 2 e Fig 3: a cena 3D ainda mostra a porta estática |
 
 ## Sources
 
