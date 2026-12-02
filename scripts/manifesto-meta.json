@@ -83,12 +83,18 @@
       "host": "publico",
       "titulo": "Produto de dados PAUTA",
       "descricao": "O protótipo de seis vistas com os CSV à vista — servido no repositório público, com o seu próprio Pages."
+    },
+    "docs/knowledge-base/ciclo-os-logica.html": {
+      "ordem": 11,
+      "host": "pages",
+      "link": "/ciclo-os-logica.html",
+      "titulo": "Diagramas lógicos do ciclo da OS",
+      "descricao": "Seis diagramas do ciclo administrativo da OS: a espinha dos sete portões, onde a informação morre, a árvore de causas do atrito administrativo, o modelo de dados, a decisão dentro do portão e a regra de autonomia."
     }
   },
   "exclusoes": {
     "apps/pcp/index.html": "shell do Vite: sem build e sem base os assets dão 404 — entra só depois do build do PCP (T6)",
     "prototypes/ciclo-os/index.html": "wireframe do ciclo da OS: peça de trabalho interna, versionada no repo e contada pelo índice, mas de fora do site público e do pacote de entrega — a publicação é decisão do dono",
-    "docs/knowledge-base/ciclo-os-logica.html": "diagramas lógicos do ciclo administrativo da OS: peça de trabalho versionada e contada pelo índice, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
     "docs/artifacts/roteiro-cinematico-pauta.html": "peça de trabalho de pitch: fica versionada no repo e contada pelo índice, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
     "docs/artifacts/storyboard-broll-pauta.html": "peça de trabalho de pitch: fica versionada no repo e contada pelo índice, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
     "docs/pitch/anatomia/motobomba.html": "figura isométrica da motobomba acoplada, em quatro camadas: versionada, indexada e auditada, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
