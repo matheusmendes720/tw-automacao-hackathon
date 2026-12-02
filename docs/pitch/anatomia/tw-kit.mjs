@@ -530,6 +530,60 @@ draw();
 `;
 }
 
+/* ------------------------------------------------------------- as cotas */
+
+/**
+ * Uma cota no plano de topo: a linha de cota, as duas marcas e o valor.
+ *
+ * A cota e anotacao, nao peca: por isso fica fora do registo de pecas e o
+ * audit nao a ve. O valor e o numero de catalogo (cotas.mjs), nunca um
+ * palpite do desenho.
+ */
+export function cotaTopo(a, b, z, P, texto, { size = 5.4, tone = "hi", tick = 2.2, away = 0, anchor = "middle", along = "x" } = {}) {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  const px = -uy;
+  const py = ux;
+  const seta = (p, sinal) => [p[0] + ux * tick + px * tick * sinal, p[1] + uy * tick + py * tick * sinal];
+  const linha = k.pathOf([
+    [a[0], a[1], z],
+    [seta(a, 1)[0], seta(a, 1)[1], z],
+    [seta(a, -1)[0], seta(a, -1)[1], z],
+    [a[0], a[1], z],
+    [b[0], b[1], z],
+    [seta(b, -1)[0], seta(b, -1)[1], z],
+    [seta(b, 1)[0], seta(b, 1)[1], z],
+    [b[0], b[1], z],
+    [a[0], a[1], z],
+  ].map((ponto) => k.iso(ponto, P)), true);
+  const meio = [(a[0] + b[0]) / 2 + px * away, (a[1] + b[1]) / 2 + py * away];
+  return Ln(linha, { tone }) + k.faceTextSvg(k.topMatrix(meio, z, P, along), texto, { size, tone, anchor });
+}
+
+/**
+ * Uma cota de altura: a linha vertical, as duas marcas e o valor ao lado.
+ * A face do texto e a do lado pedido (a cota vive na face visivel).
+ */
+export function cotaAltura(at, z0, z1, P, texto, { size = 5.4, tone = "hi", tick = 2.2, away = 0 } = {}) {
+  const seta = (z, sinal) => [at[0] + tick * sinal, at[1], z + (z === z0 ? tick : -tick)];
+  const linha = k.pathOf([
+    [at[0], at[1], z0],
+    [seta(z0, 1)[0], seta(z0, 1)[1], seta(z0, 1)[2]],
+    [seta(z0, -1)[0], seta(z0, -1)[1], seta(z0, -1)[2]],
+    [at[0], at[1], z0],
+    [at[0], at[1], z1],
+    [seta(z1, -1)[0], seta(z1, -1)[1], seta(z1, -1)[2]],
+    [seta(z1, 1)[0], seta(z1, 1)[1], seta(z1, 1)[2]],
+    [at[0], at[1], z1],
+    [at[0], at[1], z0],
+  ].map((ponto) => k.iso(ponto, P)), true);
+  const textoSvg = k.faceTextSvg(k.topMatrix([at[0] + away, at[1]], z1, P, "x"), texto, { size, tone, anchor: "start" });
+  return Ln(linha, { tone }) + textoSvg;
+}
+
 /** Folha de estilo das figuras TW (ficha do atelier: papel, grafite, vermelho do skid). */
 export const CSS = `
 .tw-stage{cursor:crosshair}
