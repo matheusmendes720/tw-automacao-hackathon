@@ -15,6 +15,12 @@
       "o_que_e": "Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio"
     },
     {
+      "id": "artefato/ciclo-os",
+      "tipo": "artefato",
+      "caminho": "prototypes/ciclo-os/index.html",
+      "o_que_e": "Wireframe do cockpit do ciclo administrativo da OS, em PC e telemóvel, offline"
+    },
+    {
       "id": "artefato/diagramas",
       "tipo": "artefato",
       "caminho": "docs/knowledge-base/diagramas.html",
@@ -195,6 +201,12 @@
       "o_que_e": "Checklist de submissão e conformidade"
     },
     {
+      "id": "pesquisa/ancoras-fiscais",
+      "tipo": "pesquisa",
+      "caminho": "docs/pesquisa/ancoras-fiscais-custo.md",
+      "o_que_e": "Âncoras oficiais: obrigações fiscais mensais de uma fábrica industrial, custo da mão de obra administrativa e custo-hora da customização de ERP"
+    },
+    {
       "id": "pesquisa/arquitetura-interop",
       "tipo": "pesquisa",
       "caminho": "docs/pesquisa/arquitetura-interoperabilidade.md",
@@ -283,6 +295,12 @@
       "tipo": "pitch",
       "caminho": "docs/pitch/landing-3d.html",
       "o_que_e": "Landing page scroll-driven com cenário 3D do skid para introdução do pitch"
+    },
+    {
+      "id": "pitch/narrativa-ciclo",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/narrativa-ciclo-os.md",
+      "o_que_e": "A narrativa do pitch depois da visita: a abertura, os slides, a demo e o Q&A com o ciclo da OS no centro"
     },
     {
       "id": "pitch/requisitos-simulacao-3d",
@@ -411,6 +429,12 @@
       "o_que_e": "Viabilidade do sistema de apoio à decisão: cinco escopos de implantação, fase zero, risco × retorno por perfil, limiares de equilíbrio e simulação de infraestrutura dedicada"
     },
     {
+      "id": "spec/ciclo-os",
+      "tipo": "spec",
+      "caminho": "prototypes/ciclo-os/product.md",
+      "o_que_e": "Spec do wireframe do ciclo completo da OS: sete portões, três vistas e o que o wireframe não decide"
+    },
+    {
       "id": "spec/design-system",
       "tipo": "spec",
       "caminho": "docs/knowledge-base/artifact-design-system.md",
@@ -447,6 +471,18 @@
       "tipo": "implementa",
       "para": "pitch/b-roll-5min",
       "porque": "o previz implementa o roteiro e a ficha técnica do insert"
+    },
+    {
+      "de": "artefato/ciclo-os",
+      "tipo": "deriva-de",
+      "para": "pesquisa/ancoras-fiscais",
+      "porque": "a rotina fiscal versionada e a reserva de peça respondem às obrigações e ao custo verificados no dossiê"
+    },
+    {
+      "de": "artefato/ciclo-os",
+      "tipo": "implementa",
+      "para": "spec/ciclo-os",
+      "porque": "o wireframe é a materialização da spec: sete portões, três vistas e as quatro acções carregadas"
     },
     {
       "de": "artefato/diagramas",
@@ -695,6 +731,24 @@
       "porque": "o copy e o argumento comercial da landing vêm do resumo da solução"
     },
     {
+      "de": "pitch/narrativa-ciclo",
+      "tipo": "deriva-de",
+      "para": "pesquisa/ancoras-fiscais",
+      "porque": "o custo-âncora do administrativo e o custo-hora da customização do ERP são o que o slide do negócio e o pedido têm de responder"
+    },
+    {
+      "de": "pitch/narrativa-ciclo",
+      "tipo": "implementa",
+      "para": "artefato/ciclo-os",
+      "porque": "a narrativa ensaia o wireframe do ciclo: a demo de 2 minutos é o clique que abre o portão seguinte com data"
+    },
+    {
+      "de": "pitch/narrativa-ciclo",
+      "tipo": "implementa",
+      "para": "pitch/deck",
+      "porque": "reescreve o que se diz em cada um dos 7 slides, sem mudar a estrutura do deck"
+    },
+    {
       "de": "pitch/requisitos-simulacao-3d",
       "tipo": "deriva-de",
       "para": "pesquisa/casos-skids",
@@ -891,6 +945,12 @@
       "tipo": "deriva-de",
       "para": "solucao/lean-canvas",
       "porque": "o estudo assenta nos nove blocos e nos requisitos VC-xx do canvas"
+    },
+    {
+      "de": "spec/ciclo-os",
+      "tipo": "deriva-de",
+      "para": "solucao/requisitos-pcp",
+      "porque": "o ciclo herda RN-04 (a data só muda com revisão explícita) e acrescenta o portão como unidade de registo"
     },
     {
       "de": "spec/product-ux",
@@ -1307,6 +1367,24 @@
       "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 1
+    },
+    {
+      "de": "pitch/narrativa-ciclo",
+      "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/narrativa-ciclo",
+      "para": "pitch/slide6",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/narrativa-ciclo",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 2
     },
     {
       "de": "pitch/requisitos-simulacao-3d",
@@ -1807,6 +1885,12 @@
       "mencoes": 1
     },
     {
+      "de": "spec/ciclo-os",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "spec/plano-product",
       "para": "dataset/catalogo",
       "tipo": "cita",
@@ -1900,9 +1984,9 @@
     }
   ],
   "resumo": {
-    "nos": 73,
-    "arestas_declaradas": 77,
-    "citacoes": 155,
+    "nos": 77,
+    "arestas_declaradas": 83,
+    "citacoes": 159,
     "isolados": [
       "protegido/privado"
     ],

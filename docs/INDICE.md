@@ -56,11 +56,13 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pesquisa/arquitetura-interop` | pesquisa | `docs/pesquisa/arquitetura-interoperabilidade.md` | Interoperabilidade industrial: OPC UA na borda, ISA-95, broker, histórico |
 | `pesquisa/lingbot-map` | pesquisa | `docs/pesquisa/lingbot-map.md` | LingBot-Map como base do mapeamento da fábrica: veredito, licença e riscos |
 | `pesquisa/lingbot-prototipagem` | pesquisa | `docs/pesquisa/lingbot-map-prototipagem.md` | Prototipagem do gémeo digital medida nesta máquina, não estimada |
+| `pesquisa/ancoras-fiscais` | pesquisa | `docs/pesquisa/ancoras-fiscais-custo.md` | Âncoras oficiais: obrigações fiscais mensais de uma fábrica industrial, custo da mão de obra administrativa e custo-hora da customização de ERP |
 | `spec/design-system` | spec | `docs/knowledge-base/artifact-design-system.md` | Design system dos artefactos: princípios, tokens, componentes e estados |
 | `spec/product-ux` | spec | `docs/knowledge-base/product-ux.md` | UX e tokens do protótipo `produto-pauta.html`: abas, widgets, regras espelhadas (tokens da §1 desactualizados, ver §6) |
 | `spec/prototipo-brief` | spec | `docs/prototipo/brief.md` | Brief do artefacto PAUTA: o que a banca vê e o que fica de fora |
 | `spec/prototipo-states` | spec | `docs/prototipo/states.md` | Os seis estados do artefacto, com gatilho e resultado visível |
 | `spec/plano-product` | spec | `prototypes/plano/product.md` | Spec do protótipo do produto de dados em seis vistas |
+| `spec/ciclo-os` | spec | `prototypes/ciclo-os/product.md` | Spec do wireframe do ciclo completo da OS: sete portões, três vistas e o que o wireframe não decide |
 | `artefato/produto-pauta` | artefato | `docs/artifacts/produto-pauta.html` | Protótipo interativo do PAUTA: seis abas, poka-yoke do kit, medidor de capacidade e checklist de expedição (variante dark; ver §6) |
 | `artefato/diagramas` | artefato | `docs/knowledge-base/diagramas.html` | Quatro vistas da engenharia reversa: cadeia de valor, processo, causas, capacidade |
 | `artefato/vistas-modelo` | artefato | `docs/solucao/vistas-modelo.html` | As quatro vistas do modelo de viabilidade: mercado, risco × retorno, preço e arquitectura, geradas do motor |
@@ -69,6 +71,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/direcao-visual` | artefato | `docs/panorama/mood-board.html` | Mood board da peça de identidade visual: paleta, tipografia, luz, câmara, composição e frames de referência (cópia pública curada) |
 | `artefato/wireframe-panorama` | artefato | `docs/panorama/wireframe.html` | Wireframe estrutural do panorama: três direções de layout para a mesma informação (cópia pública curada) |
 | `artefato/plano-6vistas` | artefato | `prototypes/plano/index.html` | Protótipo do produto de dados em seis vistas, offline |
+| `artefato/ciclo-os` | artefato | `prototypes/ciclo-os/index.html` | Wireframe do cockpit do ciclo administrativo da OS, em PC e telemóvel, offline |
+| `pitch/narrativa-ciclo` | pitch | `docs/pitch/narrativa-ciclo-os.md` | A narrativa do pitch depois da visita: a abertura, os slides, a demo e o Q&A com o ciclo da OS no centro |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
 | `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
 | `artefato/frames-pitch` | artefato | `docs/pitch/frames/` | Os frames em imagem do pitch: o storyboard de 10 dos slides e a série nova de 21 rotinas de cliente |
@@ -126,6 +130,12 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `spec/product-ux` | espelha | `artefato/produto-pauta` | as regras (RN-01/02/03) e os widgets da spec estão no artefacto; os tokens da §1 não (ver §6) |
 | `artefato/produto-pauta` | implementa | `solucao/requisitos-pcp` | as abas espelham RN-01, RN-02 e RN-03 (fila, FIFO, capacidade) |
 | `artefato/plano-6vistas` | implementa | `solucao/requisitos-pcp` | as seis vistas do plano de produção implementam as mesmas regras |
+| `artefato/ciclo-os` | implementa | `spec/ciclo-os` | o wireframe é a materialização da spec: sete portões, três vistas e as quatro acções carregadas |
+| `spec/ciclo-os` | deriva-de | `solucao/requisitos-pcp` | o ciclo herda RN-04 (a data só muda com revisão explícita) e acrescenta o portão como unidade de registo |
+| `pitch/narrativa-ciclo` | implementa | `artefato/ciclo-os` | a narrativa ensaia o wireframe do ciclo: a demo de 2 minutos é o clique que abre o portão seguinte com data |
+| `pitch/narrativa-ciclo` | implementa | `pitch/deck` | reescreve o que se diz em cada um dos 7 slides, sem mudar a estrutura do deck |
+| `pitch/narrativa-ciclo` | deriva-de | `pesquisa/ancoras-fiscais` | o custo-âncora do administrativo e o custo-hora da customização do ERP são o que o slide do negócio e o pedido têm de responder |
+| `artefato/ciclo-os` | deriva-de | `pesquisa/ancoras-fiscais` | a rotina fiscal versionada e a reserva de peça respondem às obrigações e ao custo verificados no dossiê |
 | `dataset/catalogo` | alimenta | `app/pcp` | o catálogo diz que os CSV alimentam `forecastOrders` em `apps/pcp` |
 | `solucao/business-case` | deriva-de | `solucao/resumo` | o bloco B do business case segue os números do resumo §3 |
 | `pitch/deck` | deriva-de | `solucao/business-case` | os números do slide 6 vêm do business case, com premissa declarada |
