@@ -159,11 +159,19 @@ eixo** — os três números que uma Fig. 1 de motobomba precisa.
 ### 4.4 Motores — o frame cotado
 
 **[observado]** A folha dimensional do WEG W22 **frame 280 S/M, IP55** (modelo
-09018ET3Y280S/M) traz cotas com nome: **A=457, B=368/419, C=517, H=280, K=700,
-L=1071, LC=1223 mm**, diâmetro de eixo **d1=75 m6**, furo do pedal **d2=DM20**,
-altura do eixo **E=140** e **EA=65 m6** [4]. **[observado]** É o mesmo frame que o
-dossiê de skids usa para o motor de 125 cv [5]. **[inferência]** Com esta folha, a
-figura do motor deixa de desenhar uma caixa genérica.
+09018ET3Y280S/M) traz cotas com nome: **A=457, AB=557, AC=599, AD=445, B=368/419,
+BA=151, BB=517, C=190, CA=385/334, D=75 m6, E=140, ES=125, F=20, G=67.5, GD=12,
+DA=65 m6, EA=140, TS=125, FA=18, GB=58, GF=11, H=280, HA=42, HC=580, HD=700, K=24,
+L=1071, LC=1223 mm**, furos rosqueados **d1=DM20** e **d2=DM20**, e o tampão
+**S1=2×M63×1,5** [4]. **[observado]** É o mesmo frame que o dossiê de skids usa para
+o motor de 125 cv [5]. **[inferência]** Com esta folha, a figura do motor deixa de
+desenhar uma caixa genérica.
+
+**[observado] Correção de 02/12/2026.** A primeira leitura desta folha trocou quatro
+chaves: **517** é **BB** (e não C), **700** é **HD** (e não K), **65 m6** é **DA** (e
+não EA) e o **75 m6** é a cota **D**, o diâmetro do veio (e não d1, que é **DM20**).
+As cotas estão agora como a folha as nomeia, e a figura da motobomba consome-as de
+`docs/pitch/anatomia/cotas.mjs`.
 
 ### 4.5 Motores V8 e diesel — o que há e o que não há
 
