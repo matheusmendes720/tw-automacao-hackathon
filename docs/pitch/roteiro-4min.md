@@ -9,7 +9,7 @@
 
 ## TL;DR — decisão em minutos
 
-1. **O alvo são 4:00 de palco**, não os 5 minutos do guião actual. O guião canónico é de 7 slides em
+1. **O alvo são 4:00 de palco**, não os 5 minutos do guião atual. O guião canônico é de 7 slides em
    5 minutos (`docs/solucao/resumo-solucao.md` §5); este documento reconstrói o mesmo arco em
    **4:00**, com a mesma regra de **um slide por critério de avaliação** — a banca tem de ver a nota que
    está a dar.
@@ -145,7 +145,7 @@ Cada slide é uma tese, não um tema. A coluna "prova" diz o que a banca tem de 
 | 2 | Não é um caso isolado, e a barreira é custo — não tecnologia | 60,6% sem tecnologia 4.0 (e 30,5% mesmo entre quem tem TI); barreira = custo de implantação e falta de caso de negócio; 76% das PMEs sem sistema de gestão, 15% em papel, 61% em planilha | três barras com fonte impressa | **S2** |
 | 3 | A causa-raiz é uma: o registo só existe depois de impresso | cinco ramos: orçamento · customização · reserva · nota · rotina fiscal; efeito no topo = tempo de gestor, não tempo de máquina | quatro rastos que ninguém liga + os cinco ramos | **S3** |
 | 4 | A resposta é escrever a resposta uma vez, no portão | sete portões, três estados, causa escrita, registo append-only, autonomia (sem integração, sem licença) | a espinha dos sete portões a acender | **S4** |
-| 5 | Isto corre, e corre no chão | marcar a saída da pintura abre o portão seguinte com data; quem executa é o primeiro servido | print do cockpit real | **S5** |
+| 5 | Isto corre, e corre no chão | marcar a saída da pintura abre o portão seguinte com data; quem executa é o primeiro servido | captura do cockpit real | **S5** |
 | 6 | O custo é o número de métodos distintos | 11,3 h devolvidas por skid; R$ 3.591/mês no caso central; payback 0,8–1,3 mês; R$ 0 de software; −33% prometidos contra −44,75% medidos | uma waterfall de tempo e uma barra de retorno | **S6** |
 | 7 | O que pedimos, e a condição de saída | um skid real, duas semanas, o mentor na primeira semana; se o montador não marcar sozinho, o piloto para | o skid herói + os três pedidos | **S7** |
 
@@ -190,7 +190,7 @@ e um turno de oito horas. A frase não promete nada — só situa.
 2. **A contradição aparece em vez de ser escondida**: 60,6% na amostra completa e 30,5% entre empresas
    com TI. A leitura honesta é "a tecnologia é rara mesmo entre quem já tem TI" — que é mais forte
    para nós do que a média.
-3. **O fecho é comercial, não técnico**: a TW não precisa de Adoption, precisa de registo barato.
+3. **O fecho é comercial, não técnico**: a TW não precisa de adoção de tecnologia, precisa de registo barato.
 
 ### 4.3 Slide 3 — O diagnóstico
 
@@ -213,7 +213,7 @@ e um turno de oito horas. A frase não promete nada — só situa.
 
 | # | Âncora | Não prometer |
 |---|---|---|
-| 4 | "Cada portão faz uma pergunta. Se a resposta é sim, escreve o registo; se é não, escreve a causa." | Não prometer integração com ERP, nem screens que o ERP não tem de suportar |
+| 4 | "Cada portão faz uma pergunta. Se a resposta é sim, escreve o registo; se é não, escreve a causa." | Não prometer integração com ERP, nem ecrãs que o ERP não tem de suportar |
 | 5 | "Marcar a saída da pintura abre o portão seguinte com data." | Não prometer demo em tempo real de sistema integrado; o protótipo é offline e entra por ficheiro |
 | 6 | "O custo é o número de métodos distintos. Não é o número de pedidos, nem o número de pessoas." | Não prometer tempo real, IoT ou dashboard; não prometer histórico de contratos públicos da TW |
 | 7 | "Um skid real, duas semanas e o mentor na primeira semana." | Não prometer bancada de testes nem telemetria; a condição de saída fica escrita no slide |
@@ -236,7 +236,7 @@ vê?** Se a resposta for "nenhuma", a figura sai e o slide fica só com texto.
 | 2 | Três barras com fonte ao lado | **Plot chart** (barras horizontais) | "O problema é geral e a barreira é custo" | nova |
 | 3 | Quatro rastos → um registo | **Diagrama** de fluxos paralelos | "A informação morre nas passagens" | reaproveitar `docs/knowledge-base/ciclo-os-logica.html` |
 | 4 | Sete portões a acender, com estado | **Diagrama** de estados | "Cada etapa escreve uma linha" | reaproveitar `ciclo-os-logica.html` |
-| 5 | Print do cockpit | Captura de ecrã real | "Isto corre, e corre offline" | `prototypes/ciclo-os/` |
+| 5 | Captura do cockpit | Captura de ecrã real | "Isto corre, e corre offline" | `prototypes/ciclo-os/` |
 | 6 | Waterfall de tempo + barra de retorno | **Data viz** (bridge chart) | "O ganho é aritmética, não retórica" | nova, com os números do business case |
 | 7 | Skid herói + três pedidos em mono | Composição | "O pedido é pequeno e é verificável" | `docs/pitch/frames/broll-10-skid-heroi.jpg` |
 
@@ -264,7 +264,7 @@ relogio actuais → 695 min alvo, degrau a degrau, com o rótulo do tempo ganho 
 direita uma barra única de retorno: 11,3 h-homem por skid → R$ 508,50 por skid a R$ 45/h → R$ 3.591
 por mês no caso central → payback 0,8–1,3 mês. **Regra de honestidade visual**: a premissa escrita ao
 lado do número, nunca dentro dele; e o rótulo "números de modelo" no topo da figura, como já é no
-deck actual.
+deck atual.
 
 **S1 — Composição de abertura.** Fundo grafite com a grelha técnica a 3%, o frame do chão de fábrica
 (`docs/pitch/frames/broll-01-chao-azul.jpg`) com scrim a 92%, o título em `h1` com fade, e as quatro
