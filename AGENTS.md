@@ -90,6 +90,16 @@ test -f README.md && test -f docs/edital/PROCEDIMENTO.md && test -f docs/edital/
 - Os padrões de segredo vivem só no workflow, nunca neste ficheiro (o CI varre o repo inteiro).
 - **Sigilo do edital (5.1.f):** as demandas e informações técnicas da TW Automação são confidenciales para os participantes. Como o repo **é** público, esse material não é versionado de todo: vive no repositório **privado** `tw-automacao-desafio` (`docs/arquivo/`, branch `historico-publico-pre-purga`) e, em cópia local, em `docs/privado/` (gitignored). Nunca no texto de um PR, nunca em material que saia do evento.
 - **Registro vivo do desafio:** as perguntas e respostas da apresentação da TW ficam em `docs/privado/` (gitignored, fora do repo) e no repositório privado (`docs/arquivo/tw-automacao-hackathon/docs/privado/`). Não resumir, parafrasear nem "deixar um resumo" desse conteúdo em `docs/`, no README, no texto de PR ou em material de pitch que saia do evento.
+- **Passagem do privado para o publico:** um documento que nasce de material
+  confidencial escreve-se **no repo privado** (`tw-automacao-desafio`). A *versao publica*
+  escreve-se tambem no privado, com o nome `X.publico.md`, e passa pelo portao
+  `scripts/verificar-passagem.mjs` (que vive no repo privado) antes de entrar aqui:
+  identificadores do cliente, marcas de sigilo, ligacoes quebradas e divergencia
+  com a copia que esta no repo publico. Aqui entra so a copia, renomeada `X.md`.
+  O procedimento e os comandos estao no repo privado, em
+  `docs/solucao/` (ficheiro `procedimento-passagem.md`). Escrever a versao
+  publica diretamente neste repo e escrever a historia duas vezes — e uma delas
+  sem o contexto que a justifique.
 
 ## Fora de escopo (não fazer sem o dono)
 
