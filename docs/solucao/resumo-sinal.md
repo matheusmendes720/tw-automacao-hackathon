@@ -1,6 +1,8 @@
 # Sinal — resumo da solução
 
-Versão pública da proposta. O [pitch do Sinal](sinal-pitch.pdf) usa dados simulados e esquemas conceituais.
+Material de uso interno da equipe. A apresentação do pitch está em [sinal-pitch.pdf](sinal-pitch.pdf).
+
+A documentação do PAUTA está no [resumo de referência do repositório](resumo-solucao.md).
 
 ## Problema e proposta
 
@@ -18,9 +20,9 @@ No cenário simulado, a falta de um mangote bloqueia as interligações do skid 
 
 ## O que mudou no pitch
 
-O nome Sinal, o roteiro e os visuais tornam explícito o repasse entre as três áreas. Os esquemas conceituais mostram um posto de conferência perto da entrada, áreas separadas para kits em conferência e liberados e uma passagem livre. A apresentação também explicita a rotina de segurança e trabalha com dois cenários de retorno. Essas decisões detalham o piloto. O objetivo e o fluxo de controle da produção estão no [documento de requisitos do PCP](requisitos-pcp.md).
+O nome Sinal, o roteiro e os visuais tornam explícito o repasse entre as três áreas. A planta, a vista 3D e a edição da foto da visita mostram uma hipótese de intervenção física, com conferência perto da entrada, separação de kits em conferência e liberados e passagem desobstruída. A apresentação também explicita a rotina de segurança e trabalha com dois cenários de retorno. Essas decisões detalham o piloto. O objetivo e o fluxo de controle da produção estão no [documento de requisitos do PCP](https://github.com/matheusmendes720/tw-automacao-hackathon/blob/c33a40305df9a42b582966b51d1be9709c1952b9/docs/solucao/requisitos-pcp.md).
 
-A [aplicação React do repositório](../../apps/pcp/README.md) demonstra a liberação pelo kit, a previsão da fila e a consulta a roteiros versionados por ordem. A demonstração visual do pitch explora páginas separadas por área, reposição, redução de capacidade e decisão de prazo com dados simulados. O piloto precisa validar papéis, persistência, prioridades da fila e regras de revisão com a equipe.
+A [aplicação React no repositório do hackathon](https://github.com/matheusmendes720/tw-automacao-hackathon/blob/c33a40305df9a42b582966b51d1be9709c1952b9/apps/pcp/README.md) demonstra a liberação pelo kit, a previsão da fila e a consulta a roteiros versionados por ordem. A demonstração visual do pitch explora páginas separadas por área, reposição, redução de capacidade e decisão de prazo com dados simulados. O piloto precisa validar papéis, persistência, prioridades da fila e regras de revisão com a equipe.
 
 ## Organização do posto e cultura de trabalho
 
