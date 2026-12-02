@@ -26,6 +26,10 @@
    **bancada de testes da própria TW** já têm números públicos; a §5.1 dá o que cada uma rende em
    camadas — e a bancada é a única cuja peça de L3 é um instrumento de calibração, não uma peça
    mecânica.
+7. **A cor deixou de ser tom de cinza e passou a ser material.** As três figuras usam a paleta da
+   cena 3D (metal, azul, cinza, vermelho, dourado, verde), com a rampa de sombras de cada peça
+   calculada a partir da cor base: as quatro faces de uma peça deixam de se confundir e as
+   peças vizinhas separam-se. A §6 diz como, e porquê.
 
 ## 1. Por que foi preciso dar um passo atrás
 
@@ -231,7 +235,8 @@ a única cuja L3 é um **instrumento** e não uma peça mecânica: o que se cali
 
 ### As três figuras, camada a camada
 
-As imagens são as capturas das figuras em cada nível (tema claro, 1200×880). São a evidência de que
+As imagens são as capturas das figuras em cada nível (tema claro, 1072 px de largura; a altura segue a
+figura). São a evidência de que
 o drill-down funciona: cada nível é uma montagem diferente, com a câmara a seguir a peça que abriu.
 
 | | L0 — como se entrega | L1 — o que se desmonta | L2 — o que se comissiona | L3 — a peça de desgaste |
@@ -250,7 +255,38 @@ o drill-down funciona: cada nível é uma montagem diferente, com a câmara a se
   cima do inversor e a ordem de desenho invertia-se no nível 3; de lado, os bornes ficam
   à vista e a profundidade mantém-se coerente em todos os quadros da animação.
 
-## 6. Como se compila (e como se audita)
+## 6. A cor: cada peca com o seu material
+
+**[observado]** As tres figuras vinham monocromaticas. O kit Anatomy desenha com uma rampa
+de cinzas (#0f0f0f a #181818 no tema escuro, #dcdcd9 a #f4f4f1 no claro) e as quatro faces de
+uma peca ficavam a tres tons um da outra: a peca nao tinha volume e o desenho era um contorno.
+A paleta vem agora da cena 3D (`docs/pitch/composicao-servicos-3d.html`), para as duas figuras
+3D do pitch falarem a mesma lingua visual: `metal`, `azul`, `cinza`, `vermelho`, `dourado`,
+`verde` e `borracha`.
+
+**A rampa e calculada, nao escolhida.** Para cada material e para cada tema, o gerador mistura a
+cor base com o preto (as faces viradas do lado) e com o branco (as faces que apanham luz) e
+escreve o resultado em variaveis CSS (`--m-s0` a `--m-s3`, `--m-topo`, `--m-contorno`). A peca
+fica com quatro faces distinguiveis e um contorno que se separa do fundo, em vez de um tom unico.
+Nao ha tabela de cores escrita a mao: `tw-kit.mjs` e quem a calcula, e um material fora da
+paleta faz o build falhar (`Material desconhecido`).
+
+| Figura | Materiais |
+|---|---|
+| **Fig 1 — motobomba** | base e acoplamento em `metal`; motor em `azul` (WEG W22); bomba em `vermelho`; banda do acoplamento em `borracha`; eixo e face do selo em `cinza`; anel de apoio e manometro em `dourado` |
+| **Fig 2 — painel** | chapa, trilho e inversor em `metal`; CLP e bornes de campo em `cinza` (RAL 7035); bornes do CLP, disjuntores e manopla em `dourado`; IHM em `azul`; multimedidor e teclado do inversor em `verde`; bota de emergencia em `vermelho` (NR-10) |
+| **Fig 3 — incendio** | base e descarga em `metal`; bomba principal em `vermelho` (convencao NFPA 20); motor e controlador em `azul`; painel em `cinza` (RAL 7035); jockey e sinos em `dourado` |
+
+**[observado] A base fica neutra, de proposito.** A lacuna 3 (§8) ainda pergunta se o skid e
+pintado de vermelho em todos os casos ou so no incendio. Enquanto a resposta nao vem, a
+estrutura fica em `metal` e a cor vai para a maquina: a figura nao responde por uma coisa que
+ninguem perguntou.
+
+**[observado] Um defeito que a cor denunciou.** Os sinos de alarme da Fig 3 nunca foram
+desenhados: o `sphereOf` do kit devolve um solido, e o builder somava dois solidos com `+`, o
+que punha a string `[object Object]` dentro do SVG. Agora o sino passa pelo mesmo `S()` das
+outras pecas e e desenhado como um solido.
+## 7. Como se compila (e como se audita)
 
 ```bash
 npx skills add wheresryan22/anatomy -g -a minimax-code   # instala o kit (MIT)
@@ -289,7 +325,7 @@ outra em espaço de tela*, porque o pintor não consegue ordenar o que se escond
 decisões honestas: o **rotor da bomba não é modelado** (está dentro da carcaca fechada) e a
 **vedação é desenhada em seccionada**, com as faces, o anel e a mola como peças irmãs.
 
-### 6.1 A mesma figura dentro da cena 3D
+### 7.1 A mesma figura dentro da cena 3D
 
 ```bash
 node docs/pitch/anatomia/build-fig1-motobomba.mjs --cena   # -> docs/pitch/cena/anatomia-motobomba.js
@@ -313,7 +349,7 @@ os parafusos da tampa, o texto da placa) são desenho 2D e não passam para a ma
 superfície, não volume. O rotor da bomba continua por modelar, pela mesma razão de sempre:
 está dentro da carcaça fechada.
 
-## 7. Lacunas — o que a visita técnica tem de fechar
+## 8. Lacunas — o que a visita técnica tem de fechar
 
 | # | Pergunta | Para que serve na figura |
 |---|---|---|
