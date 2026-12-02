@@ -147,6 +147,29 @@ export const CR_45_4 = {
 };
 
 /**
+ * O motor V8 de 7 litros (427 cu in) da Chevrolet Performance.
+ *
+ * A guia de instalacao do ZZ427/480 e a pagina de catalogo do 427 dizem as
+ * medidas em polegadas; aqui ficam em milimetros (1 polegada = 25,4 mm), para
+ * as figuras poderem usar u(). As duas fontes dao o curso de duas maneiras
+ * (3,70" na guia, 3,750" no catalogo): ficam os dois valores, lado a lado.
+ */
+export const MOTOR_V8_427 = {
+  cilindrada: 427,
+  litros: 7.0,
+  furacao: 107.95,
+  curso: 93.98,
+  cursoCatalogo: 95.25,
+  alturaTampo: 248.9,
+  biela: 155.83,
+  passo: 144.78,
+  lsa: 110,
+  potencia: 480,
+  rotacao: 6000,
+  fonte: "Chevrolet Performance, ZZ427/480 - guia de instalacao; pagina de catalogo do 427",
+};
+
+/**
  * O flange dos colectores: DN 200 PN 16, EN 1092-2 (1,6 MPa). O circulo de
  * furos e 295 mm, o exterior 340 mm, com 12 furos de 23 mm.
  */

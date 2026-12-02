@@ -226,8 +226,8 @@ export function scene({ width, height, P, pieces, levels, orders = [], materials
   }
 
   /** Ordena pelo pintor resolvido e emite os grupos do SVG. */
-  function groups() {
-    A.settle(R, P);
+  function groups({ states } = {}) {
+    A.settle(R, P, states ? { states } : {});
     const ordered = items.slice().sort((a, b) => a.key - b.key);
     const vec = (v) => v.map((value) => value.toFixed(1)).join(",");
     return ordered.map((item, index) => {
@@ -238,8 +238,8 @@ export function scene({ width, height, P, pieces, levels, orders = [], materials
     });
   }
 
-  function audit() {
-    return A.auditOrExit(R, P);
+  function audit(options = {}) {
+    return A.auditOrExit(R, P, options);
   }
 
   return { R, items, put, groups, audit, resolveMoves };

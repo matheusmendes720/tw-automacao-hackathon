@@ -87,6 +87,18 @@
       "o_que_e": "A mesma secção do painel de comando, no tema claro"
     },
     {
+      "id": "artefato/figura-v8",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/v8.html",
+      "o_que_e": "Figura isométrica interativa do motor V8 de 7 litros (big-block Chevrolet 427), em quatro camadas (tema escuro)"
+    },
+    {
+      "id": "artefato/figura-v8-claro",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/v8-light.html",
+      "o_que_e": "A mesma figura do motor V8 de 7 litros, no tema claro"
+    },
+    {
       "id": "artefato/frames-pitch",
       "tipo": "artefato",
       "caminho": "docs/pitch/frames/",
@@ -597,6 +609,18 @@
       "tipo": "implementa",
       "para": "pitch/anatomia-3d",
       "porque": "a Fig 2 materializa o método sobre a secção do painel de comando"
+    },
+    {
+      "de": "artefato/figura-v8-claro",
+      "tipo": "espelha",
+      "para": "artefato/figura-v8",
+      "porque": "a variante clara é a mesma geometria com a folha de estilo do tema claro"
+    },
+    {
+      "de": "artefato/figura-v8",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 5 materializa o método sobre a mecânica mais profunda que existe: o V8 de 7 litros, da entrega à peça de desgaste"
     },
     {
       "de": "artefato/frames-pitch",
@@ -2110,8 +2134,8 @@
     }
   ],
   "resumo": {
-    "nos": 83,
-    "arestas_declaradas": 93,
+    "nos": 85,
+    "arestas_declaradas": 95,
     "citacoes": 164,
     "isolados": [
       "protegido/privado"
