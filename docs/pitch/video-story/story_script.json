@@ -1,6 +1,6 @@
 {
-  "versao": 4,
-  "data": "2026-12-01",
+  "versao": 5,
+  "data": "2026-12-02",
   "projeto": "PAUTA — insert do pitch de 5 minutos",
   "tipo": "tres artefactos: um animatic (stills + Ken Burns), um filme real (3 clipes Hailuo-2.3) e um segundo filme real (3 clipes MiniMax sobre as cenas DV-01 a DV-03)",
   "ficheiro_animatic": "docs/pitch/video-story/output/final_video.mp4",
@@ -149,6 +149,34 @@
     ],
     "prompt_e_specs": "docs/pitch/dreamina-video.md"
   },
+  "cena_dv4": {
+    "estado": "gerada e medida",
+    "cena": "DV-04 — a doca (o skid chega)",
+    "cena_do_catalogo": "A3 — Doca: o skid novo a chegar (docs/pitch/scenarios.md)",
+    "frame": "docs/pitch/frames/nano-A3-doca-skid-a-chegar.jpg",
+    "url_publico": "https://matheusmendes720.github.io/tw-automacao-hackathon/frames/nano-A3-doca-skid-a-chegar.jpg",
+    "modelo": "MiniMax-Hailuo-2.3",
+    "modo": "first-frame image-to-video (I2VA), 1080P, 6 s",
+    "clip": "output/videos/pauta-DV4-doca-skid.mp4",
+    "task_id": "469787439214790",
+    "node_id": "469787515060344",
+    "duracao_s": 5.875,
+    "largura_px": 1912,
+    "fps": 24,
+    "frames": 141,
+    "bytes": 3255302,
+    "psnr_db": 9.14,
+    "papel": "primeira cena do arco chega → falta → promete (DV-05 e DV-06 ficam para depois do reset)",
+    "tentativa_h3": {
+      "modelo": "MiniMax-H3",
+      "resolucao": "2K",
+      "duracao_s": 10,
+      "resultado": "402 — a tarefa custa 1300 creditos e o limite restante do M Plan somado aos creditos da conta nao a cobre",
+      "task_id": null,
+      "cobranca": "nenhuma — o servico rejeita antes de criar a task"
+    },
+    "pedido": "docs/pitch/video-story/pedido-dv4.json"
+  },
   "voz": {
     "motor": "Matrix TTS",
     "voz_id": "Portuguese_Narrator",
@@ -226,6 +254,7 @@
     "MiniMax-H3 2K 15s": 1950,
     "MiniMax-H3 768P 15s": 1200,
     "MiniMax-H3 768P 6s": 480,
+    "MiniMax-H3 2K 10s": "1300 — 402 recusado (o limite restante do M Plan mais os creditos nao cobre)",
     "MiniMax-Hailuo-2.3 1080P 6s": "aceite (3 clipes DV a 1080P, pagos pelo Token Plan legado)",
     "Dreamina Seedance 2.5 (web)": "creditos esgotados — so foi possivel rodar o DV-01 na plataforma; via sem chave no ambiente",
     "Bailian wan3.0-video 5s": "429 — pool mensal ate 23/12"
