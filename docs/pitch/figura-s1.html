@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAUTA — figura S1: a composição de abertura</title>
-<meta name="description" content="A figura S1 do pitch de 4 minutos: a composição de abertura, com a espinha dos sete portões apagada e uma pessoa no centro, sobre o frame do chão de fábrica.">
+<meta name="description" content="A figura S1 do pitch de 4 minutos: a composição de abertura, com a espinha dos sete portões apagada e uma pessoa no centro, sobre um pavilhão industrial gerado por IA.">
 <style>
 :root{
   color-scheme: dark;
@@ -85,7 +85,7 @@ code{font:500 13px var(--mono);color:var(--dim)}
     <div>
       <span class="sobrancelha">PAUTA · FIGURA S1 · SLIDE 1</span>
       <h1>A composição de <em>abertura</em></h1>
-      <p class="sub">O slide 1 do pitch de 4 minutos: a espinha dos sete portões apagada, uma pessoa no centro e o chão de fábrica por baixo, com scrim a 92%. É a única figura do pitch que usa fotografia — e é uma imagem sintética, não a oficina do cliente.</p>
+      <p class="sub">O slide 1 do pitch de 4 minutos: a espinha dos sete portões apagada, uma pessoa no centro e o pavilhão industrial por baixo, com scrim a 92%. É a única figura do pitch que usa fotografia — e é uma imagem gerada por IA, não a oficina do cliente.</p>
     </div>
     <span class="selo">Slide 1 · <b>critério I</b> · aderência</span>
   </div>
@@ -94,7 +94,7 @@ code{font:500 13px var(--mono);color:var(--dim)}
 <div class="envolucro">
 <div class="palco">
 <section class="slide" aria-label="Slide 1 do pitch">
-  <img class="foto" src="frames/broll-01-chao-azul.jpg" alt="Piso de fábrica industrial, chão azul, sem pessoas">
+  <img class="foto" src="frames/nano-S1-pavilhao.jpg" alt="Pavilhão industrial vazio ao anoitecer, fileira de lâmpadas a recuar ao fundo, sem pessoas">
   <div class="scrim" aria-hidden="true"></div>
   <div class="grelha" aria-hidden="true"></div>
 
@@ -156,9 +156,9 @@ code{font:500 13px var(--mono);color:var(--dim)}
   <ul>
     <li><strong>O título nunca quebra em duas linhas.</strong> 88 px numa caixa de 1250 px: "Sete portões, uma pessoa." cabe numa linha e fecha com o ponto.</li>
     <li><strong>Uma linha, sete nomes, uma pessoa.</strong> Os sete portões são os mesmos de <code>docs/knowledge-base/ciclo-os-logica.md</code> §1 — cotação, matéria, estrutura, pintura, elétrica, ensaios, expedição.</li>
-    <li><strong>A pessoa é a única forma cheia do quadro.</strong> Sem fotografia de pessoa, sem número, sem cor de estado: a silhueta é marfim e nada mais.</li>
-    <li><strong>O laranja entra em três sítios e só</strong>: o kicker, a palavra <em>uma pessoa</em> no título e a etiqueta PAUTA. O chão azul fica atrás do scrim a 92% — é atmosfera, não conteúdo.</li>
-    <li><strong>Sem fotografia do cliente.</strong> O frame do chão é uma imagem sintética do insert; a oficina nunca entra no deck.</li>
+    <li><strong>A pessoa é a única forma cheia do quadro.</strong> O fundo está vazio — não há fotografia de pessoa — e não há número nem cor de estado: a silhueta é marfim e nada mais.</li>
+    <li><strong>O laranja entra em três sítios e só</strong>: o kicker, a palavra <em>uma pessoa</em> no título e a etiqueta PAUTA. O pavilhão fica atrás do scrim a 92% — é atmosfera, não conteúdo.</li>
+    <li><strong>Sem fotografia do cliente.</strong> O fundo é um pavilhão gerado por IA (<code>docs/pitch/frames/nano-S1-pavilhao.jpg</code>); a oficina nunca entra no deck.</li>
   </ul>
 
   <h2 class="secao" style="margin-top:34px">O que esta figura não faz</h2>
@@ -170,6 +170,7 @@ code{font:500 13px var(--mono);color:var(--dim)}
 
   <h2 class="secao" style="margin-top:34px">Como entra no deck</h2>
   <p>O slide inteiro é o artefacto: 1920×1080, com a marca <code>.slide</code> e o <code>div.figura</code> do deck público. Entra por cópia directa do bloco e do SVG. Os tokens são os do deck (<code>docs/pitch/deck.html</code>) e a especificação da figura está em <code>docs/pitch/roteiro-4min.md</code> (§5.2).</p>
+  <p>O fundo vem de <code>docs/pitch/frames/nano-S1-pavilhao.jpg</code>, gerado por IA: o prompt está em <code>docs/pitch/frames-nano-banana.md</code> (§3, fora da série) e o recibo em <code>docs/pitch/nano-banana/recibos-s1.json</code>.</p>
 </div>
 
 <div class="rodape">

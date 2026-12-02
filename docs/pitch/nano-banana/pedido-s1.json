@@ -1,0 +1,12 @@
+{
+  "requests": [
+    {
+      "prompt": "Cinematic hyperreal photograph, shot on 35mm full-frame, wide empty industrial assembly hall at blue hour, camera at chest height looking down the length of the hall in deep one-point perspective. Nobody in the frame: the concrete floor is completely empty of people. Tall industrial windows along the left wall spilling cold pale daylight, a row of warm pendant work lamps receding into the distance on the right, volumetric haze catching the beams, polished concrete floor with soft amber reflections. Steel roof trusses and a single row of columns receding; the far right of the frame sinks into deep shadow. A half-assembled industrial pump skid on wheeled carts sits in the left third, dim and half in shadow, slightly out of focus. Shallow depth of field, fine film grain, high contrast, dense blacks, restrained grade with warm amber highlights, neutral shadows and no strong colour cast, no cyan tint. No people, no text, no logos, no readable signage, no brand marks.",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "output_format": "jpeg",
+      "n": 1,
+      "output_file": "nano-S1-pavilhao"
+    }
+  ]
+}

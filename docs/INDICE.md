@@ -93,7 +93,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/figura-s1` | artefato | `docs/pitch/figura-s1.html` | A figura S1 do pitch: a composição de abertura, com a espinha dos sete portões apagada e uma pessoa no centro |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
 | `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
-| `artefato/frames-pitch` | artefato | `docs/pitch/frames/` | Os frames em imagem do pitch: o storyboard de 10 dos slides e a série nova de 21 rotinas de cliente |
+| `artefato/frames-pitch` | artefato | `docs/pitch/frames/` | Os frames em imagem do pitch: o storyboard de 10 dos slides, a série nova de 21 rotinas de cliente e o pavilhão gerado por IA do slide 1 |
 | `artefato/nano-prompts` | artefato | `docs/pitch/nano-banana/` | As submissões que geraram a série nova: os pedidos JSON, os recibos com o id de cada imagem e o registo do que correu mal |
 | `artefato/roteiro-cinematico` | artefato | `docs/artifacts/roteiro-cinematico-pauta.html` | Roteiro cinematográfico do PAUTA: oito cenas em formato documental, com a locução, o caso de uso e a regra que cada cena serve |
 | `artefato/storyboard-broll` | artefato | `docs/artifacts/storyboard-broll-pauta.html` | Storyboard do insert de 58 s: 15 planos com cue sheet (VO, tela, som), linha do tempo e o card de sincronia com o pitch |
@@ -135,7 +135,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
 | `pitch/video-story` | pitch | `docs/pitch/video-story.md` | O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento |
 | `pitch/cenarios` | pitch | `docs/pitch/scenarios.md` | Catálogo de cenários do pitch: fábricas, rotinas de cliente, produtos e serviços, e o momento visual de cada um |
-| `pitch/frames-nano` | pitch | `docs/pitch/frames-nano-banana.md` | A biblioteca de prompts da série de imagens: a receita de estilo, os 21 prompts copiáveis e os pedidos prontos a submeter |
+| `pitch/frames-nano` | pitch | `docs/pitch/frames-nano-banana.md` | A biblioteca de prompts da série de imagens: a receita de estilo, os 21 prompts copiáveis, o pedido do fundo do slide 1 e os pedidos prontos a submeter |
 | `pitch/dreamina-video` | pitch | `docs/pitch/dreamina-video.md` | Specs da via de vídeo Dreamina com few-shot prompting e as 3 cenas novas prontas a colar |
 | `processo/progresso` | processo | `docs/PROGRESSO.md` | Linha do tempo append-only, com evidência por commit ou PR |
 | `processo/vsm` | processo | `docs/guia-vsm.md` | Guia de mapeamento do fluxo de valor (método, estado atual e futuro) |
