@@ -12,6 +12,11 @@ prototypes/plano/product.md text eol=lf
 docs/knowledge-base/diagramas.html text eol=lf
 docs/prototipo/LEIA-ME.txt text eol=lf
 docs/datasets/*.csv text eol=lf
+# A galeria das pecas e o gerador que a escreve: LF, para o portao comparar o
+# ficheiro commitado com o gerado byte a byte.
+scripts/gerar-galeria-fotos.mjs text eol=lf
+docs/knowledge-base/galeria-fotos.html text eol=lf
+
 # Grafo derivado do indice (scripts/validar-indice.mjs --emit): LF em qualquer
 # plataforma, como o data.js, para o portao poder comparar o conteudo.
 docs/grafo.json text eol=lf
