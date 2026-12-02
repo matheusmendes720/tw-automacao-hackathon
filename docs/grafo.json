@@ -201,6 +201,12 @@
       "o_que_e": "Checklist de submissão e conformidade"
     },
     {
+      "id": "pesquisa/ancoras-fiscais",
+      "tipo": "pesquisa",
+      "caminho": "docs/pesquisa/ancoras-fiscais-custo.md",
+      "o_que_e": "Âncoras oficiais: obrigações fiscais mensais de uma fábrica industrial, custo da mão de obra administrativa e custo-hora da customização de ERP"
+    },
+    {
       "id": "pesquisa/arquitetura-interop",
       "tipo": "pesquisa",
       "caminho": "docs/pesquisa/arquitetura-interoperabilidade.md",
@@ -468,6 +474,12 @@
     },
     {
       "de": "artefato/ciclo-os",
+      "tipo": "deriva-de",
+      "para": "pesquisa/ancoras-fiscais",
+      "porque": "a rotina fiscal versionada e a reserva de peça respondem às obrigações e ao custo verificados no dossiê"
+    },
+    {
+      "de": "artefato/ciclo-os",
       "tipo": "implementa",
       "para": "spec/ciclo-os",
       "porque": "o wireframe é a materialização da spec: sete portões, três vistas e as quatro acções carregadas"
@@ -717,6 +729,12 @@
       "tipo": "deriva-de",
       "para": "solucao/resumo",
       "porque": "o copy e o argumento comercial da landing vêm do resumo da solução"
+    },
+    {
+      "de": "pitch/narrativa-ciclo",
+      "tipo": "deriva-de",
+      "para": "pesquisa/ancoras-fiscais",
+      "porque": "o custo-âncora do administrativo e o custo-hora da customização do ERP são o que o slide do negócio e o pedido têm de responder"
     },
     {
       "de": "pitch/narrativa-ciclo",
@@ -1966,8 +1984,8 @@
     }
   ],
   "resumo": {
-    "nos": 76,
-    "arestas_declaradas": 81,
+    "nos": 77,
+    "arestas_declaradas": 83,
     "citacoes": 159,
     "isolados": [
       "protegido/privado"
