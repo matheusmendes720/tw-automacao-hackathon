@@ -54,11 +54,16 @@ export const Dots = (points, style) => k.dotsSvg(points, style);
  */
 export const MATERIAIS = {
   metal: { base: "#4a5563", nome: "Metal" },
+  inox: { base: "#aeb9c6", nome: "Inox" },
   azul: { base: "#6fb3d2", nome: "Azul" },
   cinza: { base: "#a8b2c1", nome: "Cinza" },
   vermelho: { base: "#c65f5f", nome: "Vermelho" },
+  laranja: { base: "#dd8a3c", nome: "Laranja" },
   dourado: { base: "#e0a458", nome: "Dourado" },
+  bronze: { base: "#b0834f", nome: "Bronze" },
   verde: { base: "#8a9b6a", nome: "Verde" },
+  branco: { base: "#d8dde2", nome: "Branco" },
+  preto: { base: "#2f353d", nome: "Preto" },
   borracha: { base: "#39414a", nome: "Borracha" },
 };
 
