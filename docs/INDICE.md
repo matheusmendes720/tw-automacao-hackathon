@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 83 nós, 93 arestas declaradas, 164 citações; 8 pendências de
+**Números de hoje:** 86 nós, 97 arestas declaradas, 168 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -26,6 +26,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | entender o desafio e o que a banca mede | `edital/regras` · `edital/avaliacao` | `edital/backlog` |
 | ver o produto e as peças entregues | `artefato/produto-pauta` · `artefato/plano-6vistas` | `spec/product-ux` · `artefato/diagramas` |
 | ver o ciclo administrativo da OS em seis diagramas | `artefato/diagramas-ciclo-os` | `spec/diagramas-ciclo-os` · `artefato/ciclo-os` |
+| ler a operação peça a peça e o seu diagnóstico | `artefato/relatorio-ciclo-os` | `artefato/diagramas-ciclo-os` · `artefato/ciclo-os` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
 | defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `pitch/landing-3d` |
 | decidir se um investimento compensa | `solucao/viabilidade` | `solucao/blueprint` · `solucao/lean-canvas` · `solucao/modelo` |
@@ -78,6 +79,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/plano-6vistas` | artefato | `prototypes/plano/index.html` | Protótipo do produto de dados em seis vistas, offline |
 | `artefato/ciclo-os` | artefato | `prototypes/ciclo-os/index.html` | Wireframe do cockpit do ciclo administrativo da OS, em PC e telemóvel, offline |
 | `artefato/diagramas-ciclo-os` | artefato | `docs/knowledge-base/ciclo-os-logica.html` | Os seis diagramas do ciclo administrativo da OS, navegáveis e sem rede, com a tabela de dados equivalente a cada vista |
+| `artefato/relatorio-ciclo-os` | artefato | `docs/knowledge-base/relatorio-ciclo-os.html` | A leitura da operação: o método, as onze peças observadas lidas uma a uma, o mapa dos quatro rastos, o diagnóstico do cenário administrativo e o que continua por medir |
 | `pitch/narrativa-ciclo` | pitch | `docs/pitch/narrativa-ciclo-os.md` | A narrativa do pitch depois da visita: a abertura, os slides, a demo e o Q&A com o ciclo da OS no centro |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
 | `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
@@ -150,6 +152,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/diagramas-ciclo-os` | implementa | `spec/diagramas-ciclo-os` | os seis diagramas são a materialização visual do destilado escrito |
 | `artefato/diagramas-ciclo-os` | deriva-de | `artefato/ciclo-os` | a mesma espinha de sete portões, lida do lado da administração e com o modelo de dados que o wireframe só esboça |
 | `artefato/diagramas-ciclo-os` | deriva-de | `pesquisa/ancoras-fiscais` | a regra de autonomia e as âncoras económicas vêm do dossiê verificado |
+| `artefato/relatorio-ciclo-os` | deriva-de | `artefato/diagramas-ciclo-os` | a leitura apoia-se na mesma espinha de sete portões que os seis diagramas desenham |
+| `artefato/relatorio-ciclo-os` | deriva-de | `artefato/ciclo-os` | os portões que cada peça observada fecha são os mesmos que o wireframe do ciclo desenha |
 | `spec/diagramas-ciclo-os` | deriva-de | `artefato/ciclo-os` | o destilado parte do esqueleto de sete portões, das três vistas e das quatro acções carregadas do wireframe |
 | `spec/design-system` | deriva-de | `pesquisa/bibliotecas-estilo` | os tokens do design system gainham a regra que faltava: o laranja é o estado em curso, não um acento decorativo |
 | `dataset/catalogo` | alimenta | `app/pcp` | o catálogo diz que os CSV alimentam `forecastOrders` em `apps/pcp` |
