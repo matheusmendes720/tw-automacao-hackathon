@@ -50,7 +50,29 @@ const Z = [0, 0, 1];
 const MOTOR = G.frameOf([-132, 0, AXIS_Z], X, [0, 1, 0], [0, 0, 1]);
 const PUMP = G.frameOf([-12, 0, AXIS_Z], X, [0, 1, 0], [0, 0, 1]);
 
-const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["base", "motor", "coupling", "pump"] });
+/* A cor de cada peca (a paleta e a da cena 3D: ver tw-kit.mjs).
+ *
+ * A base fica neutra de proposito: a lacuna 3 do doc ainda pergunta se o skid
+ * e pintado de vermelho — a maquina e que leva cor. O motor e azul (WEG W22),
+ * a bomba vermelha, o acoplamento de aco com a banda de borracha. */
+const MATERIAIS = {
+  "base.plate": "metal", "base.beam0": "metal", "base.beam1": "metal",
+  "base.cross0": "metal", "base.cross1": "metal", "base.foot0": "metal",
+  "base.foot1": "metal", "base.foot2": "metal", "base.foot3": "metal",
+  "base.anchors": "metal", "base.tag": "cinza",
+  "motor.body": "azul", "motor.fan": "azul", "motor.shield": "azul",
+  "motor.gland": "metal", "motor.box": "azul", "motor.eye": "metal",
+  "motor.pt100": "dourado", "motor.nameplate": "cinza",
+  "motor.foot0": "metal", "motor.foot1": "metal",
+  "coupling.hub-motor": "metal", "coupling.tyre": "borracha",
+  "coupling.hub-pump": "metal",
+  "pump.pedestal": "metal", "pump.riser": "metal", "pump.shaft": "cinza",
+  "pump.seal-face": "cinza", "pump.seal-ring": "dourado", "pump.seal-spring": "metal",
+  "pump.housing": "vermelho", "pump.casing": "vermelho", "pump.cover": "vermelho",
+  "pump.nozzle": "vermelho", "pump.nozzle-flange": "vermelho",
+  "pump.gauge-stem": "dourado", "pump.gauge": "dourado",
+};
+const sc = scene({ width: W, height: H, P, pieces: {}, levels: [], orders: ["base", "motor", "coupling", "pump"], materials: MATERIAIS });
 const put = sc.put;
 
 // Movimentos: L1 separa os conjuntos; L2 abre a bomba; L3 abre a vedacao.
