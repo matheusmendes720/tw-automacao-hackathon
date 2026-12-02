@@ -507,6 +507,12 @@
       "o_que_e": "Documento canónico da solução: Lean Canvas, business case e pitch"
     },
     {
+      "id": "solucao/resumo-sinal",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/resumo-sinal.md",
+      "o_que_e": "A proposta Sinal em versão pública: o módulo de PCP, o cenário simulado e a apresentação"
+    },
+    {
       "id": "solucao/viabilidade",
       "tipo": "solucao",
       "caminho": "docs/solucao/viabilidade-economica.md",
@@ -1185,6 +1191,12 @@
       "tipo": "implementa",
       "para": "solucao/viabilidade-sistema",
       "porque": "o plano é a instrumentação que cada escopo do estudo compra"
+    },
+    {
+      "de": "solucao/resumo-sinal",
+      "tipo": "deriva-de",
+      "para": "solucao/requisitos-pcp",
+      "porque": "o Sinal é a proposta pública do módulo de PCP: as três áreas da ordem e o fluxo de controlo que ele implementa"
     },
     {
       "de": "solucao/viabilidade-sistema",
@@ -2494,8 +2506,8 @@
     }
   ],
   "resumo": {
-    "nos": 93,
-    "arestas_declaradas": 113,
+    "nos": 94,
+    "arestas_declaradas": 114,
     "citacoes": 198,
     "isolados": [
       "protegido/privado"
