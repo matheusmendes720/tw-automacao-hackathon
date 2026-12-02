@@ -57,6 +57,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pesquisa/lingbot-map` | pesquisa | `docs/pesquisa/lingbot-map.md` | LingBot-Map como base do mapeamento da fábrica: veredito, licença e riscos |
 | `pesquisa/lingbot-prototipagem` | pesquisa | `docs/pesquisa/lingbot-map-prototipagem.md` | Prototipagem do gémeo digital medida nesta máquina, não estimada |
 | `pesquisa/ancoras-fiscais` | pesquisa | `docs/pesquisa/ancoras-fiscais-custo.md` | Âncoras oficiais: obrigações fiscais mensais de uma fábrica industrial, custo da mão de obra administrativa e custo-hora da customização de ERP |
+| `pesquisa/bibliotecas-estilo` | pesquisa | `docs/pesquisa/bibliotecas-estilo-produto.md` | As bibliotecas verificadas para o produto de dados e o registo visual de HMI industrial que evita o dashboard genérico |
 | `spec/design-system` | spec | `docs/knowledge-base/artifact-design-system.md` | Design system dos artefactos: princípios, tokens, componentes e estados |
 | `spec/product-ux` | spec | `docs/knowledge-base/product-ux.md` | UX e tokens do protótipo `produto-pauta.html`: abas, widgets, regras espelhadas (tokens da §1 desactualizados, ver §6) |
 | `spec/prototipo-brief` | spec | `docs/prototipo/brief.md` | Brief do artefacto PAUTA: o que a banca vê e o que fica de fora |
@@ -136,6 +137,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/narrativa-ciclo` | implementa | `pitch/deck` | reescreve o que se diz em cada um dos 7 slides, sem mudar a estrutura do deck |
 | `pitch/narrativa-ciclo` | deriva-de | `pesquisa/ancoras-fiscais` | o custo-âncora do administrativo e o custo-hora da customização do ERP são o que o slide do negócio e o pedido têm de responder |
 | `artefato/ciclo-os` | deriva-de | `pesquisa/ancoras-fiscais` | a rotina fiscal versionada e a reserva de peça respondem às obrigações e ao custo verificados no dossiê |
+| `artefato/ciclo-os` | deriva-de | `pesquisa/bibliotecas-estilo` | a cor reservada ao estado que exige acção e o registo denso do wireframe seguem a doutrina de HMI verificada no dossiê |
+| `spec/design-system` | deriva-de | `pesquisa/bibliotecas-estilo` | os tokens do design system gainham a regra que faltava: o laranja é o estado em curso, não um acento decorativo |
 | `dataset/catalogo` | alimenta | `app/pcp` | o catálogo diz que os CSV alimentam `forecastOrders` em `apps/pcp` |
 | `solucao/business-case` | deriva-de | `solucao/resumo` | o bloco B do business case segue os números do resumo §3 |
 | `pitch/deck` | deriva-de | `solucao/business-case` | os números do slide 6 vêm do business case, com premissa declarada |

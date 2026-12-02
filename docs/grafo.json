@@ -213,6 +213,12 @@
       "o_que_e": "Interoperabilidade industrial: OPC UA na borda, ISA-95, broker, histórico"
     },
     {
+      "id": "pesquisa/bibliotecas-estilo",
+      "tipo": "pesquisa",
+      "caminho": "docs/pesquisa/bibliotecas-estilo-produto.md",
+      "o_que_e": "As bibliotecas verificadas para o produto de dados e o registo visual de HMI industrial que evita o dashboard genérico"
+    },
+    {
       "id": "pesquisa/casos-skids",
       "tipo": "pesquisa",
       "caminho": "docs/pesquisa/casos-instalacao-skids-brasil.md",
@@ -477,6 +483,12 @@
       "tipo": "deriva-de",
       "para": "pesquisa/ancoras-fiscais",
       "porque": "a rotina fiscal versionada e a reserva de peça respondem às obrigações e ao custo verificados no dossiê"
+    },
+    {
+      "de": "artefato/ciclo-os",
+      "tipo": "deriva-de",
+      "para": "pesquisa/bibliotecas-estilo",
+      "porque": "a cor reservada ao estado que exige acção e o registo denso do wireframe seguem a doutrina de HMI verificada no dossiê"
     },
     {
       "de": "artefato/ciclo-os",
@@ -951,6 +963,12 @@
       "tipo": "deriva-de",
       "para": "solucao/requisitos-pcp",
       "porque": "o ciclo herda RN-04 (a data só muda com revisão explícita) e acrescenta o portão como unidade de registo"
+    },
+    {
+      "de": "spec/design-system",
+      "tipo": "deriva-de",
+      "para": "pesquisa/bibliotecas-estilo",
+      "porque": "os tokens do design system gainham a regra que faltava: o laranja é o estado em curso, não um acento decorativo"
     },
     {
       "de": "spec/product-ux",
@@ -1984,8 +2002,8 @@
     }
   ],
   "resumo": {
-    "nos": 77,
-    "arestas_declaradas": 83,
+    "nos": 78,
+    "arestas_declaradas": 85,
     "citacoes": 159,
     "isolados": [
       "protegido/privado"
