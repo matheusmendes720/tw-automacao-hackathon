@@ -39,6 +39,18 @@
       "o_que_e": "Mood board da peça de identidade visual: paleta, tipografia, luz, câmara, composição e frames de referência (cópia pública curada)"
     },
     {
+      "id": "artefato/figura-hydro-mpc",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/hydro-mpc.html",
+      "o_que_e": "Figura isométrica interativa do conjunto de pressurização Grundfos Hydro MPC-F com 6 bombas CR 45-4, em quatro camadas (tema escuro)"
+    },
+    {
+      "id": "artefato/figura-hydro-mpc-claro",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/hydro-mpc-light.html",
+      "o_que_e": "O mesmo conjunto de pressurização, no tema claro"
+    },
+    {
       "id": "artefato/figura-incendio",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/incendio.html",
@@ -258,7 +270,7 @@
       "id": "pitch/anatomia-3d",
       "tipo": "pitch",
       "caminho": "docs/pitch/anatomia-3d.md",
-      "o_que_e": "Modelagem 3D em camadas com o kit Anatomy: o método, as três figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga"
+      "o_que_e": "Modelagem 3D em camadas com o kit Anatomy: o método, as quatro figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga"
     },
     {
       "id": "pitch/aviso",
@@ -537,6 +549,18 @@
       "tipo": "alimenta",
       "para": "artefato/plano-6vistas",
       "porque": "o mapa de processo e a curva de capacidade são a base do modelo do protótipo"
+    },
+    {
+      "de": "artefato/figura-hydro-mpc-claro",
+      "tipo": "espelha",
+      "para": "artefato/figura-hydro-mpc",
+      "porque": "a variante clara é a mesma geometria com a folha de estilo do tema claro"
+    },
+    {
+      "de": "artefato/figura-hydro-mpc",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 4 materializa o método sobre o conjunto de pressurização: seis bombas CR 45-4 sobre base comum, da entrega à peça de stock"
     },
     {
       "de": "artefato/figura-incendio-claro",
@@ -2086,8 +2110,8 @@
     }
   ],
   "resumo": {
-    "nos": 81,
-    "arestas_declaradas": 91,
+    "nos": 83,
+    "arestas_declaradas": 93,
     "citacoes": 164,
     "isolados": [
       "protegido/privado"
