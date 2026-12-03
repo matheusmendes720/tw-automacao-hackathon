@@ -2356,7 +2356,7 @@
       "de": "pitch/backend",
       "para": "pitch/roteiro-pre-banca",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 5
     },
     {
       "de": "pitch/backend",
@@ -2374,7 +2374,7 @@
       "de": "pitch/backend",
       "para": "solucao/business-case",
       "tipo": "cita",
-      "mencoes": 8
+      "mencoes": 9
     },
     {
       "de": "pitch/backend",
@@ -2398,7 +2398,7 @@
       "de": "pitch/backend",
       "para": "solucao/resumo",
       "tipo": "cita",
-      "mencoes": 4
+      "mencoes": 3
     },
     {
       "de": "pitch/backend",
