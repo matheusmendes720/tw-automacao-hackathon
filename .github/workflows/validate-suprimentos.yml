@@ -1,0 +1,132 @@
+name: validate-suprimentos
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'prototypes/suprimentos/**'
+      - 'docs/solucao/requisitos-app-suprimentos.md'
+      - 'docs/knowledge-base/suprimentos-logica.md'
+      - 'docs/knowledge-base/suprimentos-logica.html'
+      - 'docs/datasets/**'
+      - '.github/workflows/validate-suprimentos.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'prototypes/suprimentos/**'
+      - 'docs/solucao/requisitos-app-suprimentos.md'
+      - 'docs/knowledge-base/suprimentos-logica.md'
+      - 'docs/knowledge-base/suprimentos-logica.html'
+      - 'docs/datasets/**'
+      - '.github/workflows/validate-suprimentos.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  suprimentos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Ficheiros obrigatórios
+        run: |
+          set -euo pipefail
+          for f in prototypes/suprimentos/index.html prototypes/suprimentos/app.css \
+                   prototypes/suprimentos/app.js prototypes/suprimentos/data.js \
+                   prototypes/suprimentos/product.md prototypes/suprimentos/gerar-data.mjs \
+                   docs/solucao/requisitos-app-suprimentos.md \
+                   docs/knowledge-base/suprimentos-logica.md \
+                   docs/knowledge-base/suprimentos-logica.html; do
+            test -f "$f" || { echo "FALTA: $f"; exit 1; }
+          done
+          echo 'ficheiros: OK'
+
+      - name: O protótipo é autossuficiente (sem rede)
+        run: |
+          set -euo pipefail
+          if grep -nE 'https?://|<link [^>]*href="(http|//)|<script [^>]*src="(http|//)|<img [^>]*src="(http|//)|@import' \
+               --exclude=gerar-data.mjs --exclude=product.md \
+               prototypes/suprimentos/index.html prototypes/suprimentos/app.css prototypes/suprimentos/app.js \
+               | grep -v 'www.w3.org'; then
+            echo 'FALHA: o protótipo referencia recursos externos'; exit 1
+          fi
+          echo 'sem referências externas: OK'
+
+      - name: O JavaScript faz parse
+        run: |
+          set -euo pipefail
+          node --check prototypes/suprimentos/app.js
+          node --check prototypes/suprimentos/gerar-data.mjs
+          echo 'script: OK'
+
+      - name: O HTML do modelo lógico é autossuficiente
+        run: |
+          set -euo pipefail
+          if grep -nE 'https?://|<script [^>]*src="(http|//)|<link [^>]*href="(http|//)|@import' \
+               docs/knowledge-base/suprimentos-logica.html | grep -v 'www.w3.org'; then
+            echo 'FALHA: o HTML do modelo lógico referencia recursos externos'; exit 1
+          fi
+          python3 - <<'PY'
+          import pathlib, re, subprocess, sys, tempfile
+          html = pathlib.Path('docs/knowledge-base/suprimentos-logica.html').read_text(encoding='utf-8')
+          for i, js in enumerate(re.findall(r'<script>(.*?)</script>', html, re.S)):
+              alvo = pathlib.Path(tempfile.gettempdir()) / ('suprimentos-logica-%d.js' % i)
+              alvo.write_text(js, encoding='utf-8')
+              r = subprocess.run(['node', '--check', str(alvo)], capture_output=True, text=True)
+              if r.returncode != 0:
+                  print('FALHA: script %d nao faz parse' % i); print(r.stderr); sys.exit(1)
+          print('script do HTML: OK')
+          PY
+
+      - name: data.js está em sintonia com os CSV
+        run: |
+          set -euo pipefail
+          node prototypes/suprimentos/gerar-data.mjs
+          if ! git diff --exit-code -- prototypes/suprimentos/data.js; then
+            echo 'FALHA: data.js não corresponde aos CSV — correr node prototypes/suprimentos/gerar-data.mjs'; exit 1
+          fi
+          echo 'data.js: OK'
+
+      - name: Os dados estão rotulados como sintéticos
+        run: |
+          set -euo pipefail
+          grep -q 'SINTETICOS' prototypes/suprimentos/data.js || { echo 'FALHA: data.js sem aviso de dados sintéticos'; exit 1; }
+          for f in docs/datasets/*.csv; do
+            head -n 1 "$f" | grep -q 'DADOS SINT' || { echo "FALHA: $f sem aviso de dados sintéticos"; exit 1; }
+          done
+          grep -qi 'sinteticos' prototypes/suprimentos/app.js || { echo 'FALHA: o motor nao declara os dados sinteticos'; exit 1; }
+          echo 'rotulagem: OK'
+
+      - name: O protótipo não leva identificadores do cliente
+        run: |
+          set -euo pipefail
+          if grep -rInE 'CNPJ|Manutenção e Automa|twautomacao|TW Automa|11\.609\.786|Lauro de Freitas|docs/privado' \
+               prototypes/suprimentos/ docs/solucao/requisitos-app-suprimentos.md \
+               docs/knowledge-base/suprimentos-logica.md docs/knowledge-base/suprimentos-logica.html; then
+            echo 'FALHA: a peça leva identificadores que não podem ser públicos'; exit 1
+          fi
+          echo 'sigilo: OK'
+
+      - name: O texto não tem caracteres corrompidos (CJK/cirílico)
+        run: |
+          set -euo pipefail
+          if grep -rInP '[\x{4e00}-\x{9fff}\x{3040}-\x{30ff}\x{0400}-\x{04ff}]' \
+               --include='*.md' --include='*.html' --include='*.js' --include='*.css' \
+               prototypes/suprimentos/ docs/solucao/requisitos-app-suprimentos.md \
+               docs/knowledge-base/suprimentos-logica.md docs/knowledge-base/suprimentos-logica.html; then
+            echo 'FALHA: caracteres CJK/cirílico encontrados'; exit 1
+          fi
+          echo 'texto: OK'
+
+      - name: Nenhum segredo no repositório
+        run: |
+          set -euo pipefail
+          if grep -rInE '(ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|sk-[A-Za-z0-9]{32,})' \
+             --exclude-dir=.git --exclude='validate-*.yml' .; then
+            echo 'FALHA: padrão de segredo encontrado'; exit 1
+          fi
+          echo 'segredos: OK'

@@ -195,6 +195,18 @@
       "o_que_e": "Storyboard do insert de 58 s: 15 planos com cue sheet (VO, tela, som), linha do tempo e o card de sincronia com o pitch"
     },
     {
+      "id": "artefato/suprimentos",
+      "tipo": "artefato",
+      "caminho": "prototypes/suprimentos/index.html",
+      "o_que_e": "Protótipo mobile do gerencial de suprimentos: panorama com a cadeia, OS, índice de produtos 3D e cronograma"
+    },
+    {
+      "id": "artefato/suprimentos-logica",
+      "tipo": "artefato",
+      "caminho": "docs/knowledge-base/suprimentos-logica.html",
+      "o_que_e": "O mesmo modelo em oito vistas navegáveis, com a tabela de dados equivalente a cada vista"
+    },
+    {
       "id": "artefato/video-story",
       "tipo": "artefato",
       "caminho": "docs/pitch/video-story/",
@@ -211,6 +223,12 @@
       "tipo": "artefato",
       "caminho": "docs/panorama/wireframe.html",
       "o_que_e": "Wireframe estrutural do panorama: três direções de layout para a mesma informação (cópia pública curada)"
+    },
+    {
+      "id": "conhecimento/suprimentos-logica",
+      "tipo": "conhecimento",
+      "caminho": "docs/knowledge-base/suprimentos-logica.md",
+      "o_que_e": "O destilado escrito do modelo lógico da cadeia de suprimentos e chão: as catorze etapas, os estados, as invariantes e a espera que ninguém mediu"
     },
     {
       "id": "contrato/agents",
@@ -519,6 +537,12 @@
       "o_que_e": "Requisitos do módulo de PCP: as regras RN-01 a RN-06 que a UI espelha"
     },
     {
+      "id": "solucao/requisitos-suprimentos",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/requisitos-app-suprimentos.md",
+      "o_que_e": "Pesquisa de UX e requisitos: seis papéis, a jornada da OS à nota fiscal, RF/RS/RNF e o que falta medir"
+    },
+    {
       "id": "solucao/resumo",
       "tipo": "solucao",
       "caminho": "docs/solucao/resumo-solucao.md",
@@ -583,6 +607,12 @@
       "tipo": "spec",
       "caminho": "docs/prototipo/states.md",
       "o_que_e": "Os seis estados do artefacto, com gatilho e resultado visível"
+    },
+    {
+      "id": "spec/suprimentos",
+      "tipo": "spec",
+      "caminho": "prototypes/suprimentos/product.md",
+      "o_que_e": "Spec do protótipo mobile de suprimentos e chão: catorze etapas, o recurso de ensaio, o orçamento vivo e as premissas"
     }
   ],
   "arestas": [
@@ -839,6 +869,36 @@
       "porque": "o card de sincronia marca o minuto 5 do deck como o ponto de corte e de retomada do insert; o conteúdo do slide diverge (ver §6)"
     },
     {
+      "de": "artefato/suprimentos-logica",
+      "tipo": "implementa",
+      "para": "conhecimento/suprimentos-logica",
+      "porque": "as oito vistas são a materialização visual do destilado escrito"
+    },
+    {
+      "de": "artefato/suprimentos",
+      "tipo": "deriva-de",
+      "para": "artefato/ciclo-os",
+      "porque": "a mesma gramática de portão: uma pergunta, três estados e a causa escrita"
+    },
+    {
+      "de": "artefato/suprimentos",
+      "tipo": "deriva-de",
+      "para": "artefato/diagramas",
+      "porque": "a cadeia de catorze etapas parte da cadeia de valor de onze nós e do mapa de processo por área"
+    },
+    {
+      "de": "artefato/suprimentos",
+      "tipo": "deriva-de",
+      "para": "pitch/anatomia-3d",
+      "porque": "as seis figuras 3D e as suas quatro camadas são o índice de produtos"
+    },
+    {
+      "de": "artefato/suprimentos",
+      "tipo": "implementa",
+      "para": "solucao/requisitos-suprimentos",
+      "porque": "o protótipo implementa RF-01 a RF-14 da pesquisa de UX e espelha as regras RS-01 a RS-10"
+    },
+    {
       "de": "artefato/video-story",
       "tipo": "implementa",
       "para": "pitch/video-story",
@@ -857,6 +917,12 @@
       "porque": "a vista do mercado é a leitura visual do estudo de mercado e crescimento"
     },
     {
+      "de": "conhecimento/suprimentos-logica",
+      "tipo": "deriva-de",
+      "para": "artefato/ciclo-os",
+      "porque": "a cadeia de catorze etapas expande os sete portões do wireframe do ciclo da OS"
+    },
+    {
       "de": "contrato/agents",
       "tipo": "documenta",
       "para": "contrato/contributing",
@@ -867,6 +933,12 @@
       "tipo": "alimenta",
       "para": "app/pcp",
       "porque": "o catálogo diz que os CSV alimentam `forecastOrders` em `apps/pcp`"
+    },
+    {
+      "de": "dataset/catalogo",
+      "tipo": "alimenta",
+      "para": "artefato/suprimentos",
+      "porque": "os CSV sintéticos alimentam o `data.js` do protótipo, gerado por `prototypes/suprimentos/gerar-data.mjs`"
     },
     {
       "de": "edital/avaliacao",
@@ -1271,6 +1343,12 @@
       "porque": "o plano é a instrumentação que cada escopo do estudo compra"
     },
     {
+      "de": "solucao/requisitos-suprimentos",
+      "tipo": "deriva-de",
+      "para": "artefato/ciclo-os",
+      "porque": "os seis papéis e a jornada saem do que o wireframe do ciclo já assume"
+    },
+    {
       "de": "solucao/resumo-sinal",
       "tipo": "deriva-de",
       "para": "solucao/requisitos-pcp",
@@ -1329,6 +1407,12 @@
       "tipo": "documenta",
       "para": "artefato/prototipo-baixa",
       "porque": "os seis estados descrevem esse artefacto"
+    },
+    {
+      "de": "spec/suprimentos",
+      "tipo": "implementa",
+      "para": "artefato/suprimentos",
+      "porque": "a spec descreve a peça; onde o texto e o código divergem, o código manda"
     }
   ],
   "citacoes": [
@@ -1477,10 +1561,76 @@
       "mencoes": 1
     },
     {
+      "de": "artefato/suprimentos-logica",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 7
+    },
+    {
+      "de": "artefato/suprimentos-logica",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "artefato/suprimentos-logica",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "artefato/suprimentos-logica",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 9
+    },
+    {
       "de": "artefato/vistas-modelo",
       "para": "solucao/modelo",
       "tipo": "cita",
       "mencoes": 1
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 6
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "artefato/suprimentos-logica",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "dataset/csv",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "spec/design-system",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 7
     },
     {
       "de": "contrato/agents",
@@ -2611,6 +2761,48 @@
       "mencoes": 1
     },
     {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "dataset/csv",
+      "tipo": "cita",
+      "mencoes": 19
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "spec/design-system",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 6
+    },
+    {
       "de": "solucao/resumo-sinal",
       "para": "solucao/requisitos-pcp",
       "tipo": "cita",
@@ -2753,6 +2945,36 @@
       "para": "artefato/produto-pauta",
       "tipo": "cita",
       "mencoes": 1
+    },
+    {
+      "de": "spec/suprimentos",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "spec/suprimentos",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "spec/suprimentos",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "spec/suprimentos",
+      "para": "spec/design-system",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "spec/suprimentos",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 2
     }
   ],
   "dividas": [
@@ -2818,9 +3040,9 @@
     }
   ],
   "resumo": {
-    "nos": 97,
-    "arestas_declaradas": 124,
-    "citacoes": 237,
+    "nos": 102,
+    "arestas_declaradas": 133,
+    "citacoes": 260,
     "isolados": [],
     "regras_definidas": [
       "RN-01",
@@ -2829,6 +3051,16 @@
       "RN-04",
       "RN-05",
       "RN-06",
+      "RS-01",
+      "RS-02",
+      "RS-03",
+      "RS-04",
+      "RS-05",
+      "RS-06",
+      "RS-07",
+      "RS-08",
+      "RS-09",
+      "RS-10",
       "VC-01",
       "VC-02",
       "VC-03",

@@ -29,6 +29,9 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ler a operação peça a peça e o seu diagnóstico | `artefato/relatorio-ciclo-os` | `artefato/diagramas-ciclo-os` · `artefato/ciclo-os` |
 | ver as onze peças com a fotografia de cada uma | `artefato/galeria-fotos` | `artefato/relatorio-ciclo-os` · `artefato/diagramas-ciclo-os` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
+| ver o registo vivo da OS no telemóvel | `artefato/suprimentos` | `spec/suprimentos` · `artefato/suprimentos-logica` |
+| ver quem usa a app e a jornada da OS à nota | `solucao/requisitos-suprimentos` | `artefato/suprimentos` · `artefato/suprimentos-logica` |
+| ver as catorze etapas e as suas regras | `artefato/suprimentos-logica` | `conhecimento/suprimentos-logica` · `artefato/suprimentos` |
 | defender a solução na banca | `solucao/resumo` · `solucao/business-case` | `pitch/slide6` · `pitch/b-roll-5min` · `pitch/video-batches` · `pitch/landing-3d` |
 | escrever o pitch de 4 minutos e o texto da oratória | `pitch/roteiro-4min` | `pitch/narrativa-ciclo` · `pitch/deck` · `artefato/relatorio-ciclo-os` |
 | ver o que sustenta cada lâmina do pitch | `pitch/backend` | `pitch/roteiro-4min` · `pitch/deck` · `pitch/narrativa-ciclo` |
@@ -150,6 +153,11 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `processo/publicacao` | processo | `docs/prototipo/publicacao.md` | A fronteira da publicação: o que é público, o que o site serve e o que nunca sai |
 | `app/pcp` | app | `apps/pcp/README.md` | Módulo de PCP (React + Vite + TS + Vitest) — a única toolchain do repo |
 | `protegido/privado` | protegido | `docs/privado/` | Notas internas sigilosas (5.1.f): fora do git e fora deste grafo |
+| `spec/suprimentos` | spec | `prototypes/suprimentos/product.md` | Spec do protótipo mobile de suprimentos e chão: catorze etapas, o recurso de ensaio, o orçamento vivo e as premissas |
+| `artefato/suprimentos` | artefato | `prototypes/suprimentos/index.html` | Protótipo mobile do gerencial de suprimentos: panorama com a cadeia, OS, índice de produtos 3D e cronograma |
+| `solucao/requisitos-suprimentos` | solucao | `docs/solucao/requisitos-app-suprimentos.md` | Pesquisa de UX e requisitos: seis papéis, a jornada da OS à nota fiscal, RF/RS/RNF e o que falta medir |
+| `conhecimento/suprimentos-logica` | conhecimento | `docs/knowledge-base/suprimentos-logica.md` | O destilado escrito do modelo lógico da cadeia de suprimentos e chão: as catorze etapas, os estados, as invariantes e a espera que ninguém mediu |
+| `artefato/suprimentos-logica` | artefato | `docs/knowledge-base/suprimentos-logica.html` | O mesmo modelo em oito vistas navegáveis, com a tabela de dados equivalente a cada vista |
 
 ## 3. Arestas declaradas
 
@@ -280,6 +288,16 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/leitura-financeira` | deriva-de | `solucao/viabilidade-sistema` | os cinco escopos, a fase zero e os portões de investimento são os do estudo de sistema |
 | `artefato/leitura-financeira` | deriva-de | `artefato/vistas-modelo` | as quatro vistas mostram o resultado; a leitura mostra a história que esse resultado conta |
 
+| `artefato/suprimentos` | implementa | `solucao/requisitos-suprimentos` | o protótipo implementa RF-01 a RF-14 da pesquisa de UX e espelha as regras RS-01 a RS-10 |
+| `spec/suprimentos` | implementa | `artefato/suprimentos` | a spec descreve a peça; onde o texto e o código divergem, o código manda |
+| `artefato/suprimentos-logica` | implementa | `conhecimento/suprimentos-logica` | as oito vistas são a materialização visual do destilado escrito |
+| `conhecimento/suprimentos-logica` | deriva-de | `artefato/ciclo-os` | a cadeia de catorze etapas expande os sete portões do wireframe do ciclo da OS |
+| `artefato/suprimentos` | deriva-de | `artefato/ciclo-os` | a mesma gramática de portão: uma pergunta, três estados e a causa escrita |
+| `solucao/requisitos-suprimentos` | deriva-de | `artefato/ciclo-os` | os seis papéis e a jornada saem do que o wireframe do ciclo já assume |
+| `dataset/catalogo` | alimenta | `artefato/suprimentos` | os CSV sintéticos alimentam o `data.js` do protótipo, gerado por `prototypes/suprimentos/gerar-data.mjs` |
+| `artefato/suprimentos` | deriva-de | `artefato/diagramas` | a cadeia de catorze etapas parte da cadeia de valor de onze nós e do mapa de processo por área |
+| `artefato/suprimentos` | deriva-de | `pitch/anatomia-3d` | as seis figuras 3D e as suas quatro camadas são o índice de produtos |
+
 ## 4. Arestas derivadas (`cita`)
 
 Uma menção `docs/<caminho>.<md|html|csv|json>` dentro de um documento indexado **é** uma aresta `cita`
@@ -380,6 +398,7 @@ referenciar, não a definir.
 | `RN-xx` | `solucao/requisitos-pcp` |
 | `VC-xx` | `solucao/lean-canvas` |
 | `CI-xx` | `solucao/observabilidade` |
+| `RS-xx` | `solucao/requisitos-suprimentos` |
 
 A classe `divergencia` do §6 não tem verificação automática: o portão transporta-a para o grafo e nada mais.
 
