@@ -11,6 +11,7 @@ on:
       - 'docs/pitch/**'
       - 'scripts/testes/paginas-3d.test.mjs'
       - 'scripts/testes/anatomia-3d.test.mjs'
+      - 'scripts/testes/anatomia-modelos.test.mjs'
       - '.github/workflows/validate-pitch-3d.yml'
   push:
     branches: [main]
@@ -18,6 +19,7 @@ on:
       - 'docs/pitch/**'
       - 'scripts/testes/paginas-3d.test.mjs'
       - 'scripts/testes/anatomia-3d.test.mjs'
+      - 'scripts/testes/anatomia-modelos.test.mjs'
       - '.github/workflows/validate-pitch-3d.yml'
 
 permissions:
@@ -54,3 +56,15 @@ jobs:
           set -euo pipefail
           node --test scripts/testes/anatomia-3d.test.mjs
           echo 'anatomia 3D: OK'
+
+      - name: O catalogo dos seis modelos esta em sintonia com os manifestos
+        run: |
+          set -euo pipefail
+          # O catalogo e gerado, nao escrito a mao: o portao fecha que o
+          # ficheiro na arvore e exactamente o que o gerador produz, e que
+          # cada linha bate com o manifesto que aponta (pecas, niveis, pegada).
+          node --check docs/pitch/cena/anatomia-modelos.js
+          node --check docs/pitch/anatomia3d/build-catalogo.mjs
+          node docs/pitch/anatomia3d/build-catalogo.mjs --verificar
+          node --test scripts/testes/anatomia-modelos.test.mjs
+          echo 'catalogo: OK'

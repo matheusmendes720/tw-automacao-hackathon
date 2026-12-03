@@ -142,6 +142,9 @@
        animacao vivem em docs/pitch/vendor/ - ver o NOTICE do pitch. -->
   <script src="vendor/three.min.js"></script>
   <script src="vendor/anim.js"></script>
+  <script src="cena/cena-three.js"></script>
+  <script src="cena/anatomia-modelos.js"></script>
+  <script src="cena/anatomia-motobomba.js"></script>
   <script>
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const container = document.getElementById('bg');
@@ -180,99 +183,32 @@
     grid.position.y = -0.005;
     scene.add(grid);
 
-    // Skid group
+    // Skid group: a peca auditada, nao a maqueta.
+    /* O fundo da landing deixa de ser uma aproximacao: e a Fig 1 do kit
+     * Anatomy (o conjunto motobomba acoplado), com a geometria que o audit
+     * mediu. O catalogo (cena/anatomia-modelos.js) diz qual e o modelo e o
+     * manifesto traz a forma de cada peca; o conversor partilhado
+     * (cena/cena-three.js) transforma-a em malha — o mesmo caminho que a
+     * composicao 3D do pitch e a planta da fabrica usam. */
     const skid = new THREE.Group();
-
-    const steel = new THREE.MeshStandardMaterial({ color: 0x4a5568, roughness: 0.35, metalness: 0.55 });
-    const redPaint = new THREE.MeshStandardMaterial({ color: 0x8b2635, roughness: 0.45, metalness: 0.25 });
-    const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.4, metalness: 0.6 });
-    const copper = new THREE.MeshStandardMaterial({ color: 0xb87333, roughness: 0.3, metalness: 0.7 });
-    const cyanGlow = new THREE.MeshBasicMaterial({ color: 0x6fb3d2 });
-
-    // Base
-    const base = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 1.5), redPaint);
-    base.position.y = 0.07;
-    base.castShadow = true;
-    skid.add(base);
-
-    // Feet / cart wheels
-    for (const [x, z] of [[-1.4, -0.55], [1.4, -0.55], [-1.4, 0.55], [1.4, 0.55]]) {
-      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.12, 16), darkMetal);
-      wheel.rotation.z = Math.PI / 2;
-      wheel.position.set(x, 0.06, z);
-      skid.add(wheel);
+    const CATALOGO = globalThis.ANATOMIA_MODELOS;
+    const ESCALA_MM = 1 / 700;   /* 1 unidade da cena = 700 mm */
+    const VOLTAS = 32;
+    const modelo = ((CATALOGO && CATALOGO.modelos) || []).find((m) => m.id === 'motobomba');
+    if (modelo && globalThis.CENA_THREE && globalThis[modelo.figura]) {
+      const res = globalThis.CENA_THREE.montarFigura(globalThis[modelo.figura], { escala: ESCALA_MM, voltas: VOLTAS });
+      if (res.pecas.length) {
+        /* O conjunto fica centrado no pivot da cena e assenta no chao: a
+         * extensao vem do manifesto, nao de numeros escritos a mao. */
+        const ext = res.extensao;
+        res.grupo.position.set(
+          -((ext.min[0] + ext.max[0]) / 2) * ESCALA_MM,
+          -ext.min[2] * ESCALA_MM,
+          -((ext.min[1] + ext.max[1]) / 2) * ESCALA_MM
+        );
+        skid.add(res.grupo);
+      }
     }
-
-    // Pump bodies
-    function pump(x, z, scale) {
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.5, 24), steel);
-      body.position.set(x, 0.39, z);
-      body.scale.set(scale, 1, scale);
-      skid.add(body);
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.18, 0.1, 24), darkMetal);
-      cap.position.set(x, 0.66, z);
-      cap.scale.set(scale, 1, scale);
-      skid.add(cap);
-      const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.06, 24), steel);
-      flange.rotation.x = Math.PI / 2;
-      flange.position.set(x + 0.35, 0.39, z);
-      skid.add(flange);
-      return { body, cap, flange };
-    }
-    const p1 = pump(-0.9, 0, 1);
-    const p2 = pump(0.1, 0, 1.1);
-
-    // Motors
-    function motor(x, z) {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.62, 24), darkMetal);
-      m.rotation.z = Math.PI / 2;
-      m.position.set(x, 0.45, z);
-      skid.add(m);
-      const fan = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.08, 16), steel);
-      fan.rotation.z = Math.PI / 2;
-      fan.position.set(x - 0.34, 0.45, z);
-      skid.add(fan);
-      return { m, fan };
-    }
-    const m1 = motor(-0.35, 0);
-    const m2 = motor(0.65, 0);
-
-    // Pipes
-    const pipeGeo = new THREE.CylinderGeometry(0.06, 0.06, 1, 16);
-    const pipe1 = new THREE.Mesh(pipeGeo, copper);
-    pipe1.rotation.z = Math.PI / 2;
-    pipe1.position.set(-0.5, 0.82, 0);
-    skid.add(pipe1);
-    const pipe2 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.7, 16), copper);
-    pipe2.rotation.z = Math.PI / 2;
-    pipe2.position.set(0.35, 0.82, 0);
-    skid.add(pipe2);
-
-    // Manifold vertical
-    const manifold = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.55, 16), steel);
-    manifold.position.set(1.3, 0.42, 0);
-    skid.add(manifold);
-
-    // Control panel
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.1, 0.35), darkMetal);
-    panel.position.set(1.55, 0.62, -0.45);
-    skid.add(panel);
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.28), cyanGlow);
-    screen.position.set(1.86, 0.78, -0.45);
-    screen.rotation.y = Math.PI / 2;
-    skid.add(screen);
-
-    // Gauges
-    for (const [x, z] of [[-1.25, 0.35], [-1.25, -0.35], [1.0, 0.42]]) {
-      const g = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 16), steel);
-      g.rotation.x = Math.PI / 2;
-      g.position.set(x, 0.82, z);
-      skid.add(g);
-      const needle = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.08, 0.01), new THREE.MeshBasicMaterial({ color: 0xe0a458 }));
-      needle.position.set(x, 0.85, z);
-      skid.add(needle);
-    }
-
     scene.add(skid);
 
     // Floating particles
@@ -337,7 +273,6 @@
       particles.rotation.y = t * 0.05;
       if (!prefersReducedMotion) {
         skid.position.y = Math.sin(t) * 0.02;
-        screen.material.color.setHSL(0.55 + Math.sin(t * 1.5) * 0.02, 0.5, 0.65);
       }
       camera.lookAt(0, 0.7, 0);
       renderer.render(scene, camera);

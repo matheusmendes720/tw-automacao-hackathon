@@ -225,12 +225,15 @@ test('o pitch inteiro nao carrega nada externo', () => {
 })
 test('a cena consome a geometria auditada da anatomia', () => {
   const comp = ler('docs/pitch/composicao-servicos-3d.html')
+  assert.match(comp, /src="cena\/anatomia-modelos\.js"/, 'a cena tem de carregar o catalogo dos modelos')
   assert.match(comp, /src="cena\/anatomia-motobomba\.js"/, 'a cena tem de carregar o manifesto da anatomia')
-  assert.match(comp, /globalThis\.ANATOMIA_MOTOBOMBA/, 'a cena tem de ler o manifesto')
+  /* O manifesto e lido pelo nome que o catalogo diz: a cena nao escreve o
+   * nome do global a mao. */
+  assert.match(comp, /globalThis\[modelo\.figura\]/, 'a cena tem de ler o manifesto a partir do catalogo')
   /* Os niveis do drill vem do manifesto: a cena nao escreve os nomes das
    * camadas por sua conta. */
-  assert.match(comp, /ANATOMIA\.niveis/, 'os niveis da anatomia tem de vir do manifesto')
-  assert.match(comp, /const BANDA_ANATOMIA = \[/, 'a cena tem de ter a banda do drill')
+  assert.match(comp, /modelo\.manifesto\.niveis/, 'os niveis da anatomia tem de vir do manifesto')
+  assert.match(comp, /const BANDA_DRILL = \[/, 'a cena tem de ter a banda do drill')
   assert.match(comp, /id="scene-drill"/, 'a cena tem de mostrar o nivel da anatomia')
 })
 
@@ -365,5 +368,5 @@ test('o pull-back e um estado proprio, com a moto-bomba montada', () => {
   assert.match(comp, /const PULLBACK = \{/, 'a cena tem de ter o bloco do pull-back')
   /* No plano geral a moto-bomba volta a estar montada: desmontada, a bomba
    * ficava a flutuar ao fundo, que e o destroco que a nevoa esconde. */
-  assert.match(comp, /if \(progresso >= fim\) return 0;/, 'a anatomia tem de fechar no fim da banda')
+  assert.match(comp, /if \(progresso <= comeco \|\| progresso >= fim\) return 0;/, 'a anatomia tem de fechar no fim da banda')
 })
