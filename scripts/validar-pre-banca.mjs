@@ -38,6 +38,11 @@ export const MINIMO_LAMINA = 0.85
  * alternativo das imagens (que não se vêem no ecrã). */
 export const LIMITES_LAMINA = { 1: 45, 2: 125, 3: 165, 4: 170, 5: 130, 6: 120, 7: 195 }
 
+/* A reserva do kit Anatomy: uma pagina fora do ecrã, para os tres minutos de
+ * perguntas. O tecto e mais folgado que o das laminas: uma reserva le-se, nao
+ * se fala. */
+export const LIMITES_RESERVA = { 1: 175 }
+
 /* O laranja entra em três papéis e só (backend-pitch §5.10): a marca no título,
  * o dado que é nosso, e a luz do registo medido. */
 export const PAPEIS_LARANJA = {
@@ -83,6 +88,9 @@ export const FONTES_DECK = [
 ]
 export const FONTES_GUIAO = [...FONTES_DECK, 'docs/pitch/roteiro-4min.md', 'docs/pitch/b-roll-pauta-5min.md']
 
+/* A reserva fala do kit Anatomy: os numeros dela saem do dossie do kit. */
+export const FONTES_RESERVA = [...FONTES_DECK, 'docs/pitch/anatomia-3d.md']
+
 /* Números que são da estrutura do próprio deck: paginação, data da apresentação
  * e marcadores de lista. Tudo o resto tem de vir de uma fonte. */
 export const NUMEROS_ESTRUTURAIS = new Set([
@@ -112,6 +120,52 @@ export function laminasDoDeck(html) {
     const fim = p.indexOf('</section>')
     return fim === -1 ? p : p.slice(0, fim)
   })
+}
+
+/* A reserva: a pagina do kit Anatomy que fica depois da septima lamina.
+ * E uma "slide reserva": o seletor e diferente do das laminas, para o portao
+ * contar sete e nao oito. */
+export function reservasDoDeck(html) {
+  const partes = html.split(/<section class="slide reserva">/).slice(1)
+  return partes.map((p) => {
+    const fim = p.indexOf('</section>')
+    return fim === -1 ? p : p.slice(0, fim)
+  })
+}
+
+/* O catalogo do kit Anatomy: a fonte da orientacao de cada peca. A reserva
+ * declara a orientacao; o catalogo diz qual e. */
+export function catalogoDoKit(raiz = RAIZ) {
+  const p = join(raiz, 'docs', 'pitch', 'cena', 'anatomia-modelos.js')
+  if (!existsSync(p)) return null
+  const txt = readFileSync(p, 'utf8')
+  const i = txt.indexOf('{')
+  const j = txt.lastIndexOf('}')
+  if (i < 0 || j <= i) return null
+  try {
+    return JSON.parse(txt.slice(i, j + 1))
+  } catch {
+    return null
+  }
+}
+
+/* Sem acentos e em minusculas: o deck escreve "Secção" e o catalogo
+ * "Secao" — a comparacao nao pode falhar por causa de um acento. */
+export function semAcentos(s) {
+  let out = ''
+  for (const ch of String(s).normalize('NFD')) {
+    const cp = ch.codePointAt(0)
+    if (cp < 0x300 || cp > 0x36f) out += ch
+  }
+  return out.toLowerCase()
+}
+
+/* As placas da reserva: uma por peca do kit, pela ordem do catalogo. */
+export function placasDaReserva(reserva) {
+  return reserva
+    .split('<div class="peca">')
+    .slice(1)
+    .map((c) => c.split('</div>')[0])
 }
 
 export function cssDoDeck(html) {
@@ -325,7 +379,45 @@ export function verificarDeck(html, { raiz = RAIZ, versionados = null } = {}) {
     )
   }
 
-  /* 12. todas as imagens existem e estão versionadas */
+  /* 12. a reserva do kit Anatomy: a Fig 5 entra no pitch como peca da equipa, e a
+   * orientacao de cada placa e a do catalogo — uma fonte so. */
+  const reservas = reservasDoDeck(html)
+  add(reservas.length === 1, `o deck tem uma reserva do kit Anatomy (tem ${reservas.length})`)
+  if (reservas.length === 1) {
+    const reserva = reservas[0]
+    const texto = textoVisivel(reserva)
+    const palavras = contarPalavras(texto)
+    const tecto = LIMITES_RESERVA[1]
+    add(palavras <= tecto, `a reserva tem ${palavras} palavras visiveis (tecto ${tecto})`)
+    const cat = catalogoDoKit(raiz)
+    add(Boolean(cat), 'o catalogo do kit Anatomy esta no repo')
+    if (cat) {
+      const placas = placasDaReserva(reserva)
+      add(
+        placas.length === cat.modelos.length,
+        `a reserva lista as ${cat.modelos.length} pecas do kit (lista ${placas.length})`,
+      )
+      for (const modelo of cat.modelos) {
+        const placa = placas.find((c) => semAcentos(c).includes(semAcentos(modelo.titulo)))
+        add(Boolean(placa), `a reserva lista ${modelo.titulo}`)
+        if (placa) {
+          const esperado = modelo.produto ? 'produto da equipa' : 'de um terceiro'
+          add(
+            semAcentos(placa).includes(esperado),
+            `a reserva declara ${modelo.titulo} como «${esperado}»`,
+          )
+        }
+      }
+    }
+    const conhecidos = numerosConhecidos(FONTES_RESERVA, raiz)
+    const sem = numerosSemFonte(texto, conhecidos)
+    add(
+      sem.length === 0,
+      `os numeros impressos na reserva estao nas fontes${sem.length ? ': ' + sem.map((s) => s.cru).join(', ') : ''}`,
+    )
+  }
+
+  /* 13. todas as imagens existem e estão versionadas */
   for (const m of html.matchAll(/<img[^>]+src="([^"]+)"/g)) {
     const p = ('docs/pitch/' + m[1]).replace(/\\/g, '/')
     add(existsSync(join(raiz, p)), `a imagem ${m[1]} existe`)

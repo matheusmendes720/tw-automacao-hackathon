@@ -4,6 +4,10 @@
  * apanhar o que tem de apanhar, o palco recebe um slide com texto a 12 px ou um
  * número inventado — e ninguém o vê até ser tarde.
  *
+ * A reserva do kit Anatomy também passa por aqui: tem de existir, tem tecto, e a
+ * orientação de cada placa é a do catálogo dos seis modelos — a Fig 5 conta
+ * como peça da equipa.
+ *
  * Corre com: node --test scripts/testes/validar-pre-banca.test.mjs
  */
 
@@ -165,3 +169,42 @@ test('os três papéis do laranja estão declarados no portão', () => {
   assert.deepEqual(Object.keys(PAPEIS_LARANJA).sort(), ['dado', 'luz', 'marca'])
   assert.equal(PPM, 145, 'o ritmo do pitch são 145 palavras por minuto')
 })
+
+test('o portão apanha a reserva que falta', () => {
+  const i = deck.indexOf('<section class="slide reserva">');
+  const j = deck.indexOf('</section>', i) + '</section>'.length;
+  const mau = deck.slice(0, i) + deck.slice(j);
+  assert.notEqual(mau, deck, 'a reserva não foi encontrada no deck');
+  const r = verificarDeck(mau, { raiz });
+  assert.ok(
+    r.problemas.some((p) => p.includes('reserva do kit Anatomy')),
+    'o portão tem de apanhar a reserva que falta',
+  );
+});
+
+test('o portão apanha a reserva que devolve o V8 ao método', () => {
+  const mau = deck.replace(
+    '<span class="nome">Motor V8 de 7 litros</span><span class="papel">produto da equipa</span>',
+    '<span class="nome">Motor V8 de 7 litros</span><span class="papel">demonstrador do metodo</span>',
+  );
+  assert.notEqual(mau, deck, 'a placa do V8 não foi encontrada');
+  const r = verificarDeck(mau, { raiz });
+  assert.ok(
+    r.problemas.some((p) => p.includes('Motor V8 de 7 litros')),
+    'o portão tem de apanhar o V8 que não é peça da equipa',
+  );
+});
+
+test('o portão apanha a reserva que dá a ETA à equipa', () => {
+  const mau = deck.replace(
+    '<span class="papel da-terceira">de um terceiro</span>',
+    '<span class="papel da-terceira">produto da equipa</span>',
+  );
+  assert.notEqual(mau, deck, 'a placa da ETA não foi encontrada');
+  const r = verificarDeck(mau, { raiz });
+  assert.ok(
+    r.problemas.some((p) => p.includes('ETA compacta de 100 L/s')),
+    'o portão tem de apanhar a ETA que passou a peça da equipa',
+  );
+});
+
