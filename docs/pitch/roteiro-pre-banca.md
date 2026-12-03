@@ -11,7 +11,7 @@
 | Eixo do pitch | **A** — pré-visita, o método | as sete lâminas são o método escrito, não os portões |
 | Duração | **4:00** de palco, a 145 palavras/min | este guião, lâmina a lâmina, com contagem de palavras |
 | Insert de vídeo | **opção A** — 25 s, dentro da lâmina 3, com fala por cima | §4.1 |
-| Insert do app | **21 s**, logo depois de anunciar a solução (lâmina 5), com fala por cima | §4.2 |
+| Insert do app | **28 s**, logo depois de anunciar a solução (lâmina 5), com fala por cima | §4.2 |
 | Eixo do valor (9.13) | **promessa cumprível** — prazos, receita, fila e garantia | a lâmina 7: o pedido mantém-se, a promessa muda |
 | Contacto | **na nota da lâmina 7**, no rodapé | o nome, o e-mail e o telefone; o endereço público fica no canto do ecrã, ao lado do selo |
 | Reserva do critério III | **executada** — a reserva do kit Anatomy, no fim do deck | `docs/pitch/deck.html`: uma página fora do ecrã, com as seis peças do kit, peça a peça |
@@ -21,9 +21,10 @@ pausas, o tempo de respirar e o corte entre lâminas. O insert de 25 s corre **p
 fala da lâmina 3 — não é uma pausa. Cabe num slot de 5 min com folga, e deixa os 3 min de
 perguntas intactos. [observado]
 
-O insert do app são **21 s** de ecrã real do protótipo mobile, e correm **por baixo** da fala da
+O insert do app são **28 s** de ecrã real do protótipo mobile, e correm **por baixo** da fala da
 lâmina 5, nos mesmos termos: nenhum dos dois inserts é uma pausa, e nenhum dos dois come
-palavra. [observado]
+palavra. O percurso mudou depois da primeira gravação: a barra de atalhos deixou de ser o
+caminho — abre-se, a lista passa devagar, e a navegação faz-se pelas abas. [observado]
 
 **A regra do guião:** cada lâmina fecha com a pergunta que a lâmina seguinte responde, e nenhum
 número sai da boca sem a premissa na mesma frase. [observado]
@@ -51,15 +52,15 @@ slide 5. **O que nunca se corta:** os números, as premissas e a promessa. [obse
 | 2 | O problema | 0:22–1:10 | 48 s | 116 palavras | — |
 | 3 | Como é hoje | 1:10–2:00 | 50 s | 121 palavras | 25 s por cima |
 | 4 | A solução | 2:00–2:38 | 38 s | 92 palavras | — |
-| 5 | O protótipo | 2:38–3:02 | 24 s | 58 palavras | 21 s por cima (2:38–2:59) |
-| 6 | O negócio | 3:02–3:35 | 33 s | 80 palavras | — |
+| 5 | O protótipo | 2:38–3:06 | 28 s | 68 palavras | 28 s por cima (2:38–3:06) |
+| 6 | O negócio | 3:06–3:35 | 29 s | 70 palavras | — |
 | 7 | O pedido | 3:35–4:00 | 25 s | 60 palavras | — |
-| | **Total** | | **240 s** | **580 palavras** | **46 s** — 25 s na lâmina 3 e 21 s na lâmina 5, os dois por baixo da fala |
+| | **Total** | | **240 s** | **580 palavras** | **53 s** — 25 s na lâmina 3 e 28 s na lâmina 5, os dois por baixo da fala |
 
 **O que fica fora da contagem.** O portão lê só o bloco de fala: os **ganchos** (uma pergunta por
-lâmina) e o **fecho** da última lâmina são ditos por cima da janela, e os **dois inserts** (46 s de
-ecrã) correm por baixo da fala — nada disto entra nos tectos. As sete falas ocupam **≈ 3:41**; com os
-ganchos e o **fecho de 43 s**, o pitch fica em **≈ 4:49** — cabe no slot de 5 min do demoday
+lâmina) e o **fecho** da última lâmina são ditos por cima da janela, e os **dois inserts** (53 s de
+ecrã) correm por baixo da fala — nada disto entra nos tectos. As sete falas ocupam **≈ 3:43**; com os
+ganchos e o **fecho de 43 s**, o pitch fica em **≈ 4:51** — cabe no slot de 5 min do demoday
 (`docs/edital/regras.md`), e o corte de emergência são os ganchos do slide 3 e do slide 5. [observado]
 
 O **fecho da lâmina 7** são **43 s por cima da janela**: não entra em nenhum tecto e não mexe no
@@ -116,26 +117,26 @@ fica abaixo dos tectos — o que sobra é o que se respira e o que se corta.
 
 *Gancho:* corre sem rede — isso corre mesmo?
 
-### 5 · O protótipo — 2:38–3:02 · 24 s de fala · 58 palavras · insert de 21 s
+### 5 · O protótipo — 2:38–3:06 · 28 s de fala · 68 palavras · insert de 28 s
 
 > Isto corre, e corre no chão. O registo aparece no passo, não no relatório: cada etapa fica
 > concluída ou pendente, e a confirmação fica escrita — quem assinou, quando, e o que ficou por
 > fazer. No mesmo registo, com evidência por etapa e por conjunto: ordem de produção, PGR,
-> ergonomia, qualidade e horas.
+> ergonomia, qualidade e horas. E um atalho para qualquer vista, etapa ou produto, no mesmo
+> ecrã.
 
-*Insert:* de 2:38 a 2:59 corre o excerto de 21 s do protótipo mobile, com o apresentante a
-falar por cima (§4.2). Abre-se logo depois de anunciar a solução e fecha nos últimos 3 s da
-lâmina, quando o deck volta ao ecrã.
+*Insert:* de 2:38 a 3:06 corre o excerto de 28 s do protótipo mobile, com o apresentante a
+falar por cima (§4.2). Abre-se logo depois de anunciar a solução e corre até ao fim da lâmina:
+o excerto é a própria lâmina 5, e o deck volta ao ecrã às 3:06 com a lâmina 6.
 
 *Gancho:* e o registo — vale o dinheiro?
 
-### 6 · O negócio — 3:02–3:35 · 33 s de fala · 80 palavras
+### 6 · O negócio — 3:06–3:35 · 29 s de fala · 70 palavras
 
-> O custo é o número de métodos distintos — não o número de pedidos, nem o número de pessoas. No
-> nosso modelo: 11,3 horas devolvidas por skid, de 34,5 para 23,2 horas-homem. A R$ 45 por hora,
-> R$ 508,50 por skid; o mês fecha em 79,8 horas, com dois quadros: R$ 3.591 por mês,
-> com payback de 0,8 a 1,3 mês. A premissa de volume é conservadora. Zero de software. E prometemos
-> 33% — o estudo publicado mediu 44,75%.
+> O custo é o número de métodos distintos — não o número de pedidos. No nosso modelo: 11,3 horas
+> devolvidas por skid, de 34,5 para 23,2 horas-homem. A R$ 45 por hora, R$ 508,50 por skid; o mês
+> fecha em 79,8 horas, com dois quadros: R$ 3.591 por mês, com payback de 0,8 a 1,3 mês. A
+> premissa de volume é conservadora. E prometemos 33% — o estudo mediu 44,75%.
 
 *Gancho:* payback de 0,8 a 1,3 mês — e o que pedem, e o que prometem?
 
@@ -199,30 +200,32 @@ seis quadros do insert está no ecrã: o insert serve o arco, o ecrã serve o ar
 | Material | os quadros em `frames/` e o plano de filmagem em `b-roll-pauta-5min.md` |
 | Como se corta | o fatiador (`scripts/fatiar-videos.mjs`) corta por grupos de amostras — o excerto sai do filme já feito |
 
-### 4.2 O insert de 21 s — o protótipo mobile, logo depois da solução
+### 4.2 O insert de 28 s — o protótipo mobile, logo depois da solução
 
 Decisão do dono: o insert abre-se **logo depois de anunciar a solução** — no 2:38, quando a
-lâmina 4 (A solução) termina, e fecha no 2:59, ainda dentro da lâmina 5. Por baixo corre a voz
-do apresentante; a lâmina 5 volta ao ecrã nos últimos 3 s.
+lâmina 4 (A solução) termina, e fecha às 3:06, no fim da lâmina 5. Por baixo corre a voz do
+apresentante; o excerto é a própria lâmina 5 — o deck volta ao ecrã com a lâmina 6.
 
 É o registo vivo **na mão de quem está no chão**: o ecrã é o protótipo mobile a correr, com
 dados sintéticos — o rodapé do próprio ecrã declara «Dados sintéticos · DEMO».
 
 | Tempo | O que se vê |
 |---|---|
-| 0:00–0:03 | o infográfico da cadeia, na lente **Carga** |
-| 0:03–0:07 | as lentes **Fila** e **Horas** — o estado das ordens e as horas de referência de cada etapa |
-| 0:07–0:09 | **Atalhos** — a paleta abre, sem o teclado por cima, e leva a qualquer vista, etapa ou produto |
-| 0:09–0:13 | a etapa **BASE** abre como folha por cima do ecrã, com os atalhos para as outras vistas |
-| 0:13–0:17 | as ordens da etapa, filtradas, com a data de entrega e a data prevista |
-| 0:17–0:21 | o **Cronograma** — barras por etapa, a espera em tracejado, a data prometida |
+| 0:00–0:02 | o infográfico da cadeia, na lente **Carga** |
+| 0:02–0:08 | **Atalhos** — a paleta abre e a lista passa devagar, do meio ao topo: o resumo do que se pode abrir |
+| 0:08–0:11 | as **ordens de serviço** — a fila viva, com a data de entrega e a data prevista |
+| 0:11–0:14 | as três lentes do infográfico: **Fila**, **Horas** e **Carga** |
+| 0:14–0:18 | o **índice de produtos** — os seis produtos com a figura isométrica |
+| 0:18–0:22 | o **Cronograma** — barras por etapa, a espera em tracejado, a data prometida |
+| 0:22–0:25 | a etapa **BASE** abre como folha por cima do ecrã |
+| 0:25–0:28 | a acção que trava a fila: **marcar fuga no ensaio** — o aviso aparece |
 
 | Campo | Valor |
 |---|---|
-| Janela | de 2:38 a 2:59, logo depois da lâmina 4 (A solução) |
+| Janela | de 2:38 a 3:06, logo depois da lâmina 4 (A solução) — cobre a lâmina 5 |
 | Som | sem locução; a voz é a do apresentador, por cima |
 | Material | os quadros em `capturas/suprimentos-app-*.png` e o protótipo em `prototypes/suprimentos/` |
-| Como se refaz | o protótipo corre offline, sem rede: abre-se `prototypes/suprimentos/index.html` e repete-se o percurso |
+| Como se refaz | o protótipo corre offline, sem rede: abre-se `prototypes/suprimentos/index.html` — o mesmo ecrã está publicado em `/suprimentos/` — e repete-se o percurso |
 
 O excerto não precisa de montagem: é o ecrã do protótipo a correr, gravado como está. [observado]
 
@@ -253,7 +256,7 @@ O que sai do palco e fica pronto na reserva:
 1. Ensaiar três vezes com cronómetro, a ler em voz alta e sem parar. [observado]
 2. O insert entra aos 1:10: quem o toca tem de estar com o vídeo pronto e o ecrã em modo slideshow.
 3. O insert do app entra aos 2:38, logo depois da lâmina 4 — o mesmo estado de slideshow, com o
-   excerto de 21 s pronto. Quem o toca não tem de dizer nada: a voz continua por cima.
+   excerto de 28 s pronto. Quem o toca não tem de dizer nada: a voz continua por cima.
 4. A condição de saída diz-se no fecho, **antes** da pergunta, e a última frase é a pergunta:
    «Aceitam o trabalho?». O pedido responde-se com o silêncio, não com mais uma frase. [observado]
 5. Se o ensaio der mais de 4:40, cortam-se os ganchos do slide 3 e do slide 5; se der mais de 4:55,
@@ -273,9 +276,9 @@ lâmina das sete e sem mexer no orçamento de 4:00. A S-6 do backend está execu
 E, do fecho: o **contacto** — nome, e-mail e telefone — que a lâmina 7 passa a exibir no rodapé.
 Sem ele o fecho é um pedido sem destinatário, e é a única linha que bloqueia o palco.
 
-Fica também por decidir **se os dois inserts convivem**: o de 25 s (b-roll, lâmina 3) e o de 21 s
-(app, lâmina 5) são 46 s de ecrã num pitch de 4:00. Como nenhum dos dois come palavra, o
-orçamento de fala não muda; o que muda é aatenção. [observado]
+Fica também por decidir **se os dois inserts convivem**: o de 25 s (b-roll, lâmina 3) e o de 28 s
+(app, lâmina 5) são 53 s de ecrã num pitch de 4:00. Como nenhum dos dois come palavra, o
+orçamento de fala não muda; o que muda é a atenção. [observado]
 
 ## Sources
 

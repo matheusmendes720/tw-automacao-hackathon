@@ -10,7 +10,7 @@ palco e o que fica no site, sem material do cliente.
 | `deck.html` | O deck: 7 lâminas, uma por critério de avaliação, em 1920×1080, e a **reserva** do kit Anatomy no fim. Abre-se com duplo clique. |
 | `roteiro-pre-banca.md` | O guião de oratória da versão pré-banca: 4:00 de palco, palavra a palavra, com o orçamento medido e o portão que o verifica. |
 | `illustrations/` | As três ilustrações do deck (a lâmina 2 é um diagrama, não uma imagem). São composições sintéticas — não são fotografias do cliente. |
-| `capturas/` | A captura real do protótipo que a lâmina 5 mostra: a etapa de expedição do cockpit, a correr offline. É um ecrã do protótipo, com dados sintéticos de demonstração. E os três quadros do insert do app (`suprimentos-app-*.png`), gravados no telemóvel. |
+| `capturas/` | A captura real do protótipo que a lâmina 5 mostra: a etapa de expedição do cockpit, a correr offline. É um ecrã do protótipo, com dados sintéticos de demonstração. E os três quadros do insert do app (`suprimentos-app-*.png`), capturados do protótipo a correr, no ecrã de telemóvel. |
 | `frames/` | Os dez quadros do b-roll (BN-01 a BN-10) e a série nova (`nano-A1` a `nano-E4`, mais `nano-S1`). São imagens geradas: até à visita técnica não há filmagem da fábrica. |
 | `anatomia-3d.md` | O dossiê do kit Anatomy: as seis peças, a anatomia auditada em quatro camadas e a lacuna do motor V8 (fechada). É a fonte da reserva do deck. |
 | `backend-pitch.md` | O backend do pitch: a análise das sete lâminas, o texto de fundo, a crítica aos visuais actuais e as peças novas, para iterar antes de mexer no deck. |
@@ -40,7 +40,7 @@ O deck não usa rede: nem `<script>`, nem `<link>`, nem `<img>` externo.
    com **cinco** saídas. Leva `nano-B3` (o tempo-padrão medido) e, ao pé, a banda do KPI com os
    três números lado a lado.
 5. **O protótipo** — o registo aparece no passo, não no relatório, com a **captura real** do
-   protótipo a correr. Logo depois de anunciar a solução entra o **insert de 21 s** do
+   protótipo a correr. Logo depois de anunciar a solução entra o **insert de 28 s** do
    protótipo mobile: o ecrã real, por baixo da voz, até ao fim da lâmina.
 6. **O negócio** — o custo é o número de métodos distintos: `R$ 3.591` a 64 px, mais três
    números de apoio, com a premissa escrita ao lado de cada um.
