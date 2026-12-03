@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 109 nós, 160 arestas declaradas, 267 citações; 8 pendências de
+**Números de hoje:** 110 nós, 162 arestas declaradas, 270 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -48,6 +48,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` |
 | abrir a figura em 3D e rodar a peça | `artefato/figura-eta-3d` | `pitch/anatomia-3d` · `artefato/figura-motobomba-3d` · `artefato/figura-painel-3d` · `artefato/figura-incendio-3d` · `artefato/figura-hydro-mpc-3d` · `artefato/figura-v8-3d` |
 | saber que modelos existem e onde cada um entra | `pitch/anatomia-modelos` | `pitch/anatomia-3d` · `pitch/composicao-servicos-3d` · `pitch/landing-3d` |
+| ver que plantas virtuais 3D existem para o port web | `pesquisa/plantas-virtuais-3d` | `pitch/anatomia-3d` · `pitch/composicao-servicos-3d` |
 | abrir a figura desenhada e descer as suas camadas | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` | `pitch/anatomia-3d` |
 | saber onde está a planta e a cota de uma peça | `pesquisa/fontes-planta-cad` | `pesquisa/casos-skids` |
 | levar o gêmeo 3D da fábrica ao nível de gestão de produção | `pesquisa/simulacao-gestao` | `pesquisa/arquitetura-interop` · `pitch/anatomia-3d` |
@@ -76,6 +77,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pesquisa/bibliotecas-estilo` | pesquisa | `docs/pesquisa/bibliotecas-estilo-produto.md` | As bibliotecas verificadas para o produto de dados e o registo visual de HMI industrial que evita o dashboard genérico |
 | `pesquisa/fontes-planta-cad` | pesquisa | `docs/pesquisa/fontes-planta-cad-catalogo.md` | Onde está, online, a planta e a cota de catálogo de cada peça do skid e do quadro, verificadas por download |
 | `pesquisa/simulacao-gestao` | pesquisa | `docs/pesquisa/simulacao-fabrica-gestao.md` | Do simulador de demonstração ao nível de gestão de fábrica: ferramentas DES, standards, caos com desenho pareado e gêmeos digitais, com 191 fontes verificadas |
+| `pesquisa/plantas-virtuais-3d` | pesquisa | `docs/pesquisa/plantas-virtuais-3d-web.md` | Plantas virtuais 3D para o browser: a anatomia mecânica interactiva, as ETAs e gêmeos digitais, e o que o port CAD→web exige, com 46 fontes verificadas |
 | `spec/design-system` | spec | `docs/knowledge-base/artifact-design-system.md` | Design system dos artefactos: princípios, tokens, componentes e estados |
 | `spec/product-ux` | spec | `docs/knowledge-base/product-ux.md` | UX e tokens do protótipo `produto-pauta.html`: abas, widgets, regras espelhadas (tokens da §1 desactualizados, ver §6) |
 | `spec/prototipo-brief` | spec | `docs/prototipo/brief.md` | Brief do artefacto PAUTA: o que a banca vê e o que fica de fora |
@@ -240,6 +242,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/requisitos-simulacao-3d` | deriva-de | `pitch/landing-3d` | a direção de arte, a paleta e o padrão scroll-driven são herdados da landing |
 | `pitch/anatomia-3d` | implementa | `pitch/requisitos-simulacao-3d` | as figuras executam os requisitos: medidas reais de catálogo e de edital, camadas e a linha de serviço que cada camada serve |
 | `pitch/anatomia-3d` | deriva-de | `pesquisa/fontes-planta-cad` | cada cota das figuras sai de uma fonte de catálogo verificada, listada por peça no dossiê |
+| `pitch/anatomia-3d` | deriva-de | `pesquisa/plantas-virtuais-3d` | o gesto da cena web — explode contínuo, corte ao vivo, X-ray e a proveniência do número — sai das referências verificadas nesta pesquisa |
+| `pitch/composicao-servicos-3d` | deriva-de | `pesquisa/plantas-virtuais-3d` | as plantas virtuais verificadas são o padrão de referência para a cena que embute os seis modelos do caderno |
 | `pesquisa/simulacao-gestao` | deriva-de | `pesquisa/arquitetura-interop` | o vocabulário de OPC UA, ISA-95 e histórico vem do dossiê de interoperabilidade; esta peça aplica-o à camada de gestão |
 | `pesquisa/simulacao-gestao` | documenta | `protegido/privado` | o dossiê diz como o gêmeo 3D privado sobe de demonstração a nível de gestão, sem levar material do cliente para o grafo |
 | `pesquisa/fontes-planta-cad` | deriva-de | `pesquisa/casos-skids` | as famílias de peça a cotar são as oito do BOM de skid que o dossiê de casos já mediu |
