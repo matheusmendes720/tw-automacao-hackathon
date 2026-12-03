@@ -13,6 +13,7 @@
 | Insert de vídeo | **opção A** — 25 s, dentro da lâmina 3, com fala por cima | §4.1 |
 | Insert do app | **21 s**, logo depois de anunciar a solução (lâmina 5), com fala por cima | §4.2 |
 | Eixo do valor (9.13) | **promessa cumprível** — prazos, receita, fila e garantia | a lâmina 7: o pedido mantém-se, a promessa muda |
+| Contacto | **no canto do ecrã**, na lâmina 7 | a etiqueta com o endereço público, no topo direito |
 
 O palco fecha em **240 s** e a fala em **≈ 3:40**, a 145 palavras/min: a diferença são as
 pausas, o tempo de respirar e o corte entre lâminas. O insert de 25 s corre **por baixo** da
@@ -140,7 +141,8 @@ lâmina, quando o deck volta ao ecrã.
 > A métrica do custo: métodos distintos antes e depois. E a condição de saída: se o montador não
 > marcar sozinho, o piloto para.
 
-*Fecho:* fica construída uma promessa que se cumpre — e um registo que a audita, por etapa, e que alimenta o PGR.
+*Fecho:* fica construída uma promessa que se cumpre — e um registo que a audita, por etapa, e que alimenta o PGR. O
+endereço público está no canto do ecrã: é lá que ficam a ficha técnica, o guião e os números.
 
 ## 4. Os dois inserts
 
@@ -152,6 +154,10 @@ cima e o deck volta ao ecrã quando cada excerto acaba. [observado]
 Decisão §9.3, opção A: o insert fica **dentro da lâmina 3**, com o apresentante a falar por
 cima e sem locução — a voz é a do apresentante. Os seis planos saem do b-roll já feito; as
 durações são as do plano de filmagem, e a soma é conferida pelo portão.
+
+O excerto **não repete o que está no ecrã**: a lâmina 3 mostra a série nova (`nano-B1`, a passagem de
+turno; `nano-E2`, o método escrito à mão) e a lâmina 4 o `nano-B3` do cronómetro. Nenhum dos
+seis quadros do insert está no ecrã: o insert serve o arco, o ecrã serve o argumento. [observado]
 
 | Plano | O que se vê | Duração |
 |---|---|---|
