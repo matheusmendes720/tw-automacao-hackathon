@@ -339,6 +339,12 @@
       "o_que_e": "Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts"
     },
     {
+      "id": "pitch/backend",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/backend-pitch.md",
+      "o_que_e": "O backend do pitch: a análise das sete lâminas, o texto de fundo, a crítica aos visuais actuais, as peças novas propostas e as decisões em aberto, para iterar antes de mexer no deck"
+    },
+    {
       "id": "pitch/cenarios",
       "tipo": "pitch",
       "caminho": "docs/pitch/scenarios.md",
@@ -897,6 +903,36 @@
       "tipo": "deriva-de",
       "para": "solucao/resumo",
       "porque": "o mapa do insert deriva do pitch de 7 slides que está no resumo §5"
+    },
+    {
+      "de": "pitch/backend",
+      "tipo": "deriva-de",
+      "para": "pitch/deck",
+      "porque": "o backend audita o deck em palco lâmina a lâmina: o que está escrito, o que se vê e o que está mal"
+    },
+    {
+      "de": "pitch/backend",
+      "tipo": "deriva-de",
+      "para": "pitch/narrativa-ciclo",
+      "porque": "as duas âncoras e o pedido novo ficam registados com a data, sem apagar o anterior"
+    },
+    {
+      "de": "pitch/backend",
+      "tipo": "deriva-de",
+      "para": "pitch/roteiro-4min",
+      "porque": "o backend audita e prolonga o guião de 4 minutos: o texto de fundo, o orçamento por lâmina e a semiótica"
+    },
+    {
+      "de": "pitch/backend",
+      "tipo": "deriva-de",
+      "para": "solucao/business-case",
+      "porque": "os números citados vêm do business case; o backend não recalcula nenhum"
+    },
+    {
+      "de": "pitch/backend",
+      "tipo": "implementa",
+      "para": "edital/avaliacao",
+      "porque": "o mapa lâmina → critério é a leitura que a banca dá nota"
     },
     {
       "de": "pitch/cenarios",
@@ -1613,6 +1649,144 @@
       "para": "solucao/resumo",
       "tipo": "cita",
       "mencoes": 4
+    },
+    {
+      "de": "pitch/backend",
+      "para": "artefato/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "artefato/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/backend",
+      "para": "artefato/direcao-visual",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "artefato/figura-s1",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "artefato/figura-s2",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "artefato/figura-s6",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "artefato/leitura-financeira",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "artefato/produto-pauta",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/backend",
+      "para": "artefato/relatorio-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "edital/avaliacao",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/backend",
+      "para": "edital/backlog",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "pitch/cenarios",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 9
+    },
+    {
+      "de": "pitch/backend",
+      "para": "pitch/frames-nano",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "pitch/guia",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/backend",
+      "para": "pitch/narrativa-ciclo",
+      "tipo": "cita",
+      "mencoes": 7
+    },
+    {
+      "de": "pitch/backend",
+      "para": "pitch/roteiro-4min",
+      "tipo": "cita",
+      "mencoes": 12
+    },
+    {
+      "de": "pitch/backend",
+      "para": "pitch/slide6",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/backend",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/backend",
+      "para": "solucao/mercado",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/backend",
+      "para": "solucao/observabilidade",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "solucao/viabilidade",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/backend",
+      "para": "spec/design-system",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/cenarios",
@@ -2512,9 +2686,9 @@
     }
   ],
   "resumo": {
-    "nos": 94,
-    "arestas_declaradas": 114,
-    "citacoes": 199,
+    "nos": 95,
+    "arestas_declaradas": 119,
+    "citacoes": 222,
     "isolados": [
       "protegido/privado"
     ],
