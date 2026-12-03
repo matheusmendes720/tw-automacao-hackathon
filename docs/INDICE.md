@@ -29,6 +29,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ler a operação peça a peça e o seu diagnóstico | `artefato/relatorio-ciclo-os` | `artefato/diagramas-ciclo-os` · `artefato/ciclo-os` |
 | ver as onze peças com a fotografia de cada uma | `artefato/galeria-fotos` | `artefato/relatorio-ciclo-os` · `artefato/diagramas-ciclo-os` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
+| ver o que vendemos, a que preço e com que curva | `solucao/monetizacao` | `solucao/viabilidade` · `solucao/observabilidade` |
 | ver o registo que liga as três teses ao produto | `solucao/modelo-teses` | `solucao/requisitos-pcp` · `spec/product-ux` |
 | ver o registo vivo da OS no telemóvel | `artefato/suprimentos` | `spec/suprimentos` · `artefato/suprimentos-logica` |
 | ver quem usa a app e a jornada da OS à nota | `solucao/requisitos-suprimentos` | `artefato/suprimentos` · `artefato/suprimentos-logica` |
@@ -120,6 +121,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `solucao/business-case` | solucao | `docs/solucao/business-case.md` | Business case com âncoras externas verificadas e análise de sensibilidade |
 | `solucao/requisitos-pcp` | solucao | `docs/solucao/requisitos-pcp.md` | Requisitos do módulo de PCP: as regras RN-01 a RN-06 que a UI espelha |
 | `solucao/modelo-teses` | solucao | `docs/solucao/modelo-dados-teses.md` | Modelo de dados que liga as três teses — rastreabilidade, micro-gerenciamento e automação de escritório — ao registo, aos eventos e aos KPI por ecrã |
+| `solucao/monetizacao` | solucao | `docs/solucao/politica-de-monetizacao.md` | Política de monetização: o que se vende, os preços de equilíbrio, a curva de implantação em cinco degraus, os critérios de sucesso do piloto e o fecho do pitch |
 | `solucao/lean-canvas` | solucao | `docs/solucao/lean-canvas-pauta.md` | Lean Canvas de negócio da PAUTA reconstruído, com os requisitos VC-xx de cada bloco |
 | `solucao/viabilidade` | solucao | `docs/solucao/viabilidade-economica.md` | Estudo de viabilidade económica a 60 meses: reconciliação, cenários, sensibilidade, Monte Carlo e portões de investimento |
 | `solucao/viabilidade-sistema` | solucao | `docs/solucao/viabilidade-sistema.md` | Viabilidade do sistema de apoio à decisão: cinco escopos de implantação, fase zero, risco × retorno por perfil, limiares de equilíbrio e simulação de infraestrutura dedicada |
@@ -187,6 +189,11 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/plano-6vistas` | implementa | `solucao/modelo-teses` | as seis vistas implementam o registo v1 do modelo e antecipam as cinco lacunas da v2 |
 | `solucao/modelo-teses` | implementa | `solucao/requisitos-pcp` | as regras MD-01 a MD-03 completam as RN-01 a RN-06 do cânon do domínio |
 | `solucao/modelo-teses` | deriva-de | `solucao/observabilidade` | os KPI por ecrã do modelo são os K1 a K6 do plano de instrumentação |
+| `solucao/monetizacao` | implementa | `solucao/viabilidade` | os preços de equilíbrio, os portões e a rampa de adopção saem do modelo de 60 meses |
+| `solucao/monetizacao` | implementa | `solucao/viabilidade-sistema` | os escopos E1 a E4, o risco de execução e os limiares de equilíbrio são os do estudo de sistema |
+| `solucao/monetizacao` | deriva-de | `solucao/observabilidade` | os critérios de sucesso são as KPI K1 a K8 com o limiar a decidir |
+| `solucao/monetizacao` | implementa | `solucao/modelo-teses` | o que se vende é o registo que torna a promessa auditável |
+| `solucao/monetizacao` | implementa | `solucao/lean-canvas` | as bolsas de receita e o pedido do demoday são os do canvas |
 | `artefato/ciclo-os` | implementa | `spec/ciclo-os` | o wireframe é a materialização da spec: sete portões, três vistas e as quatro acções carregadas |
 | `spec/ciclo-os` | deriva-de | `solucao/requisitos-pcp` | o ciclo herda RN-04 (a data só muda com revisão explícita) e acrescenta o portão como unidade de registo |
 | `pitch/narrativa-ciclo` | implementa | `artefato/ciclo-os` | a narrativa ensaia o wireframe do ciclo: a demo de 2 minutos é o clique que abre o portão seguinte com data |

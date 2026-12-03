@@ -585,6 +585,12 @@
       "o_que_e": "Modelo de dados que liga as três teses — rastreabilidade, micro-gerenciamento e automação de escritório — ao registo, aos eventos e aos KPI por ecrã"
     },
     {
+      "id": "solucao/monetizacao",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/politica-de-monetizacao.md",
+      "o_que_e": "Política de monetização: o que se vende, os preços de equilíbrio, a curva de implantação em cinco degraus, os critérios de sucesso do piloto e o fecho do pitch"
+    },
+    {
       "id": "solucao/observabilidade",
       "tipo": "solucao",
       "caminho": "docs/solucao/observabilidade.md",
@@ -1593,6 +1599,36 @@
       "tipo": "alimenta",
       "para": "solucao/viabilidade-sistema",
       "porque": "os escopos, o risco × retorno e os limiares saem do mesmo motor, não de memória"
+    },
+    {
+      "de": "solucao/monetizacao",
+      "tipo": "deriva-de",
+      "para": "solucao/observabilidade",
+      "porque": "os critérios de sucesso são as KPI K1 a K8 com o limiar a decidir"
+    },
+    {
+      "de": "solucao/monetizacao",
+      "tipo": "implementa",
+      "para": "solucao/lean-canvas",
+      "porque": "as bolsas de receita e o pedido do demoday são os do canvas"
+    },
+    {
+      "de": "solucao/monetizacao",
+      "tipo": "implementa",
+      "para": "solucao/modelo-teses",
+      "porque": "o que se vende é o registo que torna a promessa auditável"
+    },
+    {
+      "de": "solucao/monetizacao",
+      "tipo": "implementa",
+      "para": "solucao/viabilidade",
+      "porque": "os preços de equilíbrio, os portões e a rampa de adopção saem do modelo de 60 meses"
+    },
+    {
+      "de": "solucao/monetizacao",
+      "tipo": "implementa",
+      "para": "solucao/viabilidade-sistema",
+      "porque": "os escopos E1 a E4, o risco de execução e os limiares de equilíbrio são os do estudo de sistema"
     },
     {
       "de": "solucao/observabilidade",
@@ -3169,6 +3205,42 @@
       "mencoes": 2
     },
     {
+      "de": "solucao/monetizacao",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/monetizacao",
+      "para": "solucao/lean-canvas",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/monetizacao",
+      "para": "solucao/modelo-teses",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/monetizacao",
+      "para": "solucao/observabilidade",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "solucao/monetizacao",
+      "para": "solucao/viabilidade",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "solucao/monetizacao",
+      "para": "solucao/viabilidade-sistema",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
       "de": "solucao/observabilidade",
       "para": "artefato/diagramas",
       "tipo": "cita",
@@ -3496,9 +3568,9 @@
     }
   ],
   "resumo": {
-    "nos": 112,
-    "arestas_declaradas": 168,
-    "citacoes": 291,
+    "nos": 113,
+    "arestas_declaradas": 173,
+    "citacoes": 297,
     "isolados": [],
     "regras_definidas": [
       "EV-01",
