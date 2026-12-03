@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 108 nós, 157 arestas declaradas, 266 citações; 8 pendências de
+**Números de hoje:** 109 nós, 160 arestas declaradas, 267 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -47,6 +47,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` |
 | abrir a figura em 3D e rodar a peça | `artefato/figura-eta-3d` | `pitch/anatomia-3d` · `artefato/figura-motobomba-3d` · `artefato/figura-painel-3d` · `artefato/figura-incendio-3d` · `artefato/figura-hydro-mpc-3d` · `artefato/figura-v8-3d` |
+| saber que modelos existem e onde cada um entra | `pitch/anatomia-modelos` | `pitch/anatomia-3d` · `pitch/composicao-servicos-3d` · `pitch/landing-3d` |
 | abrir a figura desenhada e descer as suas camadas | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` | `pitch/anatomia-3d` |
 | saber onde está a planta e a cota de uma peça | `pesquisa/fontes-planta-cad` | `pesquisa/casos-skids` |
 | levar o gêmeo 3D da fábrica ao nível de gestão de produção | `pesquisa/simulacao-gestao` | `pesquisa/arquitetura-interop` · `pitch/anatomia-3d` |
@@ -131,6 +132,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das seis linhas de serviço: skid, incêndio, dosagem, booster, painel e moto-bomba |
 | `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos |
 | `pitch/anatomia-3d` | pitch | `docs/pitch/anatomia-3d.md` | Modelagem 3D em camadas com o kit Anatomy: o método, as seis figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga |
+| `pitch/anatomia-modelos` | pitch | `docs/pitch/cena/anatomia-modelos.js` | O catálogo único dos seis modelos do caderno: a figura, a página 3D, o manifesto, as peças, os grupos, os níveis e a pegada medida de cada um |
 | `artefato/figura-motobomba` | artefato | `docs/pitch/anatomia/motobomba.html` | Figura isométrica interativa do conjunto motobomba acoplado, em quatro camadas (tema escuro) — no site público |
 | `artefato/figura-motobomba-claro` | artefato | `docs/pitch/anatomia/motobomba-light.html` | A mesma figura do conjunto motobomba acoplado, no tema claro |
 | `artefato/figura-painel` | artefato | `docs/pitch/anatomia/painel.html` | Figura isométrica interativa da secção do painel de comando, em quatro camadas (tema escuro) — no site público |
@@ -242,6 +244,9 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pesquisa/simulacao-gestao` | documenta | `protegido/privado` | o dossiê diz como o gêmeo 3D privado sobe de demonstração a nível de gestão, sem levar material do cliente para o grafo |
 | `pesquisa/fontes-planta-cad` | deriva-de | `pesquisa/casos-skids` | as famílias de peça a cotar são as oito do BOM de skid que o dossiê de casos já mediu |
 | `pitch/anatomia-3d` | deriva-de | `pitch/composicao-servicos-3d` | a cena anterior dava breadth (seis skids lado a lado); a figura isométrica troca por profundidade sobre a mesma lista de linhas de serviço |
+| `pitch/anatomia-modelos` | implementa | `pitch/anatomia-3d` | o catálogo é o índice que o método produz: uma linha por figura, com a pegada medida pelo conversor partilhado |
+| `pitch/composicao-servicos-3d` | implementa | `pitch/anatomia-modelos` | a composição lê o catálogo e troca a maqueta pela geometria auditada nas estações do incêndio, do booster e do painel; a moto-bomba fica sempre em cena |
+| `pitch/landing-3d` | implementa | `pitch/anatomia-modelos` | a landing carrega o mesmo catálogo e passa a mostrar o conjunto motobomba auditado em vez da maqueta |
 | `artefato/figura-motobomba` | implementa | `pitch/anatomia-3d` | a Fig 1 materializa o método sobre a motobomba acoplada: quatro camadas, da entrega à peça de desgaste |
 | `artefato/figura-painel` | implementa | `pitch/anatomia-3d` | a Fig 2 materializa o método sobre a secção do painel de comando |
 | `artefato/figura-incendio` | implementa | `pitch/anatomia-3d` | a Fig 3 materializa o método sobre o conjunto de incêndio |

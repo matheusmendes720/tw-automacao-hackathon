@@ -9,7 +9,11 @@
   <script src="vendor/three.min.js"></script>
   <script src="vendor/anim.js"></script>
   <script src="cena/cena-three.js"></script>
+  <script src="cena/anatomia-modelos.js"></script>
   <script src="cena/anatomia-motobomba.js"></script>
+  <script src="cena/anatomia-painel.js"></script>
+  <script src="cena/anatomia-incendio.js"></script>
+  <script src="cena/anatomia-hydro-mpc.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -717,6 +721,7 @@
       const ledEletrica = createLED(g, new THREE.Vector3(3.2, 2.6, 2.0), 0xff3333, 'led-eletrica');
       const ledJockey = createLED(g, new THREE.Vector3(0, 3.4, -0.8), 0xff3333, 'led-jockey');
 
+      anexarModelo(g, 1, true);
       g.userData.label = 'Sistema de incêndio';
       g.userData.status = 'Ref. NFPA 20 · NBR 16704';
       g.userData.fireTest = { leds: [ledJockey, ledEletrica, ledDiesel], motors: [motorJockey, motorEletrico, motorDiesel], step: 0, timer: 0 };
@@ -782,6 +787,7 @@
       createSignalLine(new THREE.Vector3(1.3, 1.65, 1.4), new THREE.Vector3(0.8, 1.65, 1.5), palette.dourado, g);
       createLED(g, new THREE.Vector3(0, 2.75, 1.75), palette.azul, 'led-inversor-booster');
 
+      anexarModelo(g, 3, true);
       g.userData.label = 'Booster de pressão';
       g.userData.status = 'Ref. Grundfos Hydro MPC';
       return g;
@@ -813,100 +819,125 @@
       createLED(g, new THREE.Vector3(0, 4.15, 0.75), palette.dourado, 'led-inversor');
       createLED(g, new THREE.Vector3(0, 2.35, 0.75), palette.verde, 'led-ihm');
 
+      anexarModelo(g, 4, true);
       g.userData.label = 'Painel de comando';
       g.userData.status = 'Ref. Schneider Modicon M241';
       return g;
     }
 
-    /* ---- a geometria auditada do kit Anatomy ---- */
-    /* A Fig 1 (conjunto motobomba acoplado) tem a forma verdadeira de cada
-     * peca registada pelo audit do kit. Aqui essa forma vira malha: corpo de
-     * revolucao para as pecas de eixo, caixa para as chapas. */
-    const ANATOMIA = globalThis.ANATOMIA_MOTOBOMBA;
+    /* ---- os modelos auditados do kit Anatomy ---- */
+    /* As pecas que sao produto da TW entram na cena com a geometria que o
+     * audit registou. O catalogo (cena/anatomia-modelos.js) diz qual e a
+     * figura de cada estacao e que pegada ocupa; o conversor partilhado
+     * (cena/cena-three.js) transforma a forma auditada em malha — o mesmo
+     * conversor que a planta 3D usa. Nao ha segunda implementacao da peca. */
+    const CATALOGO = globalThis.ANATOMIA_MODELOS;
     const ESCALA_MM = 1 / 400;   /* 1 unidade da cena = 400 mm: a chapa de 2,4 m ocupa 6 unidades */
     const VOLTAS = 32;           /* voltas do corpo de revolucao */
-    const pecasAnatomia = [];
+    const modelosPorEstacao = new Map();
 
-    /* Um corpo de revolucao, uma caixa, um prisma e uma bola: as formas que o
-     * audit regista viram malha no conversor partilhado (cena/cena-three.js) —
-     * o mesmo que a planta 3D usa. O que aqui ficava duplicado saiu de cena. */
-
-    /* O material segue o que a peca e: chapa pintada, carcaca fundida,
-     * acoplamento e vedacao em bronze, bomba em ferro fundido. */
-    const MATERIAIS_ANATOMIA = {
-      base: { cor: 0x4e5765, rugosidade: 0.75, metal: 0.25 },
-      motor: { cor: 0x69737f, rugosidade: 0.55, metal: 0.45 },
-      coupling: { cor: 0xb8863f, rugosidade: 0.4, metal: 0.55 },
-      pump: { cor: 0x5b93b0, rugosidade: 0.45, metal: 0.4 },
-      selagem: { cor: 0xe0a458, rugosidade: 0.35, metal: 0.6 }
-    };
-
-    function materialDaPeca(peca) {
-      /* A vedacao e a peca de desgaste que a Garantia cobre: fica a dourado,
-       * para se ver quando sai do mancal. */
-      const spec = peca.nome.indexOf('pump.seal-') === 0 ? MATERIAIS_ANATOMIA.selagem : MATERIAIS_ANATOMIA[peca.grupo];
-      return new THREE.MeshStandardMaterial({
-        color: spec.cor,
-        roughness: spec.rugosidade,
-        metalness: spec.metal
-      });
+    function modeloDaEstacao(estacao) {
+      const modelos = (CATALOGO && CATALOGO.modelos) || [];
+      return modelos.find((modelo) => modelo.estacao === estacao) || null;
     }
 
-    function construirAnatomia() {
-      const res = CENA_THREE.montarFigura(ANATOMIA, { escala: ESCALA_MM, voltas: VOLTAS, materialDaPeca });
-      pecasAnatomia.push(...res.pecas);
-      if (!res.pecas.length) return { grupo: res.grupo, pecas: pecasAnatomia };
+    /* A peca auditada de uma estacao. Nas estacoes que sao a peca (a
+     * moto-bomba), o modelo esta sempre em cena e o drill abre-o. Nas
+     * estacoes que sao a linha de servico (o incendio, o booster, o painel),
+     * a maqueta ilustrativa cede lugar ao modelo na banda do drill: e a
+     * geometria real a abrir as suas camadas. */
+    function anexarModelo(g, estacao, troca) {
+      const modelo = modeloDaEstacao(estacao);
+      if (!modelo) return;
+      const manifesto = globalThis[modelo.figura];
+      if (!manifesto || !globalThis.CENA_THREE) return;
+      const res = CENA_THREE.montarFigura(manifesto, { escala: ESCALA_MM, voltas: VOLTAS });
+      if (!res.pecas.length) return;
       /* O conjunto e centrado na estacao e assenta na base estrutural (0,4
        * unidades), a partir da extensao registada — nao de numeros a mao. */
-      const { min, max } = res.extensao;
+      const min = res.extensao.min;
+      const max = res.extensao.max;
       res.grupo.position.set(
         -((min[0] + max[0]) / 2) * ESCALA_MM,
         -min[2] * ESCALA_MM + 0.4,
         -((min[1] + max[1]) / 2) * ESCALA_MM
       );
-      return { grupo: res.grupo, pecas: pecasAnatomia };
+      const maqueta = g.children.slice();
+      g.add(res.grupo);
+      modelosPorEstacao.set(estacao, {
+        modelo, manifesto, pecas: res.pecas, grupo: res.grupo, maqueta, troca: !!troca
+      });
     }
 
-    /* ---- o drill da anatomia ---- */
-    /* Dentro da banda da moto-bomba o scroll abre o conjunto: L0 montado, L1
-     * os quatro conjuntos separados, L2 a bomba aberta, L3 a vedacao fora do
-     * mancal. Os vectores de separacao sao os da figura auditada. */
-    const BANDA_ANATOMIA = [0.81, 0.90];
+    /* A distancia a que a camara enquadra a peca: sai da pegada que o
+     * catalogo mediu (em milimetros), convertida nas unidades da cena. */
+    function distanciaDaPeca(modelo) {
+      const largura = modelo.pegada.largura * ESCALA_MM;
+      const altura = modelo.pegada.altura * ESCALA_MM;
+      return Math.max(altura, largura / 1.78) * 1.6 + 4;
+    }
 
-    function nivelAnatomia(progresso) {
-      const [inicio, fim] = BANDA_ANATOMIA;
-      if (progresso <= inicio) return 0;
-      /* Fim da banda e comeco do pull-back: o conjunto volta a estar
+    /* ---- o drill dos modelos ---- */
+    /* Na ultima parte da banda de cada cena a peca abre as suas camadas:
+     * L0 montado, L1 os conjuntos separados, L2 a abertura, L3 a peca de
+     * desgaste. Os vectores de separacao sao os da figura auditada. */
+    const BANDA_DRILL = [0.06, 0.15];   /* a ultima parte da banda da cena */
+
+    function nivelDoModelo(estacao, progresso) {
+      const inicio = estacao * BANDA;
+      const comeco = inicio + BANDA_DRILL[0];
+      const fim = inicio + BANDA_DRILL[1];
+      /* Fim da banda e comeco da cena seguinte: o conjunto volta a estar
        * montado. Deixalo desmontado no plano geral punha a bomba a
        * flutuar ao fundo, que e o mesmo destroco que a nevoa esconde nas
        * cenas. O botao de explodir mantem-se: se o premio exploded, o
        * conjunto fica aberto. */
-      if (progresso >= fim) return 0;
-      return ((progresso - inicio) / (fim - inicio)) * 3;
+      if (progresso <= comeco || progresso >= fim) return 0;
+      return ((progresso - comeco) / (fim - comeco)) * 3;
     }
 
-    function applyAnatomia() {
-      const nivel = nivelAnatomia(scrollProgress);
-      /* O botao "explodir pecas" e o primeiro nivel da anatomia: quem o
-       * carrega ve os quatro conjuntos separados, como na figura. */
-      const f1 = Math.max(Math.min(nivel, 1), explodeState.value);
-      const f2 = Math.min(Math.max(nivel - 1, 0), 1);
-      const f3 = Math.min(Math.max(nivel - 2, 0), 1);
-      for (const peca of pecasAnatomia) {
-        const alvo = new THREE.Vector3(
-          peca.m1[0] * f1 + peca.m2[0] * f2 + peca.m3[0] * f3,
-          peca.m1[1] * f1 + peca.m2[1] * f2 + peca.m3[1] * f3,
-          peca.m1[2] * f1 + peca.m2[2] * f2 + peca.m3[2] * f3
-        );
-        if (f1 + f2 + f3 < 0.02) peca.malha.position.set(0, 0, 0);
-        else peca.malha.position.lerp(alvo, 0.22);
+    function aplicarModelos() {
+      let nivel = 0;
+      let estacao = -1;
+      for (const par of modelosPorEstacao) {
+        const indice = par[0];
+        const modelo = par[1];
+        const valor = nivelDoModelo(indice, scrollProgress);
+        const dentro = valor > 0.001;
+        /* Nas estacoes que sao a linha de servico, a maqueta cede lugar a
+         * peca auditada enquanto o drill abre. */
+        if (modelo.troca) {
+          for (const filho of modelo.maqueta) filho.visible = !dentro;
+          modelo.grupo.visible = dentro;
+        }
+        /* O botao "explodir pecas" e o primeiro nivel do drill: quem o
+         * carrega ve os conjuntos separados, como na figura. */
+        const f1 = Math.max(Math.min(valor, 1), dentro ? explodeState.value : 0);
+        const f2 = Math.min(Math.max(valor - 1, 0), 1);
+        const f3 = Math.min(Math.max(valor - 2, 0), 1);
+        for (const peca of modelo.pecas) {
+          /* Os vectores do manifesto estao em milimetros; a cena em unidades
+           * de 400 mm. */
+          const alvo = new THREE.Vector3(
+            (peca.m1[0] * f1 + peca.m2[0] * f2 + peca.m3[0] * f3) * ESCALA_MM,
+            (peca.m1[1] * f1 + peca.m2[1] * f2 + peca.m3[1] * f3) * ESCALA_MM,
+            (peca.m1[2] * f1 + peca.m2[2] * f2 + peca.m3[2] * f3) * ESCALA_MM
+          );
+          if (f1 + f2 + f3 < 0.02) peca.malha.position.set(0, 0, 0);
+          else peca.malha.position.lerp(alvo, 0.22);
+        }
+        if (dentro && (indice === currentScene || currentScene < 0)) {
+          nivel = valor;
+          estacao = indice;
+        }
       }
-      return nivel;
+      return { nivel, estacao };
     }
 
     /* O que a cena esta a mostrar da anatomia, em palavras. */
-    function textoNivel(nivel) {
-      const niveis = (ANATOMIA && ANATOMIA.niveis) || [];
+    function textoNivel(estacao, nivel) {
+      const modelo = modelosPorEstacao.get(estacao);
+      const niveis = (modelo && modelo.manifesto.niveis) || [];
       if (!niveis.length) return '';
       const i = Math.min(niveis.length - 1, Math.floor(nivel + 0.0001));
       const alvo = nivel - i < 0.02 ? i : Math.min(niveis.length - 1, i + 1);
@@ -918,7 +949,6 @@
 
       /* O conjunto moto-bomba nao e um primitivo: e a geometria auditada da
        * Fig 1 do kit Anatomy, com os vectores de separacao da figura. */
-      g.add(construirAnatomia().grupo);
 
       /* As valvulas nao entram no conjunto auditado: sao do skid, e ficam ao
        * lado, sobre a base estrutural. */
@@ -928,6 +958,7 @@
       createLED(g, new THREE.Vector3(-2.05, 1.75, 0.55), palette.azul, 'led-motor');
       createLED(g, new THREE.Vector3(1.5, 1.6, 0.6), palette.azul, 'led-bomba');
 
+      anexarModelo(g, 5, false);
       g.userData.label = 'Conjunto moto-bomba';
       g.userData.status = 'Ref. Fig 1 · PNCP SAAE Amparo';
       return g;
@@ -1105,6 +1136,18 @@
         x: p.x, y: p.y, z: estacoes[i] + (i === 5 ? ENQUADRAMENTO_MOTOBOMBA : ENQUADRAMENTO), duration: VIA
       }, i * BANDA);
     });
+    /* Nas estacoes com peca auditada, a camara aproxima-se na banda do
+     * drill: a peca real ocupa o quadro e abre as suas camadas. A distancia
+     * sai da pegada que o catalogo mediu — nao de numeros a mao. */
+    for (const par of modelosPorEstacao) {
+      const estacao = par[0];
+      const modelo = par[1];
+      if (!modelo.troca) continue;
+      cameraTimeline.to(camera.position, {
+        z: estacoes[estacao] + distanciaDaPeca(modelo.modelo), duration: 0.02
+      }, estacao * BANDA + BANDA_DRILL[0]);
+    }
+
     /* ---- o pull-back geral: a fila inteira num so quadro ---- */
     /* O ultimo decimo e o plano geral dos seis skids que o contrato pede na
      * secao 3.2: a camara sobe sobre a moto-bomba e recua ate ao inicio da
@@ -1274,9 +1317,9 @@
       });
 
       applyExplode();
-      const nivel = applyAnatomia();
-      sceneDrill.textContent = textoNivel(nivel);
-      sceneDrill.hidden = currentScene !== 5;
+      const drill = aplicarModelos();
+      sceneDrill.textContent = textoNivel(drill.estacao, drill.nivel);
+      sceneDrill.hidden = drill.estacao < 0;
 
       flowSystems.forEach(sys => {
         const positions = sys.mesh.geometry.attributes.position.array;
@@ -1312,7 +1355,10 @@
           station.rotation.y += 0.002 * passo;
         }
 
-        if (i === 1 && active && station.userData.fireTest) {
+        /* O teste de incendio corre na primeira parte da banda: na segunda a
+         * maqueta cede lugar a peca auditada e a sequencia NFPA 20 nao tinha
+         * por onde acontecer. */
+        if (i === 1 && active && station.userData.fireTest && scrollProgress < BANDA + BANDA_DRILL[0]) {
           const ft = station.userData.fireTest;
           ft.timer += 0.016 * passo;
           if (ft.timer > 1.8) {
