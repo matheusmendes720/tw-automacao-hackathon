@@ -107,7 +107,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/figura-s6` | artefato | `docs/pitch/figura-s6.html` | A figura S6 do pitch: as nove etapas do roteiro de montagem, antes e depois, e a cadeia que fecha em R$ 3.591 por mês |
 | `artefato/figura-s1` | artefato | `docs/pitch/figura-s1.html` | A figura S1 do pitch: a composição de abertura, com a espinha dos sete portões apagada e uma pessoa no centro |
 | `artefato/b-roll-5min` | artefato | `docs/pitch/b-roll-pauta-5min.html` | Previz interativo do insert do pitch: toca os 10 quadros com o tempo de cada plano e a legenda do áudio |
-| `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta |
+| `artefato/video-story` | artefato | `docs/pitch/video-story/` | Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta — e o mapa vídeo→zona que diz ao simulador a que zona e a que estado pertence cada clip |
 | `artefato/frames-pitch` | artefato | `docs/pitch/frames/` | Os frames em imagem do pitch: o storyboard de 10 dos slides, a série nova de 21 rotinas de cliente e o pavilhão gerado por IA do slide 1 |
 | `artefato/nano-prompts` | artefato | `docs/pitch/nano-banana/` | As submissões que geraram a série nova: os pedidos JSON, os recibos com o id de cada imagem e o registo do que correu mal |
 | `artefato/roteiro-cinematico` | artefato | `docs/artifacts/roteiro-cinematico-pauta.html` | Roteiro cinematográfico do PAUTA: oito cenas em formato documental, com a locução, o caso de uso e a regra que cada cena serve |

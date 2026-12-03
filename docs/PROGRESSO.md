@@ -673,3 +673,22 @@ etlify para publico (o
 - **O prompt do H3 fica guardado** (formato oficial, com `overall_soundscape`) no
   `docs/pitch/video-story/pedido-dv4.json`, pronto a re-submeter depois do reset: é o que traria o
   **áudio nativo de oficina**, que continua a ser a lacuna nº 2 do pitch.
+
+## 2026-12-03 — O mapa vídeo→zona dos 13 vídeos do insert
+
+- **O que era**: a palavra-chave no nome do ficheiro é o que decide a zona e o estado
+  (antes/depois) que o importador do simulador lê. **10 dos 13 vídeos não a tinham** —
+  o fatiador punha-os em @geral@, sem zona.
+- **O que é agora**: @docs/pitch/video-story/zonas.json@ é a fonte única do mapeamento
+  (palavra, zona, estado, âncora e evidência por vídeo). O fatiador lê-o antes do nome;
+  @scripts/testes/fatiar-videos.test.mjs@ grew de 9 para 15 verificações e fecha o mapa
+  contra os ficheiros do repo, contra o vocabulário do importador e contra as âncoras.
+- **Medido**: 7 clipes fatiados, 21 amostras, 2,0 MB (91,5% de poupança sobre 23,1 MB);
+  6 montagens ignoradas com o motivo escrito. As amostras saem com a palavra no nome
+  (@galpao-b-01.jpg@, @bancada-01.jpg@, @cronometro-01.jpg@, @skid-01.jpg@).
+- **A evidência de cada linha**: a âncora do clip — o frame que o Hailuo assinou
+  (@docs/pitch/frames/broll-NN-<palavra>-….jpg@ nos clips do filme de 18 s,
+  @nano-XX-….jpg@ nos clips DV), o plano BN-xx e o cenário do catálogo.
+- **A lacuna escrita**: o vocabulário não tem @exp/antes@, e a doca (DV-04) é uma cena
+  de chegada; fica na palavra @skid@ (estado *depois*) e a diferença está declarada no
+  mapa, não tapada.

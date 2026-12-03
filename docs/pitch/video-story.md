@@ -344,6 +344,53 @@ prompts acima são a versão de 6 s por segmento, que é a que encaixa neste cor
   prompt do H3 (formato oficial, com `overall_soundscape`) fica no mesmo receipt, pronto a
   re-submeter quando a cota repor — é o que traria o áudio nativo de oficina.
 
+## 13. A palavra-chave de cada vídeo: o mapa vídeo → zona
+
+[observado] A palavra no nome do ficheiro é o que decide a **zona** e o **estado**
+(antes/depois) que o importador do simulador lê
+(`docs/privado/produto/planta-3d/importar-frames.mjs`). O vocabulário é o do
+importador, espelhado em `scripts/fatiar-videos.mjs` (`ZONAS` e `ESTADO_POR`).
+
+**O problema medido:** 10 dos 13 vídeos não tinham palavra-chave no nome. O fatiador
+punha-os em `geral` — sem zona — e o simulador não sabia onde os pôr.
+
+**O mapa.** `docs/pitch/video-story/zonas.json` é a fonte única: para cada vídeo, a
+palavra, a zona, o estado, a âncora (o frame que o Hailuo assinou) e a evidência
+escrita. O fatiador lê o mapa antes do nome (`chaveDe(nome, indice)`), e o portão
+(`scripts/testes/fatiar-videos.test.mjs`) fecha quatro coisas: o mapa cobre todos os
+vídeos do repo e não inventa nenhum; toda palavra do mapa é uma palavra que o
+simulador conhece, e a zona e o estado declarados batem com `zonaDe`/`estadoDe`;
+cada clip tem âncora no repo e evidência; cada montagem está declarada como tal.
+
+| Vídeo | Palavra | Zona | Estado | Âncora | Evidência |
+|---|---|---|---|---|---|
+| `pauta-chao-azul` | `chao-azul` | g-b | antes | `broll-01-chao-azul.jpg` (BN-01) | beat "problema: o chão sem padrão" do filme de 18 s |
+| `pauta-dado-vivo-no-montador` | `cronometro` | testes | depois | `broll-06-cronometro-dedo.jpg` (BN-06) | beat "mecanismo: o método escrito e medido" (RN-06) |
+| `pauta-skid-pronto` | `skid` | exp | depois | `broll-10-skid-heroi.jpg` (BN-10) | beat "resultado: a data que a TW pode prometer" |
+| `pauta-DV1-galpao-alto` | `galpao-b` | g-b | antes | `nano-E4-ponte-do-plano-a-obra.jpg` (DV-01) | plano alto de overview da nave inteira (`docs/pitch/dreamina-video.md` §5.2) |
+| `pauta-DV2-medicao-macro` | `bancada` | bancada | antes | `nano-A4-manutencao-preventiva.jpg` (DV-02) | macro do comparador numa flange, sem ecrã nem temporizador (§5.3) |
+| `pauta-DV3-travessia` | `galpao-b` | g-b | antes | `nano-B2-paragem-nao-planeada.jpg` (DV-03) | corredor de fábrica à noite, máquina parada, o técnico a chegar (§5.4) |
+| `pauta-DV4-doca-skid` | `skid` | exp | depois | `nano-A3-doca-skid-a-chegar.jpg` (DV-04) | a doca: o forklift baixa o quadro de aço até ao reboque |
+
+**As seis montagens não se fatiam.** `final_video`, `final_video-legendado`,
+`pauta-film`, `pauta-film-legendado`, `pauta-film-dv` e `pauta-film-dv-legendado`
+são montagens: fatiar um filme repete as amostras dos clipes que ele junta e não tem
+zona própria. A decisão do dono de 03/12/2026 — *"os clipes são a única gravação que
+existe"* — está no cabeçalho de `scripts/fatiar-videos.mjs`, e o mapa escreve-a em
+código: o fatiador ignora as seis e diz porquê.
+
+**A lacuna que fica escrita.** O vocabulário não tem um estado `exp/antes`: a doca
+(DV-04) é uma cena de *chegada* — a encomenda entra na fila sem conferência — e fica
+assim mesmo na palavra `skid`, que é o estado *depois* da expedição. A palavra nova
+que fechasse o par teria de ser do importador do simulador; enquanto não há essa
+palavra, o mapa declara a diferença em vez de a tapar.
+
+[observado] Medido com o fatiador a correr sobre os vídeos do repo: **7 vídeos fatiados,
+21 amostras, 2,0 MB** (poupa 91,5% dos 23,1 MB de origem), **6 montagens ignoradas** com
+o motivo no registo; as amostras saem com a palavra no nome (`galpao-b-01.jpg`,
+`bancada-01.jpg`, `cronometro-01.jpg`, `skid-01.jpg`, `chao-azul-01.jpg`), que é
+o que o importador do simulador lê.
+
 ## Sources
 
 - Roteiro do insert de 45 s, os 10 planos e os guardrails: `docs/pitch/b-roll-pauta-5min.md`.

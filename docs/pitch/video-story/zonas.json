@@ -1,0 +1,150 @@
+{
+  "versao": 1,
+  "data": "2026-12-03",
+  "regra": "A palavra-chave decide a zona da cena e o estado (antes/depois) que o importador do simulador le. O vocabulario e o do importador (docs/privado/produto/planta-3d/importar-frames.mjs), espelhado em scripts/fatiar-videos.mjs.",
+  "fonte": "A ancora de cada clip: o frame de referencia que o Hailuo assinou. Nos clips do filme de 18 s a ancora e uma imagem do storyboard (docs/pitch/frames/broll-NN-<palavra-chave>-....jpg); nos clips DV e uma imagem da serie nano (docs/pitch/frames/nano-XX-....jpg), que vem do catalogo de cenarios (docs/pitch/scenarios.md).",
+  "videos": {
+    "pauta-chao-azul": {
+      "chave": "chao-azul",
+      "zona": "g-b",
+      "estado": "antes",
+      "fatiado": true,
+      "ancora": "docs/pitch/frames/broll-01-chao-azul.jpg",
+      "plano": "BN-01",
+      "cena": "A1",
+      "evidencia": "beat 'problema: o chao sem padrao' do filme de 18 s — o chao de fabrica no blue hour com o skid meio montado"
+    },
+    "pauta-dado-vivo-no-montador": {
+      "chave": "cronometro",
+      "zona": "testes",
+      "estado": "depois",
+      "fatiado": true,
+      "ancora": "docs/pitch/frames/broll-06-cronometro-dedo.jpg",
+      "plano": "BN-06",
+      "cena": "RN-06",
+      "evidencia": "beat 'mecanismo: o metodo escrito e medido' — o dedo carrega no botao e o temporizador corre: o tempo passa a ter onde morar"
+    },
+    "pauta-skid-pronto": {
+      "chave": "skid",
+      "zona": "exp",
+      "estado": "depois",
+      "fatiado": true,
+      "ancora": "docs/pitch/frames/broll-10-skid-heroi.jpg",
+      "plano": "BN-10",
+      "cena": null,
+      "evidencia": "beat 'resultado: a data que a TW pode prometer' — o skid pronto, luz de recorte"
+    },
+    "pauta-DV1-galpao-alto": {
+      "chave": "galpao-b",
+      "zona": "g-b",
+      "estado": "antes",
+      "fatiado": true,
+      "ancora": "docs/pitch/frames/nano-E4-ponte-do-plano-a-obra.jpg",
+      "plano": "DV-01",
+      "cena": "E4",
+      "evidencia": "plano alto de overview da nave inteira (docs/pitch/dreamina-video.md 5.2) — a prancha de plano a entrada da fabrica, com os cartoes vazios"
+    },
+    "pauta-DV2-medicao-macro": {
+      "chave": "bancada",
+      "zona": "bancada",
+      "estado": "antes",
+      "fatiado": true,
+      "ancora": "docs/pitch/frames/nano-A4-manutencao-preventiva.jpg",
+      "plano": "DV-02",
+      "cena": "A4",
+      "evidencia": "macro do comparador numa flange, sem ecra nem temporizador (dreamina-video.md 5.3) — a medicao que fica no caderno e nao chega a ninguem"
+    },
+    "pauta-DV3-travessia": {
+      "chave": "galpao-b",
+      "zona": "g-b",
+      "estado": "antes",
+      "fatiado": true,
+      "ancora": "docs/pitch/frames/nano-B2-paragem-nao-planeada.jpg",
+      "plano": "DV-03",
+      "cena": "B2",
+      "evidencia": "corredor de fabrica a noite, maquina parada, o tecnico a chegar (dreamina-video.md 5.4) — o chao quando para"
+    },
+    "pauta-DV4-doca-skid": {
+      "chave": "skid",
+      "zona": "exp",
+      "estado": "depois",
+      "fatiado": true,
+      "ancora": "docs/pitch/frames/nano-A3-doca-skid-a-chegar.jpg",
+      "plano": "DV-04",
+      "cena": "A3",
+      "evidencia": "a doca: o forklift baixa o quadro de aco ate ao reboque (docs/PROGRESSO.md, 02/12) — a expedicao; o vocabulario nao tem um estado 'exp/antes'"
+    },
+    "final_video": {
+      "chave": "geral",
+      "zona": "geral",
+      "estado": "depois",
+      "fatiado": false,
+      "ancora": null,
+      "plano": "animatic",
+      "cena": null,
+      "evidencia": "montagem de 4 beats de stills com Ken Burns — as imagens sao as dos planos BN",
+      "nota": "montagem: fatiar o filme repete as amostras dos clipes e nao tem zona propria"
+    },
+    "final_video-legendado": {
+      "chave": "geral",
+      "zona": "geral",
+      "estado": "depois",
+      "fatiado": false,
+      "ancora": null,
+      "plano": "animatic",
+      "cena": null,
+      "evidencia": "o animatic com legendas — o mesmo conteudo de final_video.mp4",
+      "nota": "montagem: fatiar o filme repete as amostras dos clipes e nao tem zona propria"
+    },
+    "pauta-film": {
+      "chave": "geral",
+      "zona": "geral",
+      "estado": "depois",
+      "fatiado": false,
+      "ancora": null,
+      "plano": "filme de 18 s",
+      "cena": null,
+      "evidencia": "montagem de BN-01 (chao) + BN-06 (metodo) + BN-10 (skid heroi)",
+      "nota": "montagem: fatiar o filme repete as amostras dos clipes e nao tem zona propria"
+    },
+    "pauta-film-legendado": {
+      "chave": "geral",
+      "zona": "geral",
+      "estado": "depois",
+      "fatiado": false,
+      "ancora": null,
+      "plano": "filme de 18 s",
+      "cena": null,
+      "evidencia": "o filme de 18 s com legendas — o mesmo conteudo de pauta-film.mp4",
+      "nota": "montagem: fatiar o filme repete as amostras dos clipes e nao tem zona propria"
+    },
+    "pauta-film-dv": {
+      "chave": "geral",
+      "zona": "geral",
+      "estado": "depois",
+      "fatiado": false,
+      "ancora": null,
+      "plano": "filme DV de 18 s",
+      "cena": null,
+      "evidencia": "montagem de DV-01 (galpao) + DV-02 (medicao) + DV-03 (travessia)",
+      "nota": "montagem: fatiar o filme repete as amostras dos clipes e nao tem zona propria"
+    },
+    "pauta-film-dv-legendado": {
+      "chave": "geral",
+      "zona": "geral",
+      "estado": "depois",
+      "fatiado": false,
+      "ancora": null,
+      "plano": "filme DV de 18 s",
+      "cena": null,
+      "evidencia": "o filme DV com legendas — o mesmo conteudo de pauta-film-dv.mp4",
+      "nota": "montagem: fatiar o filme repete as amostras dos clipes e nao tem zona propria"
+    }
+  },
+  "notas": [
+    "A chave de cada video e o nome do ficheiro sem extensao — a forma que o fatiador usa a partir do path completo.",
+    "A palavra-chave e a que o simulador le: nao se inventa uma nova, porque o importador do outro lado so conhece estas.",
+    "Os sete clipes sao a unica gravacao: os seis ficheiros de montagem nao se fatiam (a decisao do dono de 03/12/2026 esta no cabecalho de scripts/fatiar-videos.mjs).",
+    "O estado antes/depois vem do vocabulario, nao de uma leitura da imagem: 'g-b', 'bancada', 'estoque' e 'adm' sao o antes; 'quadros', 'testes' e 'exp' sao o depois."
+  ]
+}

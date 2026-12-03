@@ -30,7 +30,7 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { cpus } from 'node:os'
 import {
-  existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, writeFileSync,
+  existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync,
 } from 'node:fs'
 import { basename, extname, join, relative, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -56,6 +56,28 @@ const ZONAS = {
   'skid': 'exp', 'cadeia': 'geral', 'hero': 'exp', 'geral': 'geral',
 }
 
+/** Onde vive o mapa de video para zona: a fonte unica do mapeamento. */
+export const ZONAS_MANIFESTO = 'docs/pitch/video-story/zonas.json'
+
+/**
+ * O mapa: ficheiro de video -> {chave, zona, estado, fatiado, ancora, evidencia}.
+ * A palavra-chave do nome do ficheiro era o unico registo; o mapa fecha a lacuna
+ * dos clips que nao a traziam no nome (10 dos 13). Sem o ficheiro, o fatiador
+ * continua a trabalhar pela palavra do nome.
+ */
+export function carregarZonas(ficheiro) {
+  if (!existsSync(ficheiro)) return { ficheiro: null, videos: {} }
+  const j = JSON.parse(readFileSync(ficheiro, 'utf8'))
+  return { ficheiro, videos: j.videos || {} }
+}
+
+/** O registo do mapa para um video (pelo nome, com ou sem extensao). */
+export function registoDe(indice, nome) {
+  if (!indice || !indice.videos) return null
+  const base = basename(nome)
+  return indice.videos[base] || indice.videos[basename(base, extname(base))] || null
+}
+
 const ESTADO_POR = {
   'galpao-b': 'antes', 'galpaob': 'antes', 'b': 'antes', 'chao-azul': 'antes', 'chão-azul': 'antes',
   'bancada': 'antes', 'bancadas': 'antes', 'peca': 'antes', 'peça': 'antes', 'bin': 'antes',
@@ -70,6 +92,7 @@ const ESTADO_POR = {
 export function opcoes(argv) {
   const o = {
     entrada: 'docs/pitch/video-story/output',
+    zonas: ZONAS_MANIFESTO,
     saida: 'docs/privado/produto/planta-3d/samples',
     fps: 0.5,
     largura: 1280,
@@ -85,6 +108,7 @@ export function opcoes(argv) {
     const a = argv[i]
     const v = () => argv[++i]
     if (a === '--entrada') o.entrada = v()
+    else if (a === '--zonas') o.zonas = v()
     else if (a === '--saida') o.saida = v()
     else if (a === '--fps') o.fps = Number(v())
     else if (a === '--largura') o.largura = Number(v())
@@ -104,6 +128,7 @@ export const AJUDA = [
   'fatiar-videos.mjs — corta os videos em amostras, por grupos',
   '',
   '  --entrada <pasta>    videos de entrada          (predefinido: docs/pitch/video-story/output)',
+  '  --zonas <ficheiro>   mapa de video para zona    (predefinido: docs/pitch/video-story/zonas.json)',
   '  --saida <pasta>      onde ficam as amostras     (predefinido: docs/privado/produto/planta-3d/samples)',
   '  --fps <n>            amostras por segundo        (predefinido: 0.5)',
   '  --largura <n>        largura do JPEG            (predefinido: 1280)',
@@ -118,7 +143,9 @@ export const AJUDA = [
 /* -------------------------------------------------------------- ferramen -- */
 
 /** A palavra-chave do nome do video — a mesma que o importador do simulador le. */
-export function chaveDe(nome) {
+export function chaveDe(nome, indice) {
+  const registo = registoDe(indice, nome)
+  if (registo && registo.chave) return registo.chave
   const n = basename(nome, extname(nome)).toLowerCase()
   for (const chave of Object.keys(ZONAS)) {
     if (n.includes(chave)) return chave
@@ -223,9 +250,10 @@ export async function folha(caminho, destino, fps, cols) {
 
 /* --------------------------------------------------------------- processo -- */
 
-async function processar(video, op, orcamentoRestante) {
+async function processar(video, op, orcamentoRestante, indice) {
   const nome = basename(video, extname(video))
-  const chave = chaveDe(nome)
+  const registo = registoDe(indice, nome)
+  const chave = chaveDe(nome, indice)
   const info = await medir(video)
   if (!info) return { erro: 'sem stream de video: ' + video }
 
@@ -270,6 +298,7 @@ async function processar(video, op, orcamentoRestante) {
     chave,
     zona: zonaDe(chave),
     estado: estadoDe(chave),
+    evidencia: (registo && registo.evidencia) || null,
     duracao: info.duracao,
     fps: info.fps,
     resolucao: info.largura + 'x' + info.altura,
@@ -300,12 +329,35 @@ async function principal() {
 
   const entrada = resolve(RAIZ, op.entrada)
   const saida = resolve(RAIZ, op.saida)
+  const zonas = resolve(RAIZ, op.zonas)
   // os caminhos passam a ser absolutos: o script pode correr de qualquer pasta
   op.entrada = entrada
   op.saida = saida
+  op.zonas = zonas
   const videos = descobrir(entrada, op.so)
   if (!videos.length) {
     console.error('nenhum video em ' + entrada)
+    process.exit(1)
+  }
+  const indice = carregarZonas(zonas)
+  // O mapa decide o que se fatia: uma montagem nao tem zona propria, e fatiar
+  // um filme repete as amostras dos clipes que ele junta.
+  const fatiados = []
+  const ignorados = []
+  for (const v of videos) {
+    const registo = registoDe(indice, v)
+    if (registo && registo.fatiado === false) {
+      ignorados.push({
+        video: relative(RAIZ, v).split('\\').join('/'),
+        motivo: registo.nota || 'declarado no mapa de zonas',
+      })
+      continue
+    }
+    fatiados.push(v)
+  }
+  for (const ig of ignorados) console.log('IGNORADO: ' + ig.video + ' - ' + ig.motivo)
+  if (!fatiados.length) {
+    console.error('nenhum video para fatiar em ' + entrada)
     process.exit(1)
   }
   mkdirSync(saida, { recursive: true })
@@ -316,10 +368,10 @@ async function principal() {
   let parou = false
 
   // Por grupos: N videos em paralelo, grupo a grupo.
-  for (let i = 0; i < videos.length; i += op.grupos) {
+  for (let i = 0; i < fatiados.length; i += op.grupos) {
     if (parou) break
-    const grupo = videos.slice(i, i + op.grupos)
-    const feitos = await Promise.all(grupo.map((v) => processar(v, op, orcamento - gasto)))
+    const grupo = fatiados.slice(i, i + op.grupos)
+    const feitos = await Promise.all(grupo.map((v) => processar(v, op, orcamento - gasto, indice)))
     for (const r of feitos) {
       if (r.erro) {
         console.error('AVISO ' + r.erro)
@@ -345,7 +397,8 @@ async function principal() {
     descartadas: resultados.reduce((s, r) => s + r.descartadas, 0),
     bytesOriginais: resultados.reduce((s, r) => s + r.bytesOrigem, 0),
     bytesAmostras: resultados.reduce((s, r) => s + r.bytes, 0),
-    porFatar: videos.length - resultados.length,
+    porFatar: fatiados.length - resultados.length,
+    ignorados: ignorados.length,
   }
   totais.reducao = totais.bytesOriginais
     ? (100 - (100 * totais.bytesAmostras) / totais.bytesOriginais).toFixed(1) + '%'
@@ -358,6 +411,11 @@ async function principal() {
       saida: relative(RAIZ, saida).split('\\').join('/'),
       fps: op.fps, largura: op.largura, qualidade: op.qualidade,
       limiar: op.limiar, orcamentoMB: op.orcamento, grupos: op.grupos,
+      zonas: relative(RAIZ, zonas).split('\\').join('/'),
+    },
+    mapa: {
+      ficheiro: relative(RAIZ, zonas).split('\\').join('/'),
+      ignorados,
     },
     videos: resultados,
     totais,
