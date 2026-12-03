@@ -1,0 +1,46 @@
+name: validate-edicoes
+
+# O registo das edicoes do pitch deck e o portao que o vigia. As edicoes sao
+# declaradas em `docs/pitch/edicoes.md`; o deck declara a sua num meta.
+# O portao falha se duas edicoes mexerem no deck ao mesmo tempo, se o deck
+# nao declarar a sua edicao, ou se uma edicao `em curso` nao tiver branch no
+# remoto — o trabalho que ficou so na maquina.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/pitch/deck.html'
+      - 'docs/pitch/edicoes.md'
+      - 'scripts/validar-edicoes.mjs'
+      - 'scripts/testes/validar-edicoes.test.mjs'
+      - '.github/workflows/validate-edicoes.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/pitch/deck.html'
+      - 'docs/pitch/edicoes.md'
+      - 'scripts/validar-edicoes.mjs'
+      - 'scripts/testes/validar-edicoes.test.mjs'
+      - '.github/workflows/validate-edicoes.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  edicoes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: As edicoes do deck estao no registo e no remoto
+        run: node scripts/validar-edicoes.mjs
+
+      - name: O portao das edicoes nao esta vazio (autoteste)
+        run: node --test scripts/testes/validar-edicoes.test.mjs
