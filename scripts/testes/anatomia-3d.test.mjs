@@ -55,7 +55,9 @@ function scriptsDaPagina(html) {
 
 /** A cena da pagina: o objecto D que o runtime recebe. */
 function cenaDaPagina(html) {
-  const m = html.match(/const D = (\{.*?\});\n/s)
+  /* O \r?\n conta: a pagina pode estar com finais de linha do Windows ou
+   * do Unix, conforme o checkout — o portao tem de fechar nos dois. */
+  const m = html.match(/const D = (\{.*?\});\r?\n/s)
   assert.ok(m, 'nao encontrei a cena (const D) na pagina')
   return JSON.parse(m[1])
 }

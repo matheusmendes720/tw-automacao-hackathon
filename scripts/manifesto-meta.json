@@ -65,21 +65,21 @@
       "descricao": "Seis plantas de serviço scroll-driven com exploded view: skid, processo, dosagem, booster, painel e moto-bomba."
     },
     "docs/solucao/leitura-financeira.html": {
-      "ordem": 88,
+      "ordem": 94,
       "host": "pages",
       "link": "/leitura-financeira.html",
       "titulo": "A leitura financeira da implantação",
       "descricao": "Quanto vale cada camada de tecnologia, quando o valor chega, o que o corroi e o que decide o resto — a sintese do estudo de viabilidade em linguagem simples."
     },
     "docs/solucao/vistas-modelo.html": {
-      "ordem": 89,
+      "ordem": 95,
       "host": "pages",
       "link": "/vistas-modelo.html",
       "titulo": "As quatro vistas do modelo de viabilidade",
       "descricao": "Mercado, risco × retorno, preço e arquitectura: as quatro leituras do mesmo motor, com as curvas completas."
     },
     "prototypes/plano/index.html": {
-      "ordem": 90,
+      "ordem": 96,
       "host": "publico",
       "titulo": "Produto de dados PAUTA",
       "descricao": "O protótipo de seis vistas com os CSV à vista — servido no repositório público, com o seu próprio Pages."
@@ -104,6 +104,48 @@
       "link": "/galeria-fotos.html",
       "titulo": "As onze peças observadas, com a fotografia",
       "descricao": "A leitura do relatório peça a peça, com a fotografia de cada uma: a página é pública, os endereços das imagens são da equipa."
+    },
+    "docs/pitch/anatomia/motobomba-3d.html": {
+      "ordem": 88,
+      "host": "pages",
+      "link": "/anatomia/motobomba-3d.html",
+      "titulo": "Conjunto motobomba em 3D",
+      "descricao": "A Fig 1 do caderno de anatomia em three.js: a mesma geometria auditada, com vista livre — roda-se a peça — e as quatro camadas. Abre sem rede, no browser."
+    },
+    "docs/pitch/anatomia/painel-3d.html": {
+      "ordem": 89,
+      "host": "pages",
+      "link": "/anatomia/painel-3d.html",
+      "titulo": "Painel de comando em 3D",
+      "descricao": "A Fig 2 do caderno: a secção do painel de comando com a porta a dobrar a 60 graus e os dispositivos a sair do trilho DIN."
+    },
+    "docs/pitch/anatomia/incendio-3d.html": {
+      "ordem": 90,
+      "host": "pages",
+      "link": "/anatomia/incendio-3d.html",
+      "titulo": "Conjunto de incêndio em 3D",
+      "descricao": "A Fig 3 do caderno: o conjunto de incêndio com a porta do painel dobrada, em vista livre."
+    },
+    "docs/pitch/anatomia/hydro-mpc-3d.html": {
+      "ordem": 91,
+      "host": "pages",
+      "link": "/anatomia/hydro-mpc-3d.html",
+      "titulo": "Conjunto de pressurização em 3D",
+      "descricao": "A Fig 4 do caderno: o Hydro MPC-F com seis bombas CR 45-4 e a porta do quadro dobrada, em vista livre."
+    },
+    "docs/pitch/anatomia/v8-3d.html": {
+      "ordem": 92,
+      "host": "pages",
+      "link": "/anatomia/v8-3d.html",
+      "titulo": "Motor V8 em 3D",
+      "descricao": "A Fig 5 do caderno: o motor V8 de 7 litros em secção, com as peças a sair do bloco, em vista livre."
+    },
+    "docs/pitch/anatomia/eta-3d.html": {
+      "ordem": 93,
+      "host": "pages",
+      "link": "/anatomia/eta-3d.html",
+      "titulo": "ETA compacta de 100 L/s em 3D",
+      "descricao": "A Fig 6 do caderno: a ETA compacta de 100 L/s em quatro módulos, com as cotas em 3D e a sala de química a separar-se."
     }
   },
   "exclusoes": {
@@ -126,12 +168,6 @@
     "docs/pitch/figura-s6.html": "figura da ponte do tempo e do dinheiro do slide 6 do pitch: fica versionada, indexada e auditada, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
     "docs/pitch/figura-s2.html": "figura do gráfico de barras do slide 2 do pitch: fica versionada, indexada e auditada, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono",
     "docs/pitch/anatomia/eta-light.html": "variante de tema claro da figura da ETA compacta: fica versionada para impressão e apresentação, sem entrar no site público nem no pacote de entrega",
-    "docs/pitch/anatomia/motobomba-3d.html": "cena three.js da Fig 1: a mesma geometria auditada, com a vista livre — fica versionada, indexada e auditada, mas de fora do site público e do pacote de entrega; publicar material novo é decisão do dono",
-    "docs/pitch/anatomia/painel-3d.html": "cena three.js da Fig 2, o painel com a porta dobrada a 60 graus: fica versionada, indexada e auditada, mas de fora do site público e do pacote de entrega; publicar material novo é decisão do dono",
-    "docs/pitch/anatomia/incendio-3d.html": "cena three.js da Fig 3, o conjunto de incêndio: fica versionada, indexada e auditada, mas de fora do site público e do pacote de entrega; publicar material novo é decisão do dono",
-    "docs/pitch/anatomia/hydro-mpc-3d.html": "cena three.js da Fig 4, o Hydro MPC com a porta do quadro dobrada: fica versionada, indexada e auditada, mas de fora do site público e do pacote de entrega; publicar material novo é decisão do dono",
-    "docs/pitch/anatomia/v8-3d.html": "cena three.js da Fig 5, o motor V8 em secção: fica versionada, indexada e auditada, mas de fora do site público e do pacote de entrega; publicar material novo é decisão do dono",
-    "docs/pitch/anatomia/eta-3d.html": "cena three.js da Fig 6, a ETA de 100 L/s com as cotas em 3D: fica versionada, indexada e auditada, mas de fora do site público e do pacote de entrega; publicar material novo é decisão do dono",
     "prototypes/suprimentos/index.html": "protótipo mobile do gerencial de matéria-prima e suprimentos ligado ao chão: peça de trabalho interna, versionada no repo e contada pelo índice, mas de fora do site público e do pacote de entrega — a publicação é decisão do dono",
     "docs/knowledge-base/suprimentos-logica.html": "modelo lógico da cadeia de suprimentos em oito vistas: fica versionado, indexado e auditado, mas de fora do site público e do pacote de entrega — publicar material novo é decisão do dono"
   },
