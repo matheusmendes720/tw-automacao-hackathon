@@ -1,0 +1,15 @@
+name: validate-pre-banca
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: A versão pré-banca do pitch está verde
+        # O deck e o guião vão para o palco sem revisão possível: o portão
+        # confere a estrutura, a legibilidade, o vocabulário e a aritmética.
+        run: node scripts/validar-pre-banca.mjs
+      - name: O portão da versão pré-banca não é vazio (autoteste)
+        run: node --test scripts/testes/validar-pre-banca.test.mjs
