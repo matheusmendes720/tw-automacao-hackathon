@@ -396,7 +396,7 @@
       "id": "pitch/anatomia-modelos",
       "tipo": "pitch",
       "caminho": "docs/pitch/cena/anatomia-modelos.js",
-      "o_que_e": "O catálogo único dos seis modelos do caderno: a figura, a página 3D, o manifesto, as peças, os grupos, os níveis e a pegada medida de cada um"
+      "o_que_e": "O catálogo único dos seis modelos do caderno: a figura, a página 3D, o manifesto, as peças, os grupos, os níveis, a pegada medida de cada um e a orientação de cada peça no pitch (produto da TW ou de um terceiro)"
     },
     {
       "id": "pitch/aviso",
@@ -2378,6 +2378,12 @@
     },
     {
       "de": "pitch/backend",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/backend",
       "para": "pitch/aviso",
       "tipo": "cita",
       "mencoes": 1
@@ -3044,7 +3050,19 @@
     },
     {
       "de": "processo/progresso",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
+      "para": "pitch/backend",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -3654,7 +3672,7 @@
   "resumo": {
     "nos": 114,
     "arestas_declaradas": 176,
-    "citacoes": 307,
+    "citacoes": 310,
     "isolados": [],
     "regras_definidas": [
       "EV-01",

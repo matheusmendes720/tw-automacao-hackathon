@@ -48,9 +48,10 @@
 10. **Este documento não muda slide nenhum.** Propõe 14 peças novas (3 infográficos, 3 diagramas,
     3 plot charts, 4 frames, 1 reescrita), 18 slogans com o gatilho que cada um aciona e duas
     variantes de título por lâmina — e deixa as decisões marcadas como decisões.
-11. **As dez decisões do §9 estão resolvidas**: três por escrito (eixo A, 4:00, insert de 25 s) e
-    sete lidas no deck reformulado; **duas decisões novas ficaram em aberto** — o destino das figuras
-    S1, S2 e S6, e o contacto. [observado]
+11. **As doze decisões do §9 estão resolvidas**: três por escrito (eixo A, 4:00, insert de 25 s),
+    sete lidas no deck reformulado e duas decididas pelo dono depois (o eixo do valor, 9.13; a
+    entrada do motor V8 no pitch, 9.14); **duas decisões novas ficaram em aberto** — o destino das
+    figuras S1, S2 e S6, e o contacto. [observado]
 12. **A revisão depois da reformulação fecha onze dos quinze problemas** que o §5.14 listava
     e cria cinco novos — dos quais dois importam: a nota da lâmina 2 antecipa a lâmina 3, e o slide 6
     atribui à norma um requisito que a norma não enuncia. [observado]
@@ -1556,8 +1557,9 @@ têm uma captura de ecrã. [inferência]
 Cada linha é uma decisão que **este documento não toma** e que muda o que se faz a seguir.
 
 **Estado em 03/12/2026:** três destas decisões estão fixadas por escrito e sete são o que o deck
-reformulado já faz; duas decisões novas ficaram em aberto. O registo completo, com a data e o
-valor, está em **§13**.
+reformulado já faz; duas ficaram decididas pelo dono depois (o eixo do valor, 9.13, e a entrada do
+motor V8 no pitch, 9.14) e duas continuam em aberto. O registo completo, com a data e o valor, está
+em **§13**.
 
 | # | Decisão | Opções | Consequência | Onde já está registada |
 |---|---|---|---|---|
@@ -1571,6 +1573,7 @@ valor, está em **§13**.
 | 9.8 | **A provedoria dos números** | pede-se a medição dos 3 skids antes da banca · vai-se com o modelo e a premissa escrita | muda o que se promete e o que se promete que não se cumpre | `docs/solucao/business-case.md` |
 | 9.9 | **Um produto ou dois?** | só o PAUTA · só o Sinal · os dois, reconciliados | decide o que se projecta e que número de investimento entra no palco (§2.7) | `docs/solucao/resumo-sinal.md` · `docs/solucao/sinal-pitch.pdf` |
 | 9.10 | **Que peça se projecta?** | o deck HTML de 7 lâminas · o PDF do Sinal · um deck novo | o PDF é um binário fora do manifesto: sem portão, sem revisão de sintonia, e não é publicado | §2.1 · `scripts/manifesto-meta.json` |
+| 9.14 | **O motor V8 (Fig 5) entra no pitch como produto da TW?** | sim · não (fica demonstrador do método) | decide se a Fig 5 é uma das peças que a TW apresenta no pitch; a ETA (SAAE Amparo/SP) fica, em qualquer cenário, como a peça de um terceiro | `docs/pitch/anatomia-3d.md` §3 e §10 (lacuna 17) · `docs/pitch/cena/anatomia-modelos.js` |
 
 ### 9.1 A decisão do eixo, isolada
 
@@ -1713,8 +1716,9 @@ Ordenadas pelo que falta para o palco. O estado é o de 03/12/2026, depois da re
 
 O §9 listou dez decisões que este documento não tomava. **Três estão fixadas por escrito** — no
 TL;DR do guião pré-banca (`docs/pitch/roteiro-pre-banca.md`) — e as outras **sete são o que o deck
-reformulado já faz**, lidas no próprio deck em 03/12/2026. **Três decisões novas** apareceram desde
-então e **continuam abertas**; a última (9.13) foi criada pela medição da operação (§13.2).
+reformulado já faz**, lidas no próprio deck em 03/12/2026. **Quatro decisões novas** apareceram desde
+então: **duas continuam abertas** (9.11 e 9.12); a 9.13 foi criada pela medição da operação (§13.2)
+e a 9.14 pela entrada do motor V8 no pitch (lacuna 17 do dossiê do método).
 
 | # | Decisão | Estado | Valor | Onde está aplicada | O que fecha |
 |---|---|---|---|---|---|
@@ -1731,6 +1735,7 @@ então e **continuam abertas**; a última (9.13) foi criada pela medição da op
 | **9.11 (nova)** | O que acontece às figuras S1, S2 e S6? | **aberta** | três saídas: (a) ficam como o rascunho do deck do eixo B; (b) viram a reserva de imagens do Q&A; (c) apagam-se | — | o destino de 41 KB de HTML já desenhado e auditado |
 | **9.12 (nova)** | O contacto | **aberta** | a lâmina 7 dá o repositório, mas não há quem falar com | lâmina 7 | o fecho do pedido |
 | **9.13 (nova)** | O eixo do valor: «fazer mais» ou «promessa cumprível»? | **decidida pelo dono em 03/12/2026** | **(b) — promessa cumprível**: prazos cumpridos, receita recuperada, fila vazia e garantia auditável; o pedido (3–5 skids, 30 min, acompanhamento) mantém-se, porque é o que dá a medição | lâmina 7 (subtítulo e nota de medição) · guião pré-banca §3 e §5 | a coerência entre o que a medição sustenta e o que o pitch promete |
+| **9.14 (nova)** | O motor V8 (Fig 5) entra no pitch como produto da TW? | **decidida pelo dono em 03/12/2026** | **sim — entra**: a Fig 5 passa a ser uma das peças que a TW apresenta no pitch. O que a TW entrega é a anatomia auditada; o big-block é o objecto de referência da figura, com a fonte no catálogo do fabricante | o catálogo dos seis modelos (`docs/pitch/cena/anatomia-modelos.js`), a legenda da landing e a composição 3D | a lacuna 17 do dossiê do método (`docs/pitch/anatomia-3d.md` §10) |
 
 **As três fixadas por escrito valem mais do que as sete lidas no deck.** Uma decisão escrita no
 guião que se vai seguir amanhã é um compromisso; uma decisão lida no slide é um facto consumado — e
