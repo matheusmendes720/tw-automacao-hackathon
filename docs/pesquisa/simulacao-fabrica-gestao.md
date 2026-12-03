@@ -523,13 +523,104 @@ verificável se a anterior fechar o seu gate.
 8. **Cláusulas normativas** — as normas ISA e IEC são pagas; aqui citam-se as fichas oficiais e os
    resumos, não o texto normativo.
 9. **Faltam dados do cliente** para calibrar qualquer distribuição de caos: é a lacuna que bloqueia
-   a versão publicável do contraste.
+   a versão publicável do contraste. **A ficha que os produz está na §8** — mede a forma,
+   nunca o valor.
 
+## 8. A ficha de medição: três skids na mesma condição
+
+[observado] A §4.3 pede a calibração dos parâmetros estocásticos com dado do cliente; a
+lacuna 9 da §7 diz que esse dado não existe. **A ficha é o instrumento que o produz** — e
+o que ela fixa é a *forma* do registo, não os valores: os números da operação da TW são
+material classificado (5.1.f) e vivem fora deste repositório.
+
+### 8.1 O que se cronometra
+
+As **cinco etapas** do roteiro — as mesmas de `docs/datasets/tempos_padrao.csv`:
+
+`preparacao` · `montagem_mecanica` · `montagem_hidraulica` · `montagem_eletrica` · `acabamento_testes`
+
+[observado] O registo tem **a forma do dataset** (uma linha por modelo e etapa, com a
+dispersão), para que o ficheiro medido substitua o sintético sem mexer no resto do
+pipeline:
+
+~~~
+modelo,etapa,minutos_padrao,n_amostras,desvio_padrao,min,max
+~~~
+
+Em baixo, **uma linha por skid × etapa** (três linhas por etapa, mais a agregada):
+
+~~~
+skid-01,preparacao,214,1,,214,214
+skid-02,preparacao,188,1,,188,188
+skid-03,preparacao,241,1,,241,241
+preparacao,preparacao,214,3,27,188,241
+~~~
+
+[observado] As três primeiras linhas são o registo bruto; a quarta é a agregada que
+entra no dataset (a *média* substitui o `minutos_padrao` inventado, e `n_amostras`,
+`desvio_padrao`, `min` e `max` passam a ser medidos). Os números acima são um exemplo
+de forma, não uma medição: a operação real nunca entra aqui.
+
+### 8.2 A condição
+
+[observado] A medição só vale se as três montageiras forem comparáveis. O que tem de ser
+igual — e é escolha do dono, não do ficheiro:
+
+- o **mesmo modelo** de skid (o registo é por modelo: `modelo` acima);
+- a **mesma equipa** e o mesmo número de pessoas por etapa;
+- o **mesmo turno** (ou a mesma hora do dia: o turno da manhã e o da tarde não são a
+  mesma condição);
+- o **mesmo conjunto** de ferramentas e de meios de transporte interno.
+
+E o que **não** tem de ser igual — porque é isso que se está a medir — fica registado como
+**evento**, com a sua duração, e nunca escondido dentro da média:
+
+- espera por material ou por ferramenta (o que é a lacuna do PAUTA);
+- retrabalho e reparação;
+- paragem de máquina ou de energia;
+- ausência ou troca de pessoa a meio da etapa.
+
+[inferência] A razão de medir os três e não um: um único skid não diz nada sobre a
+dispersão. Com três, a diferença entre o mais rápido e o mais lento já é uma
+observação — e é essa diferença que separa o **caos** (a variação que o layout novo tem
+de absorver) do **ruído** (a diferença de dias, de turno ou de equipa).
+
+### 8.3 O que sai
+
+[observado] Por etapa, dos três registos brutos:
+
+- **min**, **max** e **média** (os três valores de `minutos_padrao`, `min` e `max` do
+  dataset);
+- o **desvio-padrão** `s` e o **coeficiente de variação** `CV = s / média`;
+- o **rendimento**: `min / max` — a razão entre o melhor caso e o pior;
+- a **premissa escrita**, na forma que a §4.3 exige: *"tempo de `<etapa>` ~
+N(μ=<média>, σ=<s>), n=3, medido em <data>; não validado"*.
+
+[observado] É a premissa que a §4.3 pede, com o número no lugar da premissa de
+literatura: sem ela, a §7 lacuna 9 continua aberta.
+
+### 8.4 Os limites, ditos antes de medir
+
+[observado] O que estas três medições **não** dão:
+
+- **Não dimensionam uma réplica.** A §4.4 dimensiona com `n0 ∈ [5,10]` réplicas piloto;
+  `n=3` fica abaixo disso. É a primeira estimativa da dispersão, não um piloto — e o
+  `CV` de três amostras é frágil.
+- **Não medem o caos todo.** Os mecanismos da §4.2 que dependem de outras observações
+  (MTBF/MTTR, absenteísmo, taxa de reprovação) não saem de três skids: precisam de
+  registo de avarias e de presenças, não de um relógio numa bancada.
+- **Não medem a variação entre etapas.** Medem a dispersão *dentro* da etapa; o
+  encadeamento (uma etapa a esperar pela outra) é um registo diferente, com timestamps.
+- **Não provam nada sobre a capacidade da TW.** Um desvio-padrão medido em três skids
+  descreve três skids.
+
+[observado] E onde o registo vive: no repositório privado, junto do material da
+operação; aqui fica a forma, a fórmula e o protocolo — que é o que o dono pode mostrar
+à banca sem mostrar um número do cliente.
 
 ---
 
 ## Sources
-
 *Acesso a todas as fontes em **2026-12-03**. Onde a leitura integral falhou, isso está assinalado na entrada. Standards pagos são citados pela ficha oficial gratuita.*
 
 ### Fontes de simulação, layout e fábrica virtual (S1–S63)

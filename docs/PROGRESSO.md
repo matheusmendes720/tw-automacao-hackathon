@@ -692,3 +692,20 @@ etlify para publico (o
 - **A lacuna escrita**: o vocabulário não tem @exp/antes@, e a doca (DV-04) é uma cena
   de chegada; fica na palavra @skid@ (estado *depois*) e a diferença está declarada no
   mapa, não tapada.
+
+## 2026-12-03 — A ficha que mede a dispersão real (três skids na mesma condição)
+
+- **O que era**: a lacuna 9 do dossiê de simulação — *"faltam dados do cliente para
+  calibrar qualquer distribuição de caos"* — bloqueava a versão publicável do contraste.
+  A §4.3 pede a calibração com dado do cliente; a §4.4 dimensiona com @n0 ∈ [5,10]@
+  réplicas piloto.
+- **O que é agora**: @docs/pesquisa/simulacao-fabrica-gestao.md@ §8 — a ficha de
+  medição: as cinco etapas do roteiro, a condição que tem de ser igual, o registo bruto
+  (uma linha por skid × etapa) com **a forma do dataset** (@modelo,etapa,minutos_padrao,
+  n_amostras,desvio_padrao,min,max@), o que sai (mín, máx, média, desvio-padrão, CV,
+  rendimento) e a premissa escrita que a §4.3 exige.
+- **O limite, dito antes de medir**: @n=3@ fica abaixo do @n0 ∈ [5,10]@ da §4.4 — é a
+  primeira estimativa da dispersão, não um piloto; e não cobre os mecanismos da §4.2 que
+  dependem de avarias e de presenças, nem a variação entre etapas.
+- **Sigilo**: a forma, a fórmula e o protocolo são públicos; os números da operação da
+  TW são material classificado (5.1.f) e vivem no repositório privado.
