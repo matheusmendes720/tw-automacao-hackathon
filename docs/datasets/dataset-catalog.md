@@ -471,6 +471,39 @@ Duas decisões do adaptador merecem registro, porque são consequência do model
 
 Nenhuma fonte externa foi usada: todos os valores são sintéticos.
 
+
+## 10. A calibração de 03/12/2026
+
+O conjunto foi calibrado contra a **forma** medida da operação de uma fábrica de montagem sob
+encomenda. A medição é material classificado do cliente e vive fora deste repositório: aqui fica a
+forma, nunca o valor.
+
+Cinco colunas novas em `ordens.csv`, e o que cada uma passa a mostrar na fila do protótipo:
+
+| Coluna | O que é | O que aparece na fila |
+|---|---|---|
+| `responsavel` | quem tem a encomenda | por baixo do cliente; **3 das 24 ordens não têm responsável** e dizem-no |
+| `encomenda_id` | a encomenda-mãe | agrupador da encomenda |
+| `fracao` | a parte da encomenda (1/2, 2/3) | ao lado da encomenda; **5 ordens são frações de duas encomendas** |
+| `nf_status` | o estado do faturamento | etiqueta "fatura pendente" |
+| `nota_servico` | o estado da nota de serviço | etiqueta "nota pendente" |
+
+E uma regra de coerência que já estava no cânon do domínio e que o conjunto não respeitava: **a
+ordem sem kit confirmado fica sem data prometida** (RN-01). São 6 das 24.
+
+| Medida | Antes | Agora |
+|---|---|---|
+| Ordens | 24 | 24 |
+| Ordens sem kit confirmado | 6 (com data prometida) | **6 (sem data prometida)** |
+| Ordens sem responsável | — | **3 (12,5%)** |
+| Ordens que são fração de uma encomenda | — | **5 (20,8%)** |
+| Entregues com faturamento pendente | — | **1 de 6** |
+| Entregues com nota de serviço pendente | — | **2 de 6** |
+
+**O que não mudou:** os identificadores (OS-DEMO-01 a OS-DEMO-24), os modelos, os tempos padrão, a
+capacidade e os apontamentos. O motor de previsão e as regras RN-01 a RN-06 continuam a dar o
+mesmo resultado — a calibração acrescenta **registo visível**, não mexe no cálculo.
+
 ## Limitações
 
 O que estes dados **não** provam:
