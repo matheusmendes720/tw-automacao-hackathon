@@ -57,6 +57,12 @@
       "o_que_e": "A mesma ETA compacta de 100 L/s, no tema claro"
     },
     {
+      "id": "artefato/figura-eta-dosagem",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/eta-dosagem.html",
+      "o_que_e": "Variante da Fig 6: a ETA compacta de 100 L/s com as cotas e a sala de quimica, a partir das constantes de catalogo"
+    },
+    {
       "id": "artefato/figura-hydro-mpc",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/hydro-mpc.html",
@@ -3694,10 +3700,12 @@
     }
   ],
   "resumo": {
-    "nos": 114,
+    "nos": 115,
     "arestas_declaradas": 176,
     "citacoes": 314,
-    "isolados": [],
+    "isolados": [
+      "artefato/figura-eta-dosagem"
+    ],
     "regras_definidas": [
       "EV-01",
       "EV-02",
