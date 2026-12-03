@@ -10,12 +10,14 @@ on:
     paths:
       - 'docs/pitch/**'
       - 'scripts/testes/paginas-3d.test.mjs'
+      - 'scripts/testes/anatomia-3d.test.mjs'
       - '.github/workflows/validate-pitch-3d.yml'
   push:
     branches: [main]
     paths:
       - 'docs/pitch/**'
       - 'scripts/testes/paginas-3d.test.mjs'
+      - 'scripts/testes/anatomia-3d.test.mjs'
       - '.github/workflows/validate-pitch-3d.yml'
 
 permissions:
@@ -46,3 +48,9 @@ jobs:
           node --check docs/pitch/cena/anatomia-motobomba.js
           node --test scripts/testes/paginas-3d.test.mjs
           echo 'script: OK'
+
+      - name: As seis paginas 3D do caderno abrem sem rede e fazem parse
+        run: |
+          set -euo pipefail
+          node --test scripts/testes/anatomia-3d.test.mjs
+          echo 'anatomia 3D: OK'
