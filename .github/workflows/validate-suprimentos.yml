@@ -9,6 +9,7 @@ on:
       - 'docs/knowledge-base/suprimentos-logica.md'
       - 'docs/knowledge-base/suprimentos-logica.html'
       - 'docs/datasets/**'
+      - 'scripts/validar-contraste.mjs'
       - '.github/workflows/validate-suprimentos.yml'
   push:
     branches: [main]
@@ -18,6 +19,7 @@ on:
       - 'docs/knowledge-base/suprimentos-logica.md'
       - 'docs/knowledge-base/suprimentos-logica.html'
       - 'docs/datasets/**'
+      - 'scripts/validar-contraste.mjs'
       - '.github/workflows/validate-suprimentos.yml'
 
 permissions:
@@ -88,6 +90,12 @@ jobs:
           grep -q 'prefers-reduced-motion' prototypes/suprimentos/app.css || { echo 'FALHA: o movimento reduzido não está respeitado'; exit 1; }
           grep -q 'focus-visible' prototypes/suprimentos/app.css || { echo 'FALHA: o foco visível não está definido'; exit 1; }
           echo 'toque: OK'
+
+      - name: O texto cumpre o contraste mínimo (4,5:1)
+        run: |
+          set -euo pipefail
+          node scripts/validar-contraste.mjs
+          echo 'contraste: OK'
 
       - name: O HTML do modelo lógico é autossuficiente
         run: |

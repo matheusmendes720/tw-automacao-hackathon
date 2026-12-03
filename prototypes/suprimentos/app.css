@@ -18,12 +18,18 @@
   --sup-3: oklch(0.30 0.018 245);
   --aco: oklch(0.40 0.02 245);
   --aco-forte: oklch(0.56 0.028 245);
-  --marfim: oklch(0.95 0.012 85);
-  --marfim-2: oklch(0.77 0.014 85);
-  --marfim-3: oklch(0.63 0.014 85);
+  /* A escala do marfim e a base da legibilidade do prototipo. Com
+     --marmif-3 em 0,63 o texto secundario batia 2,7:1 — abaixo de 4,5:1.
+     A escala sobe para que TODO o texto leia acima de 4,5:1 sobre as
+     superficies escuras, mantendo tres niveis (primario, secundario, nota). */
+  --marfim: oklch(0.96 0.010 85);
+  --marfim-2: oklch(0.86 0.012 85);
+  --marfim-3: oklch(0.765 0.014 85);
 
   --laranja: oklch(0.70 0.165 48);
-  --laranja-forte: oklch(0.80 0.16 52);
+  /* O laranja de TEXTO e mais claro que o laranja de superficie: o mesmo
+     matiz, claro o suficiente para ler (>= 4,5:1) em fundo escuro. */
+  --laranja-forte: oklch(0.87 0.135 52);
   --laranja-fundo: oklch(0.70 0.165 48 / 0.14);
   --ok: oklch(0.76 0.15 155);
   --ok-fundo: oklch(0.76 0.15 155 / 0.14);
@@ -34,13 +40,22 @@
   --info: oklch(0.76 0.10 240);
   --info-fundo: oklch(0.76 0.10 240 / 0.13);
 
+  /* As variantes de TEXTO dos estados: o mesmo matiz de --ok/--laranja/
+     --perigo/--aviso, mas claro o suficiente para ler como texto. A cor
+     saturada continua a marcar o ponto e a moldura do estado — a cor nunca
+     e o unico canal. */
+  --ok-texto: oklch(0.87 0.12 155);
+  --laranja-texto: oklch(0.88 0.13 52);
+  --perigo-texto: oklch(0.84 0.14 22);
+  --aviso-texto: oklch(0.92 0.10 85);
+
   /* superfícies com gradiente: nada de rectângulo chapado */
   --g-cart: linear-gradient(165deg, oklch(0.235 0.016 245) 0%, oklch(0.182 0.013 245) 100%);
   --g-cart-forte: linear-gradient(160deg, oklch(0.30 0.020 245) 0%, oklch(0.195 0.014 245) 100%);
   --g-vidro: linear-gradient(180deg, oklch(0.24 0.015 245 / .88) 0%, oklch(0.14 0.012 245 / .92) 100%);
   --g-laranja: linear-gradient(150deg, oklch(0.78 0.155 52) 0%, oklch(0.66 0.17 44) 100%);
   --g-ok: linear-gradient(150deg, oklch(0.80 0.14 155) 0%, oklch(0.68 0.15 155) 100%);
-  --g-perigo: linear-gradient(150deg, oklch(0.74 0.18 24) 0%, oklch(0.62 0.19 20) 100%);
+  --g-perigo: linear-gradient(150deg, oklch(0.82 0.16 24) 0%, oklch(0.70 0.185 20) 100%);
 
   --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
   --sans: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
@@ -305,7 +320,7 @@ button { font-family: inherit; }
 .bloco-infog__conta {
   font-family: var(--mono); font-size: 11px; font-weight: 700;
   color: var(--cor-bloco, var(--marfim));
-  background: oklch(0.30 0.018 245 / .6);
+  background: oklch(0.155 0.013 245 / .92);
   padding: 2px 8px; border-radius: var(--r-pil);
 }
 
@@ -405,7 +420,7 @@ button { font-family: inherit; }
 .medidor__acao {
   grid-area: acao; justify-self: start;
   min-height: var(--toque); padding: 0 14px;
-  background: oklch(0.30 0.018 245 / .8);
+  background: oklch(0.225 0.016 245 / .85);
   border: 1px solid var(--aco-forte); border-radius: var(--r-pil);
   color: var(--marfim); cursor: pointer;
   font-family: var(--cond); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase;
@@ -562,7 +577,7 @@ button { font-family: inherit; }
   box-shadow: 0 4px 14px oklch(0.70 0.165 48 / .3);
 }
 .aba__conta { font-family: var(--mono); font-size: 10px; opacity: .85; }
-.aba--alerta { border-color: var(--perigo); color: var(--perigo); }
+.aba--alerta { border-color: var(--perigo); color: var(--perigo-texto); }
 .aba--alerta[aria-selected="true"] { background: var(--g-perigo); border-color: var(--perigo); color: #14171a; }
 
 /* ------------------------------------------------------------ cartões */
@@ -579,16 +594,16 @@ button { font-family: inherit; }
 .estado {
   font-family: var(--cond); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
   padding: 4px 9px; border-radius: var(--r-pil); border: 1px solid var(--cor, var(--aco));
-  color: var(--cor, var(--marfim-2)); white-space: nowrap;
+  color: var(--cor-texto, var(--marfim-2)); white-space: nowrap;
   display: inline-flex; align-items: center; gap: 5px;
   background: oklch(0.20 0.014 245 / .8);
 }
 .estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cor, var(--marfim-2)); }
-.estado--feito { --cor: var(--ok); }
-.estado--curso { --cor: var(--laranja); }
-.estado--bloqueado { --cor: var(--perigo); }
-.estado--espera { --cor: var(--aviso); }
-.estado--neutro { --cor: var(--marfim-3); }
+.estado--feito { --cor: var(--ok); --cor-texto: var(--ok-texto); }
+.estado--curso { --cor: var(--laranja); --cor-texto: var(--laranja-texto); }
+.estado--bloqueado { --cor: var(--perigo); --cor-texto: var(--perigo-texto); }
+.estado--espera { --cor: var(--aviso); --cor-texto: var(--aviso-texto); }
+.estado--neutro { --cor: var(--marfim-3); --cor-texto: var(--marfim-2); }
 
 /* -------------------------------------------------------------- botões */
 .btn {
@@ -728,7 +743,7 @@ button { font-family: inherit; }
 .orc-linha__delta { font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
 .orc-linha--nova { animation: entrar .5s ease; background: var(--laranja-fundo); border-radius: var(--r-1); padding-left: 6px; padding-right: 6px; }
 .orc-linha--alterada { animation: piscar .9s ease; background: var(--aviso-fundo); border-radius: var(--r-1); padding-left: 6px; padding-right: 6px; }
-.delta-mais { color: var(--perigo); }
+.delta-mais { color: var(--perigo-texto); }
 .delta-igual { color: var(--marfim-3); }
 
 @keyframes entrar { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
@@ -930,10 +945,10 @@ button { font-family: inherit; }
   font-family: var(--cond); font-size: 9px; letter-spacing: .08em;
   text-transform: uppercase; color: var(--cor, var(--marfim-3));
 }
-.gantt__selo--bloqueado { color: var(--perigo); }
-.gantt__selo--curso { color: var(--laranja); }
-.gantt__selo--espera { color: var(--aviso); }
-.gantt__selo--feito { color: var(--ok); }
+.gantt__selo--bloqueado { color: var(--perigo-texto); }
+.gantt__selo--curso { color: var(--laranja-texto); }
+.gantt__selo--espera { color: var(--aviso-texto); }
+.gantt__selo--feito { color: var(--ok-texto); }
 .gantt__selo--neutro { color: var(--marfim-3); }
 .gantt__barra {
   position: absolute; top: 6px; height: 16px; border-radius: 5px;
