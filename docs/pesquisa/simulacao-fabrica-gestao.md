@@ -10,8 +10,7 @@ Números sem fonte primária trazem a premissa escrita.
 se modela o caos para tornar o contraste *antes/depois* demonstrável, e o que separa um gêmeo
 digital de uma maqueta bonita. Não é um plano de arquitectura do nosso produto: é o dossiê que
 serve de base ao plano.
-**Como se lîm as fontes:** as fontes estão numeradas [S1]–[S191] e listadas em `## Sources`, agrupadas por tema: S1–S63 (simulação e layout), S64–S106 (standards e camada de gestão), S107–S154 (gêmeos digitais e pipeline 3D), S155–S191 (caos e análise estatística). As citações inline apontam para essa numeração; onde a leitura integral falhou, a entrada diz isso.
-**Como se lîm as fontes:** as fontes estão numeradas [S1]–[S191] e listadas em `## Sources`, agrupadas por tema: S1–S63 (simulação e layout), S64–S106 (standards e camada de gestão), S107–S154 (gêmeos digitais e pipeline 3D), S155–S191 (caos e análise estatística). As citações inline apontam para essa numeração; onde a leitura integral falhou, a entrada diz isso.
+**Como se lêem as fontes:** as fontes estão numeradas [S1]–[S191] e listadas em `## Sources`, agrupadas por tema: S1–S63 (simulação e layout), S64–S106 (standards e camada de gestão), S107–S154 (gêmeos digitais e pipeline 3D), S155–S191 (caos e análise estatística). As citações inline apontam para essa numeração; onde a leitura integral falhou, a entrada diz isso.
 
 ---
 
