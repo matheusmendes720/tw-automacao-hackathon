@@ -1496,7 +1496,19 @@
     },
     {
       "de": "contrato/readme",
+      "para": "pitch/backend",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "contrato/readme",
       "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "contrato/readme",
+      "para": "solucao/resumo-sinal",
       "tipo": "cita",
       "mencoes": 2
     },
@@ -1720,7 +1732,7 @@
       "de": "pitch/backend",
       "para": "artefato/produto-pauta",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 4
     },
     {
       "de": "pitch/backend",
@@ -1739,6 +1751,12 @@
       "para": "edital/backlog",
       "tipo": "cita",
       "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "pesquisa/simulacao-gestao",
+      "tipo": "cita",
+      "mencoes": 4
     },
     {
       "de": "pitch/backend",
@@ -1799,6 +1817,18 @@
       "para": "solucao/observabilidade",
       "tipo": "cita",
       "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/backend",
+      "para": "solucao/resumo-sinal",
+      "tipo": "cita",
+      "mencoes": 6
     },
     {
       "de": "pitch/backend",
@@ -1935,6 +1965,12 @@
     {
       "de": "pitch/guia",
       "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/guia",
+      "para": "solucao/resumo-sinal",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -2712,7 +2748,7 @@
   "resumo": {
     "nos": 96,
     "arestas_declaradas": 121,
-    "citacoes": 223,
+    "citacoes": 229,
     "isolados": [],
     "regras_definidas": [
       "RN-01",
