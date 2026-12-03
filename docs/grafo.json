@@ -438,7 +438,7 @@
       "id": "pitch/deck",
       "tipo": "pitch",
       "caminho": "docs/pitch/deck.html",
-      "o_que_e": "Deck do pitch, 7 slides, um por critério — variante pública, com direitos reservados"
+      "o_que_e": "Deck do pitch: 7 lâminas, uma por critério, e a reserva do kit Anatomy — variante pública, com direitos reservados"
     },
     {
       "id": "pitch/dreamina-video",
@@ -2398,7 +2398,7 @@
       "de": "pitch/backend",
       "para": "pitch/deck",
       "tipo": "cita",
-      "mencoes": 11
+      "mencoes": 13
     },
     {
       "de": "pitch/backend",
@@ -2870,6 +2870,12 @@
     },
     {
       "de": "pitch/roteiro-pre-banca",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
       "para": "pitch/b-roll-5min",
       "tipo": "cita",
       "mencoes": 1
@@ -2884,7 +2890,7 @@
       "de": "pitch/roteiro-pre-banca",
       "para": "pitch/deck",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 3
     },
     {
       "de": "pitch/roteiro-pre-banca",
@@ -3083,6 +3089,12 @@
       "para": "pitch/cenarios",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "processo/progresso",
+      "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "processo/progresso",
@@ -3684,7 +3696,7 @@
   "resumo": {
     "nos": 114,
     "arestas_declaradas": 176,
-    "citacoes": 312,
+    "citacoes": 314,
     "isolados": [],
     "regras_definidas": [
       "EV-01",

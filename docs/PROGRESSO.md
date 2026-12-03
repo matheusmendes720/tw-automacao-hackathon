@@ -725,3 +725,19 @@ etlify para publico (o
   peça, e a **composição 3D** já não chama ao V8 de demonstrador.
 - **O registo**: @docs/pitch/backend-pitch.md@ §9.14 e §13 (decisão do dono).
 
+
+## 2026-12-03 — A reserva do kit Anatomy entra no deck (critério III)
+
+- **O que é**: a S-6 do backend passa a **executada**. O `docs/pitch/deck.html` ganha, depois da
+  7.ª lâmina, uma **lâmina de reserva**: o critério III (escalabilidade) tem resposta escrita,
+  com as seis peças do kit Anatomy em grelha e o papel de cada uma impresso — cinco **produto da
+  equipa** (a Fig 5 é o motor V8 de 7 litros, a decisão 9.14) e uma de um terceiro (a ETA).
+- **O que não muda**: as sete lâminas, o guião de 4:00 e os 580 palavras de tecto ficam como
+  estavam. A reserva é lida, não falada: não entra em nenhum tecto do portão.
+- **O que não entra**: o deck não nomeia o cliente — a reserva diz «produto da equipa», porque o
+  portão proíbe a sigla no artefacto publicado. E as figuras do kit trazem o nome do cliente no
+  cabeçalho, por isso a reserva é tipográfica: grelha de texto, sem capturas.
+- **O portão**: `scripts/validar-pre-banca.mjs` ganhou a verificação da reserva (existe uma; o
+  tecto de 175 palavras; **cada peça do catálogo tem de estar na reserva com a orientação que o
+  catálogo diz**) e três testes de mutação — a reserva ausente, o V8 devolvido ao método e a ETA
+  passada à equipa.

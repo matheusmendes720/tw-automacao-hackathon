@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 114 nós, 176 arestas declaradas, 307 citações; 8 pendências de
+**Números de hoje:** 114 nós, 176 arestas declaradas, 314 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -49,6 +49,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ler o valor de cada camada, em linguagem simples | `artefato/leitura-financeira` | `solucao/viabilidade` · `solucao/viabilidade-sistema` |
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` |
+| ver a reserva do critério III, peça a peça | `pitch/deck` | `pitch/anatomia-3d` · `pitch/anatomia-modelos` |
 | abrir a figura em 3D e rodar a peça | `artefato/figura-eta-3d` | `pitch/anatomia-3d` · `artefato/figura-motobomba-3d` · `artefato/figura-painel-3d` · `artefato/figura-incendio-3d` · `artefato/figura-hydro-mpc-3d` · `artefato/figura-v8-3d` |
 | saber que modelos existem e onde cada um entra | `pitch/anatomia-modelos` | `pitch/anatomia-3d` · `pitch/composicao-servicos-3d` · `pitch/landing-3d` |
 | ver que plantas virtuais 3D existem para o port web | `pesquisa/plantas-virtuais-3d` | `pitch/anatomia-3d` · `pitch/composicao-servicos-3d` |
@@ -132,7 +133,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `solucao/design` | solucao | `docs/solucao/design-system-study.md` | O modelo lógico, o desenho do sistema e o orçamento por arquitectura: o que se sabe, que módulos e arestas, e o retorno de A1, A2 e A3 |
 | `solucao/blueprint` | solucao | `docs/solucao/blueprint-cadeia.md` | O dinheiro em cada elo da cadeia de valor: o que entra, o que sai, a alavanca e o portão |
 | `solucao/modelo` | solucao | `docs/solucao/modelo/` | O modelo de viabilidade: premissas com selo, motor de cálculo, resultados derivados e testes |
-| `pitch/deck` | pitch | `docs/pitch/deck.html` | Deck do pitch, 7 slides, um por critério — variante pública, com direitos reservados |
+| `pitch/deck` | pitch | `docs/pitch/deck.html` | Deck do pitch: 7 lâminas, uma por critério, e a reserva do kit Anatomy — variante pública, com direitos reservados |
 | `pitch/guia` | pitch | `docs/pitch/README.md` | Como abrir o deck e o que fica de fora |
 | `pitch/aviso` | pitch | `docs/pitch/NOTICE.md` | Aviso de direitos reservados do pitch (sem licença open-source) |
 | `pitch/slide6` | pitch | `docs/solucao/slide6-roteiro.md` | Roteiro do slide 6, "os números", para o critério V |
