@@ -1,0 +1,207 @@
+# Roteiro pré-banca — 4:00 de fala sobre o deck reformulado
+
+> Guião de oratória do deck público `docs/pitch/deck.html`, na versão que vai a palco.
+> Escrito em PT-BR, com o orçamento por lâmina medido. O portão
+> `scripts/validar-pre-banca.mjs` verifica este ficheiro e o deck juntos.
+
+## TL;DR — decisão em minutos
+
+| Decisão (§9 da síntese) | Valor | Onde está aplicada |
+|---|---|---|
+| Eixo do pitch | **A** — pré-visita, o método | as sete lâminas são o método escrito, não os portões |
+| Duração | **4:00** de palco, a 145 palavras/min | este guião, lâmina a lâmina, com contagem de palavras |
+| Insert de vídeo | **opção A** — 25 s, dentro da lâmina 3, com fala por cima | §4 |
+
+O palco fecha em **240 s** e a fala em **≈ 3:40**, a 145 palavras/min: a diferença são as
+pausas, o tempo de respirar e o corte entre lâminas. O insert de 25 s corre **por baixo** da
+fala da lâmina 3 — não é uma pausa. Cabe num slot de 5 min com folga, e deixa os 3 min de
+perguntas intactos. [observado]
+
+**A regra do guião:** cada lâmina fecha com a pergunta que a lâmina seguinte responde, e nenhum
+número sai da boca sem a premissa na mesma frase. [observado]
+
+## 1. Como este guião está escrito
+
+Cada lâmina tem um cabeçalho com a janela, os segundos de fala e o orçamento de palavras, e o
+texto de oratória num bloco de citação. O cabeçalho é o que o portão lê: a contagem de palavras
+é conferida contra o texto, e o texto não pode ultrapassar o orçamento.
+
+| Coluna | O que é |
+|---|---|
+| janela | de quando a quando a lâmina está no ecrã |
+| s de fala | segundos de palco, já com o insert dentro |
+| palavras | o tecto da lâmina, a 145 palavras/min |
+
+**A palavra que se corta primeiro, se o ensaio estourar:** o fecho do slide 3 e o fecho do
+slide 5. **O que nunca se corta:** os números e as premissas. [observado]
+
+## 2. O orçamento, lâmina a lâmina
+
+| # | Lâmina | Janela | Palco | Tecto | Insert |
+|---|---|---|---|---|---|
+| 1 | Abertura | 0:00–0:22 | 22 s | 53 palavras | — |
+| 2 | O problema | 0:22–1:10 | 48 s | 116 palavras | — |
+| 3 | Como é hoje | 1:10–2:00 | 50 s | 121 palavras | 25 s por cima |
+| 4 | A solução | 2:00–2:38 | 38 s | 92 palavras | — |
+| 5 | O protótipo | 2:38–3:02 | 24 s | 58 palavras | — |
+| 6 | O negócio | 3:02–3:35 | 33 s | 80 palavras | — |
+| 7 | O pedido | 3:35–4:00 | 25 s | 60 palavras | — |
+| | **Total** | | **240 s** | **580 palavras** | **25 s** |
+
+Os tectos somam 580 palavras, que são exactamente 4:00 a 145 palavras/min. O texto escrito
+fica abaixo dos tectos — o que sobra é o que se respira e o que se corta.
+
+## 3. As sete lâminas
+
+### 1 · Abertura — 0:00–0:22 · 22 s de fala · 53 palavras
+
+> Cada quadro é montado uma vez. E o que nunca se repete não se gerencia: sem método escrito,
+> não há data para prometer. É um problema de método, não de pessoas. Somos a equipa CADEIA, e
+> chamamos-lhe PAUTA: escrever o método uma vez, e o registo de segurança nasce com ele.
+
+*Gancho:* não há data para prometer — de onde vem, então, a data?
+
+### 2 · O problema — 0:22–1:10 · 48 s de fala · 116 palavras
+
+> O método de montagem não está escrito — e as três consequências nascem todas dele. O prazo que
+> não existe: sem tempo-padrão e sem fila com data, a data prometida é chute, e escorrega sem
+> aviso quando alguém sai para um serviço externo. O estoque que não gira: cada quadro é um item
+> único, não endereçável, não circula e não pode ser comprado em série — valor parado e compra de
+> emergência. O risco recriado a cada pedido: sem método repetível, a exposição ergonómica é
+> criada de novo, e nunca é medida nem fechada por ninguém. É a mesma causa nos três casos:
+> padronizar resolve os três.
+
+*Gancho:* padronizar resolve os três — padronizar como?
+
+### 3 · Como é hoje — 1:10–2:00 · 50 s de fala · 121 palavras · insert de 25 s
+
+> Quatro registos, quatro lugares, nenhum ligado: o papel, o caderno, a planilha isolada, o
+> e-mail. E o registo por etapa não existe: o que se mede na bancada não chega a mais ninguém.
+> Para provar o que foi medido, quando e por quem, a administração reconstitui tudo à mão — e
+> nenhuma das cópias tem dono nem data de revisão. Cada método novo é um custo de conformidade
+> novo: obriga a rever a avaliação de riscos e a novo treinamento eventual. É por isso que se
+> paga caro em conformidade — o método nunca é o mesmo. Nenhum destes males se resolve com mais
+> software: resolvem-se com registo.
+
+*Insert:* de 1:10 a 1:35 corre o excerto de 25 s, com o apresentante a falar por cima (§4).
+
+*Gancho:* nenhum destes males se resolve com mais software — de onde vem o método?
+
+### 4 · A solução — 2:00–2:38 · 38 s de fala · 92 palavras
+
+> PAUTA — Pauta de Produção e Prazos. Não digitalizamos o estoque nem a ergonomia: escrevemos o
+> método. Uma ficha por modelo, com revisão e com dono — nasce do chão de fábrica, com quem
+> opera. O registo vivo por etapa: o executante marca o passo e os parâmetros que importam —
+> peso, alcance, postura, material. Cada passo fica escrito, e cada registo sabe quem o fez. E
+> uma tela com cinco saídas: ordem de produção, PGR, ergonomia, qualidade e horas. Zero CAPEX,
+> zero integração proprietária, corre sem rede.
+
+*Gancho:* corre sem rede — isso corre mesmo?
+
+### 5 · O protótipo — 2:38–3:02 · 24 s de fala · 58 palavras
+
+> Isto corre, e corre no chão. O registo aparece no passo, não no relatório: cada etapa fica
+> concluída ou pendente, e a confirmação fica escrita — quem assinou, quando, e o que ficou por
+> fazer. No mesmo registo, com evidência por etapa e por conjunto: ordem de produção, PGR,
+> ergonomia, qualidade e horas.
+
+*Gancho:* e o registo — vale o dinheiro?
+
+### 6 · O negócio — 3:02–3:35 · 33 s de fala · 80 palavras
+
+> O custo é o número de métodos distintos — não o número de pedidos, nem o número de pessoas. No
+> nosso modelo: 11,3 horas devolvidas por skid, de 34,5 para 23,2 horas-homem. A R$ 45 por hora,
+> R$ 508,50 por skid; e o mês fecha em 79,8 horas, porque inclui dois quadros: R$ 3.591 por mês,
+> com payback de 0,8 a 1,3 mês. Zero de software. E prometemos 33%, menos do que o estudo
+> publicado, que mediu 44,75%.
+
+*Gancho:* payback de 0,8 a 1,3 mês — e o que pedem para isto acontecer?
+
+### 7 · O pedido — 3:35–4:00 · 25 s de fala · 60 palavras
+
+> Pedimos três coisas: os 3 a 5 skids que mais se repetem, trinta minutos com a equipa de
+> montagem, e o acompanhamento da empresa. A métrica é uma e é contável: métodos distintos antes
+> e depois. Se esse número descer, o resto da conta fecha. E há uma condição de saída: se o
+> montador não marcar sozinho, o piloto para.
+
+*Fecho:* fica construído um passaporte digital de SST — requisito da norma e base para crescer.
+
+## 4. O insert de 25 s
+
+Decisão §9.3, opção A: o insert fica **dentro da lâmina 3**, com o apresentante a falar por
+cima e sem locução — a voz é a do apresentante. Os seis planos saem do b-roll já feito; as
+durações são as do plano de filmagem, e a soma é conferida pelo portão.
+
+| Plano | O que se vê | Duração |
+|---|---|---|
+| BN-01 | Chão de fábrica ao fim da tarde, skid meio montado | 5 s |
+| BN-04 | Lousa e equipa à volta da mesa: a pergunta que ninguém responde | 4 s |
+| BN-05 | A fila a alimentar a barra de capacidade | 5 s |
+| BN-06 | Dedo com luva a carregar no botão, temporizador a correr | 5 s |
+| BN-07 | Bins etiquetados e conferência do kit com checklist | 4 s |
+| BN-03 | Push-in sobre as mãos a procurar a peça no caixote | 2 s |
+| | **Total** | **25 s** |
+
+| Campo | Valor |
+|---|---|
+| Janela | de 1:10 a 1:35, dentro da lâmina 3 |
+| Som | som de galpão, sem locução |
+| Material | os quadros em `frames/` e o plano de filmagem em `b-roll-pauta-5min.md` |
+| Como se corta | o fatiador (`scripts/fatiar-videos.mjs`) corta por grupos de amostras — o excerto sai do filme já feito |
+
+O insert não é uma pausa: o apresentante continua a falar enquanto o plano corre, e a lâmina 3
+volta ao ecrã quando o excerto acaba. [observado]
+
+## 5. O que fica para as perguntas
+
+O que sai do palco e fica pronto na reserva:
+
+| Pergunta provável | Resposta | Fonte |
+|---|---|---|
+| «De onde saiu o 11,3 h?» | é o roteiro de 9 etapas do business case, como `[estimativa]`; medimos em 3 skids na primeira semana | `docs/solucao/business-case.md` §2 |
+| «A hora de R$ 45 é de onde?» | é premissa nossa, dentro da banda de mercado: R$ 30,40 a R$ 53,93 com encargos | `docs/solucao/business-case.md` §1 (E1) |
+| «Por que é que 508,50 × 6 não dá 3.591?» | porque o mês não são só os 6 skids: são 79,8 h, com 6 skids e 2 quadros | `docs/pitch/figura-s6.html` · `docs/pitch/roteiro-4min.md` §5.2 |
+| «É mesmo assim? O ganho é real?» | um estudo publicado em 2026 mediu 44,75% menos tempo e 83,93% menos erros; nós prometemos 33% | `docs/solucao/business-case.md` §1 (E2) |
+| «E o retrabalho?» | fica fora da promessa principal: R$ 78–155 por skid, como piso adicional não contado | `docs/solucao/business-case.md` §3 |
+| «O grau de risco da atividade é mesmo 3?» | **não está confirmado**: não se afirma em palco; responde-se com a leitura da norma quando houver confirmação | `docs/knowledge-base/relatorio-ciclo-os.html` |
+| «Isto é um ERP?» | o ERP não entra na conversa: o ciclo fecha-se sem ele e sem licença | §9.2 da síntese |
+| «É um problema só da empresa?» | responde-se com o dado de contexto, se a banca o pedir: 60,6% sem tecnologia de fabrico digital (TIC Empresas 2021) | `docs/pitch/roteiro-4min.md` §4.2 |
+
+## 6. O ensaio
+
+1. Ensaiar três vezes com cronómetro, a ler em voz alta e sem parar. [observado]
+2. O insert entra aos 1:10: quem o toca tem de estar com o vídeo pronto e o ecrã em modo slideshow.
+3. A última frase é a condição de saída: se o montador não marcar sozinho, o piloto para. Diz-se
+   a condição ao fim, não no meio. [observado]
+4. Se o ensaio der mais de 4:00, cortam-se os fechos do slide 3 e do slide 5. **Os números
+   nunca.** [observado]
+
+## 7. Decisões que continuam abertas
+
+Estas não foram decididas por este guião e continuam com o dono (§9 da síntese): o contexto de
+mercado entra no slide 2 (§9.4); que número é o herói se o produto projectado for o Sinal
+(§9.5, §9.9); o pedido final se for o eixo pós-visita (§9.6); e se o critério III ganha lâmina
+própria (§9.7). [observado]
+
+## Sources
+
+1. Números do negócio, premissas e sensibilidade: `docs/solucao/business-case.md` — hora de
+   montador na Bahia com encargos, tabela SINAPI/Caixa set. 2026 (composições 100307 e 88279),
+   via Calculadora de Construção, https://calculadoradeconstrucao.com.br/mao-de-obra/montador-de-eletroeletronicos/ba
+   e https://calculadoradeconstrucao.com.br/mao-de-obra/montador-de-eletromecanico/ba
+   (consultado em 30/11/2026); piso do retrabalho pela regra ASQ de custo da qualidade
+   (https://asq.org/quality-resources/cost-of-quality, consultado em 30/11/2026).
+2. Estudo externo de referência: Ivan, J.; Baron, P.; Mikita, J., *Experimental Assessment of
+   Digital Work Instructions Supporting Assembly Procedures in the Mechanical Engineering
+   Industry*, Appl. Sci. 2026, 16(13), 6442, doi:10.3390/app16136442 — mediu −44,75% de tempo e
+   −83,93% de erros com instrução digital passo a passo (consultado em 30/11/2026). Nós prometemos
+   33%.
+3. Texto do slide 6 e o Q&A armado: `docs/solucao/slide6-roteiro.md`.
+4. Contexto de mercado (60,6% sem tecnologia de fabrico digital): Kubota, L. C.; Rosa, M. B., cap. 3
+   de *Digitalização e tecnologias da informação e comunicação*, Ipea/CEPAL, 2024, ISBN
+   9786556350660, doi:10.38116/9786556350660cap3 — TIC Empresas 2021, 4.064 entrevistas
+   (https://repositorio.ipea.gov.br/bitstream/11058/12758/5/Digitalizacao_e_tecnologias_Capitulo_3.pdf,
+   acesso em 02/12/2026).
+5. Tempo de palco, ritmo e insert: `docs/pitch/roteiro-4min.md` §3, §5 e §7; planos e durações do
+   insert em `docs/pitch/b-roll-pauta-5min.md` §2.
+6. Crítica ao deck anterior e correções aplicadas: `docs/pitch/backend-pitch.md` §5 e §9.

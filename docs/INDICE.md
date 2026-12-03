@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 96 nós, 121 arestas declaradas, 229 citações; 8 pendências de
+**Números de hoje:** 97 nós, 124 arestas declaradas, 237 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -91,6 +91,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/galeria-fotos` | artefato | `docs/knowledge-base/galeria-fotos.html` | A galeria das onze peças observadas: a mesma leitura do relatório com a fotografia de cada peça — a página é pública, os endereços das imagens são da equipa |
 | `pitch/narrativa-ciclo` | pitch | `docs/pitch/narrativa-ciclo-os.md` | A narrativa do pitch depois da visita: a abertura, os slides, a demo e o Q&A com o ciclo da OS no centro |
 | `pitch/roteiro-4min` | pitch | `docs/pitch/roteiro-4min.md` | Roteiro do pitch de 4 minutos: tokens do deck, esqueleto de 7 slides com tempos medidos, o texto da oratória do problema e do diagnóstico, os subtítulos e as âncoras dos slides 4 a 7, e a semiótica dos visuais |
+| `pitch/roteiro-pre-banca` | pitch | `docs/pitch/roteiro-pre-banca.md` | O guião da versão pré-banca: 4:00 de palco palavra a palavra, com o insert de 25 s, a reserva de perguntas e o portão que mede tudo |
 | `pitch/backend` | pitch | `docs/pitch/backend-pitch.md` | O backend do pitch: a análise das sete lâminas, o texto de fundo, a crítica aos visuais actuais, as peças novas propostas e as decisões em aberto, para iterar antes de mexer no deck |
 | `artefato/figura-s2` | artefato | `docs/pitch/figura-s2.html` | A figura S2 do pitch: o gráfico de barras dos três números de contexto de mercado, com a fonte impressa em cada barra e o aviso de que nenhum deles é sobre a TW |
 | `artefato/figura-s6` | artefato | `docs/pitch/figura-s6.html` | A figura S6 do pitch: as nove etapas do roteiro de montagem, antes e depois, e a cadeia que fecha em R$ 3.591 por mês |
@@ -172,6 +173,9 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/backend` | deriva-de | `pitch/roteiro-4min` | o backend audita e prolonga o guião de 4 minutos: o texto de fundo, o orçamento por lâmina e a semiótica |
 | `pitch/backend` | deriva-de | `pitch/deck` | o backend audita o deck em palco lâmina a lâmina: o que está escrito, o que se vê e o que está mal |
 | `pitch/backend` | deriva-de | `pitch/narrativa-ciclo` | as duas âncoras e o pedido novo ficam registados com a data, sem apagar o anterior |
+| `pitch/roteiro-pre-banca` | deriva-de | `pitch/deck` | é o guião de oratória da versão reformulada do deck público, com o insert e o tempo medidos |
+| `pitch/roteiro-pre-banca` | deriva-de | `pitch/backend` | as três decisões do dono (§9.1–§9.3) e as correções de severidade alta vêm do backend do pitch |
+| `pitch/roteiro-pre-banca` | deriva-de | `solucao/business-case` | os números falados no slide do negócio vêm do business case, com a premissa declarada |
 | `pitch/backend` | deriva-de | `solucao/business-case` | os números citados vêm do business case; o backend não recalcula nenhum |
 | `pitch/backend` | implementa | `edital/avaliacao` | o mapa lâmina → critério é a leitura que a banca dá nota |
 | `artefato/figura-s2` | implementa | `pitch/roteiro-4min` | a figura executa a especificação do S2 do roteiro: origem comum, fonte impressa, dois grupos de medida e a legenda |
