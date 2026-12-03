@@ -36,7 +36,8 @@ jobs:
         run: |
           set -euo pipefail
           for f in prototypes/suprimentos/index.html prototypes/suprimentos/app.css \
-                   prototypes/suprimentos/app.js prototypes/suprimentos/data.js \
+                   prototypes/suprimentos/app.js prototypes/suprimentos/graficos.js \
+                   prototypes/suprimentos/data.js \
                    prototypes/suprimentos/product.md prototypes/suprimentos/gerar-data.mjs \
                    docs/solucao/requisitos-app-suprimentos.md \
                    docs/knowledge-base/suprimentos-logica.md \
@@ -51,6 +52,7 @@ jobs:
           if grep -nE 'https?://|<link [^>]*href="(http|//)|<script [^>]*src="(http|//)|<img [^>]*src="(http|//)|@import' \
                --exclude=gerar-data.mjs --exclude=product.md \
                prototypes/suprimentos/index.html prototypes/suprimentos/app.css prototypes/suprimentos/app.js \
+               prototypes/suprimentos/graficos.js \
                | grep -v 'www.w3.org'; then
             echo 'FALHA: o protótipo referencia recursos externos'; exit 1
           fi
@@ -60,8 +62,32 @@ jobs:
         run: |
           set -euo pipefail
           node --check prototypes/suprimentos/app.js
+          node --check prototypes/suprimentos/graficos.js
           node --check prototypes/suprimentos/gerar-data.mjs
           echo 'script: OK'
+
+      - name: A navegação tem atalhos para todas as vistas
+        run: |
+          set -euo pipefail
+          grep -q 'id="btn-atalhos"' prototypes/suprimentos/index.html || { echo 'FALHA: sem o botão de atalhos'; exit 1; }
+          grep -q 'id="paleta"' prototypes/suprimentos/index.html || { echo 'FALHA: sem a paleta de atalhos'; exit 1; }
+          grep -q 'data-lente' prototypes/suprimentos/app.js || { echo 'FALHA: o infográfico não tem lentes'; exit 1; }
+          grep -q 'VISTAS_PALETA' prototypes/suprimentos/app.js || { echo 'FALHA: a paleta não lista as vistas'; exit 1; }
+          for v in inicio os produtos cronograma; do
+            grep -q "id: '$v'" prototypes/suprimentos/app.js || { echo "FALTA: a paleta não leva à vista $v"; exit 1; }
+          done
+          for l in carga fila horas; do
+            grep -q "id: '$l'" prototypes/suprimentos/app.js || { echo "FALTA: falta a lente $l"; exit 1; }
+          done
+          echo 'atalhos: OK'
+
+      - name: Os alvos de toque e o movimento reduzido estão respeitados
+        run: |
+          set -euo pipefail
+          grep -q -- '--toque: 44px' prototypes/suprimentos/app.css || { echo 'FALHA: o alvo de toque mínimo não está definido'; exit 1; }
+          grep -q 'prefers-reduced-motion' prototypes/suprimentos/app.css || { echo 'FALHA: o movimento reduzido não está respeitado'; exit 1; }
+          grep -q 'focus-visible' prototypes/suprimentos/app.css || { echo 'FALHA: o foco visível não está definido'; exit 1; }
+          echo 'toque: OK'
 
       - name: O HTML do modelo lógico é autossuficiente
         run: |
