@@ -525,6 +525,12 @@
       "o_que_e": "Requisitos do módulo de PCP: as regras RN-01 a RN-06 que a UI espelha"
     },
     {
+      "id": "solucao/requisitos-suprimentos",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/requisitos-app-suprimentos.md",
+      "o_que_e": "Pesquisa de UX e requisitos: seis papéis, a jornada da OS à nota fiscal, RF/RS/RNF e o que falta medir"
+    },
+    {
       "id": "solucao/resumo",
       "tipo": "solucao",
       "caminho": "docs/solucao/resumo-solucao.md",
@@ -867,6 +873,12 @@
       "tipo": "deriva-de",
       "para": "pitch/anatomia-3d",
       "porque": "as seis figuras 3D e as suas quatro camadas são o índice de produtos"
+    },
+    {
+      "de": "artefato/suprimentos",
+      "tipo": "implementa",
+      "para": "solucao/requisitos-suprimentos",
+      "porque": "o protótipo implementa RF-01 a RF-14 da pesquisa de UX e espelha as regras RS-01 a RS-10"
     },
     {
       "de": "artefato/video-story",
@@ -1305,6 +1317,12 @@
       "tipo": "implementa",
       "para": "solucao/viabilidade-sistema",
       "porque": "o plano é a instrumentação que cada escopo do estudo compra"
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "tipo": "deriva-de",
+      "para": "artefato/ciclo-os",
+      "porque": "os seis papéis e a jornada saem do que o wireframe do ciclo já assume"
     },
     {
       "de": "solucao/resumo-sinal",
@@ -2653,6 +2671,48 @@
       "mencoes": 1
     },
     {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "dataset/csv",
+      "tipo": "cita",
+      "mencoes": 19
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "spec/design-system",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/requisitos-suprimentos",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 6
+    },
+    {
       "de": "solucao/resumo-sinal",
       "para": "solucao/requisitos-pcp",
       "tipo": "cita",
@@ -2890,9 +2950,9 @@
     }
   ],
   "resumo": {
-    "nos": 99,
-    "arestas_declaradas": 129,
-    "citacoes": 242,
+    "nos": 100,
+    "arestas_declaradas": 131,
+    "citacoes": 249,
     "isolados": [],
     "regras_definidas": [
       "RN-01",
@@ -2901,6 +2961,16 @@
       "RN-04",
       "RN-05",
       "RN-06",
+      "RS-01",
+      "RS-02",
+      "RS-03",
+      "RS-04",
+      "RS-05",
+      "RS-06",
+      "RS-07",
+      "RS-08",
+      "RS-09",
+      "RS-10",
       "VC-01",
       "VC-02",
       "VC-03",
