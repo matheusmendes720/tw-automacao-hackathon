@@ -237,8 +237,9 @@
     const ORDEM = ['motobomba', 'painel', 'incendio', 'hydro-mpc', 'v8', 'eta'];
     const PALCO = 0.9;           /* a altura do pedestal */
 
-    /* A ordem e a do caderno: primeiro as quatro pecas que sao produto da
-     * TW, depois as duas que mostram a escala do que o metodo cobre. */
+    /* A ordem e a do caderno: primeiro as cinco pecas que entram no pitch como
+     * produto da TW (a Fig 5, o motor V8, por decisao do dono em 03/12/2026),
+     * depois a que e de um terceiro: a ETA do SAAE Amparo/SP. */
     const brutos = ((CATALOGO && CATALOGO.modelos) || [])
       .filter((m) => ORDEM.includes(m.id))
       .map((modelo) => {
@@ -425,8 +426,11 @@
         indiceLegenda = indice;
         const modelo = brutos[indice].modelo;
         legendaTitulo.textContent = modelo.titulo;
+        /* A orientacao vem do catalogo: a peca entra no pitch como produto
+         * da TW ou e de um terceiro (o campo terceiro diz de quem). */
         legendaNota.textContent = 'Fig ' + (indice + 1) + ' do kit Anatomy · ' + modelo.linha +
-          ' · geometria auditada, ' + (modelo.pecas || 0) + ' pecas';
+          ' · geometria auditada, ' + (modelo.pecas || 0) + ' peças · ' +
+          (modelo.produto ? 'produto da TW' : (modelo.terceiro ? 'de um terceiro (' + modelo.terceiro + ')' : 'de um terceiro'));
         legenda.classList.add('visivel');
       }
 

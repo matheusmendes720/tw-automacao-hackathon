@@ -445,3 +445,15 @@ test('a geometria auditada nao tem coordenadas invalidas', () => {
     }
   }
 });
+
+test('a landing declara a orientacao de cada peca', () => {
+  const land = ler('docs/pitch/landing-3d.html');
+  /* A orientacao vem do catalogo: a legenda nao escreve a conta na mao. */
+  assert.match(land, new RegExp('modelo[.]produto'),
+    'a legenda da landing tem de ler a orientacao no catalogo');
+  assert.match(land, /produto da TW/,
+    'a legenda tem de dizer que a peca entra como produto da TW');
+  assert.match(land, /de um terceiro/,
+    'a legenda tem de dizer quando a peca e de um terceiro');
+});
+
