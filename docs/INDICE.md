@@ -46,6 +46,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ler o valor de cada camada, em linguagem simples | `artefato/leitura-financeira` | `solucao/viabilidade` · `solucao/viabilidade-sistema` |
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` |
+| abrir a figura em 3D e rodar a peça | `artefato/figura-eta-3d` | `pitch/anatomia-3d` · `artefato/figura-motobomba-3d` · `artefato/figura-painel-3d` · `artefato/figura-incendio-3d` · `artefato/figura-hydro-mpc-3d` · `artefato/figura-v8-3d` |
 | saber onde está a planta e a cota de uma peça | `pesquisa/fontes-planta-cad` | `pesquisa/casos-skids` |
 | levar o gêmeo 3D da fábrica ao nível de gestão de produção | `pesquisa/simulacao-gestao` | `pesquisa/arquitetura-interop` · `pitch/anatomia-3d` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
@@ -141,6 +142,12 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/figura-v8-claro` | artefato | `docs/pitch/anatomia/v8-light.html` | A mesma figura do motor V8 de 7 litros, no tema claro |
 | `artefato/figura-eta` | artefato | `docs/pitch/anatomia/eta.html` | Figura isométrica interativa da ETA compacta de 100 L/s em 4 módulos de 25 L/s (SAAE Amparo/SP), em quatro camadas (tema escuro) |
 | `artefato/figura-eta-claro` | artefato | `docs/pitch/anatomia/eta-light.html` | A mesma ETA compacta de 100 L/s, no tema claro |
+| `artefato/figura-motobomba-3d` | artefato | `docs/pitch/anatomia/motobomba-3d.html` | A Fig 1 em three.js: a mesma geometria auditada, com a vista livre e as quatro camadas |
+| `artefato/figura-painel-3d` | artefato | `docs/pitch/anatomia/painel-3d.html` | A Fig 2 em three.js: o painel de comando com a porta a dobrar a 60°, em vista livre |
+| `artefato/figura-incendio-3d` | artefato | `docs/pitch/anatomia/incendio-3d.html` | A Fig 3 em three.js: o conjunto de incêndio com a porta do painel a dobrar |
+| `artefato/figura-hydro-mpc-3d` | artefato | `docs/pitch/anatomia/hydro-mpc-3d.html` | A Fig 4 em three.js: o Hydro MPC com a porta do quadro a dobrar |
+| `artefato/figura-v8-3d` | artefato | `docs/pitch/anatomia/v8-3d.html` | A Fig 5 em three.js: o motor V8 em secção, em vista livre |
+| `artefato/figura-eta-3d` | artefato | `docs/pitch/anatomia/eta-3d.html` | A Fig 6 em three.js: a ETA de 100 L/s com as cotas em 3D, em vista livre |
 | `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
 | `pitch/video-story` | pitch | `docs/pitch/video-story.md` | O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento |
 | `pitch/cenarios` | pitch | `docs/pitch/scenarios.md` | Catálogo de cenários do pitch: fábricas, rotinas de cliente, produtos e serviços, e o momento visual de cada um |
@@ -246,6 +253,18 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/figura-v8-claro` | espelha | `artefato/figura-v8` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
 | `artefato/figura-eta` | implementa | `pitch/anatomia-3d` | a Fig 6 materializa o método sobre a engenharia mais vasta que existe: a ETA de 100 L/s, da água bruta ao filtro |
 | `artefato/figura-eta-claro` | espelha | `artefato/figura-eta` | a variante clara é a mesma geometria com a folha de estilo do tema claro |
+| `artefato/figura-motobomba-3d` | implementa | `pitch/anatomia-3d` | a Fig 1 em three.js: a mesma geometria auditada, com a vista livre que o desenho não tem |
+| `artefato/figura-painel-3d` | implementa | `pitch/anatomia-3d` | a Fig 2 em three.js: o painel com a porta dobrada a 60° |
+| `artefato/figura-incendio-3d` | implementa | `pitch/anatomia-3d` | a Fig 3 em three.js: o conjunto de incêndio com a porta do painel |
+| `artefato/figura-hydro-mpc-3d` | implementa | `pitch/anatomia-3d` | a Fig 4 em three.js: o Hydro MPC com a porta do quadro |
+| `artefato/figura-v8-3d` | implementa | `pitch/anatomia-3d` | a Fig 5 em three.js: o V8 em secção, em vista livre |
+| `artefato/figura-eta-3d` | implementa | `pitch/anatomia-3d` | a Fig 6 em three.js: a ETA com as cotas em 3D |
+| `artefato/figura-motobomba-3d` | espelha | `artefato/figura-motobomba` | a página 3D é a mesma figura noutro renderizador: a geometria, as cotas e as dobras saem do mesmo gerador |
+| `artefato/figura-painel-3d` | espelha | `artefato/figura-painel` | a mesma figura noutro renderizador, com a dobra da porta em geometria |
+| `artefato/figura-incendio-3d` | espelha | `artefato/figura-incendio` | a mesma figura noutro renderizador, com a dobra da porta em geometria |
+| `artefato/figura-hydro-mpc-3d` | espelha | `artefato/figura-hydro-mpc` | a mesma figura noutro renderizador, com a dobra da porta em geometria |
+| `artefato/figura-v8-3d` | espelha | `artefato/figura-v8` | a mesma figura noutro renderizador, com as cotas em 3D |
+| `artefato/figura-eta-3d` | espelha | `artefato/figura-eta` | a mesma figura noutro renderizador, com as cotas em 3D |
 | `processo/publicacao` | documenta | `artefato/direcao-visual` | o registo da fronteira de publicação diz como o mood board volta à árvore em versão curada |
 | `processo/publicacao` | documenta | `artefato/wireframe-panorama` | o registo da fronteira de publicação diz como o wireframe volta à árvore em versão curada |
 | `pitch/cenarios` | deriva-de | `pitch/b-roll-5min` | os cenários saem do roteiro do insert, das suas âncoras e dos seus guardrails |

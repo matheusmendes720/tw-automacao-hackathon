@@ -307,7 +307,7 @@ capacidade nominal de 100 L/s em **4 módulos de 25 L/s cada**, para água bruta
 800 NTU e cor aparente até 200 mg/L, conforme Portaria GM/MS nº 888/2021. O mesmo caderno de
 especificações inclui a **unidade de tratamento de resíduos** com **UAP 2000** (unidade automática
 de polímero) para adensamento e desidratação [2] — **que não foi modelada**, por ser uma
-estrutura à parte (ver a lacuna da §9).
+estrutura à parte (ver a lacuna da §10).
 
 **[observado]** Noutra compra pública do mesmo tipo [3], a preparação de produtos químicos exige
 **tanques de preparação com capacidade mínima de 2500 L**, **agitadores elétricos** com eixo e
@@ -392,7 +392,7 @@ que a TW ensaia antes de sair.
 
 **[observado] A bancada é o candidato que fica de fora, e a regra diz porquê.** Tem
 e specificações, mas **não tem planta pública com medidas** — e a regra desta secção é que sem
-cotas verificáveis a figura vira ficção. Fica como lacuna (§9) à espera do desenho real, que é
+cotas verificáveis a figura vira ficção. Fica como lacuna (§10) à espera do desenho real, que é
 material da TW e não é público.
 
 | Camada | O que a figura mostraria | Linha de serviço servida |
@@ -495,7 +495,7 @@ paleta faz o build falhar (`Material desconhecido`).
 | **Fig 5 — motor V8** | bloco e os dois bancos em `vermelho` (ferro fundido); cabeças em `cinza` (alumínio); tampas, primários, colectores e fole em `metal`; carburador e andipe em `dourado`; filtro de óleo em `azul`; na secção: pistão e válvula em `cinza`, anéis e retentor em `dourado` (as peças de desgaste), biela e mola em `metal` |
 | **Fig 6 — ETA** | vasos, módulos tubulares e canal em `azul` (PRFV); bases em `cinza` (concreto); tubagem em `preto` (PVC DN 300); calha Parshall em `metal`; eixos dos agitadores em `inox`; tanques de preparação em `azul`; motores em `azul`; corpo da bomba dosadora em `dourado` e o motor em `azul`, a válvula de bloqueio em `dourado` (a peça que se calibra) e a linha de dosagem e o tubo de descarga em `borracha` |
 
-**[observado] A base fica neutra, de proposito.** A lacuna 3 (§9) ainda pergunta se o skid e
+**[observado] A base fica neutra, de proposito.** A lacuna 3 (§10) ainda pergunta se o skid e
 pintado de vermelho em todos os casos ou so no incendio. Enquanto a resposta nao vem, a
 estrutura fica em `metal` e a cor vai para a maquina: a figura nao responde por uma coisa que
 ninguem perguntou.
@@ -651,7 +651,66 @@ os parafusos da tampa, o texto da placa) são desenho 2D e não passam para a ma
 superfície, não volume. O rotor da bomba continua por modelar, pela mesma razão de sempre:
 está dentro da carcaça fechada.
 
-## 9. Lacunas — o que a visita técnica tem de fechar
+## 9. A cena web: as seis figuras em three.js
+
+**O pedido.** Em 02/12/2026 o dono mandou redirigir os *sketches* para um modelo de visualização
+livre, num formato compatível com a web, com o simulador 3D da planta — que vive no repositório
+privado, fora desta árvore — como modelo de referência. A figura SVG é um desenho: o leitor abre
+as camadas, mas não roda a peça. A cena 3D dá-lhe as duas coisas.
+
+**O contrato.** Um ficheiro HTML único, com o three.js *vendorizado em linha*, que abre com duplo
+clique — sem rede, sem servidor, sem passo de build. É o mesmo contrato do simulador da planta, e
+é o que `scripts/testes/anatomia-3d.test.mjs` guarda: nenhuma referência externa, o three.js
+presente em linha (com a licença MIT), o JS inline a fazer *parse*.
+
+**A geometria é a mesma; a vista é o que muda.** A cena não tem uma segunda implementação da
+peça: cada gerador entrega ao runtime a forma que o *audit* mediu — caixa, revolução, prisma ou
+esfera — mais os três vetores de movimento e, quando há, a dobra (dobradiça, ângulo e folha
+fechada). O que o 3D acrescenta é a *vista*: a mesma peça, noutro contrato de leitura.
+
+**A câmara é a da figura.** É ortográfica e reconstrói a projecção isométrica do kit (`R`, `D`,
+`V`): a cena abre exactamente como a figura, e o utilizador roda a partir daí — o azimute e a
+elevação são *offsets* sobre a vista original. Cada nível enquadra o rect que o `camerasFor` já
+enquadra no papel, convertido para unidades do mundo: a cena desce as camadas como a figura.
+
+**[observado] Um sinal trocado punha a cena ao contrário.** No kit, o `V` da câmara aponta *para
+quem olha* (`depthOf` é `V·p`); a primeira implementação punha a câmara do lado oposto, e a ETA
+aparecia vista de trás. A câmara tem de ficar do lado do `V`.
+
+**A dobra é geometria, não animação.** A folha nasce fechada e roda em torno da dobradiça; o
+ângulo é o auditado — 60° na Fig 2 e na Fig 4, −120° na Fig 3 (que fecha a 180° e abre a 60°).
+
+**Um ficheiro por figura, com alternador de tema.** Não dois (escuro e claro): duplicaria 600 KB
+de three.js seis vezes. O alternador está no rodapé, ao lado dos botões das camadas.
+
+**Como se compila.**
+
+```bash
+node docs/pitch/anatomia/build-fig1-motobomba.mjs --3d   # -> docs/pitch/anatomia/motobomba-3d.html
+node docs/pitch/anatomia/build-fig2-painel.mjs       --3d   # -> docs/pitch/anatomia/painel-3d.html
+node docs/pitch/anatomia/build-fig3-incendio.mjs     --3d   # -> docs/pitch/anatomia/incendio-3d.html
+node docs/pitch/anatomia/build-fig4-hydro-mpc.mjs   --3d   # -> docs/pitch/anatomia/hydro-mpc-3d.html
+node docs/pitch/anatomia/build-fig5-v8.mjs           --3d   # -> docs/pitch/anatomia/v8-3d.html
+node docs/pitch/anatomia/build-fig6-eta.mjs           --3d   # -> docs/pitch/anatomia/eta-3d.html
+```
+
+A bandeira `--3d` gera só a página 3D e salta o desenho SVG: o portão do kit (a ordem de
+profundidade em ~111 estados) demora minutos, e o SVG não muda com esta alteração.
+
+**O portão.** `scripts/testes/anatomia-3d.test.mjs` (oito verificações) corre no
+`validate-pitch-3d.yml`: as seis páginas existem, nenhuma carrega recurso externo, o three.js
+está em linha, o JS inline faz *parse*, cada peça tem forma, cada dobra tem dobradiça e ângulo,
+e a câmara de cada nível é a da figura.
+
+**O que a cena 3D não leva.** Como na cena da §8.1: o detalhe que no desenho é traço (hachuras,
+texto, nervuras) é superfície, não volume.
+
+**A fronteira de publicação.** As seis páginas 3D saem de figuras que já são públicas neste repo,
+por isso são indexadas; mas **não entram no manifesto** — publicar superfície nova é decisão do
+dono (§10). O simulador da planta, que serviu de modelo, é material do cliente e nunca sai do
+repositório privado.
+
+## 10. Lacunas — o que a visita técnica tem de fechar
 
 | # | Pergunta | Para que serve na figura |
 |---|---|---|
