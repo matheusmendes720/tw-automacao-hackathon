@@ -124,7 +124,7 @@ fica abaixo dos tectos — o que sobra é o que se respira e o que se corta.
 > e depois. Se esse número descer, o resto da conta fecha. E há uma condição de saída: se o
 > montador não marcar sozinho, o piloto para.
 
-*Fecho:* fica construído um passaporte digital de SST — requisito da norma e base para crescer.
+*Fecho:* fica construído um passaporte digital de SST — o registo que alimenta o PGR, e base para crescer.
 
 ## 4. O insert de 25 s
 
