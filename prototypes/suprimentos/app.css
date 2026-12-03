@@ -457,7 +457,9 @@ a { color: var(--laranja-forte); }
   font-family: var(--mono); font-size: 11px; padding: 0 8px; text-align: left; white-space: nowrap;
   min-width: 96px;
 }
-.gantt__os small { display: block; color: var(--marfim-3); font-size: 9.5px; }
+/* O nome do modelo cabe na coluna: se transbordar, corta com reticencias em vez
+   de escrever por baixo da linha do tempo. */
+.gantt__os small { display: block; color: var(--marfim-3); font-size: 9.5px; max-width: 104px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gantt__linha { border-bottom: 1px solid oklch(0.42 0.02 245 / .4); }
 .gantt__linha td { height: 26px; }
 .gantt__celula { position: relative; height: 26px; border-left: 1px solid oklch(0.42 0.02 245 / .28); }
