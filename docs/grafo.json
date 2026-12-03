@@ -411,6 +411,12 @@
       "o_que_e": "Roteiro do pitch de 4 minutos: tokens do deck, esqueleto de 7 slides com tempos medidos, o texto da oratória do problema e do diagnóstico, os subtítulos e as âncoras dos slides 4 a 7, e a semiótica dos visuais"
     },
     {
+      "id": "pitch/roteiro-pre-banca",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/roteiro-pre-banca.md",
+      "o_que_e": "O guião da versão pré-banca: 4:00 de palco palavra a palavra, com o insert de 25 s, a reserva de perguntas e o portão que mede tudo"
+    },
+    {
       "id": "pitch/slide6",
       "tipo": "pitch",
       "caminho": "docs/solucao/slide6-roteiro.md",
@@ -1083,6 +1089,24 @@
       "tipo": "deriva-de",
       "para": "solucao/business-case",
       "porque": "os números dos slides 6 e 7 vêm do business case, com premissa declarada"
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "tipo": "deriva-de",
+      "para": "pitch/backend",
+      "porque": "as três decisões do dono (§9.1–§9.3) e as correções de severidade alta vêm do backend do pitch"
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "tipo": "deriva-de",
+      "para": "pitch/deck",
+      "porque": "é o guião de oratória da versão reformulada do deck público, com o insert e o tempo medidos"
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "tipo": "deriva-de",
+      "para": "solucao/business-case",
+      "porque": "os números falados no slide do negócio vêm do business case, com a premissa declarada"
     },
     {
       "de": "pitch/slide6",
@@ -2131,6 +2155,54 @@
       "mencoes": 1
     },
     {
+      "de": "pitch/roteiro-pre-banca",
+      "para": "artefato/figura-s6",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "para": "artefato/relatorio-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "para": "pitch/b-roll-5min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "para": "pitch/backend",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "para": "pitch/roteiro-4min",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "para": "pitch/slide6",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 5
+    },
+    {
       "de": "pitch/slide6",
       "para": "solucao/business-case",
       "tipo": "cita",
@@ -2746,9 +2818,9 @@
     }
   ],
   "resumo": {
-    "nos": 96,
-    "arestas_declaradas": 121,
-    "citacoes": 229,
+    "nos": 97,
+    "arestas_declaradas": 124,
+    "citacoes": 237,
     "isolados": [],
     "regras_definidas": [
       "RN-01",
