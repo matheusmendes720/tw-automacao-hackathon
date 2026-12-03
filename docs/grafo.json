@@ -405,6 +405,12 @@
       "o_que_e": "O catálogo único dos seis modelos do caderno: a figura, a página 3D, o manifesto, as peças, os grupos, os níveis, a pegada medida de cada um e a orientação de cada peça no pitch (produto da TW ou de um terceiro)"
     },
     {
+      "id": "pitch/artefactos-locais",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/artefactos-locais.md",
+      "o_que_e": "O certificado do que vive fora do repositorio: cada peca ou esta no git, ou esta aqui com a razao"
+    },
+    {
       "id": "pitch/aviso",
       "tipo": "pitch",
       "caminho": "docs/pitch/NOTICE.md",
@@ -3712,11 +3718,12 @@
     }
   ],
   "resumo": {
-    "nos": 116,
+    "nos": 117,
     "arestas_declaradas": 176,
     "citacoes": 315,
     "isolados": [
-      "artefato/figura-eta-dosagem"
+      "artefato/figura-eta-dosagem",
+      "pitch/artefactos-locais"
     ],
     "regras_definidas": [
       "EV-01",

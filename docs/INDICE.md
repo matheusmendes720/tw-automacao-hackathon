@@ -165,6 +165,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/figura-eta-dosagem` | artefato | `docs/pitch/anatomia/eta-dosagem.html` | Variante da Fig 6: a ETA compacta de 100 L/s com as cotas e a sala de quimica, a partir das constantes de catalogo |
 | `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
 | `pitch/edicoes` | pitch | `docs/pitch/edicoes.md` | O registo das edicoes do pitch deck: cada edicao tem dono, branch, base e estado; o portao validate-edicoes garante que so ha uma em curso |
+| `pitch/artefactos-locais` | pitch | `docs/pitch/artefactos-locais.md` | O certificado do que vive fora do repositorio: cada peca ou esta no git, ou esta aqui com a razao |
 | `pitch/video-story` | pitch | `docs/pitch/video-story.md` | O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento |
 | `pitch/cenarios` | pitch | `docs/pitch/scenarios.md` | Catálogo de cenários do pitch: fábricas, rotinas de cliente, produtos e serviços, e o momento visual de cada um |
 | `pitch/frames-nano` | pitch | `docs/pitch/frames-nano-banana.md` | A biblioteca de prompts da série de imagens: a receita de estilo, os 21 prompts copiáveis, o pedido do fundo do slide 1 e os pedidos prontos a submeter |
