@@ -10,6 +10,7 @@ on:
       - 'docs/knowledge-base/suprimentos-logica.html'
       - 'docs/datasets/**'
       - 'scripts/validar-contraste.mjs'
+      - 'scripts/validar-manifesto.mjs'
       - '.github/workflows/validate-suprimentos.yml'
   push:
     branches: [main]
@@ -20,6 +21,7 @@ on:
       - 'docs/knowledge-base/suprimentos-logica.html'
       - 'docs/datasets/**'
       - 'scripts/validar-contraste.mjs'
+      - 'scripts/validar-manifesto.mjs'
       - '.github/workflows/validate-suprimentos.yml'
 
 permissions:
@@ -96,6 +98,12 @@ jobs:
           set -euo pipefail
           node scripts/validar-contraste.mjs
           echo 'contraste: OK'
+
+      - name: A app instala-se no telefone (manifesto e ícones)
+        run: |
+          set -euo pipefail
+          node scripts/validar-manifesto.mjs
+          echo 'manifesto: OK'
 
       - name: O HTML do modelo lógico é autossuficiente
         run: |
