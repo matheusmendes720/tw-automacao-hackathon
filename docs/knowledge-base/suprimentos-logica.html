@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo lógico da cadeia de suprimentos e chão</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --surface: #13161b;
+  --surface-2: #1a1e25;
+  --ink: #efece5;
+  --muted: #99a1ad;
+  --line: #262b34;
+  --accent: #f57f26;
+  --on-accent: #0b0d10;
+  --ok: #57a773;
+  --warn: #e0a458;
+  --risk: #f2564a;
+  --t-prep: #7f8fa3;
+  --t-fab: #c98a3f;
+  --t-mont: #6f9e8f;
+  --t-acab: #a98bc4;
+  --t-test: #cf7f9b;
+  --shadow: 0 1px 2px rgba(0,0,0,.50), 0 12px 30px rgba(0,0,0,.42);
+  --radius: 12px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --grelha:
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.030) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.020) 47px 48px);
+  --hero:
+    radial-gradient(120% 140% at 88% -20%,rgba(245,127,38,.16),transparent 62%),
+    linear-gradient(180deg,#12151a,#0b0d10);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--grelha);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.pular {
+  position: absolute; left: -9999px; top: 0; z-index: 20;
+  background: var(--accent); color: var(--on-accent);
+  padding: .55rem .9rem; border-radius: 0 0 8px 0; text-decoration: none;
+}
+.pular:focus { left: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.envolucro { max-width: 1240px; margin: 0 auto; padding: 1rem .85rem 3rem; }
+.topo { border-bottom: 1px solid var(--line); background: var(--hero); }
+.topo-linha {
+  max-width: 1240px; margin: 0 auto; padding: 1.1rem .85rem .8rem;
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between;
+}
+.sobrancelha {
+  margin: 0 0 .25rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+h1 { margin: 0; font-size: clamp(1.2rem, 1rem + 1.1vw, 1.7rem); line-height: 1.25; }
+.sub { margin: .45rem 0 0; color: var(--muted); font-size: .92rem; max-width: 72ch; }
+.abas {
+  max-width: 1240px; margin: 0 auto; padding: 0 .85rem .85rem;
+  display: flex; flex-wrap: wrap; gap: .5rem;
+}
+.aba {
+  font-family: var(--mono); font-size: .78rem; letter-spacing: .05em; cursor: pointer;
+  padding: .5rem .85rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--muted);
+}
+.aba[aria-selected="true"] {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--on-accent); font-weight: 600;
+}
+.painel {
+  background:
+    linear-gradient(180deg,rgba(245,127,38,.05),rgba(245,127,38,0) 40%),
+    var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem; box-shadow: var(--shadow); margin-top: 1rem;
+}
+[hidden] { display: none !important; }
+h2 { margin: 0 0 .35rem; font-family: var(--mono); font-size: .88rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+h3 { margin: 1.2rem 0 .4rem; font-size: .96rem; letter-spacing: .02em; }
+.lead { margin: 0 0 .9rem; color: var(--muted); font-size: .92rem; max-width: 90ch; }
+.figura { margin: 0 0 .3rem; }
+.svg-scroll {
+  overflow-x: auto; overflow-y: hidden;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+  padding: .35rem;
+}
+.diag { display: block; max-width: 100%; height: auto; }
+.diag text { font-family: inherit; }
+.s-band { font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: var(--accent); }
+.s-tit { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.s-det { font-size: 10px; fill: var(--muted); }
+.s-num { font-size: 10px; font-weight: 700; fill: var(--muted); }
+.s-lbl { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.s-sm { font-size: 10px; fill: var(--muted); }
+.s-xs { font-size: 9px; fill: var(--muted); }
+.s-risk { font-size: 10px; font-weight: 600; fill: var(--risk); }
+.s-warn { font-size: 10px; font-weight: 600; fill: var(--warn); }
+.s-ok { font-size: 10px; font-weight: 600; fill: var(--ok); }
+.s-mk { font-size: 11px; font-weight: 700; fill: var(--surface); }
+.legenda { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+.legenda li {
+  display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem;
+  padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface-2); color: var(--ink);
+}
+.legenda .pt { width: 11px; height: 11px; border-radius: 3px; background: var(--c); flex: 0 0 auto; }
+.legenda .pt-linha { width: 18px; height: 0; border-top: 2px dashed var(--muted); flex: 0 0 auto; }
+.legenda .pt-cheia { width: 18px; height: 0; border-top: 2px solid var(--accent); flex: 0 0 auto; }
+.tabela-scroll {
+  overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  margin-top: .5rem;
+}
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .88rem; }
+caption { caption-side: top; text-align: left; font-size: .84rem; color: var(--muted); padding: .5rem .6rem; }
+th, td { padding: .5rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th {
+  background: var(--surface-2); font-family: var(--mono); font-size: .72rem; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--muted); font-weight: 700;
+}
+tbody tr:last-child td { border-bottom: 0; }
+code {
+  font-family: var(--mono); font-size: .84em; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 4px; padding: .05em .32em;
+  overflow-wrap: anywhere;
+}
+td code { white-space: nowrap; }
+.nota {
+  border-left: 4px solid var(--warn);
+  background: linear-gradient(180deg,rgba(245,127,38,.06),rgba(245,127,38,0) 55%), var(--surface-2);
+  padding: .6rem .85rem; border-radius: 0 8px 8px 0; margin: .55rem 0; font-size: .9rem;
+}
+.nota.risco { border-left-color: var(--risk); }
+.nota.ok { border-left-color: var(--ok); }
+.nota b { color: var(--ink); }
+.chip {
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .04em;
+  padding: .12rem .5rem; border-radius: 999px;
+  border: 1px solid var(--c, var(--line)); color: var(--ink);
+  background: var(--surface-2); white-space: nowrap;
+}
+.chip .marca { color: var(--c, var(--muted)); font-weight: 700; }
+.fonte-caminho { font-family: var(--mono); font-size: .8em; color: var(--muted); }
+.fontes {
+  margin-top: 1.1rem; border-top: 1px dashed var(--line); padding-top: .7rem;
+  font-size: .84rem; color: var(--muted);
+}
+.fontes p { margin: .25rem 0; }
+.fontes strong { color: var(--ink); }
+.pe { margin-top: 1.4rem; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .8rem; }
+.pe p { margin: .25rem 0; }
+.erro { color: var(--risk); font-size: .9rem; }
+@media (max-width: 560px) {
+  .painel { padding: .75rem; }
+  .topo-linha { padding: .9rem .7rem .7rem; }
+  .abas { padding: 0 .7rem .7rem; }
+  h1 { font-size: 1.12rem; }
+}
+@media print {
+  .abas, .pular { display: none; }
+  .painel { box-shadow: none; break-inside: avoid; }
+  .painel[hidden] { display: block !important; }
+}
+</style>
+
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <div>
+      <p class="sobrancelha">Modelo lógico da cadeia de processos</p>
+      <h1>A cadeia de suprimentos e chão, em oito vistas</h1>
+      <p class="sub">A cadeia de catorze etapas, a gramática de estados, o recurso partilhado, a regra da etapa atual e da espera, o modelo de dados, a decisão dentro da etapa, as fronteiras da app e as premissas declaradas. Cada vista traz o desenho, a tabela de dados equivalente e as fontes.</p>
+    </div>
+  </div>
+  <nav class="abas" role="tablist" aria-label="Vistas do modelo lógico">
+    <button class="aba" role="tab" id="aba-1" type="button" aria-controls="painel-1" aria-selected="true" tabindex="0" data-titulo="A cadeia de catorze etapas">1 - A cadeia</button>
+    <button class="aba" role="tab" id="aba-2" type="button" aria-controls="painel-2" aria-selected="false" tabindex="-1" data-titulo="Os estados e a gramática">2 - Estados</button>
+    <button class="aba" role="tab" id="aba-3" type="button" aria-controls="painel-3" aria-selected="false" tabindex="-1" data-titulo="O recurso partilhado: a bancada de ensaio">3 - Recurso</button>
+    <button class="aba" role="tab" id="aba-4" type="button" aria-controls="painel-4" aria-selected="false" tabindex="-1" data-titulo="A etapa atual e a regra da espera">4 - Etapa e espera</button>
+    <button class="aba" role="tab" id="aba-5" type="button" aria-controls="painel-5" aria-selected="false" tabindex="-1" data-titulo="O modelo de dados">5 - Dados</button>
+    <button class="aba" role="tab" id="aba-6" type="button" aria-controls="painel-6" aria-selected="false" tabindex="-1" data-titulo="A decisão dentro da etapa">6 - Decisão</button>
+    <button class="aba" role="tab" id="aba-7" type="button" aria-controls="painel-7" aria-selected="false" tabindex="-1" data-titulo="As fronteiras da app">7 - Fronteiras</button>
+    <button class="aba" role="tab" id="aba-8" type="button" aria-controls="painel-8" aria-selected="false" tabindex="-1" data-titulo="As premissas declaradas e o que fica por medir">8 - Premissas</button>
+  </nav>
+  <p id="anuncio" class="sr-only" role="status" aria-live="polite"></p>
+</header>
+<main class="envolucro" id="conteudo">
+
+  <section class="painel" role="tabpanel" id="painel-1" aria-labelledby="aba-1" tabindex="0">
+    <h2>Vista 1 - A cadeia de catorze etapas</h2>
+    <p class="lead">A cadeia é fixa e vive no código: catorze etapas em três blocos. Cada etapa é uma pergunta, com quem responde, o registo que produz e a passagem à etapa seguinte. Sete etapas apontam para o roteiro R1/R2 e herdam as suas horas de referência; as outras sete não têm roteiro e as suas horas são premissa do protótipo.</p>
+    <figure class="figura">
+      <div class="svg-scroll">
+        <svg class="diag" id="fig-1" viewBox="0 0 1756 990" role="img" aria-labelledby="v1-tit v1-desc">
+          <title id="v1-tit">A cadeia de catorze etapas em três blocos</title>
+          <desc id="v1-desc">Três faixas horizontais: comercial e suprimentos com cinco etapas, fabricação e montagem com seis, ensaio, expedição e fiscal com três. Cada etapa é um cartão com o código, as horas de referência, a área, a pergunta que responde e o registo que produz. O ramo paralelo entre hidráulica e elétrica está assinalado a tracejado, e os dois convergem no acabamento.</desc>
+        </svg>
+      </div>
+    </figure>
+    <ul class="legenda">
+      <li><span class="pt" style="--c:var(--t-prep)"></span>comercial e suprimentos</li>
+      <li><span class="pt" style="--c:var(--t-fab)"></span>fabricação e montagem</li>
+      <li><span class="pt" style="--c:var(--t-test)"></span>ensaio, expedição e fiscal</li>
+      <li><span class="pt-cheia"></span>passagem normal</li>
+      <li><span class="pt-linha" style="border-color:var(--warn)"></span>ramo paralelo</li>
+    </ul>
+    <div class="tabela-scroll" id="tab-1"></div>
+    <div class="nota"><b>Três coisas que o desenho tem de mostrar.</b> O ramo duplo entre HID e ELET, que correm em paralelo e convergem no acabamento. O recurso único, só na etapa ENSAIO. E o set fiscal antes da fabricação: o protótipo agenda o cadastro fiscal antes da fábrica, e nenhuma fonte do repositório documenta essa ordem.</div>
+    <div class="fontes">
+      <p><strong>Fontes desta vista:</strong> <span class="fonte-caminho">prototypes/suprimentos/app.js:101-156</span> (CADEIA e BLOCOS), <span class="fonte-caminho">prototypes/suprimentos/app.js:23-95</span> (roteiro portado), <span class="fonte-caminho">prototypes/suprimentos/app.js:280-327</span> (a ordem do cronograma), <span class="fonte-caminho">apps/pcp/src/mockRouting.ts:3-118</span> (R1 e R2), <span class="fonte-caminho">docs/knowledge-base/diagramas.html:483-491</span> (a soma das horas do roteiro).</p>
+    </div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" tabindex="0" hidden>
+    <h2>Vista 2 - Os estados e a gramática</h2>
+    <p class="lead">Cinco estados para as catorze etapas: por abrir, em curso, à espera, feito e bloqueado. O bloqueio nunca aparece sem causa escrita, e a cor nunca é o único canal — o estado vem sempre com texto, com marca e, quando bloqueado, com a causa.</p>
+    <figure class="figura">
+      <div class="svg-scroll">
+        <svg class="diag" id="fig-2" viewBox="0 0 1660 720" role="img" aria-labelledby="v2-tit v2-desc">
+          <title id="v2-tit">Os cinco estados da cadeia e a regra da cor</title>
+          <desc id="v2-desc">Cinco cartões, um por estado: por abrir, em curso, à espera, feito e bloqueado. Cada cartão traz a marca textual, o valor interno do código, o que significa e quem o escreve. Em baixo, quatro caixas com as razões pelas quais a cor nunca é o único canal.</desc>
+        </svg>
+      </div>
+    </figure>
+    <div class="tabela-scroll" id="tab-2"></div>
+    <div class="nota"><b>Porquê a cor nunca é o único canal.</b> O estado é escrito ao lado da cor no cartão da OS e na espinha da ordem; a marca é um carácter, não uma cor; o bloqueio carrega sempre uma causa em texto; e a fila do recurso escreve o motivo de cada posição. Um estado sem causa escrita não existe no modelo.</div>
+    <div class="fontes">
+      <p><strong>Fontes desta vista:</strong> <span class="fonte-caminho">prototypes/suprimentos/app.js:330-382</span> (a gramática e as causas), <span class="fonte-caminho">prototypes/suprimentos/app.js:844-848</span> (as marcas da espinha), <span class="fonte-caminho">prototypes/suprimentos/app.js:690-700</span> (o cartão da OS), <span class="fonte-caminho">prototypes/suprimentos/app.js:466-478</span> (os motivos da fila), <span class="fonte-caminho">docs/knowledge-base/ciclo-os-logica.md:41-48</span> (nenhuma tela sem causa).</p>
+    </div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" tabindex="0" hidden>
+    <h2>Vista 3 - O recurso partilhado: a bancada de ensaio</h2>
+    <p class="lead">O ensaio é o único recurso partilhado da cadeia. Uma fila, um recurso: quando a máquina reprova, as OS que esperam validação ficam presas, e a espera passa a ter causa e horas. É um problema de registo, não de software.</p>
+    <figure class="figura">
+      <div class="svg-scroll">
+        <svg class="diag" id="fig-3" viewBox="0 0 1660 780" role="img" aria-labelledby="v3-tit v3-desc">
+          <title id="v3-tit">A bancada de ensaio como fila única e a cascata da reprovação</title>
+          <desc id="v3-desc">Em cima, a trilha do recurso de ensaio com quatro posições de fila e os seus motivos. Em baixo, a cascata da reprovação: a bancada entra em reparo durante quatro dias úteis, as OS que chegam param à porta, a espera ganha causa escrita e a fila deixa de avançar.</desc>
+        </svg>
+      </div>
+    </figure>
+    <div class="tabela-scroll" id="tab-3"></div>
+    <div class="nota"><b>Porque é um problema de registo e não de software.</b> O software não repara a máquina e não acelera a fila — nem podia. O que o registo muda é a visibilidade do gargalo: a espera deixa de ser tempo morto entre duas pessoas e passa a ser uma etapa com nome, uma causa, um responsável, horas em fila e uma data prevista. O bloqueio é escrito, não imposto: ninguém é impedido de trabalhar.</div>
+    <div class="nota risco"><b>Regra colateral.</b> A OS cujo kit não está conferido não ocupa o recurso de ensaio: as etapas a jusante ficam sem data. O travado na matéria não vira travado na bancada.</div>
+    <div class="fontes">
+      <p><strong>Fontes desta vista:</strong> <span class="fonte-caminho">prototypes/suprimentos/app.js:142</span> (ENSAIO é o único recurso), <span class="fonte-caminho">prototypes/suprimentos/app.js:461-479</span> (a fila e os motivos), <span class="fonte-caminho">prototypes/suprimentos/app.js:278</span> e <span class="fonte-caminho">prototypes/suprimentos/app.js:315-318</span> (a serialização e a paragem), <span class="fonte-caminho">prototypes/suprimentos/app.js:375-378</span> (a causa do bloqueio), <span class="fonte-caminho">docs/pitch/anatomia-3d.md:113</span> e <span class="fonte-caminho">docs/pitch/anatomia-3d.md:387-389</span> (a bancada: 150 m³/h, 30 bar, tratamento automático de água).</p>
+    </div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-4" aria-labelledby="aba-4" tabindex="0" hidden>
+    <h2>Vista 4 - A etapa atual e a regra da espera</h2>
+    <p class="lead">A etapa atual tem regra declarada, em quatro passos. E a espera tem duas fontes que não se podem misturar: o trabalho, que é medido pelas horas de referência do roteiro, e a espera entre áreas, que não foi medida.</p>
+    <figure class="figura">
+      <div class="svg-scroll">
+        <svg class="diag" id="fig-4" viewBox="0 0 1660 760" role="img" aria-labelledby="v4-tit v4-desc">
+          <title id="v4-tit">A regra da etapa atual e as duas fontes do tempo</title>
+          <desc id="v4-desc">À esquerda, os quatro passos da regra da etapa atual: havendo etapa em curso ganha a que começou mais tarde; sem nenhuma em curso é a primeira não entregue; a OS à porta da bancada é a etapa de ensaio; a OS travada na matéria é bloqueada com causa. À direita, duas caixas: o trabalho, medido pelas horas do roteiro R1 e R2; e a espera entre áreas, que está por medir nos pontos E1 a E4.</desc>
+        </svg>
+      </div>
+    </figure>
+    <div class="tabela-scroll" id="tab-4"></div>
+    <div class="nota"><b>A premissa dos 3 dias úteis.</b> O protótipo declara 3 dias úteis de espera entre áreas e 1 dia útil administrativo, porque o repositório diz «por medir» e sem espera declarada não há gargalo visível no cronograma. É premissa de demonstração, não medição.</div>
+    <div class="nota risco"><b>Divergência registada.</b> O comentário do código fala em 2 dias úteis e a constante vale 3. O valor efetivo, o que o cronograma usa, é 3; o comentário está desactualizado. Fica assim porque o motor não é desta peça.</div>
+    <div class="fontes">
+      <p><strong>Fontes desta vista:</strong> <span class="fonte-caminho">prototypes/suprimentos/app.js:330-382</span> (a regra da etapa atual), <span class="fonte-caminho">prototypes/suprimentos/app.js:262-328</span> (as duas fontes de tempo e as premissas), <span class="fonte-caminho">apps/pcp/src/mockRouting.ts:3-118</span> (as horas de referência), <span class="fonte-caminho">docs/knowledge-base/diagramas.html:459</span> e <span class="fonte-caminho">docs/knowledge-base/diagramas.html:496</span> (os pontos E1 a E4, por medir).</p>
+    </div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-5" aria-labelledby="aba-5" tabindex="0" hidden>
+    <h2>Vista 5 - O modelo de dados</h2>
+    <p class="lead">Oito entidades e nove invariantes. Cinco invariantes vêm do ciclo administrativo e são adaptadas às catorze etapas; quatro são o que a cadeia acrescenta. A cockpit abre pela OS.</p>
+    <figure class="figura">
+      <div class="svg-scroll">
+        <svg class="diag" id="fig-5" viewBox="0 0 1660 720" role="img" aria-labelledby="v5-tit v5-desc">
+          <title id="v5-tit">As oito entidades e as nove invariantes</title>
+          <desc id="v5-desc">À esquerda, as oito entidades ligadas à ordem de serviço: ordem, etapa, portão, material, reserva, customização, recurso e evento. À direita, as nove invariantes numeradas, com as cinco herdadas do ciclo administrativo e as quatro que a cadeia acrescenta.</desc>
+        </svg>
+      </div>
+    </figure>
+    <div class="tabela-scroll" id="tab-5"></div>
+    <div class="nota"><b>O portão é a passagem.</b> O instante de entrega de uma etapa (<code>pronto</code>) e a espera que o precede: a entrega de uma etapa é o fim do trabalho mais a passagem. É por isso que a primeira etapa não entregue define a etapa atual.</div>
+    <div class="fontes">
+      <p><strong>Fontes desta vista:</strong> <span class="fonte-caminho">docs/knowledge-base/ciclo-os-logica.md:88-104</span> (as cinco invariantes do ciclo administrativo), <span class="fonte-caminho">prototypes/suprimentos/app.js:107-156</span> (a etapa), <span class="fonte-caminho">prototypes/suprimentos/app.js:282-285</span> (o portão), <span class="fonte-caminho">prototypes/suprimentos/app.js:480-511</span> (o checklist e a reserva), <span class="fonte-caminho">prototypes/suprimentos/app.js:191-222</span> (a customização e os preços).</p>
+    </div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-6" aria-labelledby="aba-6" tabindex="0" hidden>
+    <h2>Vista 6 - A decisão dentro da etapa</h2>
+    <p class="lead">Cada uma das catorze etapas faz uma pergunta. Se a resposta é sim, escreve o registo; se é não, escreve a causa. Uma pergunta por vez, sem causa escrita sem bloqueio, e a data é uma decisão registada.</p>
+    <figure class="figura">
+      <div class="svg-scroll">
+        <svg class="diag" id="fig-6" viewBox="0 0 1660 640" role="img" aria-labelledby="v6-tit v6-desc">
+          <title id="v6-tit">A decisão dentro da etapa</title>
+          <desc id="v6-desc">À esquerda, o percurso da decisão: a pergunta da etapa, a resposta, e os dois destinos — o registo que nasce ou a causa escrita. À direita, as três regras de decisão e a distinção entre a data prometida, que é lida, e a data prevista, que é calculada.</desc>
+        </svg>
+      </div>
+    </figure>
+    <div class="tabela-scroll" id="tab-6"></div>
+    <div class="nota"><b>A data é uma decisão registada.</b> A data prometida é lida, nunca escrita pelo protótipo; a data prevista sai do cronograma, separada da promessa. A folha da OS mostra as duas lado a lado. Prometer, rever e corrigir são eventos com autor e motivo.</div>
+    <div class="fontes">
+      <p><strong>Fontes desta vista:</strong> <span class="fonte-caminho">prototypes/suprimentos/app.js:107-156</span> (a pergunta de cada etapa), <span class="fonte-caminho">prototypes/suprimentos/app.js:661-676</span> (o painel da etapa), <span class="fonte-caminho">prototypes/suprimentos/app.js:363</span> e <span class="fonte-caminho">prototypes/suprimentos/app.js:376</span> (as causas), <span class="fonte-caminho">docs/knowledge-base/ciclo-os-logica.md:106-118</span> (a decisão dentro do portão).</p>
+    </div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-7" aria-labelledby="aba-7" tabindex="0" hidden>
+    <h2>Vista 7 - As fronteiras da app</h2>
+    <p class="lead">Quatro limites duros, herdados da regra de autonomia do ciclo administrativo. A app regista o que foi emitido; não emite, não recalcula, não fala com o ERP e não bloqueia a operação.</p>
+    <figure class="figura">
+      <div class="svg-scroll">
+        <svg class="diag" id="fig-7" viewBox="0 0 1660 620" role="img" aria-labelledby="v7-tit v7-desc">
+          <title id="v7-tit">Os quatro limites duros da app</title>
+          <desc id="v7-desc">Quatro caixas, uma por limite: não emite nota fiscal, não recalcula tributo, não fala com o ERP e não bloqueia a operação. Cada caixa diz o que proíbe e como o protótipo cumpre. Em baixo, a condição de instalação: offline, sem rede, abre-se por duplo clique.</desc>
+        </svg>
+      </div>
+    </figure>
+    <div class="tabela-scroll" id="tab-7"></div>
+    <div class="nota"><b>A condição de instalação é parte da regra.</b> O protótipo é offline-first absoluto: um único directório, sem rede, sem CDN, sem dependências, sem armazenamento local. É a regra de autonomia aplicada à cadeia: o chão de fábrica não tem rede garantida.</div>
+    <div class="fontes">
+      <p><strong>Fontes desta vista:</strong> <span class="fonte-caminho">prototypes/suprimentos/app.js:804-812</span> (o rodapé que declara os limites), <span class="fonte-caminho">prototypes/suprimentos/app.js:148-151</span> (a etapa de emissão), <span class="fonte-caminho">prototypes/suprimentos/app.js:18</span> (a única entrada de dados), <span class="fonte-caminho">prototypes/suprimentos/product.md:31-33</span> (offline-first), <span class="fonte-caminho">docs/knowledge-base/ciclo-os-logica.md:120-140</span> (a regra de autonomia).</p>
+    </div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="painel-8" aria-labelledby="aba-8" tabindex="0" hidden>
+    <h2>Vista 8 - As premissas declaradas e o que fica por medir</h2>
+    <p class="lead">O repositório separa o método, que é verificável e vem com a fonte citada, dos números, que são premissa de demonstração e ficam rotulados. À esquerda, o que o protótipo inventa; à direita, o que continua por medir.</p>
+    <figure class="figura">
+      <div class="svg-scroll">
+        <svg class="diag" id="fig-8" viewBox="0 0 1660 700" role="img" aria-labelledby="v8-tit v8-desc">
+          <title id="v8-tit">Premissas declaradas e lacunas</title>
+          <desc id="v8-desc">Duas colunas. À esquerda, as sete premissas declaradas pelo protótipo, com o valor e a razão. À direita, as sete lacunas: a espera entre áreas, o tempo de serviço da bancada, o lead time do insumo, o custo do material, os minutos de gestor, a divergência do comentário da premissa e a ordem do set fiscal.</desc>
+        </svg>
+      </div>
+    </figure>
+    <div class="tabela-scroll" id="tab-8"></div>
+    <div class="nota"><b>Regra do registo.</b> Um número sem medição é uma meta. As três horas úteis de espera entre áreas, os quatro dias de reparo da bancada, a tabela de preços e a customização de 30 kW são premissas de demonstração: servem para tornar o gargalo visível, não para prometer prazo.</div>
+    <div class="fontes">
+      <p><strong>Fontes desta vista:</strong> <span class="fonte-caminho">prototypes/suprimentos/app.js:262-269</span> (as premissas de espera), <span class="fonte-caminho">prototypes/suprimentos/app.js:191-222</span> (a customização, os preços e o valor-hora), <span class="fonte-caminho">prototypes/suprimentos/gerar-data.mjs:103-108</span> (a data de referência e o valor-hora), <span class="fonte-caminho">docs/datasets/dataset-catalog.md</span> (os CSV sintéticos), <span class="fonte-caminho">prototypes/suprimentos/product.md:180-195</span> (as premissas declaradas na spec).</p>
+    </div>
+  </section>
+
+  <footer class="pe">
+    <p>Peça de trabalho do modelo lógico da cadeia de suprimentos e chão. Desenhada em SVG com CSS e JavaScript inline: sem rede, sem CDN, sem fontes remotas, sem recursos externos. Abre-se por duplo clique.</p>
+    <p>As oito vistas são uma leitura do método público e do protótipo. Onde o valor ainda não foi medido — a espera entre áreas, o tempo de serviço da bancada, os minutos de gestor por OS — o texto escreve «por medir» em vez de inventar um número.</p>
+    <p>Os números vêm dos CSV sintéticos, rotulados DEMO. Não contêm identificadores do cliente, dado de operação nem material retirado da árvore.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+'use strict';
+
+/* =================================================================== *
+ * DADOS — o metodo do prototipo, com a fonte citada.                *
+ * Fonte: prototypes/suprimentos/app.js:107-156 (CADEIA e BLOCOS) e   *
+ * prototypes/suprimentos/app.js:23-95 (ROTEIRO portado de R1/R2).    *
+ * =================================================================== */
+var BLOCOS = [
+  { id: 'comercial', nome: 'Comercial e suprimentos', cor: 'var(--t-prep)' },
+  { id: 'fabrica', nome: 'Fabricação e montagem', cor: 'var(--t-fab)' },
+  { id: 'ensaio', nome: 'Ensaio, expedição e fiscal', cor: 'var(--t-test)' }
+];
+
+var ETAPAS = [
+  { n: 1, code: 'OS', bloco: 'comercial', nome: 'Ordem de serviço', area: 'Gestão', quem: 'Gestão', h: 1,
+    per: 'A encomenda entrou com a especificação do cliente?',
+    reg: 'A OS com a especificação registada: encomenda, modelo, equipamento, esforço, entrada, prazo e valor.',
+    pass: 'Abre a cadeia — nada a jusante corre sem ela.' },
+  { n: 2, code: 'ORC', bloco: 'comercial', nome: 'Orçamento e customização', area: 'Gestão', quem: 'Gestão', h: 2,
+    per: 'O orçamento está fechado com as customizações do cliente dentro?',
+    reg: 'O orçamento vivo: linhas de catálogo e linhas customizadas, com medida, origem e data.',
+    pass: 'O orçamento fechado libera a encomenda do que falta.' },
+  { n: 3, code: 'OC', bloco: 'comercial', nome: 'Ordem de compra', area: 'Compras', quem: 'Compras', h: 1,
+    per: 'O que falta está encomendado e com prazo?',
+    reg: 'A encomenda do insumo crítico e o seu prazo — o limite da data, não a opinião do gestor.',
+    pass: 'O material encomendado entra no estoque.' },
+  { n: 4, code: 'BAIXA', bloco: 'comercial', nome: 'Baixa de entrada e saída', area: 'Almoxarifado', quem: 'Almoxarifado', h: 1,
+    per: 'O material entrou e saiu do estoque para esta OS?',
+    reg: 'Movimento de suprimentos ligado à expedição: entrada, saída e reserva por OS.',
+    pass: 'A matéria está conferida; a OS pode seguir.' },
+  { n: 5, code: 'FIS', bloco: 'comercial', nome: 'Set fiscal', area: 'Fiscal', quem: 'Fiscal', h: 1,
+    per: 'A OS está pronta para facturar?',
+    reg: 'Cadastro, série e nota: o registo diz o que foi emitido, não emite.',
+    pass: 'A OS está registada do lado fiscal e entra na fabricação.' },
+  { n: 6, code: 'BASE', bloco: 'fabrica', nome: 'Estrutura e sobrebases', area: 'Fabricação mecânica', quem: 'Fabricação', h: 4, roteiro: true,
+    per: 'As longarinas e a caixa estão feitas?',
+    reg: 'A peça rastreada, com a planta anexada.',
+    pass: 'Disponibilizar a estrutura e as sobrebases conferidas para a montagem.' },
+  { n: 7, code: 'MAN', bloco: 'fabrica', nome: 'Manifolds de sucção e recalque', area: 'Fabricação mecânica', quem: 'Fabricação', h: 4, roteiro: true,
+    per: 'Os manifolds estão identificados e conferidos?',
+    reg: 'Os manifolds conferidos e identificados.',
+    pass: 'Encaminhá-los à integração hidráulica.' },
+  { n: 8, code: 'BOMPAS', bloco: 'fabrica', nome: 'Bombas e motores', area: 'Montagem mecânica', quem: 'Montagem', h: 4, hR2: 3, roteiro: true,
+    per: 'Os conjuntos estão fixados e alinhados?',
+    reg: 'Os conjuntos fixados e alinhados, com os materiais consumidos.',
+    pass: 'Sinalizar as bases ocupadas e os conjuntos prontos para interligação.' },
+  { n: 9, code: 'HID', bloco: 'fabrica', nome: 'Interligações hidráulicas', area: 'Montagem mecânica', quem: 'Montagem', h: 3, roteiro: true, par: true,
+    per: 'O conjunto hidráulico está conferido e sustentado?',
+    reg: 'O conjunto hidráulico liberado, com os suportes conferidos.',
+    pass: 'Liberar o conjunto hidráulico para a montagem elétrica — em paralelo com ELET.' },
+  { n: 10, code: 'ELET', bloco: 'fabrica', nome: 'Painéis e interligações elétricas', area: 'Montagem elétrica', quem: 'Montagem elétrica', h: 2, roteiro: true, par: true,
+    per: 'A estrutura elétrica está montada e conferida?',
+    reg: 'A estrutura elétrica conferida: checklist e lista de material.',
+    pass: 'Encaminhar o conjunto identificado para acabamento — em paralelo com HID.' },
+  { n: 11, code: 'ACAB', bloco: 'fabrica', nome: 'Pintura e acabamento', area: 'Acabamento', quem: 'Acabamento', h: 1, roteiro: true,
+    per: 'Saiu do acabamento, com identificação legível?',
+    reg: 'O acabamento conferido, com identificação legível.',
+    pass: 'Entregar o skid acabado à inspeção e aos testes — convergência das duas salas.' },
+  { n: 12, code: 'ENSAIO', bloco: 'ensaio', nome: 'Ensaio no recurso partilhado', area: 'Testes e supervisão', quem: 'Testes', h: 3, roteiro: true, recurso: true,
+    per: 'O recurso de ensaio está livre? há fuga?',
+    reg: 'A fila do recurso e o resultado do ensaio.',
+    pass: 'Encaminhar o skid identificado e o relatório de testes para liberação.' },
+  { n: 13, code: 'EXPD', bloco: 'ensaio', nome: 'Expedição', area: 'Expedição', quem: 'Expedição', h: 1,
+    per: 'Nota emitida? entrada e saída registadas?',
+    reg: 'A checklist de expedição, com cada item datado e ligado à nota.',
+    pass: 'A expedição fechada libera a emissão.' },
+  { n: 14, code: 'NF', bloco: 'ensaio', nome: 'Emissão da nota fiscal', area: 'Fiscal', quem: 'Fiscal', h: 1,
+    per: 'A nota foi emitida e registada?',
+    reg: 'A nota emitida e registada.',
+    pass: 'Fecha a cadeia.' }
+];
+
+/* ------------------------------------------------------------- utilitarios */
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function wrap(t, max) {
+  var out = [], cur = '';
+  String(t).split(' ').forEach(function (w) {
+    if (!cur) cur = w;
+    else if ((cur + ' ' + w).length <= max) cur += ' ' + w;
+    else { out.push(cur); cur = w; }
+  });
+  if (cur) out.push(cur);
+  return out;
+}
+function linhas(x, y, ls, cls, lh) {
+  return ls.map(function (l, i) {
+    return '<text x="' + x + '" y="' + (y + i * lh) + '" class="' + cls + '">' + esc(l) + '</text>';
+  }).join('');
+}
+function seta(d, marker, cor, tracejado) {
+  return '<path d="' + d + '" fill="none" stroke="' + (cor || 'var(--accent)') + '" stroke-width="2"' +
+    (tracejado ? ' stroke-dasharray="7 5"' : '') + ' marker-end="url(#' + marker + ')"/>';
+}
+function blocoDe(id) {
+  for (var i = 0; i < BLOCOS.length; i++) if (BLOCOS[i].id === id) return BLOCOS[i];
+  return BLOCOS[0];
+}
+function etapasDe(id) {
+  return ETAPAS.filter(function (e) { return e.bloco === id; });
+}
+/* =================================================================== *
+ * VISTA 1 — a cadeia de catorze etapas                              *
+ * =================================================================== */
+var CW = 260, CH = 200, GAP = 28, X0 = 14;
+var BANDA = { comercial: { y: 50, h: 240, cy: 86 }, fabrica: { y: 310, h: 300, cy: 346 }, ensaio: { y: 630, h: 240, cy: 666 } };
+
+function fig1() {
+  var s = '';
+  s += '<defs><marker id="m1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker>' +
+    '<marker id="m1w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--warn)"/></marker></defs>';
+  /* as faixas dos tres blocos */
+  BLOCOS.forEach(function (b, i) {
+    var bd = BANDA[b.id];
+    s += '<rect x="0" y="' + bd.y + '" width="1756" height="' + bd.h + '" fill="' + (i % 2 ? 'var(--surface-2)' : 'var(--surface)') + '" stroke="var(--line)"/>';
+    s += '<text x="1742" y="' + (bd.y + 22) + '" text-anchor="end" class="s-band">' + esc(b.nome.toUpperCase()) + ' · ' + etapasDe(b.id).length + ' etapas</text>';
+  });
+  /* as passagens, por baixo dos cartoes */
+  BLOCOS.forEach(function (b) {
+    var lista = etapasDe(b.id), cy = BANDA[b.id].cy;
+    for (var i = 0; i < lista.length - 1; i++) {
+      if (b.id === 'fabrica' && i === 3) continue; /* HID e ELET correm em paralelo */
+      var x1 = X0 + i * (CW + GAP) + CW, x2 = X0 + (i + 1) * (CW + GAP);
+      s += seta('M' + x1 + ',' + (cy + 100) + ' L' + (x2 - 2) + ',' + (cy + 100), 'm1a');
+    }
+  });
+  /* a passagem entre blocos */
+  s += seta('M1296,286 V300 H144 V340', 'm1a');
+  /* o ramo paralelo: a eletrica arranca da montagem (MAN) */
+  s += seta('M432,546 V572 H1296 V546', 'm1w', 'var(--warn)', true);
+  s += '<text x="446" y="566" class="s-warn">ramo paralelo: a elétrica arranca da montagem</text>';
+  /* a convergencia: HID e ELET entram no acabamento */
+  s += seta('M1008,546 V592 H1500 V546', 'm1a');
+  s += '<text x="1022" y="586" class="s-sm">os dois convergem no acabamento</text>';
+  /* a saida do acabamento para o ensaio */
+  s += seta('M1620,546 V620 H144 V660', 'm1a');
+  /* os cartoes */
+  ETAPAS.forEach(function (e) {
+    var b = blocoDe(e.bloco), bd = BANDA[e.bloco];
+    var idx = etapasDe(e.bloco).indexOf(e);
+    var x = X0 + idx * (CW + GAP), y = bd.cy;
+    s += '<g>';
+    s += '<rect x="' + x + '" y="' + y + '" width="' + CW + '" height="' + CH + '" rx="10" fill="var(--surface)" stroke="var(--line)"/>';
+    s += '<rect x="' + (x + 10) + '" y="' + (y + 10) + '" width="54" height="22" rx="6" fill="' + b.cor + '"/>';
+    s += '<text x="' + (x + 37) + '" y="' + (y + 25) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">' + esc(e.code) + '</text>';
+    s += '<text x="' + (x + 72) + '" y="' + (y + 25) + '" class="s-xs">' + esc(e.par ? 'em paralelo' : e.quem) + '</text>';
+    s += '<text x="' + (x + CW - 10) + '" y="' + (y + 25) + '" text-anchor="end" class="s-num">' + e.h + ' h' + (e.hR2 ? ' · R2 ' + e.hR2 + ' h' : '') + '</text>';
+    s += linhas(x + 12, y + 46, wrap(e.nome, 26), 's-tit', 13);
+    s += '<text x="' + (x + 12) + '" y="' + (y + 78) + '" class="s-sm">' + esc(e.area) + (e.roteiro ? ' · roteiro' : ' · premissa') + '</text>';
+    s += '<line x1="' + (x + 10) + '" y1="' + (y + 90) + '" x2="' + (x + CW - 10) + '" y2="' + (y + 90) + '" stroke="var(--line)"/>';
+    s += '<text x="' + (x + 12) + '" y="' + (y + 106) + '" class="s-xs" font-weight="700">PERGUNTA</text>';
+    s += linhas(x + 12, y + 120, wrap(e.per, 42), 's-sm', 12);
+    s += '<text x="' + (x + 12) + '" y="' + (y + 162) + '" class="s-xs" font-weight="700">REGISTO</text>';
+    s += linhas(x + 12, y + 176, wrap(e.reg, 42), 's-sm', 12);
+    s += '</g>';
+  });
+  /* a legenda */
+  s += '<rect x="14" y="890" width="1728" height="80" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>';
+  s += '<text x="34" y="914" class="s-lbl">LEGENDA</text>';
+  s += '<text x="34" y="936" class="s-sm">Linha cheia: a passagem normal · linha a tracejado: o ramo paralelo (a elétrica arranca da montagem, em simultâneo com a hidráulica) · os dois convergem no acabamento.</text>';
+  s += '<text x="34" y="956" class="s-xs">Sete etapas com selo · roteiro herdam as horas de referência de R1/R2; as outras sete, com selo · premissa, têm horas declaradas pelo protótipo — não medidas.</text>';
+  return s;
+}
+/* =================================================================== *
+ * VISTA 2 — os cinco estados e a regra da cor                        *
+ * =================================================================== */
+var ESTADOS = [
+  { nome: 'por abrir', cod: 'neutro', marca: '·', cor: 'var(--muted)',
+    sig: 'A etapa ainda não começou; não há data de início.',
+    quem: 'o motor, por comparação com a data de referência' },
+  { nome: 'em curso', cod: 'curso', marca: '▸', cor: 'var(--accent)',
+    sig: 'Começou e ainda não terminou.', quem: 'o motor' },
+  { nome: 'à espera', cod: 'espera', marca: '▸', cor: 'var(--warn)',
+    sig: 'O trabalho acabou, mas a passagem ainda não foi consumida — ou o recurso não liberou.',
+    quem: 'o motor' },
+  { nome: 'feito', cod: 'feito', marca: '✓', cor: 'var(--ok)',
+    sig: 'Entregue, com data.', quem: 'o motor' },
+  { nome: 'bloqueado', cod: 'bloqueado', marca: '!', cor: 'var(--risk)',
+    sig: 'A etapa parou, com causa escrita.', quem: 'o motor, sempre acompanhado da causa' }
+];
+
+var REGRAS_COR = [
+  { t: 'O estado é escrito', d: 'O cartão da OS traz o código da etapa e o texto do estado; a espinha da ordem escreve «concluida», «em curso» ou «por abrir».' },
+  { t: 'A marca é um carácter', d: 'Visto, triângulo, ponto e exclamação. A marca é texto — se a cor não se vê, o estado continua legível.' },
+  { t: 'O bloqueio tem causa', d: 'O código só produz «bloqueado» acompanhado de causa: material em falta, bancada em reparo ou à espera da liberação.' },
+  { t: 'A fila escreve o motivo', d: 'Cada posição da fila do recurso escreve o seu estado, o motivo e as horas em fila. Ninguém fica à espera sem registo.' }
+];
+
+function fig2() {
+  var s = '';
+  s += '<rect x="0" y="50" width="1660" height="290" fill="var(--surface)" stroke="var(--line)"/>';
+  s += '<text x="1636" y="72" text-anchor="end" class="s-band">OS CINCO ESTADOS DA CADEIA · OS MESMOS PARA AS CATORZE ETAPAS</text>';
+  var w = 300, gap = 25;
+  ESTADOS.forEach(function (e, i) {
+    var x = 30 + i * (w + gap), y = 86;
+    s += '<g>';
+    s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="240" rx="10" fill="var(--surface-2)" stroke="' + e.cor + '"/>';
+    s += '<rect x="' + (x + 12) + '" y="' + (y + 12) + '" width="28" height="28" rx="6" fill="' + e.cor + '"/>';
+    s += '<text x="' + (x + 26) + '" y="' + (y + 32) + '" text-anchor="middle" font-size="15" font-weight="700" fill="var(--on-accent)">' + esc(e.marca) + '</text>';
+    s += '<text x="' + (x + 50) + '" y="' + (y + 26) + '" class="s-tit" font-size="14">' + esc(e.nome) + '</text>';
+    s += '<text x="' + (x + 50) + '" y="' + (y + 40) + '" class="s-xs">código interno: ' + esc(e.cod) + '</text>';
+    s += '<line x1="' + (x + 12) + '" y1="' + (y + 56) + '" x2="' + (x + w - 12) + '" y2="' + (y + 56) + '" stroke="var(--line)"/>';
+    s += '<text x="' + (x + 12) + '" y="' + (y + 76) + '" class="s-xs" font-weight="700">SIGNIFICA</text>';
+    s += linhas(x + 12, y + 92, wrap(e.sig, 40), 's-sm', 13);
+    s += '<text x="' + (x + 12) + '" y="' + (y + 186) + '" class="s-xs" font-weight="700">QUEM ESCREVE</text>';
+    s += linhas(x + 12, y + 202, wrap(e.quem, 40), 's-sm', 13);
+    s += '</g>';
+  });
+  REGRAS_COR.forEach(function (r, i) {
+    var x = 20 + (i % 2) * 820, y = 370 + Math.floor(i / 2) * 140;
+    s += '<rect x="' + x + '" y="' + y + '" width="800" height="120" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>';
+    s += '<text x="' + (x + 16) + '" y="' + (y + 26) + '" class="s-lbl">' + esc(r.t.toUpperCase()) + '</text>';
+    s += linhas(x + 16, y + 46, wrap(r.d, 96), 's-sm', 13);
+  });
+  return s;
+}
+
+/* =================================================================== *
+ * VISTA 3 — o recurso partilhado: a bancada de ensaio                *
+ * =================================================================== */
+var MOTIVOS = [
+  { est: 'em ensaio na bancada', cor: 'var(--accent)' },
+  { est: 'aguarda o recurso — horas em fila', cor: 'var(--warn)' },
+  { est: 'a entrar na bancada', cor: 'var(--muted)' },
+  { est: 'preso: a bancada está em reparo (fuga)', cor: 'var(--risk)' }
+];
+
+var CASCATA = [
+  { t: '1 · Fuga no ensaio', d: 'A máquina em ensaio falha. A acção «Marcar fuga no ensaio» escreve o evento.' },
+  { t: '2 · Bancada em reparo', d: 'O recurso fica em reparo durante 4 dias úteis — premissa declarada.' },
+  { t: '3 · As OS param à porta', d: 'O início do ensaio é empurrado para o fim da janela de reparo.' },
+  { t: '4 · A espera ganha causa', d: 'O estado passa a «bloqueado» com a causa escrita: a bancada está em reparo.' },
+  { t: '5 · A fila não avança', d: 'As horas em fila são contadas e a data prevista de fecho escorrega.' }
+];
+
+function fig3() {
+  var s = '';
+  s += '<defs><marker id="m3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker>' +
+    '<marker id="m3r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--risk)"/></marker></defs>';
+  s += '<rect x="0" y="50" width="1660" height="250" fill="var(--surface)" stroke="var(--line)"/>';
+  s += '<text x="1636" y="72" text-anchor="end" class="s-band">A BANCADA DE ENSAIO · RECURSO ÚNICO · FILA ÚNICA</text>';
+  /* a bancada */
+  s += '<rect x="40" y="110" width="280" height="140" rx="10" fill="var(--surface-2)" stroke="var(--accent)"/>';
+  s += '<text x="180" y="146" text-anchor="middle" class="s-lbl">BANCADA DE ENSAIO</text>';
+  s += '<text x="180" y="168" text-anchor="middle" class="s-sm">150 m³/h · 30 bar</text>';
+  s += '<text x="180" y="184" text-anchor="middle" class="s-sm">tratamento automático de água</text>';
+  s += '<text x="180" y="206" text-anchor="middle" class="s-xs">specs públicas · uma só bancada</text>';
+  s += '<text x="180" y="222" text-anchor="middle" class="s-xs">serializada: só uma OS em ensaio</text>';
+  /* a fila */
+  MOTIVOS.forEach(function (m, i) {
+    var x = 380 + i * 320;
+    s += '<rect x="' + x + '" y="110" width="290" height="140" rx="10" fill="var(--surface)" stroke="var(--line)"/>';
+    s += '<rect x="' + (x + 12) + '" y="124" width="10" height="10" rx="3" fill="' + m.cor + '"/>';
+    s += '<text x="' + (x + 30) + '" y="134" class="s-xs">posição ' + (i + 1) + ' da fila</text>';
+    s += linhas(x + 12, 164, wrap(m.est, 34), 's-tit', 14);
+    s += '<text x="' + (x + 12) + '" y="230" class="s-xs">cada posição escreve: a OS, o estado, o motivo e as horas</text>';
+  });
+  s += '<text x="40" y="276" class="s-sm">«Chegou à bancada» é o fim do acabamento: a partir daí a OS depende exclusivamente da bancada. O sistema não repara a máquina — só regista a paragem.</text>';
+  /* a cascata */
+  s += '<rect x="0" y="330" width="1660" height="310" fill="var(--surface-2)" stroke="var(--line)"/>';
+  s += '<text x="1636" y="352" text-anchor="end" class="s-band">A CASCATA DA REPROVAÇÃO — O QUE O REGISTO PASSA A TER</text>';
+  CASCATA.forEach(function (c, i) {
+    var x = 40 + i * 320;
+    s += '<rect x="' + x + '" y="380" width="290" height="160" rx="10" fill="var(--surface)" stroke="' + (i === 1 || i === 3 ? 'var(--risk)' : 'var(--line)') + '"/>';
+    s += '<text x="' + (x + 14) + '" y="406" class="s-lbl">' + esc(c.t) + '</text>';
+    s += linhas(x + 14, 428, wrap(c.d, 42), 's-sm', 13);
+    if (i < CASCATA.length - 1) s += seta('M' + (x + 292) + ',460 L' + (x + 316) + ',460', 'm3r', 'var(--risk)');
+  });
+  s += '<rect x="40" y="560" width="1580" height="60" rx="8" fill="var(--surface)" stroke="var(--risk)"/>';
+  s += '<text x="56" y="584" class="s-risk">A PARAGEM É UM FACTO DA OPERAÇÃO. O QUE PASSA A EXISTIR É O REGISTO QUE A TORNA LEGÍVEL, DATÁVEL E AUDITÁVEL.</text>';
+  s += '<text x="56" y="604" class="s-xs">E uma regra colateral: a OS cujo kit não está conferido não ocupa o recurso — o travado na matéria não vira travado na bancada.</text>';
+  return s;
+}
+
+/* =================================================================== *
+ * VISTA 4 — a etapa atual e a regra da espera                          *
+ * =================================================================== */
+var PASSOS = [
+  { n: '1', t: 'Havendo etapa em curso, ganha a que começou mais tarde',
+    d: 'É o desempate do ramo paralelo: quando HID e ELET correm ao mesmo tempo, a OS é reportada na que começou por último — a mais recente, não a mais avançada.' },
+  { n: '2', t: 'Sem nenhuma em curso, é a primeira não entregue',
+    d: 'Percorre a cadeia pela ordem. «Entregue» é o instante de entrega, e esse instante inclui a passagem, não só o fim do trabalho.' },
+  { n: '3', t: 'À porta da bancada, a etapa é o ensaio',
+    d: 'Se o acabamento já entregou e o ensaio só começa depois da data de referência, a OS está em espera na etapa ENSAIO.' },
+  { n: '4', t: 'Travada na matéria, é bloqueado com causa',
+    d: 'Sem o kit conferido, a etapa atual é a última que começou, o estado é «bloqueado» e a causa é escrita: material em falta — o kit não está conferido.' }
+];
+
+function fig4() {
+  var s = '';
+  s += '<defs><marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker></defs>';
+  s += '<rect x="0" y="50" width="1660" height="520" fill="var(--surface)" stroke="var(--line)"/>';
+  s += '<text x="36" y="72" class="s-band">A REGRA DA ETAPA ATUAL — QUATRO PASSOS, NA ORDEM</text>';
+  PASSOS.forEach(function (p, i) {
+    var y = 90 + i * 118;
+    s += '<rect x="36" y="' + y + '" width="760" height="100" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>';
+    s += '<rect x="50" y="' + (y + 14) + '" width="26" height="26" rx="13" fill="var(--accent)"/>';
+    s += '<text x="63" y="' + (y + 32) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-accent)">' + esc(p.n) + '</text>';
+    s += '<text x="88" y="' + (y + 26) + '" class="s-lbl">' + esc(p.t) + '</text>';
+    s += linhas(88, y + 44, wrap(p.d, 92), 's-sm', 13);
+    if (i < PASSOS.length - 1) s += seta('M416,' + (y + 102) + ' L416,' + (y + 116), 'm4a');
+  });
+  /* as duas fontes do tempo */
+  s += '<rect x="840" y="90" width="780" height="180" rx="10" fill="var(--surface-2)" stroke="var(--ok)"/>';
+  s += '<text x="860" y="116" class="s-ok">O TRABALHO — MEDIDO</text>';
+  s += '<text x="860" y="138" class="s-sm">As horas de referência de cada etapa do roteiro R1/R2.</text>';
+  s += '<text x="860" y="158" class="s-sm">Roteiro R1: 8 etapas, 24 h de referência. Revisão R2: 23 h — BOMPAS passa de 4 h para 3 h.</text>';
+  s += '<text x="860" y="178" class="s-sm">A cadeia herda 21 h em R1 e 20 h em R2; as outras sete etapas têm horas declaradas no protótipo.</text>';
+  s += '<text x="860" y="206" class="s-xs">fonte: apps/pcp/src/mockRouting.ts:3-118 · docs/knowledge-base/diagramas.html:483-491</text>';
+  s += '<rect x="840" y="290" width="780" height="200" rx="10" fill="var(--surface-2)" stroke="var(--warn)"/>';
+  s += '<text x="860" y="316" class="s-warn">A ESPERA ENTRE ÁREAS — POR MEDIR</text>';
+  s += '<text x="860" y="338" class="s-sm">O roteiro declara a passagem de cada etapa, mas não modela o tempo entre áreas. Os quatro pontos ficam marcados «espera: por medir»:</text>';
+  s += '<text x="880" y="360" class="s-lbl">E1 · KIT → BASE</text>';
+  s += '<text x="1080" y="360" class="s-lbl">E2 · MAN → BOMPAS</text>';
+  s += '<text x="1300" y="360" class="s-lbl">E3 · HID → ELET</text>';
+  s += '<text x="880" y="382" class="s-lbl">E4 · ACAB → TESTES</text>';
+  s += '<text x="1080" y="382" class="s-sm">— todos por medir</text>';
+  s += '<text x="860" y="408" class="s-warn">No protótipo: 3 dias úteis entre áreas e 1 dia útil administrativo — premissa declarada, não medição.</text>';
+  s += '<text x="860" y="434" class="s-xs">fonte: docs/knowledge-base/diagramas.html:459, 496 · prototypes/suprimentos/app.js:262-269</text>';
+  s += '<text x="860" y="466" class="s-xs">a espera entre as áreas é a lacuna conhecida; a espera na bancada é a que o motor conta</text>';
+  s += '<rect x="840" y="510" width="780" height="60" rx="10" fill="var(--surface)" stroke="var(--line)"/>';
+  s += '<text x="860" y="536" class="s-lbl">A ESPERA QUE O MOTOR CONTA</text>';
+  s += '<text x="860" y="556" class="s-sm">As horas em fila do recurso de ensaio são calculadas no cronograma, não declaradas.</text>';
+  return s;
+}
+
+/* =================================================================== *
+ * VISTA 5 — o modelo de dados                                         *
+ * =================================================================== */
+var ENTIDADES = [
+  { n: 'OS', d: 'A encomenda: cliente, modelo, equipamento, esforço, prioridade, entrada, prazo e valor.', f: 'ordens.csv → D.orders' },
+  { n: 'etapa', d: 'Uma das catorze: bloco, área, pergunta, quem responde, horas de referência e passagem.', f: 'app.js:107-156' },
+  { n: 'portão', d: 'A passagem que entrega a etapa à seguinte: o instante de entrega e a espera que o precede.', f: 'app.js:282-285' },
+  { n: 'material', d: 'O insumo, com quantidade e unidade; o insumo crítico é o que trava a OS.', f: 'materiais.csv' },
+  { n: 'reserva', d: 'A peça ligada a uma OS, com dono e data.', f: 'app.js:480-511' },
+  { n: 'customização', d: 'A linha fora do catálogo, com medida, origem, preço e data.', f: 'app.js:191-222' },
+  { n: 'recurso', d: 'A bancada de ensaio: um recurso, uma fila, com estado.', f: 'app.js:461-479' },
+  { n: 'evento', d: 'O registo append-only: o que aconteceu, com autor e hora.', f: 'histórico da folha da OS' }
+];
+
+var INVARIANTES = [
+  { n: '1', t: 'Uma peça, uma OS', d: 'Uma peça reservada a uma OS não pode ser reservada a outra; a reserva tem dono e data e a transferência deixa histórico.', tag: 'herdada' },
+  { n: '2', t: 'A customização é proposta', d: 'Quem reutiliza uma customização assina a proposta; nada é herdado em silêncio.', tag: 'herdada' },
+  { n: '3', t: 'O registo é append-only', d: 'Corrigir é acrescentar um evento; o que aconteceu continua escrito, com autor e hora.', tag: 'herdada' },
+  { n: '4', t: 'A reserva tem prazo', d: 'Quem reserva herda o prazo; a data prometida só muda com revisão registada.', tag: 'herdada' },
+  { n: '5', t: 'O anexo tem dono', d: 'A planta, a nota e a foto entram com autor e data; sem isso são pistas, não registos.', tag: 'herdada' },
+  { n: '6', t: 'Nenhuma etapa avança sem a anterior entregue', d: 'A ordem da cadeia é fixa e a entrega inclui a passagem — é o que define a etapa atual.', tag: 'da cadeia' },
+  { n: '7', t: 'Uma etapa entregue é entregue com data e responsável', d: 'O histórico escreve quem entregou e quando; o que não está escrito não aconteceu.', tag: 'da cadeia' },
+  { n: '8', t: 'O recurso partilhado é uma fila, e o bloqueio tem causa', d: 'Só uma OS está em ensaio de cada vez; a espera tem causa escrita e horas contadas.', tag: 'da cadeia' },
+  { n: '9', t: 'A OS travada no material não ocupa o recurso', d: 'As etapas a jusante ficam sem data e o estado é «bloqueado» com causa.', tag: 'da cadeia' }
+];
+
+function fig5() {
+  var s = '';
+  s += '<rect x="0" y="50" width="1660" height="540" fill="var(--surface)" stroke="var(--line)"/>';
+  s += '<text x="40" y="74" class="s-band">AS OITO ENTIDADES</text>';
+  s += '<text x="500" y="74" class="s-band">AS NOVE INVARIANTES — CINCO HERDADAS, QUATRO DA CADEIA</text>';
+  ENTIDADES.forEach(function (e, i) {
+    var y = 90 + i * 62, destaque = e.n === 'OS';
+    s += '<rect x="40" y="' + y + '" width="420" height="52" rx="8" fill="var(--surface-2)" stroke="' + (destaque ? 'var(--accent)' : 'var(--line)') + '"/>';
+    s += '<text x="56" y="' + (y + 22) + '" class="s-lbl">' + esc(e.n) + '</text>';
+    s += linhas(56, y + 38, wrap(e.d, 78), 's-xs', 11);
+    s += '<text x="448" y="' + (y + 22) + '" text-anchor="end" class="s-xs">' + esc(e.f) + '</text>';
+  });
+  s += '<text x="40" y="586" class="s-xs">A cockpit abre pela OS: a ordem é a entrada, e cada etapa é uma leitura dessa ordem.</text>';
+  INVARIANTES.forEach(function (v, i) {
+    var y = 90 + i * 54;
+    s += '<rect x="500" y="' + y + '" width="1120" height="46" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>';
+    s += '<rect x="510" y="' + (y + 12) + '" width="22" height="22" rx="11" fill="var(--accent)"/>';
+    s += '<text x="521" y="' + (y + 27) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-accent)">' + esc(v.n) + '</text>';
+    s += '<text x="542" y="' + (y + 20) + '" class="s-lbl">' + esc(v.t) + '</text>';
+    s += '<text x="542" y="' + (y + 36) + '" class="s-xs">' + esc(v.d) + '</text>';
+    s += '<text x="1608" y="' + (y + 20) + '" text-anchor="end" class="s-xs">' + esc(v.tag) + '</text>';
+  });
+  return s;
+}
+
+/* =================================================================== *
+ * VISTA 6 — a decisão dentro da etapa                                  *
+ * =================================================================== */
+function fig6() {
+  var s = '';
+  s += '<defs><marker id="m6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker>' +
+    '<marker id="m6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--ok)"/></marker>' +
+    '<marker id="m6r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--risk)"/></marker></defs>';
+  s += '<rect x="0" y="50" width="1660" height="520" fill="var(--surface)" stroke="var(--line)"/>';
+  s += '<text x="36" y="74" class="s-band">O PERCURSO DA DECISÃO</text>';
+  s += '<rect x="36" y="92" width="520" height="90" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>';
+  s += '<text x="54" y="118" class="s-lbl">1 · A PERGUNTA DA ETAPA</text>';
+  s += linhas(54, 138, wrap('Uma só pergunta por etapa — catorze etapas, catorze perguntas. Quem responde é uma área nomeada.', 62), 's-sm', 13);
+  s += '<rect x="36" y="222" width="520" height="90" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>';
+  s += '<text x="54" y="248" class="s-lbl">2 · A RESPOSTA</text>';
+  s += linhas(54, 268, wrap('Sim ou não. A resposta é o que decide o destino — e o destino é sempre escrito.', 62), 's-sm', 13);
+  s += seta('M296,182 L296,216', 'm6a');
+  s += '<rect x="620" y="192" width="470" height="110" rx="10" fill="var(--surface-2)" stroke="var(--ok)"/>';
+  s += '<text x="638" y="218" class="s-ok">SIM → O REGISTO QUE NASCE</text>';
+  s += linhas(638, 238, wrap('O que a etapa produz: a peça rastreada, a reserva, o orçamento, a fila do recurso, o checklist datado.', 56), 's-sm', 13);
+  s += '<rect x="620" y="332" width="470" height="110" rx="10" fill="var(--surface-2)" stroke="var(--risk)"/>';
+  s += '<text x="638" y="358" class="s-risk">NÃO → A CAUSA ESCRITA</text>';
+  s += linhas(638, 378, wrap('O que falta, quem trata e desde quando. A etapa fica bloqueada com a causa — nunca bloqueada sem causa.', 56), 's-sm', 13);
+  s += seta('M556,250 L596,250 L596,247 L616,247', 'm6g');
+  s += seta('M556,284 L596,284 L596,387 L616,387', 'm6r');
+  s += '<rect x="36" y="470" width="1584" height="90" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>';
+  s += '<text x="54" y="496" class="s-lbl">A DATA É UMA DECISÃO REGISTADA</text>';
+  s += '<text x="54" y="518" class="s-sm">A data prometida é lida, nunca escrita pelo protótipo. A data prevista sai do cronograma, separada da promessa.</text>';
+  s += '<text x="54" y="538" class="s-sm">Prometer, rever e corrigir são eventos com autor e motivo. A folha da OS mostra as duas datas lado a lado.</text>';
+  s += '<rect x="1140" y="92" width="480" height="110" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>';
+  s += '<text x="1158" y="118" class="s-lbl">UMA PERGUNTA POR VEZ</text>';
+  s += linhas(1158, 138, wrap('A etapa não tem um painel com vários botões: tem uma pergunta, quem responde e o registo que nasce.', 54), 's-sm', 13);
+  s += '<rect x="1140" y="222" width="480" height="110" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>';
+  s += '<text x="1158" y="248" class="s-lbl">SEM CAUSA ESCRITA, SEM BLOQUEIO</text>';
+  s += linhas(1158, 268, wrap('O código só produz «bloqueado» acompanhado de causa. Não há caminho que escreva um bloqueio sem causa.', 54), 's-sm', 13);
+  s += '<rect x="1140" y="352" width="480" height="110" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>';
+  s += '<text x="1158" y="378" class="s-lbl">A CUSTOMIZAÇÃO É UMA ACÇÃO</text>';
+  s += linhas(1158, 398, wrap('Aplicar 30 kW em vez de 15 kW é uma acção explícita: escreve no histórico e recalcula material, horas e data.', 54), 's-sm', 13);
+  return s;
+}
+
+/* =================================================================== *
+ * VISTA 7 — as fronteiras da app                                       *
+ * =================================================================== */
+var LIMITES = [
+  { t: 'NÃO EMITE', p: 'A app não emite nota fiscal. Regista o que foi emitido — e só isso.',
+    c: 'A etapa NF é um registo, e o rodapé declara: «a app não emite nota fiscal e não fala com o ERP».', f: 'app.js:148-151, 804-812' },
+  { t: 'NÃO RECALCULA', p: 'Não recalcula tributo e não substitui o contabilista responsável.',
+    c: 'A etapa FIS é cadastro e série; nenhum cálculo fiscal vive no protótipo.', f: 'app.js:144-147' },
+  { t: 'NÃO FALA COM O ERP', p: 'Nenhuma vista depende de o ERP responder.',
+    c: 'Zero integração: o motor lê um único conjunto de dados local e nada mais.', f: 'app.js:18' },
+  { t: 'NÃO BLOQUEIA A OPERAÇÃO', p: 'O bloqueio é registado, não imposto.',
+    c: 'A OS bloqueada continua visível, com a causa escrita e a próxima etapa à vista: ninguém é impedido de trabalhar.', f: 'app.js:690-700' }
+];
+
+function fig7() {
+  var s = '';
+  s += '<rect x="0" y="50" width="1660" height="420" fill="var(--surface)" stroke="var(--line)"/>';
+  s += '<text x="1636" y="72" text-anchor="end" class="s-band">OS QUATRO LIMITES DUROS</text>';
+  LIMITES.forEach(function (l, i) {
+    var x = 40 + i * 400;
+    s += '<rect x="' + x + '" y="92" width="380" height="250" rx="10" fill="var(--surface-2)" stroke="var(--risk)"/>';
+    s += '<text x="' + (x + 16) + '" y="122" class="s-risk">' + esc(l.t) + '</text>';
+    s += '<text x="' + (x + 16) + '" y="146" class="s-xs" font-weight="700">O QUE PROÍBE</text>';
+    s += linhas(x + 16, 164, wrap(l.p, 50), 's-sm', 13);
+    s += '<line x1="' + (x + 16) + '" y1="212" x2="' + (x + 364) + '" y2="212" stroke="var(--line)"/>';
+    s += '<text x="' + (x + 16) + '" y="232" class="s-xs" font-weight="700">COMO O CUMPRE</text>';
+    s += linhas(x + 16, 250, wrap(l.c, 50), 's-sm', 13);
+    s += '<text x="' + (x + 16) + '" y="326" class="s-xs">fonte: ' + esc(l.f) + '</text>';
+  });
+  s += '<rect x="40" y="370" width="1580" height="80" rx="10" fill="var(--surface-2)" stroke="var(--ok)"/>';
+  s += '<text x="58" y="398" class="s-ok">A CONDIÇÃO DE INSTALAÇÃO É PARTE DA REGRA</text>';
+  s += '<text x="58" y="420" class="s-sm">Um único directório, sem rede, sem CDN, sem dependências, sem armazenamento local: abre-se por duplo clique. O chão de fábrica não tem rede garantida.</text>';
+  s += '<text x="58" y="440" class="s-xs">O registo é a fonte. Se um dia existir integração, ela é lida como mais uma fonte — e nunca entra no caminho crítico.</text>';
+  s += '<text x="40" y="492" class="s-sm">Herança da regra de autonomia do ciclo administrativo: docs/knowledge-base/ciclo-os-logica.md:120-140</text>';
+  return s;
+}
+
+/* =================================================================== *
+ * VISTA 8 — premissas declaradas e o que fica por medir                *
+ * =================================================================== */
+var PREMISSAS = [
+  { t: 'Espera entre áreas', v: '3 dias úteis', d: 'O repositório diz «por medir»; sem espera declarada não há gargalo visível.' },
+  { t: 'Espera administrativa', v: '1 dia útil', d: 'O mesmo motivo.' },
+  { t: 'Reparo da bancada', v: '4 dias úteis', d: 'Faz a cascata aparecer com mais de uma OS presa.' },
+  { t: 'Horas das sete etapas sem roteiro', v: '1 a 2 h por etapa', d: 'Não há roteiro público para o bloco comercial, a expedição e a emissão.' },
+  { t: 'Preços de material', v: 'tabela sintética', d: 'O conjunto sintético não traz preço unitário.' },
+  { t: 'Valor-hora', v: 'R$ 78,00/h', d: 'Vem do catálogo de dados; é premissa do conjunto, não medida.' },
+  { t: 'Customização do motor', v: '30 kW contra 15 kW', d: 'Cenário de demonstração do orçamento vivo.' }
+];
+
+var LACUNAS = [
+  { t: 'A espera entre áreas', d: 'E1 a E4 continuam por medir. Os 3 dias úteis substituem a medição, e nada mais.' },
+  { t: 'O tempo de serviço da bancada', d: '150 m³/h e 30 bar são especificações publicadas, não o tempo de ciclo medido.' },
+  { t: 'O lead time do insumo crítico', d: 'A etapa OC regista o prazo; não existe valor medido no repositório.' },
+  { t: 'O custo real do material', d: 'A tabela de preços é sintética e o conjunto não traz preço unitário.' },
+  { t: 'Os minutos de gestor por OS', d: 'Herdado do ciclo administrativo: a sessão de medição ainda não foi feita.' },
+  { t: 'O comentário da premissa', d: 'Diz 2 dias úteis e a constante vale 3. O valor efetivo é 3; o comentário está desactualizado.' },
+  { t: 'A ordem do set fiscal', d: 'O cadastro fiscal antes da fabricação; nenhuma fonte documenta essa ordem.' }
+];
+
+function fig8() {
+  var s = '';
+  s += '<rect x="0" y="50" width="820" height="530" fill="var(--surface)" stroke="var(--line)"/>';
+  s += '<rect x="840" y="50" width="820" height="530" fill="var(--surface-2)" stroke="var(--line)"/>';
+  s += '<text x="40" y="76" class="s-band">PREMISSAS DECLARADAS</text>';
+  s += '<text x="880" y="76" class="s-warn">O QUE FICA POR MEDIR</text>';
+  PREMISSAS.forEach(function (p, i) {
+    var y = 96 + i * 66;
+    s += '<rect x="36" y="' + y + '" width="768" height="58" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>';
+    s += '<text x="52" y="' + (y + 22) + '" class="s-lbl">' + esc(p.t) + '</text>';
+    s += '<text x="788" y="' + (y + 22) + '" text-anchor="end" class="s-num">' + esc(p.v) + '</text>';
+    s += '<text x="52" y="' + (y + 40) + '" class="s-xs">' + esc(p.d) + '</text>';
+  });
+  LACUNAS.forEach(function (l, i) {
+    var y = 96 + i * 66;
+    s += '<rect x="876" y="' + y + '" width="768" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/>';
+    s += '<text x="892" y="' + (y + 22) + '" class="s-lbl">' + esc(l.t) + '</text>';
+    s += '<text x="892" y="' + (y + 40) + '" class="s-xs">' + esc(l.d) + '</text>';
+  });
+  s += '<text x="40" y="604" class="s-sm">Regra do registo: um número sem medição é uma meta. As premissas servem para tornar o gargalo visível — não para prometer prazo.</text>';
+  return s;
+}
+
+/* =================================================================== *
+ * AS TABELAS — o mesmo conteudo do desenho, em texto legivel          *
+ * =================================================================== */
+function tabela(alvo, cols, rows, caption) {
+  var el = document.getElementById(alvo);
+  if (!el) return;
+  var h = '<table><caption>' + caption + '</caption><thead><tr>';
+  cols.forEach(function (c) { h += '<th scope="col">' + c + '</th>'; });
+  h += '</tr></thead><tbody>';
+  rows.forEach(function (r) {
+    h += '<tr>';
+    r.forEach(function (c, i) {
+      h += (i === 0 ? '<th scope="row">' : '<td>') + c + (i === 0 ? '</th>' : '</td>');
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table>';
+  el.innerHTML += h;
+}
+
+function tab1() {
+  var rows = ETAPAS.map(function (e) {
+    return [
+      '<code>' + esc(e.code) + '</code> · ' + esc(e.nome),
+      esc(blocoDe(e.bloco).nome),
+      esc(e.quem) + ' (' + esc(e.area) + ')',
+      e.h + ' h' + (e.hR2 ? ' <span class="s-xs">(R2: ' + e.hR2 + ' h)</span>' : '') + (e.roteiro ? ' <span class="s-xs">· roteiro</span>' : ' <span class="s-xs">· premissa</span>'),
+      esc(e.per),
+      esc(e.reg),
+      esc(e.pass) + (e.par ? ' <span class="s-xs">· em paralelo</span>' : '') + (e.recurso ? ' <span class="s-xs">· recurso único</span>' : '')
+    ];
+  });
+  tabela('tab-1', ['Etapa', 'Bloco', 'Quem responde', 'h', 'A pergunta', 'O registo que produz', 'A passagem'], rows,
+    'A cadeia de catorze etapas: pergunta, quem responde, registo e passagem. Fonte: prototypes/suprimentos/app.js:107-156 (CADEIA), 23-95 (ROTEIRO) e apps/pcp/src/mockRouting.ts:3-118 (R1 e R2).');
+}
+
+function tab2() {
+  var rows = ESTADOS.map(function (e) {
+    return [
+      '<span class="chip" style="--c:' + e.cor + '"><span class="marca">' + esc(e.marca) + '</span> ' + esc(e.nome) + '</span>',
+      '<code>' + esc(e.cod) + '</code>',
+      esc(e.sig),
+      esc(e.quem)
+    ];
+  });
+  tabela('tab-2', ['Estado', 'Código interno', 'O que significa', 'Quem o escreve'], rows,
+    'Os cinco estados. Fonte: prototypes/suprimentos/app.js:330-382 (a gramática e as causas) e 844-848 (as marcas da espinha).');
+  tabela('tab-2', ['Regra', 'Porquê'], REGRAS_COR.map(function (r) { return [esc(r.t), esc(r.d)]; }),
+    'Porque a cor nunca é o único canal. Fonte: prototypes/suprimentos/app.js:690-700, 846, 1036, 466-478 e docs/knowledge-base/ciclo-os-logica.md:41-48.');
+}
+
+function tab3() {
+  var rows = MOTIVOS.map(function (m) {
+    return [
+      '<span class="chip" style="--c:' + m.cor + '">' + esc(m.est) + '</span>',
+      'a posição escreve a OS, o estado, o motivo e as horas em fila',
+      m.cor === 'var(--risk)' ? 'o início do ensaio é empurrado e a espera ganha causa escrita' : 'a fila avança quando o recurso liberta'
+    ];
+  });
+  tabela('tab-3', ['Situação na fila', 'O que o registo escreve', 'Efeito'], rows,
+    'A fila do recurso de ensaio. Fonte: prototypes/suprimentos/app.js:461-479 (filaEnsaio) e 315-318 (a serialização).');
+  tabela('tab-3', ['Passo', 'O que passa a existir'], CASCATA.map(function (c) { return [esc(c.t), esc(c.d)]; }),
+    'A cascata da reprovação. Fonte: prototypes/suprimentos/app.js:315-318, 375-378 e a acção «Marcar fuga no ensaio».');
+}
+
+function tab4() {
+  tabela('tab-4', ['Passo', 'Regra', 'O que decide'], PASSOS.map(function (p) { return [esc(p.n) + ' · ' + esc(p.t), esc(p.d), 'app.js:330-382']; }),
+    'A regra da etapa atual. Fonte: prototypes/suprimentos/app.js:330-382 (etapaDe).');
+  tabela('tab-4', ['Fonte do tempo', 'O que é', 'Onde está', 'O que o protótipo faz'], [
+    ['<strong>O trabalho</strong>', 'as horas de referência de cada etapa do roteiro', 'apps/pcp/src/mockRouting.ts:3-118 (R1: 24 h; R2: 23 h)', 'usa as horas tal como estão'],
+    ['<strong>A espera entre áreas</strong>', 'o tempo entre a entrega de uma etapa e o início da seguinte', 'docs/knowledge-base/diagramas.html:459, 496 — E1 a E4, por medir', 'declara 3 dias úteis entre áreas e 1 dia útil administrativo (premissa)'],
+    ['<strong>A espera na bancada</strong>', 'as horas em fila do recurso de ensaio', 'prototypes/suprimentos/app.js:396-459', 'calcula-as no cronograma — não as declara']
+  ], 'As duas fontes que não se podem misturar: o trabalho é medido, a espera entre áreas não é.');
+}
+
+function tab5() {
+  tabela('tab-5', ['Entidade', 'O que é', 'Onde vive'], ENTIDADES.map(function (e) { return ['<strong>' + esc(e.n) + '</strong>', esc(e.d), '<code>' + esc(e.f) + '</code>']; }),
+    'As oito entidades. Fonte: prototypes/suprimentos/app.js:107-156, 191-222, 282-285, 461-479, 480-511 e docs/datasets/dataset-catalog.md.');
+  tabela('tab-5', ['#', 'Invariante', 'O que obriga', 'Origem'], INVARIANTES.map(function (v) { return [esc(v.n), '<strong>' + esc(v.t) + '</strong>', esc(v.d), esc(v.tag)]; }),
+    'As nove invariantes: cinco herdadas de docs/knowledge-base/ciclo-os-logica.md:88-104 e quatro que a cadeia acrescenta.');
+}
+
+function tab6() {
+  tabela('tab-6', ['Regra', 'O que obriga', 'Onde está'], [
+    ['<strong>Uma pergunta por vez</strong>', 'Cada etapa tem uma pergunta, quem responde e o registo que nasce. A customização é a excepção: é uma acção explícita que escreve no histórico.', 'app.js:107-156, 661-676, 1128-1133'],
+    ['<strong>Sem causa escrita, sem bloqueio</strong>', 'O motor só produz o estado «bloqueado» acompanhado de uma causa em texto. Não há caminho que escreva um bloqueio sem causa.', 'app.js:363, 376'],
+    ['<strong>A data é uma decisão registada</strong>', 'A data prometida é lida; a data prevista sai do cronograma. Prometer, rever e corrigir são eventos com autor e motivo.', 'app.js:700, 823-833']
+  ], 'As três regras de decisão dentro da etapa. Fonte: prototypes/suprimentos/app.js:107-156, 330-382 e 700, 823-833.');
+}
+
+function tab7() {
+  tabela('tab-7', ['Limite', 'O que proíbe', 'Como o protótipo cumpre', 'Fonte'], LIMITES.map(function (l) { return ['<strong>' + esc(l.t) + '</strong>', esc(l.p), esc(l.c), '<code>' + esc(l.f) + '</code>']; }),
+    'Os quatro limites duros. Fonte: prototypes/suprimentos/app.js:18, 144-151, 690-700, 804-812 e docs/knowledge-base/ciclo-os-logica.md:120-140.');
+}
+
+function tab8() {
+  tabela('tab-8', ['Premissa', 'Valor', 'Porquê'], PREMISSAS.map(function (p) { return ['<strong>' + esc(p.t) + '</strong>', esc(p.v), esc(p.d)]; }),
+    'As premissas declaradas. Fonte: prototypes/suprimentos/app.js:191-222, 262-269 e prototypes/suprimentos/gerar-data.mjs:103-108.');
+  tabela('tab-8', ['Lacuna', 'O que falta'], LACUNAS.map(function (l) { return ['<strong>' + esc(l.t) + '</strong>', esc(l.d)]; }),
+    'O que fica por medir. Fonte: docs/knowledge-base/diagramas.html:459, 496; docs/pitch/anatomia-3d.md:387-389; docs/knowledge-base/ciclo-os-logica.md:142-152.');
+}
+
+/* =================================================================== *
+ * ARRANQUE — desenhar as oito vistas e montar as tabelas               *
+ * =================================================================== */
+var FIGS = { 'fig-1': fig1, 'fig-2': fig2, 'fig-3': fig3, 'fig-4': fig4, 'fig-5': fig5, 'fig-6': fig6, 'fig-7': fig7, 'fig-8': fig8 };
+var TABS = { 'tab-1': tab1, 'tab-2': tab2, 'tab-3': tab3, 'tab-4': tab4, 'tab-5': tab5, 'tab-6': tab6, 'tab-7': tab7, 'tab-8': tab8 };
+
+Object.keys(FIGS).forEach(function (id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  try {
+    el.innerHTML = FIGS[id]();
+  } catch (err) {
+    el.innerHTML = '<text x="20" y="40" font-size="13" fill="var(--risk)">erro ao desenhar a vista: ' + esc(String(err && err.message || err)) + '</text>';
+  }
+});
+
+Object.keys(TABS).forEach(function (id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  try {
+    TABS[id]();
+  } catch (err) {
+    el.innerHTML = '<p class="erro">erro ao montar a tabela: ' + esc(String(err && err.message || err)) + '</p>';
+  }
+});
+
+/* ---- as abas: um desenho, uma vista de cada vez ---- */
+var anuncio = document.getElementById('anuncio');
+var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+var paineis = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+function activar(indice, moverFoco) {
+  abas.forEach(function (aba, i) {
+    var activa = (i === indice);
+    aba.setAttribute('aria-selected', activa ? 'true' : 'false');
+    aba.setAttribute('tabindex', activa ? '0' : '-1');
+    if (paineis[i]) paineis[i].hidden = !activa;
+  });
+  if (moverFoco && abas[indice]) abas[indice].focus();
+  if (anuncio && abas[indice]) {
+    var t = abas[indice].getAttribute('data-titulo') || abas[indice].textContent;
+    anuncio.textContent = 'Vista activa: ' + t;
+  }
+}
+
+abas.forEach(function (aba, i) {
+  aba.addEventListener('click', function () { activar(i, false); });
+  aba.addEventListener('keydown', function (ev) {
+    var proximo = null;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') proximo = (i + 1) % abas.length;
+    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') proximo = (i - 1 + abas.length) % abas.length;
+    else if (ev.key === 'Home') proximo = 0;
+    else if (ev.key === 'End') proximo = abas.length - 1;
+    if (proximo !== null) { ev.preventDefault(); activar(proximo, true); }
+  });
+});
+activar(0, false);
+
+})();
+</script>
+</body>
+</html>

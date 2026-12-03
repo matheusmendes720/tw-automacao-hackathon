@@ -201,6 +201,12 @@
       "o_que_e": "Protótipo mobile do gerencial de suprimentos: panorama com a cadeia, OS, índice de produtos 3D e cronograma"
     },
     {
+      "id": "artefato/suprimentos-logica",
+      "tipo": "artefato",
+      "caminho": "docs/knowledge-base/suprimentos-logica.html",
+      "o_que_e": "O mesmo modelo em oito vistas navegáveis, com a tabela de dados equivalente a cada vista"
+    },
+    {
       "id": "artefato/video-story",
       "tipo": "artefato",
       "caminho": "docs/pitch/video-story/",
@@ -217,6 +223,12 @@
       "tipo": "artefato",
       "caminho": "docs/panorama/wireframe.html",
       "o_que_e": "Wireframe estrutural do panorama: três direções de layout para a mesma informação (cópia pública curada)"
+    },
+    {
+      "id": "conhecimento/suprimentos-logica",
+      "tipo": "conhecimento",
+      "caminho": "docs/knowledge-base/suprimentos-logica.md",
+      "o_que_e": "O destilado escrito do modelo lógico da cadeia de suprimentos e chão: as catorze etapas, os estados, as invariantes e a espera que ninguém mediu"
     },
     {
       "id": "contrato/agents",
@@ -857,6 +869,12 @@
       "porque": "o card de sincronia marca o minuto 5 do deck como o ponto de corte e de retomada do insert; o conteúdo do slide diverge (ver §6)"
     },
     {
+      "de": "artefato/suprimentos-logica",
+      "tipo": "implementa",
+      "para": "conhecimento/suprimentos-logica",
+      "porque": "as oito vistas são a materialização visual do destilado escrito"
+    },
+    {
       "de": "artefato/suprimentos",
       "tipo": "deriva-de",
       "para": "artefato/ciclo-os",
@@ -897,6 +915,12 @@
       "tipo": "deriva-de",
       "para": "solucao/mercado",
       "porque": "a vista do mercado é a leitura visual do estudo de mercado e crescimento"
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "tipo": "deriva-de",
+      "para": "artefato/ciclo-os",
+      "porque": "a cadeia de catorze etapas expande os sete portões do wireframe do ciclo da OS"
     },
     {
       "de": "contrato/agents",
@@ -1537,10 +1561,76 @@
       "mencoes": 1
     },
     {
+      "de": "artefato/suprimentos-logica",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 7
+    },
+    {
+      "de": "artefato/suprimentos-logica",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "artefato/suprimentos-logica",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "artefato/suprimentos-logica",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 9
+    },
+    {
       "de": "artefato/vistas-modelo",
       "para": "solucao/modelo",
       "tipo": "cita",
       "mencoes": 1
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 6
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "artefato/suprimentos-logica",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "dataset/csv",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "spec/design-system",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "conhecimento/suprimentos-logica",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 7
     },
     {
       "de": "contrato/agents",
@@ -2950,9 +3040,9 @@
     }
   ],
   "resumo": {
-    "nos": 100,
-    "arestas_declaradas": 131,
-    "citacoes": 249,
+    "nos": 102,
+    "arestas_declaradas": 133,
+    "citacoes": 260,
     "isolados": [],
     "regras_definidas": [
       "RN-01",
