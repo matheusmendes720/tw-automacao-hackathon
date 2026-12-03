@@ -414,7 +414,7 @@
       "id": "pitch/backend",
       "tipo": "pitch",
       "caminho": "docs/pitch/backend-pitch.md",
-      "o_que_e": "O backend do pitch: a análise das sete lâminas, o texto de fundo, a crítica aos visuais actuais, as peças novas propostas e as decisões em aberto, para iterar antes de mexer no deck"
+      "o_que_e": "O backend do pitch: a análise das sete lâminas, o texto de fundo, a crítica aos visuais, as peças novas propostas, o registo das decisões fixadas e a ficha de afirmações do palco"
     },
     {
       "id": "pitch/cenarios",
@@ -2260,7 +2260,7 @@
       "de": "pitch/backend",
       "para": "artefato/relatorio-ciclo-os",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "pitch/backend",
@@ -2276,9 +2276,27 @@
     },
     {
       "de": "pitch/backend",
+      "para": "edital/regras",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/backend",
+      "para": "pesquisa/normas-sst",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/backend",
       "para": "pesquisa/simulacao-gestao",
       "tipo": "cita",
       "mencoes": 4
+    },
+    {
+      "de": "pitch/backend",
+      "para": "pitch/aviso",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/backend",
@@ -2290,7 +2308,7 @@
       "de": "pitch/backend",
       "para": "pitch/deck",
       "tipo": "cita",
-      "mencoes": 9
+      "mencoes": 11
     },
     {
       "de": "pitch/backend",
@@ -2308,25 +2326,37 @@
       "de": "pitch/backend",
       "para": "pitch/narrativa-ciclo",
       "tipo": "cita",
-      "mencoes": 7
+      "mencoes": 8
     },
     {
       "de": "pitch/backend",
       "para": "pitch/roteiro-4min",
       "tipo": "cita",
-      "mencoes": 12
+      "mencoes": 10
     },
     {
       "de": "pitch/backend",
-      "para": "pitch/slide6",
+      "para": "pitch/roteiro-pre-banca",
       "tipo": "cita",
       "mencoes": 3
     },
     {
       "de": "pitch/backend",
-      "para": "solucao/business-case",
+      "para": "pitch/slide6",
       "tipo": "cita",
       "mencoes": 4
+    },
+    {
+      "de": "pitch/backend",
+      "para": "processo/prototipo-validacao",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/backend",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 8
     },
     {
       "de": "pitch/backend",
@@ -2348,6 +2378,12 @@
     },
     {
       "de": "pitch/backend",
+      "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/backend",
       "para": "solucao/resumo-sinal",
       "tipo": "cita",
       "mencoes": 6
@@ -2363,6 +2399,12 @@
       "para": "spec/design-system",
       "tipo": "cita",
       "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 2
     },
     {
       "de": "pitch/cenarios",
@@ -3420,7 +3462,7 @@
   "resumo": {
     "nos": 111,
     "arestas_declaradas": 166,
-    "citacoes": 281,
+    "citacoes": 288,
     "isolados": [],
     "regras_definidas": [
       "EV-01",
