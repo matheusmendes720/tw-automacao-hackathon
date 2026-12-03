@@ -1,0 +1,33 @@
+{
+  "cena": "DV-04 — a doca (o skid chega)",
+  "frame": "docs/pitch/frames/nano-A3-doca-skid-a-chegar.jpg",
+  "frame_bytes": 1484978,
+  "frame_dim": "2720x1536",
+  "tentativas": [
+    {
+      "model": "MiniMax-H3",
+      "resolution": "2K",
+      "duration": 10,
+      "ratio": "adaptive",
+      "prompt_sha256": "3a7e7db4426acf8d...",
+      "resultado": "402 recusado — custa 1300 creditos; nenhuma task criada, nada cobrado",
+      "submetido": true
+    },
+    {
+      "model": "MiniMax-Hailuo-2.3",
+      "resolution": "1080P",
+      "duration": 6,
+      "reference_type": "first_frame",
+      "prompt_sha256": "43497843ccdd22ea88a7eb7515a61a21ede26ae3eff9505a2f7deb3762e876db",
+      "prompt_chars": 751,
+      "submission_attempted": true,
+      "task_id": "469787439214790",
+      "node_id": "469787515060344",
+      "poller_task_id": null,
+      "status": "succeeded",
+      "submetido_em": "2026-12-02T21:31:01.609Z",
+      "file_name": "469787439214790.mp4",
+      "resultado": "succeeded"
+    }
+  ]
+}

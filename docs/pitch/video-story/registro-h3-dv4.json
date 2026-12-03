@@ -1,0 +1,22 @@
+{
+  "shot_id": "DV-04",
+  "cena": "nano-A3 — a doca (o skid chega)",
+  "posicao_no_lote": 1,
+  "total_no_lote": 1,
+  "model": "MiniMax-H3",
+  "resolution": "2K",
+  "duration": 10,
+  "ratio": "adaptive",
+  "reference_type": "first_frame",
+  "frame": "docs/pitch/frames/nano-A3-doca-skid-a-chegar.jpg",
+  "frame_bytes": 1484978,
+  "frame_dim": "2720x1536",
+  "prompt_chars": 1852,
+  "prompt_sha256": "3a7e7db4426acf8dcf6d71f3c8b61a6b491e3139439d6b3ce0ed8caa5dd8cba6",
+  "args_file": "C:/Users/mathe/code_space/pauta-h3-dv4-2026-12-02/pedido-h3-dv4.json",
+  "submitted_at_ms": 1796246781702,
+  "submission_attempted": true,
+  "task_id": null,
+  "node_id": null,
+  "poller_task_id": null
+}

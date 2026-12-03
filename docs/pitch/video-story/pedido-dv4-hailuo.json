@@ -1,0 +1,11 @@
+{
+  "model": "MiniMax-Hailuo-2.3",
+  "prompt": "Wide shot at an industrial assembly hall loading dock at blue hour. The camera makes one slow continuous dolly forward toward two workers in yellow hi-vis vests and hard hats standing talking beside the empty flatbed trailer ramp on the right, while on the left a yellow-and-black forklift with its mast raised lowers a large bare steel skid frame in one steady, controlled descent until the steel settles onto the trailer bed. Cold blue dusk light floods in through the open dock door on the far left with a hazy skyline beyond, warm pendant lamps recede deep into the hall on the right, and the wet concrete holds both colours. Teal and amber grade, 35 mm anamorphic rendering, fine film grain, blank unprinted surfaces throughout, pure photography.",
+  "input_image": {
+    "url": "https://matrix-internal.oss-us-east-1.aliyuncs.com/user_file_upload_tmp%2F2026-12-02%2F079431ef-d90a-4854-878b-5bf880bf376b.jpg?x-oss-credential=LTAI5t9dXq2sLrMZ8f1XfiFZ%2F20261202%2Fus-east-1%2Foss%2Faliyun_v4_request&x-oss-date=20261202T212538Z&x-oss-expires=3600&x-oss-signature=0caf52839b80a29adae114cda7a605f48461e229d1dfbdc8e8921bc7a561255c&x-oss-signature-version=OSS4-HMAC-SHA256",
+    "mime_type": "image/jpeg"
+  },
+  "reference_type": "first_frame",
+  "duration": 6,
+  "resolution": "1080P"
+}
