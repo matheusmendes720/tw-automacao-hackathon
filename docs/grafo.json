@@ -384,7 +384,7 @@
       "id": "pesquisa/simulacao-gestao",
       "tipo": "pesquisa",
       "caminho": "docs/pesquisa/simulacao-fabrica-gestao.md",
-      "o_que_e": "Do simulador de demonstração ao nível de gestão de fábrica: ferramentas DES, standards, caos com desenho pareado e gêmeos digitais, com 191 fontes verificadas"
+      "o_que_e": "Do simulador de demonstração ao nível de gestão de fábrica: ferramentas DES, standards, caos com desenho pareado, gêmeos digitais e a ficha que mede a dispersão real da operação, com 191 fontes verificadas"
     },
     {
       "id": "pitch/anatomia-3d",
@@ -2108,6 +2108,12 @@
     },
     {
       "de": "pesquisa/simulacao-gestao",
+      "para": "dataset/csv",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pesquisa/simulacao-gestao",
       "para": "pesquisa/arquitetura-interop",
       "tipo": "cita",
       "mencoes": 1
@@ -2906,6 +2912,12 @@
     },
     {
       "de": "processo/progresso",
+      "para": "pesquisa/simulacao-gestao",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "processo/progresso",
       "para": "pitch/b-roll-5min",
       "tipo": "cita",
       "mencoes": 1
@@ -3480,7 +3492,7 @@
   "resumo": {
     "nos": 112,
     "arestas_declaradas": 168,
-    "citacoes": 288,
+    "citacoes": 290,
     "isolados": [],
     "regras_definidas": [
       "EV-01",
