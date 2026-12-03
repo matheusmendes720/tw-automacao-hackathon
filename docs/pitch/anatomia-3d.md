@@ -707,9 +707,11 @@ texto, nervuras) é superfície, não volume.
 
 **A fronteira de publicação.** As seis páginas 3D saem de figuras que já são públicas neste repo:
 entram no manifesto e no site por decisão do dono (03/12/2026), com o three.js em linha — abrem
-sem rede, no browser. As figuras SVG e as variantes de tema claro ficam de fora do site: são a
-versão de impressão e apresentação. O simulador da planta, que serviu de modelo, é material do
-cliente e nunca sai do repositório privado.
+sem rede, no browser. As seis figuras SVG entram também, por decisão do dono (03/12/2026):
+cada uma publica ao lado do seu gêmeo 3D, no mesmo endereço `/anatomia/`, para quem quiser o
+desenho isométrico auditado em vez da vista livre. As variantes de tema claro
+(`*-light.html`) ficam de fora do site: são a versão de impressão. O simulador da planta, que
+serviu de modelo, é material do cliente e nunca sai do repositório privado.
 
 ## 10. Lacunas — o que a visita técnica tem de fechar
 
