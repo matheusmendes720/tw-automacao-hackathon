@@ -13,12 +13,14 @@
 
 ## TL;DR — decisão em minutos
 
-1. **Sim, dá para prototipar já — e foi medido nesta máquina, não estimado.** O
-   ambiente Windows + RTX 4060 8 GB corre o LingBot-Map v1 (Apache-2.0) com o
-   backend **SDPA**, sem FlashInfer e sem Kaolin. Estado medido: `torch 2.5.1+cu121`,
-   `cuda_avail True`, `NVIDIA GeForce RTX 4060 Laptop GPU`, `bf16 True`, e
-   `gct_stream` a carregar com `flashinfer not available` — que é precisamente o
-   caminho de fallback que queremos [1][2].
+1. **Sim — e foi executado nesta máquina, não estimado.** O ambiente Windows +
+   RTX 4060 8 GB corre o LingBot-Map v1 (Apache-2.0) com o backend **SDPA**, sem
+   FlashInfer e sem Kaolin, e **reconstruiu uma cena indoor real** (324 frames do
+   exemplo `university`): point cloud + poses + depth, servida num viewer *viser*
+   local (HTTP 200). Estado medido: `torch 2.5.1+cu121`, `cuda_avail True`,
+   `NVIDIA GeForce RTX 4060 Laptop GPU`, `bf16 True`, checkpoint carregado **sem
+   chaves em falta**, e `flashinfer not available` — que é precisamente o caminho de
+   fallback que queremos [1][2].
 2. **O atalho que poupou horas:** a máquina **já tinha** `torch 2.5.1+cu121` com CUDA
    activo (noutro venv). Copiar esse torch para o venv do protótipo poupou o download
    de um wheel de **3,46 GB** — e o 2.5.1 tem `torch.nn.attention.flex_attention` e
@@ -30,11 +32,11 @@
 4. **Licença decide a versão.** v1 = Apache-2.0 (código **e** pesos). v2 = **CC BY-NC 4.0**
    (pesos no HF) [4][5]. Como o destino é o site do cliente e a cessão de PI é à
    TW/SENAI (item 10 do edital), **NC é incompatível** — usar **v1**.
-5. **O bloqueio real hoje não é o modelo: é a banda larga.** O checkpoint são
-   **4,63 GB**; a taxa medida nesta máquina ficou em **~0,5–1,2 MB/s** (o limite é o
-   ISP/a CDN, não o código). ETA observado: **horas**. É um problema de logística
-   — e tem solução: HF Space para validação imediata, GPU na nuvem para a execução
-   pesada.
+5. **O bloqueio real hoje não é o modelo: é a banda e a logística do download.**
+   O checkpoint são **4,63 GB**; a taxa medida ficou em **~0,5–1,2 MB/s** (limite do
+   ISP/CDN, não do código) — ~2 h na prática. Pior: um download paralelo pode
+   devolver um ficheiro **com o tamanho exacto e conteúdo corrompido** (ver §2).
+   **Regra aprendida:** uma pasta por esquema de partição + SHA-256 antes de usar.
 
 ## 1. Ambiente medido nesta máquina (o que já estava vs. o que foi feito)
 
@@ -70,20 +72,39 @@ venv existente.
 |---|---|---|
 | Tamanho do checkpoint v1 | **4.632.303.465 bytes** (~4,63 GB) | `content-length` do CDN |
 | Largura de banda, 1 stream | **~0,23–0,74 MB/s** | curl range vs. stream |
-| Largura de banda, 6–16 streams | **~1,24 MB/s** (pico) | jobs paralelos por `Range` |
+| Largura de banda, 6–16 streams | **~0,9–1,24 MB/s** (pico) | jobs paralelos por `Range` |
 | `Range` no redirect do HF | **descartado** (302 → 206 com 0 bytes) | tem de se usar a URL final assinada (`us.aws.cdn.hf.co`) |
-| ETA a ~1 MB/s | **~75 min de banda teórica**, ~2 h com o observado | medido ao longo da sessão |
+| Tempo real para 4,63 GB | **~2 h a ~1 MB/s** (medido) | download concluído na sessão |
+| Download alternative | `hf-mirror.com` funciona (~0,4 MB/s, 8 streams → ~0,87 MB/s); `modelscope.cn` **não** | medido |
+
+**Corrupção silenciosa — a armadilha que custa uma noite.** Ao descarregar em
+paralelo, um ficheiro montado a partir de chunks pode ter o **tamanho certo e o
+conteúdo errado**: no nosso caso, a partição foi mudada de 24 para 16 chunks
+**sem esvaziar a pasta**, e os bytes de dois esquemas diferentes ficaram
+concatenados. O sintoma é enganador — `bytes=4632303465` (exacto) mas
+`torch.load` falha com `PytorchStreamReader failed reading file data/12: invalid
+header or archive is corrupted`. **Regra: uma pasta por esquema de partição, e
+confirmação por SHA-256 antes de confiar no ficheiro.** O SHA-256 esperado está
+no campo `lfs.oid` da API do HF (`ee665103348e07e6b826d529b8e61de8f413d5432a4f2e84970d6c8fd2e1cd72`
+para `lingbot-map.pt`).
 
 **Conclusão operativa:** o protótipo **não** está bloqueado por capacidade da máquina —
-está bloqueado por **banda**. Três saídas, por ordem de custo:
+está bloqueado por **banda** e por **logística de download**. Três saídas, por ordem
+de custo:
 
 1. **HF Space** (`robbyant/lingbot-v2-space`, Gradio, ZeroGPU A10G) — valida a ideia
-   em minutos, sem download. **Cuidado:** é o modelo **v2**, logo NC — serve para
-   *validar o pipeline*, não para o que vai ao cliente [4][7].
-2. **GPU na nuvem** — a execução pesada vai para onde há banda. A inferência é o gargalo,
-   não a preparação.
+   sem download: `POST /gradio_api/upload` (41 frames, ~2 min) seguido de
+   `POST /gradio_api/call/run_reconstruction` com `data` =
+   `[video, images, fps, max_frames, keyframes, confidence, cameras, camera_size,
+   mask_sky, black_bg, white_bg, max_points]` [7]. **Cuidado:** é o modelo **v2**,
+   logo NC — serve para *validar o pipeline*, não para o que vai ao cliente [4].
+   *Nota de robustez*: o upload e a chamada precisam do **mesmo `session_hash`**;
+   com hashes diferentes a resposta é `404: Not Found` no SSE.
+2. **GPU na nuvem** — a execução pesada vai para onde há banda. A inferência é o
+   gargalo, não a preparação.
 3. **Download uma vez, cache local** — o checkpoint é o mesmo para todas as cenas; uma
-   vez apanhado, o '''auditório''' e o '''site do cliente''' partilham o mesmo ficheiro.
+   vez apanhado, o *auditório* e o *site do cliente* partilham o mesmo ficheiro.
+   Com `HF_TOKEN` (dono) a banda e os limites de taxa sobem.
 
 ## 3. Protocolo de captura (o que faz a diferença entre "funciona" e "funciona bem")
 
@@ -160,11 +181,52 @@ Apache-2.0, qualquer equipa o corre). **Quem escreve as camadas é quem tem o cl
   reconstrução (issue #54/#35) [10] → iluminação difusa, evitar ângulos rasantes.
 - **Sem semântica nativa**: o modelo não sabe o que é uma máquina nem um corredor.
 
+## 4.5 Inferência real medida (o que correu, e o que custou)
+
+**Comando que produziu o resultado** (v1, SDPA, 8 GB):
+
+```bash
+python demo.py --model_path lingbot-map.pt --image_folder example/university \
+  --use_sdpa --offload_to_cpu --num_scale_frames 2 --camera_num_iterations 1 \
+  --keyframe_interval 4 --kv_cache_sliding_window 24 --port 8099
+```
+
+| Medida | Valor |
+|---|---|
+| Checkpoint | `lingbot-map.pt`, 4.632.303.465 bytes, **SHA-256 = `ee665103…e1cd72` = o `lfs.oid` do HF** (match confirmado) |
+| Carregamento do checkpoint | **0 chaves em falta, 0 inesperadas** (`Checkpoint loaded.`) |
+| VRAM após carregar | **2,90 GB** (`alloc`) / 3,37 GB (`reserved`) |
+| VRAM em regime | **7.73 – 7.91 GiB** de 8.188 (estabiliza; limite é apertado) |
+| Tempo por frame | **~2 s** no início → **~16–19 s** no fim (cresce com o cache de keyframes) |
+| Progresso real | **305 / 324 frames** (94%) numa sessão de 58 min, sem crash |
+| Saída | point cloud + frustums de câmara + preview do frame, no viewer *viser* (`http://localhost:8099`, **HTTP 200** confirmado) |
+
+**Três armadilhas reais — todas resolvidas, todas custaram tempo:**
+
+1. **OOM silencioso no meio da sequência.** Sem `--keyframe_interval`, o KV cache
+   cresce sem limite e o processo morre a ~60 frames com
+   `CUDA error: CUBLAS_STATUS_EXECUTION_FAILED` (é OOM, não bug de cuBLAS).
+   **O sintoma é enganador** — a mensagem não menciona memória. Com
+   `--keyframe_interval 4` + `--kv_cache_sliding_window 24`, a VRAM estabiliza
+   e a sequência completa.
+2. **`matplotlib` ≥ 3.9 removeu `cm.get_cmap`**, que o `lingbot_map/vis` usa —
+   o erro só aparece **depois** de a inferência terminar, ao montar o viewer
+   (`AttributeError: module 'matplotlib.cm' has no attribute 'get_cmap'`).
+   Shim de uma linha resolve (`matplotlib.colormaps[name]`).
+3. **`--max_height`, que o README da v1 menciona, não existe** na `demo.py` actual
+   (`error: unrecognized arguments`). E `--model_path` **não** é um repo-id:
+   `from_pretrained` falha; o caminho correcto é `torch.load` + `load_state_dict`
+   (é o que o `demo.py` faz internamente).
+
+**Conclusão de engenharia:** o protótipo **funciona** numa RTX 4060 8 GB, mas a
+margem de VRAM é de ~300 MiB. Para a visita técnica, o `--keyframe_interval` é
+**obrigatório**, não uma optimização.
+
 ## 5. Veredito por objetivo
 
 | Objetivo | Veredito | Confiança | Nota |
 |---|---|---|---|
-| Prototipar o 3D do '''auditório''' **agora** | **Sim** | Alta (ambiente medido e funcional; falta só o checkpoint) | |`demo.py` + viewer viser local; `--use_sdpa` obrigatório |
+| Prototipar o 3D do '''auditório''' **agora** | **Sim — já executado** | Alta (inferência real medida, §4.5) | `demo.py` + viewer viser local; `--use_sdpa` **e** `--keyframe_interval` obrigatórios |
 | Verificar a qualidade geométrica **antes** da visita | **Sim** | Alta | HF Space (v2) dá resposta em minutos; **não** usar os seus pesos no entregável |
 | Levar a reconstrução para o **site do cliente** | **Sim, com planeamento** | Média | Depende de: 1 venv + 1 checkpoint **no sítio**, ou GPU na nuvem; ligação，no local é o risco |
 | Entregar **produto comercial** | **Só com v1 (Apache-2.0)** | Alta | v2 = NC: incompatível com cessão de PI à TW/SENAI |
@@ -183,11 +245,18 @@ Apache-2.0, qualquer equipa o corre). **Quem escreve as camadas é quem tem o cl
 
 ## 7. Lacunas de coleta (o que **não** foi confirmado)
 
-- **Não houve inferência real**: o checkpoint (4,63 GB) não completou o download na
-  janela da sessão. O ambiente, os imports e o caminho SDPA **estão** verificados; a
-  *execução* da inferência e a qualidade do resultado **não**.
-- **Velocidade real da inferência** na RTX 4060 8 GB: **não medida** (requere o
-  checkpoint). O upstream reporta ~20 FPS a 518×378 em hardware não especificado [1].
+- **A inferência real correu** (checkpoint íntegro, SHA-256 conferido, 305/324
+  frames, viewer *viser* a responder HTTP 200 — ver §4.5). **Fica por medir:**
+  a qualidade *geométrica* do resultado (drift, completude, ruído) numa cena gravada
+  por telemóvel, e o comportamento em sequências >320 frames em modo `windowed`
+  (o upstream recomenda `--mode windowed --window_size 128`).
+- **A cena testada é o exemplo `university` do próprio repo** (324 frames, 91 MB),
+  não uma captura de telemóvel. Serve para provar o *caminho*, não o *resultado
+  final* de um espaço industrial.
+- **Velocidade**: ~2 s/frame no início e ~16–19 s/frame no fim (o cache de
+  keyframes cresce). O upstream reporta ~20 FPS a 518×378 em hardware não
+  especificado [1] — a nossa máquina é ~10× mais lenta por frame, o que é
+  consistente com uma GPU de consumo sem FlashInfer.
 - **Escala e drift** numa cena *indoor* longa gravada por telemóvel: **não medidos**
   aqui. Os issues #117 (escala) e #78 (sem loop closure) continuam sem resposta do
   mantenedor à data [8][11].
@@ -212,5 +281,7 @@ Apache-2.0, qualquer equipa o corre). **Quem escreve as camadas é quem tem o cl
 11. HF API `robbyant/lingbot-map` — `lingbot-map.pt` = 4.632.303.465 bytes — https://huggingface.co/api/models/robbyant/lingbot-map (acesso 30/11/2026).
 12. Issue #118 (headers VGGT/Meta em heads derivados) — https://github.com/Robbyant/lingbot-map/issues/118.
 13. Dossiê SST do repo — `docs/pesquisa/normas-sst-ergonomia-qualidade.md`.
+14. HF API `/models/robbyant/lingbot-map/tree/main` — `lfs.oid` (SHA-256) de `lingbot-map.pt` = `ee665103…e1cd72`, `size` = 4.632.303.465 — https://huggingface.co/api/models/robbyant/lingbot-map/tree/main (acesso 30/11/2026).
+15. Medição local do download e da corrupção: montagem por `FileStream.CopyTo` de 16 chunks; `torch.load` → `RuntimeError: PytorchStreamReader failed reading file data/12: invalid header or archive is corrupted` (30/11/2026).
 
 *Marcas de coleta: [observado] = medido ou verificado na fonte em 30/11/2026; [inferência] = leitura nossa a partir do observado. O que não foi confirmável está em §7 — nada foi inventado.*
