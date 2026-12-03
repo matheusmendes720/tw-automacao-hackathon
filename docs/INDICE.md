@@ -142,12 +142,12 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `artefato/figura-v8-claro` | artefato | `docs/pitch/anatomia/v8-light.html` | A mesma figura do motor V8 de 7 litros, no tema claro |
 | `artefato/figura-eta` | artefato | `docs/pitch/anatomia/eta.html` | Figura isométrica interativa da ETA compacta de 100 L/s em 4 módulos de 25 L/s (SAAE Amparo/SP), em quatro camadas (tema escuro) |
 | `artefato/figura-eta-claro` | artefato | `docs/pitch/anatomia/eta-light.html` | A mesma ETA compacta de 100 L/s, no tema claro |
-| `artefato/figura-motobomba-3d` | artefato | `docs/pitch/anatomia/motobomba-3d.html` | A Fig 1 em three.js: a mesma geometria auditada, com a vista livre e as quatro camadas |
-| `artefato/figura-painel-3d` | artefato | `docs/pitch/anatomia/painel-3d.html` | A Fig 2 em three.js: o painel de comando com a porta a dobrar a 60°, em vista livre |
-| `artefato/figura-incendio-3d` | artefato | `docs/pitch/anatomia/incendio-3d.html` | A Fig 3 em three.js: o conjunto de incêndio com a porta do painel a dobrar |
-| `artefato/figura-hydro-mpc-3d` | artefato | `docs/pitch/anatomia/hydro-mpc-3d.html` | A Fig 4 em three.js: o Hydro MPC com a porta do quadro a dobrar |
-| `artefato/figura-v8-3d` | artefato | `docs/pitch/anatomia/v8-3d.html` | A Fig 5 em three.js: o motor V8 em secção, em vista livre |
-| `artefato/figura-eta-3d` | artefato | `docs/pitch/anatomia/eta-3d.html` | A Fig 6 em three.js: a ETA de 100 L/s com as cotas em 3D, em vista livre |
+| `artefato/figura-motobomba-3d` | artefato | `docs/pitch/anatomia/motobomba-3d.html` | A Fig 1 em three.js: a mesma geometria auditada, com a vista livre e as quatro camadas — no site público |
+| `artefato/figura-painel-3d` | artefato | `docs/pitch/anatomia/painel-3d.html` | A Fig 2 em three.js: o painel de comando com a porta a dobrar a 60°, em vista livre — no site público |
+| `artefato/figura-incendio-3d` | artefato | `docs/pitch/anatomia/incendio-3d.html` | A Fig 3 em three.js: o conjunto de incêndio com a porta do painel a dobrar — no site público |
+| `artefato/figura-hydro-mpc-3d` | artefato | `docs/pitch/anatomia/hydro-mpc-3d.html` | A Fig 4 em three.js: o Hydro MPC com a porta do quadro a dobrar — no site público |
+| `artefato/figura-v8-3d` | artefato | `docs/pitch/anatomia/v8-3d.html` | A Fig 5 em three.js: o motor V8 em secção, em vista livre — no site público |
+| `artefato/figura-eta-3d` | artefato | `docs/pitch/anatomia/eta-3d.html` | A Fig 6 em three.js: a ETA de 100 L/s com as cotas em 3D, em vista livre — no site público |
 | `pitch/video-batches` | pitch | `docs/pitch/video-plano.md` | Plano dos batches de vídeo MiniMax-H3: 3 clips por cota, âncoras, mapa de beats e prompts prontos |
 | `pitch/video-story` | pitch | `docs/pitch/video-story.md` | O animatic do insert em 4 beats de 6 s: corte, locução PT-BR, guardrails, medições e os prompts I2VA por segmento |
 | `pitch/cenarios` | pitch | `docs/pitch/scenarios.md` | Catálogo de cenários do pitch: fábricas, rotinas de cliente, produtos e serviços, e o momento visual de cada um |
@@ -267,6 +267,12 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `artefato/figura-eta-3d` | espelha | `artefato/figura-eta` | a mesma figura noutro renderizador, com as cotas em 3D |
 | `processo/publicacao` | documenta | `artefato/direcao-visual` | o registo da fronteira de publicação diz como o mood board volta à árvore em versão curada |
 | `processo/publicacao` | documenta | `artefato/wireframe-panorama` | o registo da fronteira de publicação diz como o wireframe volta à árvore em versão curada |
+| `processo/publicacao` | documenta | `artefato/figura-motobomba-3d` | as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-painel-3d` | as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-incendio-3d` | as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-hydro-mpc-3d` | as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-v8-3d` | as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-eta-3d` | as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026) |
 | `pitch/cenarios` | deriva-de | `pitch/b-roll-5min` | os cenários saem do roteiro do insert, das suas âncoras e dos seus guardrails |
 | `pitch/frames-nano` | deriva-de | `pitch/cenarios` | cada prompt é a imagem de um cenário do catálogo |
 | `pitch/frames-nano` | deriva-de | `pitch/b-roll-5min` | o guardrail do pitch e a direcção de arte do insert são herdados na íntegra |

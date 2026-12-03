@@ -36,8 +36,8 @@ Dois portões impedem que isso volte:
   `foraDoGit`, com a razão. O site diz o que ficou de fora e porquê.
 
 O **pitch** é público, com direitos reservados: o deck de 7 slides, o guia, o aviso, o
-b-roll do insert (quadros gerados, não fotografias da fábrica), a landing e a composição 3D
-e o plano de batches de vídeo. Onde esses documentos traziam dado interno do cliente — a
+b-roll do insert (quadros gerados, não fotografias da fábrica), a landing e a composição 3D,
+as seis figuras do caderno de anatomia em 3D e o plano de batches de vídeo. Onde esses documentos traziam dado interno do cliente — a
 bancada de testes, os códigos de registo, o nome de uma pessoa — passou a trazer catálogo
 público de fabricante ou ficou de fora. O registo visual é o mesmo; a fonte é pública.
 
@@ -141,3 +141,9 @@ o produto ao repositório público (decisão do dono, 01/12/2026).
   do manifesto e `docs/solucao/vistas-modelo.html` passa a artefacto com ordem 89 e host
   `pages` — a inversão da decisão do PR #90, que as mantinha internas. O pacote de entrega não
   muda: a lista do ZIP é escrita à mão e só leva o protótipo PAUTA.
+
+- **As seis cenas 3D do caderno entram no site** (decidido pelo dono, 03/12/2026): a exclusão sai
+  do manifesto e `docs/pitch/anatomia/*-3d.html` passa a artefacto com host `pages` e ordem 88 a
+  93 — a vista livre das mesmas figuras, com o three.js em linha, que abre sem rede. As figuras
+  SVG e as variantes de tema claro ficam de fora do site: são a versão de impressão e
+  apresentação. O pacote de entrega não muda: a lista do ZIP é escrita à mão.

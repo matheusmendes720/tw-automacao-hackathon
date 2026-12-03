@@ -48,7 +48,7 @@
       "id": "artefato/figura-eta-3d",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/eta-3d.html",
-      "o_que_e": "A Fig 6 em three.js: a ETA de 100 L/s com as cotas em 3D, em vista livre"
+      "o_que_e": "A Fig 6 em three.js: a ETA de 100 L/s com as cotas em 3D, em vista livre — no site público"
     },
     {
       "id": "artefato/figura-eta-claro",
@@ -66,7 +66,7 @@
       "id": "artefato/figura-hydro-mpc-3d",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/hydro-mpc-3d.html",
-      "o_que_e": "A Fig 4 em three.js: o Hydro MPC com a porta do quadro a dobrar"
+      "o_que_e": "A Fig 4 em three.js: o Hydro MPC com a porta do quadro a dobrar — no site público"
     },
     {
       "id": "artefato/figura-hydro-mpc-claro",
@@ -84,7 +84,7 @@
       "id": "artefato/figura-incendio-3d",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/incendio-3d.html",
-      "o_que_e": "A Fig 3 em three.js: o conjunto de incêndio com a porta do painel a dobrar"
+      "o_que_e": "A Fig 3 em three.js: o conjunto de incêndio com a porta do painel a dobrar — no site público"
     },
     {
       "id": "artefato/figura-incendio-claro",
@@ -102,7 +102,7 @@
       "id": "artefato/figura-motobomba-3d",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/motobomba-3d.html",
-      "o_que_e": "A Fig 1 em three.js: a mesma geometria auditada, com a vista livre e as quatro camadas"
+      "o_que_e": "A Fig 1 em three.js: a mesma geometria auditada, com a vista livre e as quatro camadas — no site público"
     },
     {
       "id": "artefato/figura-motobomba-claro",
@@ -120,7 +120,7 @@
       "id": "artefato/figura-painel-3d",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/painel-3d.html",
-      "o_que_e": "A Fig 2 em three.js: o painel de comando com a porta a dobrar a 60°, em vista livre"
+      "o_que_e": "A Fig 2 em three.js: o painel de comando com a porta a dobrar a 60°, em vista livre — no site público"
     },
     {
       "id": "artefato/figura-painel-claro",
@@ -156,7 +156,7 @@
       "id": "artefato/figura-v8-3d",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/v8-3d.html",
-      "o_que_e": "A Fig 5 em three.js: o motor V8 em secção, em vista livre"
+      "o_que_e": "A Fig 5 em three.js: o motor V8 em secção, em vista livre — no site público"
     },
     {
       "id": "artefato/figura-v8-claro",
@@ -1341,6 +1341,42 @@
       "tipo": "documenta",
       "para": "artefato/direcao-visual",
       "porque": "o registo da fronteira de publicação diz como o mood board volta à árvore em versão curada"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/figura-eta-3d",
+      "porque": "as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/figura-hydro-mpc-3d",
+      "porque": "as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/figura-incendio-3d",
+      "porque": "as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/figura-motobomba-3d",
+      "porque": "as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/figura-painel-3d",
+      "porque": "as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/figura-v8-3d",
+      "porque": "as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026)"
     },
     {
       "de": "processo/publicacao",
@@ -3185,7 +3221,7 @@
   ],
   "resumo": {
     "nos": 108,
-    "arestas_declaradas": 145,
+    "arestas_declaradas": 151,
     "citacoes": 266,
     "isolados": [],
     "regras_definidas": [

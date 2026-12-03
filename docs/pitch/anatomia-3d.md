@@ -705,10 +705,11 @@ e a câmara de cada nível é a da figura.
 **O que a cena 3D não leva.** Como na cena da §8.1: o detalhe que no desenho é traço (hachuras,
 texto, nervuras) é superfície, não volume.
 
-**A fronteira de publicação.** As seis páginas 3D saem de figuras que já são públicas neste repo,
-por isso são indexadas; mas **não entram no manifesto** — publicar superfície nova é decisão do
-dono (§10). O simulador da planta, que serviu de modelo, é material do cliente e nunca sai do
-repositório privado.
+**A fronteira de publicação.** As seis páginas 3D saem de figuras que já são públicas neste repo:
+entram no manifesto e no site por decisão do dono (03/12/2026), com o three.js em linha — abrem
+sem rede, no browser. As figuras SVG e as variantes de tema claro ficam de fora do site: são a
+versão de impressão e apresentação. O simulador da planta, que serviu de modelo, é material do
+cliente e nunca sai do repositório privado.
 
 ## 10. Lacunas — o que a visita técnica tem de fechar
 
