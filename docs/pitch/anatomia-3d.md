@@ -773,6 +773,21 @@ serviu de modelo, é material do cliente e nunca sai do repositório privado.
 | 16 | A porta do quadro de comando do Hydro MPC abre a 60° ou a 90°? (60° é convenção de desenho) | Fig 4: o setor do ângulo |
 | 17 | A Fig 5 (motor V8) entra no pitch? | **Demonstrador do método, não produto da TW**: a decisão é do dono |
 
+## 11. O que a pesquisa de 03/12/2026 acrescenta
+
+**A referência.** O atlas 3D mais próximo do que temos é o **Engine-X** (16 máquinas, 1110
+peças nomeadas, three.js auto-hospedado, geometria gerada por código): explode contínuo,
+corte ao vivo com plano X/Y/Z, modo X-ray e cinemática real, actualizado a 18/11/2026. A
+nossa cena já tem a matéria-prima — geometria procedural auditada, dobras em geometria,
+cotas medidas — e **não tem o gesto**: falta o cursor contínuo, o corte ao vivo, o X-ray e
+o rótulo de proveniência do número. O dossiê completo, com 46 fontes verificadas, está em
+`docs/pesquisa/plantas-virtuais-3d-web.md`.
+
+**A decisão que sai de lá.** O port web não muda de caminho: para ficheiro único sem rede,
+a geometria gerada por código continua a ser mais barata do que glTF embutido em base64
+(base64 custa um terço, `file://` não tem gzip, e o Draco exige WASM de 192–286 KB). O que
+muda é a *linguagem*: mais gesto sobre os mesmos modelos.
+
 ## Sources
 
 Fontes externas acedidas em **2026-12-01**; as cotas de catálogo, a dobra, a paleta alargada, o

@@ -375,6 +375,12 @@
       "o_que_e": "O que NR-17/01/04/10/11, IEC 61439 e NIOSH exigem de uma oficina de montagem"
     },
     {
+      "id": "pesquisa/plantas-virtuais-3d",
+      "tipo": "pesquisa",
+      "caminho": "docs/pesquisa/plantas-virtuais-3d-web.md",
+      "o_que_e": "Plantas virtuais 3D para o browser: a anatomia mecânica interactiva, as ETAs e gêmeos digitais, e o que o port CAD→web exige, com 46 fontes verificadas"
+    },
+    {
       "id": "pesquisa/simulacao-gestao",
       "tipo": "pesquisa",
       "caminho": "docs/pesquisa/simulacao-fabrica-gestao.md",
@@ -1093,6 +1099,12 @@
     {
       "de": "pitch/anatomia-3d",
       "tipo": "deriva-de",
+      "para": "pesquisa/plantas-virtuais-3d",
+      "porque": "o gesto da cena web — explode contínuo, corte ao vivo, X-ray e a proveniência do número — sai das referências verificadas nesta pesquisa"
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "tipo": "deriva-de",
       "para": "pitch/composicao-servicos-3d",
       "porque": "a cena anterior dava breadth (seis skids lado a lado); a figura isométrica troca por profundidade sobre a mesma lista de linhas de serviço"
     },
@@ -1155,6 +1167,12 @@
       "tipo": "deriva-de",
       "para": "pitch/b-roll-5min",
       "porque": "os cenários saem do roteiro do insert, das suas âncoras e dos seus guardrails"
+    },
+    {
+      "de": "pitch/composicao-servicos-3d",
+      "tipo": "deriva-de",
+      "para": "pesquisa/plantas-virtuais-3d",
+      "porque": "as plantas virtuais verificadas são o padrão de referência para a cena que embute os seis modelos do caderno"
     },
     {
       "de": "pitch/composicao-servicos-3d",
@@ -1993,6 +2011,18 @@
       "mencoes": 2
     },
     {
+      "de": "pesquisa/plantas-virtuais-3d",
+      "para": "pesquisa/fontes-planta-cad",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pesquisa/plantas-virtuais-3d",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "pesquisa/simulacao-gestao",
       "para": "pesquisa/arquitetura-interop",
       "tipo": "cita",
@@ -2049,6 +2079,12 @@
     {
       "de": "pitch/anatomia-3d",
       "para": "pesquisa/fontes-planta-cad",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "pesquisa/plantas-virtuais-3d",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -3286,9 +3322,9 @@
     }
   ],
   "resumo": {
-    "nos": 109,
-    "arestas_declaradas": 160,
-    "citacoes": 267,
+    "nos": 110,
+    "arestas_declaradas": 162,
+    "citacoes": 270,
     "isolados": [],
     "regras_definidas": [
       "RN-01",
