@@ -202,7 +202,7 @@ export function scene({ width, height, P, pieces, levels, orders = [], materials
    * material (a cor). O material resolve-se por nome de peca, depois por
    * grupo; `null` deixa a peca com a cor neutra do kit.
    */
-  function put(piece, name, svg, shape, { group = null, bias = 0, m1 = [0, 0, 0], m2 = [0, 0, 0], m3 = [0, 0, 0], material } = {}) {
+  function put(piece, name, svg, shape, { group = null, bias = 0, m1 = [0, 0, 0], m2 = [0, 0, 0], m3 = [0, 0, 0], material, dobra = null } = {}) {
     const escolhido = material !== undefined ? material : (Object.hasOwn(materials, name) ? materials[name] : (Object.hasOwn(materials, piece) ? materials[piece] : materialPadrao));
     if (escolhido !== null && !Object.hasOwn(MATERIAIS, escolhido)) {
       throw new Error("Material desconhecido: " + escolhido + " (peca " + name + ")");
@@ -213,6 +213,10 @@ export function scene({ width, height, P, pieces, levels, orders = [], materials
     item.m1 = m1.slice();
     item.m2 = m2.slice();
     item.m3 = m3.slice();
+    /* A dobra: a peca que roda em torno de um eixo. A camada 3D precisa de
+     * saber onde esta a dobradica, ate que angulo abre e qual e a forma
+     * fechada - o desenho e a cena 3D tem de partir da mesma geometria. */
+    item.dobra = dobra;
     items.push(item);
     return item;
   }
@@ -607,6 +611,22 @@ draw();
 
 /* ------------------------------------------------------------- as cotas */
 
+/*
+ * As cotas em coordenadas do mundo. O desenho 2D e o 3D tem de medir a
+ * mesma coisa: cada cota regista aqui os seus pontos, e a camada three.js
+ * (docs/pitch/anatomia3d/) le-os para as desenhar no espaco.
+ */
+let COTAS_MUNDO = [];
+
+export function cotasMundo() {
+  return COTAS_MUNDO;
+}
+
+export function limparCotas() {
+  COTAS_MUNDO = [];
+}
+
+
 /**
  * Uma cota no plano de topo: a linha de cota, as duas marcas e o valor.
  *
@@ -635,6 +655,7 @@ export function cotaTopo(a, b, z, P, texto, { size = 5.4, tone = "hi", tick = 2.
     [a[0], a[1], z],
   ].map((ponto) => k.iso(ponto, P)), true);
   const meio = [(a[0] + b[0]) / 2 + px * away, (a[1] + b[1]) / 2 + py * away];
+  COTAS_MUNDO.push({ tipo: "topo", a, b, z, texto, size, tick, away, anchor, along });
   return Ln(linha, { tone }) + k.faceTextSvg(k.topMatrix(meio, z, P, along), texto, { size, tone, anchor });
 }
 
@@ -656,6 +677,7 @@ export function cotaAltura(at, z0, z1, P, texto, { size = 5.4, tone = "hi", tick
     [at[0], at[1], z0],
   ].map((ponto) => k.iso(ponto, P)), true);
   const textoSvg = k.faceTextSvg(k.topMatrix([at[0] + away, at[1]], z1, P, "x"), texto, { size, tone, anchor: "start" });
+  COTAS_MUNDO.push({ tipo: "altura", at, z0, z1, texto, size, tick, away });
   return Ln(linha, { tone }) + textoSvg;
 }
 

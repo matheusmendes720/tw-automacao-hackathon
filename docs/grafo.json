@@ -45,6 +45,12 @@
       "o_que_e": "Figura isométrica interativa da ETA compacta de 100 L/s em 4 módulos de 25 L/s (SAAE Amparo/SP), em quatro camadas (tema escuro)"
     },
     {
+      "id": "artefato/figura-eta-3d",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/eta-3d.html",
+      "o_que_e": "A Fig 6 em three.js: a ETA de 100 L/s com as cotas em 3D, em vista livre"
+    },
+    {
       "id": "artefato/figura-eta-claro",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/eta-light.html",
@@ -55,6 +61,12 @@
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/hydro-mpc.html",
       "o_que_e": "Figura isométrica interativa do conjunto de pressurização Grundfos Hydro MPC-F com 6 bombas CR 45-4, em quatro camadas (tema escuro)"
+    },
+    {
+      "id": "artefato/figura-hydro-mpc-3d",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/hydro-mpc-3d.html",
+      "o_que_e": "A Fig 4 em three.js: o Hydro MPC com a porta do quadro a dobrar"
     },
     {
       "id": "artefato/figura-hydro-mpc-claro",
@@ -69,6 +81,12 @@
       "o_que_e": "Figura isométrica interativa do conjunto de incêndio (NFPA 20 / NBR 16704), em quatro camadas (tema escuro)"
     },
     {
+      "id": "artefato/figura-incendio-3d",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/incendio-3d.html",
+      "o_que_e": "A Fig 3 em three.js: o conjunto de incêndio com a porta do painel a dobrar"
+    },
+    {
       "id": "artefato/figura-incendio-claro",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/incendio-light.html",
@@ -81,6 +99,12 @@
       "o_que_e": "Figura isométrica interativa do conjunto motobomba acoplado, em quatro camadas (tema escuro)"
     },
     {
+      "id": "artefato/figura-motobomba-3d",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/motobomba-3d.html",
+      "o_que_e": "A Fig 1 em three.js: a mesma geometria auditada, com a vista livre e as quatro camadas"
+    },
+    {
       "id": "artefato/figura-motobomba-claro",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/motobomba-light.html",
@@ -91,6 +115,12 @@
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/painel.html",
       "o_que_e": "Figura isométrica interativa da secção do painel de comando, em quatro camadas (tema escuro)"
+    },
+    {
+      "id": "artefato/figura-painel-3d",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/painel-3d.html",
+      "o_que_e": "A Fig 2 em three.js: o painel de comando com a porta a dobrar a 60°, em vista livre"
     },
     {
       "id": "artefato/figura-painel-claro",
@@ -121,6 +151,12 @@
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/v8.html",
       "o_que_e": "Figura isométrica interativa do motor V8 de 7 litros (big-block Chevrolet 427), em quatro camadas (tema escuro)"
+    },
+    {
+      "id": "artefato/figura-v8-3d",
+      "tipo": "artefato",
+      "caminho": "docs/pitch/anatomia/v8-3d.html",
+      "o_que_e": "A Fig 5 em three.js: o motor V8 em secção, em vista livre"
     },
     {
       "id": "artefato/figura-v8-claro",
@@ -665,6 +701,18 @@
       "porque": "o mapa de processo e a curva de capacidade são a base do modelo do protótipo"
     },
     {
+      "de": "artefato/figura-eta-3d",
+      "tipo": "espelha",
+      "para": "artefato/figura-eta",
+      "porque": "a mesma figura noutro renderizador, com as cotas em 3D"
+    },
+    {
+      "de": "artefato/figura-eta-3d",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 6 em three.js: a ETA com as cotas em 3D"
+    },
+    {
       "de": "artefato/figura-eta-claro",
       "tipo": "espelha",
       "para": "artefato/figura-eta",
@@ -675,6 +723,18 @@
       "tipo": "implementa",
       "para": "pitch/anatomia-3d",
       "porque": "a Fig 6 materializa o método sobre a engenharia mais vasta que existe: a ETA de 100 L/s, da água bruta ao filtro"
+    },
+    {
+      "de": "artefato/figura-hydro-mpc-3d",
+      "tipo": "espelha",
+      "para": "artefato/figura-hydro-mpc",
+      "porque": "a mesma figura noutro renderizador, com a dobra da porta em geometria"
+    },
+    {
+      "de": "artefato/figura-hydro-mpc-3d",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 4 em three.js: o Hydro MPC com a porta do quadro"
     },
     {
       "de": "artefato/figura-hydro-mpc-claro",
@@ -689,6 +749,18 @@
       "porque": "a Fig 4 materializa o método sobre o conjunto de pressurização: seis bombas CR 45-4 sobre base comum, da entrega à peça de stock"
     },
     {
+      "de": "artefato/figura-incendio-3d",
+      "tipo": "espelha",
+      "para": "artefato/figura-incendio",
+      "porque": "a mesma figura noutro renderizador, com a dobra da porta em geometria"
+    },
+    {
+      "de": "artefato/figura-incendio-3d",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 3 em three.js: o conjunto de incêndio com a porta do painel"
+    },
+    {
       "de": "artefato/figura-incendio-claro",
       "tipo": "espelha",
       "para": "artefato/figura-incendio",
@@ -701,6 +773,18 @@
       "porque": "a Fig 3 materializa o método sobre o conjunto de incêndio"
     },
     {
+      "de": "artefato/figura-motobomba-3d",
+      "tipo": "espelha",
+      "para": "artefato/figura-motobomba",
+      "porque": "a página 3D é a mesma figura noutro renderizador: a geometria, as cotas e as dobras saem do mesmo gerador"
+    },
+    {
+      "de": "artefato/figura-motobomba-3d",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 1 em three.js: a mesma geometria auditada, com a vista livre que o desenho não tem"
+    },
+    {
       "de": "artefato/figura-motobomba-claro",
       "tipo": "espelha",
       "para": "artefato/figura-motobomba",
@@ -711,6 +795,18 @@
       "tipo": "implementa",
       "para": "pitch/anatomia-3d",
       "porque": "a Fig 1 materializa o método sobre a motobomba acoplada: quatro camadas, da entrega à peça de desgaste"
+    },
+    {
+      "de": "artefato/figura-painel-3d",
+      "tipo": "espelha",
+      "para": "artefato/figura-painel",
+      "porque": "a mesma figura noutro renderizador, com a dobra da porta em geometria"
+    },
+    {
+      "de": "artefato/figura-painel-3d",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 2 em three.js: o painel com a porta dobrada a 60°"
     },
     {
       "de": "artefato/figura-painel-claro",
@@ -759,6 +855,18 @@
       "tipo": "implementa",
       "para": "pitch/roteiro-4min",
       "porque": "a figura executa a especificação do S6 do roteiro: as nove etapas e a cadeia do retorno"
+    },
+    {
+      "de": "artefato/figura-v8-3d",
+      "tipo": "espelha",
+      "para": "artefato/figura-v8",
+      "porque": "a mesma figura noutro renderizador, com as cotas em 3D"
+    },
+    {
+      "de": "artefato/figura-v8-3d",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "a Fig 5 em three.js: o V8 em secção, em vista livre"
     },
     {
       "de": "artefato/figura-v8-claro",
@@ -1796,9 +1904,45 @@
     },
     {
       "de": "pitch/anatomia-3d",
+      "para": "artefato/figura-eta-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "artefato/figura-hydro-mpc-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "artefato/figura-incendio-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/anatomia-3d",
       "para": "artefato/figura-motobomba",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "artefato/figura-motobomba-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "artefato/figura-painel-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "artefato/figura-v8-3d",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/anatomia-3d",
@@ -3040,9 +3184,9 @@
     }
   ],
   "resumo": {
-    "nos": 102,
-    "arestas_declaradas": 133,
-    "citacoes": 260,
+    "nos": 108,
+    "arestas_declaradas": 145,
+    "citacoes": 266,
     "isolados": [],
     "regras_definidas": [
       "RN-01",

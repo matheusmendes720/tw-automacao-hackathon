@@ -28,6 +28,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { cena3d, pagina3d } from "../anatomia3d/tw-3d.mjs";
 import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, escreverCena, k, page, scene } from "./tw-kit.mjs";
 import { MOTOR_V8_427, u } from "./cotas.mjs";
 
@@ -38,6 +39,11 @@ const RAPIDO = process.argv.includes("--rapido");
 /* --cena exporta a geometria auditada para a cena WebGL, em vez de escrever
  * a figura: sao duas saidas do mesmo desenho, nunca duas fontes. */
 const CENAS = process.argv.includes("--cena");
+
+/* A cena 3D nao precisa do desenho: o portao do kit, que resolve a ordem
+ * de pintura de todas as camadas, e o que demora. Com --3d a figura sai
+ * de cena e a pagina 3D escreve-se sozinha. */
+const SO3D = process.argv.includes("--3d");
 
 const W = 1120;
 const H = 820;
@@ -333,7 +339,7 @@ const COTAS = [
 /* -------------------------------------------------------------- a cena toda */
 
 sc.resolveMoves();
-const svg = k.figureSvg({
+const svg = SO3D ? "" : k.figureSvg({
   width: W,
   height: H,
   label:
@@ -365,7 +371,7 @@ const CAM = camerasFor(sc.items, W, H, at, [
 const CAPTION =
   "Motor V8 de 427 cubic inches (7,0 litros) da Chevrolet, o big-block dos hot rods: bloco fundido em V de 90 graus, dois bancos de quatro cilindros com furação de 4,250 polegadas e curso de 3,70, cabecas de aluminio, colector de admissao com carburador, filtro de ar, oito tubos de escape primaries com os colectores de cada lado, e o sino da caixa no lado oposto. A coluna de seccao, a frente, mostra o que o bloco esconde: o meio-canal do fole com o pistao, os aneis, a biela, e por cima a valvula, a mola, o retenor e o balancim.";
 
-const html = page({
+const html = SO3D ? "" : page({
   fig: "Fig 5",
   title: "Motor V8 de 7 litros · secção · TW Automacao",
   theme: THEME,
@@ -380,6 +386,24 @@ const html = page({
 });
 
 const NAME = THEME === "light" ? "v8-light.html" : "v8.html";
+/* A cena 3D: a mesma geometria auditada, noutro formato. A pagina abre
+ * com duplo clique, sem rede e sem servidor - e o leitor pode rodar a
+ * peca e descer as camadas como na figura. */
+const cena = cena3d(sc.items, {
+  fig: "Fig 5",
+  titulo: "Motor V8 de 7 litros · secção · 3D · TW Automacao",
+  levels: LEVELS,
+  caption: CAPTION,
+  cam: CAM,
+  P,
+  tema: "dark",
+  slug: "v8",
+  grupos: PIECES,
+});
+const pagina = pagina3d(cena);
+writeFileSync(join(HERE, "v8-3d.html"), pagina);
+console.log("wrote", "v8-3d.html", (pagina.length / 1024).toFixed(0) + " KB", sc.items.length + " items");
+
 if (CENAS) {
   escreverCena(sc, {
     nome: "ANATOMIA_V8",
@@ -390,7 +414,7 @@ if (CENAS) {
     levels: LEVELS,
     gerador: "build-fig5-v8.mjs",
   });
-} else {
+} else if (!SO3D) {
   writeFileSync(join(HERE, NAME), html);
   console.log("wrote", NAME, (html.length / 1024).toFixed(0) + " KB", sc.items.length + " items");
 }

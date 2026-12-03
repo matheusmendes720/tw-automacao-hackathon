@@ -20,6 +20,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { cena3d, pagina3d } from "../anatomia3d/tw-3d.mjs";
 import { A, Dots, G, Ln, S, camerasFor, escreverCena, k, page, scene } from "./tw-kit.mjs";
 import { folha, perfilFolha, referencial } from "./dobra.mjs";
 import { MANOMETRO_WIKA_101_12, u } from "./cotas.mjs";
@@ -27,6 +28,11 @@ import { MANOMETRO_WIKA_101_12, u } from "./cotas.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
 const AUDIT = process.argv.includes("--audit");
+/* A cena 3D nao precisa do desenho: o portao do kit, que resolve a ordem
+ * de pintura de todas as camadas, e o que demora. Com --3d a figura sai
+ * de cena e a pagina 3D escreve-se sozinha. */
+const SO3D = process.argv.includes("--3d");
+
 /* --cena exporta a geometria auditada para a cena WebGL, em vez de escrever
  * a figura: sao duas saidas do mesmo desenho, nunca duas fontes. */
 const CENAS = process.argv.includes("--cena");
@@ -74,6 +80,10 @@ const L1 = { base: [0, 0, 0], pump: [-16, 0, 0], jockey: [0, 0, 0], panel: [16, 
  * precisa dela para redesenhar a folha a cada quadro da animacao. */
 let ANGULO_PORTA = "";
 let CFG_PORTA = null;
+/* O gesto da porta do painel: fechada a 180 graus, aberta a 60. A cena
+ * 3D constroi a folha fechada e roda-a ate ao angulo do gesto. */
+const PORTA_FECHADA = Math.PI;
+const PORTA_ABERTA = (60 * Math.PI) / 180;
 const L2 = { motor: [0, 0, 34] };
 const L3 = { controller: [0, 14, 0], bells: [0, 0, 18] };
 
@@ -175,7 +185,7 @@ const PANEL_X = 52;
   /* A porta do painel: uma folha de chapa presa por dobradicas, aberta a
    * 60 graus. A dobra e geometria — a folha e um prisma rodada em torno do
    * eixo da dobradica, nao uma folha que desliza para a frente. */
-  const DOBRA = (60 * Math.PI) / 180;
+  const DOBRA = PORTA_ABERTA;
   const EIXO = [PANEL_X + 26.4, 10.6];
   const FOLGA = 26;
   const ESPESSURA = 0.8;
@@ -192,7 +202,10 @@ const PANEL_X = 52;
   };
   const PORTA = referencial(CFG_PORTA, DOBRA);
   const PERFIL = perfilFolha(CFG_PORTA);
-  put("panel", "panel.porta", folha(CFG_PORTA, DOBRA), A.prism(PORTA, PERFIL, 0, 34, { name: "panel.porta" }), { m1: L1.panel, bias: 52 });
+  /* A folha fechada: e dela que a cena 3D parte, para depois a rodar
+   * ate ao angulo do gesto. */
+  const PORTA_F = referencial(CFG_PORTA, PORTA_FECHADA);
+  put("panel", "panel.porta", folha(CFG_PORTA, DOBRA), A.prism(PORTA, PERFIL, 0, 34, { name: "panel.porta" }), { m1: L1.panel, bias: 52, dobra: { eixo: EIXO, angulo: PORTA_ABERTA - PORTA_FECHADA, nivel: 3, fechado: A.prism(PORTA_F, PERFIL, 0, 34, { name: "panel.porta" }) } });
 
   // As dobradicas do eixo e o arco do angulo de abertura.
   const eixoDobradica = G.frameOf([EIXO[0], EIXO[1], AXIS_Z], [0, 0, 1], [1, 0, 0], [0, 1, 0]);
@@ -228,7 +241,7 @@ const PANEL_X = 52;
 /* -------------------------------------------------------------- a cena toda */
 
 sc.resolveMoves();
-const svg = k.figureSvg({
+const svg = SO3D ? "" : k.figureSvg({
   width: W,
   height: H,
   label:
@@ -265,14 +278,14 @@ const CAPTION =
  * a porta aberta (o estado auditado); a pagina abre-a quando carrega e
  * volta a fecha-la quando clicas na folha. */
 const DOBRAS = [{
-  fechado: Math.PI,
-  aberto: (60 * Math.PI) / 180,
+  fechado: PORTA_FECHADA,
+  aberto: PORTA_ABERTA,
   nivel: 3,
   cfg: CFG_PORTA,
   pecas: [{ id: "panel.porta", tipo: "folha" }],
 }];
 
-const html = page({
+const html = SO3D ? "" : page({
   fig: "Fig 3",
   title: "Conjunto de incêndio · TW Automacao",
   theme: THEME,
@@ -288,6 +301,24 @@ const html = page({
 });
 
 const NAME = THEME === "light" ? "incendio-light.html" : "incendio.html";
+
+/* A cena 3D: a mesma geometria auditada, noutro formato. A pagina abre
+ * com duplo clique, sem rede e sem servidor - e o leitor pode rodar a
+ * peca e descer as camadas como na figura. */
+const cena = cena3d(sc.items, {
+  fig: "Fig 3",
+  titulo: "Conjunto de incêndio · 3D · TW Automacao",
+  levels: LEVELS,
+  caption: CAPTION,
+  cam: CAM,
+  P,
+  tema: "dark",
+  slug: "incendio",
+  grupos: PIECES,
+});
+const pagina = pagina3d(cena);
+writeFileSync(join(HERE, "incendio-3d.html"), pagina);
+console.log("wrote", "incendio-3d.html", (pagina.length / 1024).toFixed(0) + " KB", sc.items.length + " items");
 if (CENAS) {
   escreverCena(sc, {
     nome: "ANATOMIA_INCENDIO",
@@ -298,7 +329,7 @@ if (CENAS) {
     levels: LEVELS,
     gerador: "build-fig3-incendio.mjs",
   });
-} else {
+} else if (!SO3D) {
   writeFileSync(join(HERE, NAME), html);
   console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
 }

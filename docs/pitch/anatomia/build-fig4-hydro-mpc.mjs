@@ -20,13 +20,19 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, escreverCena, k, page, scene } from "./tw-kit.mjs";
+import { cena3d, pagina3d } from "../anatomia3d/tw-3d.mjs";
+import { A, Dots, G, Ln, S, camerasFor, escreverCena, cotaAltura, cotaTopo, k, page, scene } from "./tw-kit.mjs";
 import { folha, macaco, perfilFolha, referencial, referencialMacaco } from "./dobra.mjs";
 import { CR_45_4, FLANGE_DN200_PN16, HIDRO_MPC_6_CR45_4, u } from "./cotas.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
 const AUDIT = process.argv.includes("--audit");
+/* A cena 3D nao precisa do desenho: o portao do kit, que resolve a ordem
+ * de pintura de todas as camadas, e o que demora. Com --3d a figura sai
+ * de cena e a pagina 3D escreve-se sozinha. */
+const SO3D = process.argv.includes("--3d");
+
 /* --cena exporta a geometria auditada para a cena WebGL, em vez de escrever
  * a figura: sao duas saidas do mesmo desenho, nunca duas fontes. */
 const CENAS = process.argv.includes("--cena");
@@ -314,10 +320,13 @@ let CFG_PORTA = null;
   };
   const PORTA = referencial(CFG_PORTA, PORTA_ABERTA);
   const PERFIL = perfilFolha(CFG_PORTA);
-  put("quadro", "quadro.porta", folha(CFG_PORTA, PORTA_ABERTA), A.prism(PORTA, PERFIL, 0, CFG_PORTA.altura, { name: "quadro.porta" }), { material: "cinza", bias: 70 });
+  /* A folha fechada e a forma que a cena 3D usa: a cena roda-a ate ao
+   * angulo do gesto. */
+  put("quadro", "quadro.porta", folha(CFG_PORTA, PORTA_ABERTA), A.prism(PORTA, PERFIL, 0, CFG_PORTA.altura, { name: "quadro.porta" }), { material: "cinza", bias: 70, dobra: { eixo: CFG_PORTA.eixo, angulo: PORTA_GESTO - PORTA_ABERTA, nivel: 1, fechado: A.prism(referencial(CFG_PORTA, PORTA_ABERTA), PERFIL, 0, CFG_PORTA.altura, { name: "quadro.porta" }) } });
 
   const macacoFrame = referencialMacaco(CFG_PORTA, PORTA_ABERTA);
-  put("quadro", "quadro.manopla", macaco(CFG_PORTA, PORTA_ABERTA), A.solid(macacoFrame, [ [0, CFG_PORTA.raioMacaco], [CFG_PORTA.comprimentoMacaco, CFG_PORTA.raioMacaco] ], { name: "quadro.manopla" }), { material: "dourado", bias: 72 });
+  /* A manopla viaja com a folha: tambem ela nasce fechada. */
+  put("quadro", "quadro.manopla", macaco(CFG_PORTA, PORTA_ABERTA), A.solid(macacoFrame, [ [0, CFG_PORTA.raioMacaco], [CFG_PORTA.comprimentoMacaco, CFG_PORTA.raioMacaco] ], { name: "quadro.manopla" }), { material: "dourado", bias: 72, dobra: { eixo: CFG_PORTA.eixo, angulo: PORTA_GESTO - PORTA_ABERTA, nivel: 1, fechado: A.solid(referencialMacaco(CFG_PORTA, PORTA_ABERTA), [ [0, CFG_PORTA.raioMacaco], [CFG_PORTA.comprimentoMacaco, CFG_PORTA.raioMacaco] ], { name: "quadro.manopla" }) } });
 
   /* As dobradicas do eixo da porta. */
   const eixoDobradica = G.frameOf(CFG_PORTA.eixo, Z, X, [0, 1, 0]);
@@ -349,7 +358,7 @@ const COTAS = [
 /* -------------------------------------------------------------- a cena toda */
 
 sc.resolveMoves();
-const svg = k.figureSvg({
+const svg = SO3D ? "" : k.figureSvg({
   width: W,
   height: H,
   label:
@@ -384,7 +393,7 @@ const CAPTION =
 /* A dobra da porta do quadro: a folha roda em torno do eixo das dobradicas e
  * a manopla viaja com ela. A porta abre com a camada 1. */
 const DOBRAS = [{
-  fechado: 0,
+  fechado: PORTA_ABERTA,
   aberto: PORTA_GESTO,
   nivel: 1,
   cfg: CFG_PORTA,
@@ -394,7 +403,7 @@ const DOBRAS = [{
   ],
 }];
 
-const html = page({
+const html = SO3D ? "" : page({
   fig: "Fig 4",
   title: "Conjunto de pressurizacao Hydro MPC · TW Automacao",
   theme: THEME,
@@ -410,6 +419,24 @@ const html = page({
 });
 
 const NAME = THEME === "light" ? "hydro-mpc-light.html" : "hydro-mpc.html";
+
+/* A cena 3D: a mesma geometria auditada, noutro formato. A pagina abre
+ * com duplo clique, sem rede e sem servidor - e o leitor pode rodar a
+ * peca e descer as camadas como na figura. */
+const cena = cena3d(sc.items, {
+  fig: "Fig 4",
+  titulo: "Conjunto de pressurizacao Hydro MPC · 3D · TW Automacao",
+  levels: LEVELS,
+  caption: CAPTION,
+  cam: CAM,
+  P,
+  tema: "dark",
+  slug: "hydro-mpc",
+  grupos: PIECES,
+});
+const pagina = pagina3d(cena);
+writeFileSync(join(HERE, "hydro-mpc-3d.html"), pagina);
+console.log("wrote", "hydro-mpc-3d.html", (pagina.length / 1024).toFixed(0) + " KB", sc.items.length + " items");
 if (CENAS) {
   escreverCena(sc, {
     nome: "ANATOMIA_HYDRO_MPC",
@@ -420,7 +447,7 @@ if (CENAS) {
     levels: LEVELS,
     gerador: "build-fig4-hydro-mpc.mjs",
   });
-} else {
+} else if (!SO3D) {
   writeFileSync(join(HERE, NAME), html);
   console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
 }

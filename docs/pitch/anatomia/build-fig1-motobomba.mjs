@@ -24,6 +24,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { cena3d, pagina3d } from "../anatomia3d/tw-3d.mjs";
 import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, escreverCena, k, page, scene } from "./tw-kit.mjs";
 import { BASE_SKID, FLANGE_DESCARGA, MANOMETRO_WIKA_101_12, MOTOR_W22_280_SM, u } from "./cotas.mjs";
 
@@ -33,6 +34,11 @@ const AUDIT = process.argv.includes("--audit");
 /* --cena exporta a geometria auditada para a cena WebGL do pitch, em vez de
  * escrever a figura: sao duas saidas do mesmo desenho, nunca duas fontes. */
 const CENAS = process.argv.includes("--cena");
+
+/* A cena 3D nao precisa do desenho: o portao do kit, que resolve a ordem
+ * de pintura de todas as camadas, e o que demora. Com --3d a figura sai
+ * de cena e a pagina 3D escreve-se sozinha. */
+const SO3D = process.argv.includes("--3d");
 
 const W = 1020;
 const H = 760;
@@ -279,7 +285,7 @@ const COTAS = [
 /* -------------------------------------------------------------- a cena toda */
 
 sc.resolveMoves();
-const svg = k.figureSvg({
+const svg = SO3D ? "" : k.figureSvg({
   width: W,
   height: H,
   label:
@@ -312,7 +318,7 @@ const CAM = camerasFor(sc.items, W, H, at, [
 const CAPTION =
   "Conjunto motobomba acoplado da TW Automacao sobre base metalica: motor eletrico WEG W22 frame 280 S/M de 125 cv, 3600 rpm, IP-55, altura do eixo H = 280 mm e veio D = 75 m6; acoplamento flexivel de pneu AX50; bomba centrifuga de 360 m3/h e 70 mca, com descarga DN200 PN40 conforme EN 1092-2 (O 375 mm, circulo de furos 320 mm, 12 furos de 30 mm) e manometro WIKA Bourdon 101.12 de 63 mm; vedacao mecanica de faces de carbeto de tungstenio. As cotas do desenho sao as das folhas de catalogo.";
 
-const html = page({
+const html = SO3D ? "" : page({
   fig: "Fig 1",
   title: "Conjunto motobomba acoplado · TW Automacao",
   theme: THEME,
@@ -332,6 +338,24 @@ const html = page({
  * do manifesto e o mesmo das seis figuras (ver tw-kit.mjs). */
 
 const NAME = THEME === "light" ? "motobomba-light.html" : "motobomba.html";
+/* A cena 3D: a mesma geometria auditada, noutro formato. A pagina abre
+ * com duplo clique, sem rede e sem servidor - e o leitor pode rodar a
+ * peca e descer as camadas como na figura. */
+const cena = cena3d(sc.items, {
+  fig: "Fig 1",
+  titulo: "Conjunto motobomba acoplado · 3D · TW Automacao",
+  levels: LEVELS,
+  caption: CAPTION,
+  cam: CAM,
+  P,
+  tema: "dark",
+  slug: "motobomba",
+  grupos: PIECES,
+});
+const pagina = pagina3d(cena);
+writeFileSync(join(HERE, "motobomba-3d.html"), pagina);
+console.log("wrote", "motobomba-3d.html", (pagina.length / 1024).toFixed(0) + " KB", sc.items.length + " items");
+
 if (CENAS) {
   escreverCena(sc, {
     nome: "ANATOMIA_MOTOBOMBA",
@@ -342,7 +366,7 @@ if (CENAS) {
     levels: LEVELS,
     gerador: "build-fig1-motobomba.mjs",
   });
-} else {
+} else if (!SO3D) {
   writeFileSync(join(HERE, NAME), html);
   console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
 }
