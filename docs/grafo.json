@@ -453,6 +453,12 @@
       "o_que_e": "Specs da via de vídeo Dreamina com few-shot prompting e as 3 cenas novas prontas a colar"
     },
     {
+      "id": "pitch/edicoes",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/edicoes.md",
+      "o_que_e": "O registo das edicoes do pitch deck: cada edicao tem dono, branch, base e estado; o portao validate-edicoes garante que so ha uma em curso"
+    },
+    {
       "id": "pitch/fecho",
       "tipo": "pitch",
       "caminho": "docs/pitch/fecho-conclusao.md",
@@ -2599,6 +2605,12 @@
       "mencoes": 5
     },
     {
+      "de": "pitch/edicoes",
+      "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
       "de": "pitch/fecho",
       "para": "pitch/backend",
       "tipo": "cita",
@@ -3700,9 +3712,9 @@
     }
   ],
   "resumo": {
-    "nos": 115,
+    "nos": 116,
     "arestas_declaradas": 176,
-    "citacoes": 314,
+    "citacoes": 315,
     "isolados": [
       "artefato/figura-eta-dosagem"
     ],
