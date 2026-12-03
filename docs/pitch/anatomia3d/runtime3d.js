@@ -455,6 +455,7 @@ function aplicarCamera(caixa) {
 
 function desenhar() {
   colocarPecas();
+  if (corteEixo) colocarTampa();
   /* As caixas seguem o explode: a peca que abre tem de caber na moldura. */
   caixas = D.niveis.map((_, indice) => caixaDoNivel(indice, vistaAtual));
   const baixo = Math.floor(cam);
@@ -596,6 +597,102 @@ const EIXOS = { x: 0, y: 1, z: 2 };
 const planoCorte = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
 let corteEixo = null;
 let cortePercent = 50;
+/* A face de corte solida: o corte plano deixa o interior da peca aberto;
+ * a face fecha-o. A tecnica e a do stencil: marca-se o interior solido (as
+ * costas da peca incrementam, a frente decrementam) e desenha-se um plano
+ * onde o stencil ficou marcado. E o que o Explodium faz e o que o corte
+ * plano nao fazia. */
+const CORTE = "#c65f5f";
+const VETOR_EIXO = {
+  x: new THREE.Vector3(1, 0, 0),
+  y: new THREE.Vector3(0, 1, 0),
+  z: new THREE.Vector3(0, 0, 1),
+};
+const EIXO_Z = new THREE.Vector3(0, 0, 1);
+const QUAT_EIXO = {
+  x: new THREE.Quaternion().setFromUnitVectors(EIXO_Z, VETOR_EIXO.x),
+  y: new THREE.Quaternion().setFromUnitVectors(EIXO_Z, VETOR_EIXO.y),
+  z: new THREE.Quaternion().setFromUnitVectors(EIXO_Z, VETOR_EIXO.z),
+};
+
+/* A tampa: o plano que fecha o corte, no plano de corte. */
+const MATERIAL_CAP = new THREE.MeshStandardMaterial({
+  color: new THREE.Color(CORTE),
+  metalness: 0.08,
+  roughness: 0.72,
+  side: THREE.DoubleSide,
+  stencilWrite: true,
+  stencilRef: 0,
+  stencilFunc: THREE.NotEqualStencilFunc,
+  stencilFail: THREE.ReplaceStencilOp,
+  stencilZFail: THREE.ReplaceStencilOp,
+  stencilZPass: THREE.ReplaceStencilOp,
+});
+const TAMPA = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), MATERIAL_CAP);
+TAMPA.renderOrder = 1.2;
+TAMPA.visible = false;
+TAMPA.onAfterRender = (r) => r.clearStencil();
+scene.add(TAMPA);
+
+/* O grupo de stencil de cada peca: duas malhas que so escrevem no stencil
+ * (sem cor, sem profundidade) e seguem a peca como se fossem suas. */
+function grupoDeStencil(malha) {
+  const grupo = new THREE.Group();
+  const base = new THREE.MeshBasicMaterial();
+  base.depthWrite = false;
+  base.depthTest = false;
+  base.colorWrite = false;
+  base.stencilWrite = true;
+  base.stencilFunc = THREE.AlwaysStencilFunc;
+
+  const costas = base.clone();
+  costas.side = THREE.BackSide;
+  costas.clippingPlanes = [planoCorte];
+  costas.stencilFail = THREE.IncrementWrapStencilOp;
+  costas.stencilZFail = THREE.IncrementWrapStencilOp;
+  costas.stencilZPass = THREE.IncrementStencilOp;
+
+  const frente = base.clone();
+  frente.side = THREE.FrontSide;
+  frente.clippingPlanes = [planoCorte];
+  frente.stencilFail = THREE.DecrementWrapStencilOp;
+  frente.stencilZFail = THREE.DecrementWrapStencilOp;
+  frente.stencilZPass = THREE.DecrementStencilOp;
+
+  const mCostas = new THREE.Mesh(malha.geometry, costas);
+  const mFrente = new THREE.Mesh(malha.geometry, frente);
+  mCostas.renderOrder = 1;
+  mFrente.renderOrder = 1;
+  grupo.add(mCostas, mFrente);
+  grupo.visible = false;
+  malha.add(grupo);
+  return grupo;
+}
+
+const gruposStencil = [];
+for (const malha of pecas) gruposStencil.push(grupoDeStencil(malha));
+
+/* A diagonal da cena: o tamanho da tampa sai daqui, nao de uma medida feita
+ * a mao. */
+function diagonalDaCena() {
+  const e = D.extensao;
+  return Math.hypot(e.max[0] - e.min[0], e.max[1] - e.min[1], e.max[2] - e.min[2]) || 1;
+}
+
+/* A tampa vive no plano de corte, virada para o lado que ficou de fora:
+ * e de onde se ve o corte. */
+function colocarTampa() {
+  if (!corteEixo) return;
+  const normal = VETOR_EIXO[corteEixo];
+  planoCorte.normal.copy(normal);
+  planoCorte.constant = -valorDoCorte();
+  const diag = diagonalDaCena();
+  TAMPA.position.copy(normal).multiplyScalar(-planoCorte.constant);
+  /* Um fio para o lado de fora: a tampa nao luta com a aresta cortada. */
+  TAMPA.position.addScaledVector(normal, -diag * 0.002);
+  TAMPA.quaternion.copy(QUAT_EIXO[corteEixo]);
+  TAMPA.scale.set(diag * 3, diag * 3, 1);
+}
 
 function valorDoCorte() {
   if (!corteEixo) return 0;
@@ -611,12 +708,10 @@ function aplicarCorte() {
     mat.clipShadows = ativo;
     mat.needsUpdate = true;
   }
-  if (ativo) {
-    const normal = [0, 0, 0];
-    normal[EIXOS[corteEixo]] = 1;
-    planoCorte.normal.set(normal[0], normal[1], normal[2]);
-    planoCorte.constant = -valorDoCorte();
-  }
+  /* A face de corte so existe com o corte ligado. */
+  for (const grupo of gruposStencil) grupo.visible = ativo;
+  TAMPA.visible = ativo;
+  if (ativo) colocarTampa();
 }
 
 /* O X-ray: o conjunto fica transparente, para se ver o que esta dentro. */
@@ -760,6 +855,7 @@ function pintarTema(nome) {
   sol.intensity = tema.luz;
   contraluz.intensity = tema.contraluz;
   for (const cota of cotas) cota.linha.material.color.set(tema.cota);
+  MATERIAL_CAP.color.set(tema.corte || CORTE);
   correr();
 }
 /* O tema tambem e um atalho de teclado: quem nao alcanca o botao na mesma. */

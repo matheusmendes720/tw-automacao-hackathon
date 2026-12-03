@@ -31,12 +31,14 @@ export const TEMAS = {
   dark: {
     page: "#0b0b0b", card: "#131313", face: "#1b1b1b", top: "#1c1c1c",
     text: "#a3a3a3", strong: "#e6e6e6", muted: "#6e6e6e",
-    linha: "#6a6a6a", cota: "#d4d4d4", ambiente: 0.28, luz: 0.72, contraluz: 0.16,
+    linha: "#6a6a6a", cota: "#d4d4d4", corte: "#c65f5f",
+    ambiente: 0.28, luz: 0.72, contraluz: 0.16,
   },
   light: {
     page: "#f2f2ef", card: "#fbfbfa", face: "#ffffff", top: "#ffffff",
     text: "#57575a", strong: "#18181a", muted: "#8c8c90",
-    linha: "#8a8a8f", cota: "#26262a", ambiente: 0.5, luz: 0.68, contraluz: 0.14,
+    linha: "#8a8a8f", cota: "#26262a", corte: "#bf5a4a",
+    ambiente: 0.5, luz: 0.68, contraluz: 0.14,
   },
 };
 

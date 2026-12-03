@@ -172,6 +172,17 @@ test('cada cota declara a fonte do numero', () => {
   }
 })
 
+test('o corte fecha o interior com face solida', () => {
+  for (const p of PAGINAS) {
+    const html = ler(p)
+    assert.match(html, /grupoDeStencil/, p + ': a cena nao marca o interior solido da peca')
+    assert.match(html, /IncrementStencilOp/, p + ': as costas da peca nao incrementam o stencil')
+    assert.match(html, /DecrementStencilOp/, p + ': a frente da peca nao decrementa o stencil')
+    assert.match(html, /NotEqualStencilFunc/, p + ': a tampa do corte nao le o stencil')
+    assert.match(html, /"corte":"#[0-9a-f]{6}"/, p + ': o tema nao tem cor para a face de corte')
+  }
+})
+
 test('a pagina expoe as camadas, o tema e o texto do nivel', () => {
   for (const p of PAGINAS) {
     const html = ler(p)
