@@ -26,6 +26,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { cena3d, pagina3d } from "../anatomia3d/tw-3d.mjs";
 import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, escreverCena, k, page, scene } from "./tw-kit.mjs";
 import { ETA_100L_S_4MOD, u } from "./cotas.mjs";
 
@@ -37,6 +38,11 @@ const CHAVES = process.argv.includes("--chaves");
 /* --cena exporta a geometria auditada para a cena WebGL, em vez de escrever
  * a figura: sao duas saidas do mesmo desenho, nunca duas fontes. */
 const CENAS = process.argv.includes("--cena");
+
+/* A cena 3D nao precisa do desenho: o portao do kit, que resolve a ordem
+ * de pintura de todas as camadas, e o que demora. Com --3d a figura sai
+ * de cena e a pagina 3D escreve-se sozinha. */
+const SO3D = process.argv.includes("--3d");
 
 const W = 1900;
 const H = 1268;
@@ -411,7 +417,7 @@ if (CHAVES) {
 }
 
 sc.resolveMoves();
-const svg = k.figureSvg({
+const svg = SO3D ? "" : k.figureSvg({
   width: W,
   height: H,
   label:
@@ -441,7 +447,7 @@ const CAM = camerasFor(sc.items, W, H, at, [
 const CAPTION =
   "ETA compacta pre-fabricada do SAAE Amparo/SP: 100 L/s em 4 módulos de 25 L/s, em PRFV, para agua bruta ate 800 NTU (Portaria GM/MS 888/2021). Seis filtros descendentes de diametro 2,00 m e 3,90 m de altura util, dois decantadores lamelares de 6,00 x 3,00 m e 3,60 m de altura util, dois floculadores hidraulicos tubulares verticais com 21 camaras de 800 mm cada (3 series de 7 modulos), calha Parshall de 6 polegadas para a mistura rapida, canal de agua decantada e painel de comando, sobre bases de 100 mm (filtros) e 750 mm (decantadores e floculadores). Ao lado, a sala de quimica com dois tanques de preparacao de 2500 L, agitadores de eixo e helice em aco inox, valvulas de bloqueio manuais na succao e na descarga e a bomba dosadora Grundfos DME 375 (375 l/h ate 10 bar, 238 x 218 x 410 mm) - a peca que a TW calibra e factura.";
 
-const html = page({
+const html = SO3D ? "" : page({
   fig: "Fig 6",
   title: "ETA compacta de 100 L/s · TW Automacao",
   theme: THEME,
@@ -457,6 +463,24 @@ const html = page({
 
 const NAME = THEME === "light" ? "eta-light.html" : "eta.html";
 
+/* A cena 3D: a mesma geometria auditada, noutro formato. A pagina abre
+ * com duplo clique, sem rede e sem servidor - e o leitor pode rodar a
+ * peca e descer as camadas como na figura. */
+const cena = cena3d(sc.items, {
+  fig: "Fig 6",
+  titulo: "ETA compacta de 100 L/s · 3D · TW Automacao",
+  levels: LEVELS,
+  caption: CAPTION,
+  cam: CAM,
+  P,
+  tema: "dark",
+  slug: "eta",
+  grupos: PIECES,
+});
+const pagina = pagina3d(cena);
+writeFileSync(join(HERE, "eta-3d.html"), pagina);
+console.log("wrote", "eta-3d.html", (pagina.length / 1024).toFixed(0) + " KB", sc.items.length + " items");
+
 if (CENAS) {
   escreverCena(sc, {
     nome: "ANATOMIA_ETA",
@@ -467,7 +491,7 @@ if (CENAS) {
     levels: LEVELS,
     gerador: "build-fig6-eta.mjs",
   });
-} else if (!CHAVES) {
+} else if (!CHAVES && !SO3D) {
   writeFileSync(join(HERE, NAME), html);
   console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
 }
