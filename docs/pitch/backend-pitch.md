@@ -9,35 +9,43 @@
 > Regulamento). As marcas `[observado]`, `[inferência]` e `[LACUNA]` seguem a convenção do
 > repo: o que se mediu, o que se julga e o que ainda falta.
 >
-> Data: 02/12/2026 · Base: `main` em `dd2fa47` · Peça de trabalho, para a sessão de reformulação do deck.
+> Data: 02/12/2026 · **Enriquecido em 03/12/2026** (o Sinal, o dossiê da simulação e o fatiador) ·
+> Base: `main` em `57f771f` · Peça de trabalho, para a sessão de reformulação do deck.
 
-## TL;DR — a leitura em oito linhas
+## TL;DR — a leitura em dez linhas
 
-1. **O repo tem três pitches em coexistência, e o deck que está em palco é o mais antigo dos
-   três.** `docs/pitch/deck.html` (5 minutos, eixo «o método»), `docs/pitch/roteiro-4min.md`
-   (4 minutos, eixo «os sete portões») e `docs/pitch/narrativa-ciclo-os.md` (a leitura
-   pós-visita). **Seis das sete lâminas divergem**; só o slide 6 coincide no título. [observado]
-2. **A bifurcação real não é de texto: é de biblioteca.** Todo o material de imagem e de vídeo
+1. **O repo tem quatro peças de pitch em coexistência, de dois produtos diferentes.** Três são
+   do **PAUTA** (`docs/pitch/deck.html`, `docs/pitch/roteiro-4min.md`,
+   `docs/pitch/narrativa-ciclo-os.md`) e uma é do **Sinal** — o módulo de PCP —
+   (`docs/solucao/sinal-pitch.pdf`, 18 páginas, com o resumo em
+   `docs/solucao/resumo-sinal.md`). **O deck em palco é a mais antiga das quatro.** [observado]
+2. **Seis das sete lâminas do deck divergem do roteiro**: o texto de 4 minutos e o de 5 minutos
+   não são o mesmo pitch. Só o slide 6 coincide no título. [observado]
+3. **Os dois produtos têm dois números de investimento que colidem.** PAUTA: R$ 2.700–4.600,
+   payback de 0,8–1,3 mês, a R$ 45/h. Sinal: R$ 5.400, payback de 10 a 19,3 meses, ROI de +20 %
+   a −37,8 %, a R$ 65/h. **Projectar os dois no mesmo dia é o risco mais alto que está em
+   aberto.** [observado]
+4. **A âncora é a decisão que trava o resto, e é do dono.** As duas ficam registadas neste
+   documento, com a data, com a força e com o custo de cada uma (§2.4, §2.5 e §9.1).
+5. **A bifurcação real não é de texto: é de biblioteca.** Todo o material de imagem e de vídeo
    (5 ilustrações, 10 quadros do insert, 21 frames da série nova, 6 vídeos, 24 imagens 3D)
    é do eixo «montagem». Todo o material de estrutura (6 diagramas do ciclo da OS, o wireframe
    navegável, as figuras S1, S2 e S6) é do eixo «administração». Escolher a âncora decide qual
    das duas bibliotecas se aproveita — e qual se deita fora. [observado + inferência]
-3. **A âncora é a decisão que trava o resto, e é do dono.** As duas ficam registadas neste
-   documento, com a data, com a força e com o custo de cada uma (§2.4, §2.5 e §9.1).
-4. **O deck actual não mostra o produto a correr.** A lâmina que se intitula «O protótipo»
+6. **O deck actual não mostra o produto a correr.** A lâmina que se intitula «O protótipo»
    mostra uma composição sintética; no repositório há um wireframe navegável e um protótipo
    interactivo. [observado]
-5. **A lâmina do negócio pede o investimento com os números mais pequenos do deck** (32 px,
+7. **A lâmina do negócio pede o investimento com os números mais pequenos do deck** (32 px,
    contra os 60 px que a escala do próprio pitch reserva ao número herói) e assenta numa
    relação `∝` que não é falsificável nem verificável. [observado]
-6. **O número «quatro» da lâmina 3 não tem dono no slide**: o rodapé enumera três lugares, o
+8. **O número «quatro» da lâmina 3 não tem dono no slide**: o rodapé enumera três lugares, o
    subtítulo enumera três destinos e a figura mostra um par. [observado]
-7. **Duas correções baratas rendem quase tudo**: pôr a lâmina 6 a fazer aritmética verificável
+9. **Duas correções baratas rendem quase tudo**: pôr a lâmina 6 a fazer aritmética verificável
    (um gráfico em vez de uma fórmula retórica) e dar à lâmina 7 uma condição de saída escrita.
    [inferência]
-8. **Este documento não muda slide nenhum.** Propõe 11 peças novas (3 infográficos, 2 diagramas,
-   2 plot charts, 3 frames, 1 reescrita), 15 slogans com o gatilho que cada um aciona e duas
-   variantes de título por lâmina — e deixa as decisões marcadas como decisões.
+10. **Este documento não muda slide nenhum.** Propõe 14 peças novas (3 infográficos, 3 diagramas,
+    3 plot charts, 4 frames, 1 reescrita), 18 slogans com o gatilho que cada um aciona e duas
+    variantes de título por lâmina — e deixa as decisões marcadas como decisões.
 
 ---
 
@@ -92,9 +100,9 @@ escolher o eixo: §2 (as três peças), §2.4 e §2.5.
 
 ## 2. O estado real: três pitches em coexistência
 
-Este é o achado que condiciona tudo o resto. Não há um pitch a reformular: há **três**,
-escritos em dias diferentes, para bancas possivelmente diferentes, e **o que está publicado
-como deck não é o mais recente**. [observado]
+Este é o achado que condiciona tudo o resto. Não há um pitch a reformular: há **quatro** —
+três do PAUTA e uma do **Sinal** (o módulo de PCP) — escritos em dias diferentes, para bancas
+possivelmente diferentes, e **o que está publicado como deck não é o mais recente**. [observado]
 
 ### 2.1 As três peças
 
@@ -103,6 +111,8 @@ como deck não é o mais recente**. [observado]
 | `docs/pitch/deck.html` | em palco desde o PR #66; último toque no PR #136 | **A — o método** (a montagem) | 7, todos escritos e desenhados | 5 ilustrações sintéticas + 4 quadros do insert | **o artefacto que a banca vê** |
 | `docs/pitch/roteiro-4min.md` | 02/12/2026, base `main` em `ba37c54` | **B — os sete portões** (a administração) | 1 a 3 por extenso (320 palavras contadas); 4 a 7 em âncora | S1, S2 e S6 desenhadas; S3, S4 e S5 a reaproveitar | **o texto que se vai dizer** |
 | `docs/pitch/narrativa-ciclo-os.md` | 01/12/2026, pós-visita | **B — os sete portões** | todos, em prosa, mais a demo e o Q&A | — | **a decisão de conteúdo** |
+| `docs/solucao/resumo-sinal.md` | 02/12/2026; publicado no repo público em 03/12/2026 (#137, #140) | **Sinal — o módulo de PCP** | todos, em prosa: dor, três áreas, cultura, mercado e caso financeiro | — | **a segunda proposta de valor** |
+| `docs/solucao/sinal-pitch.pdf` | idem | **Sinal** | **18 páginas** a 960×540 | ecrãs do celular, rota do kit no galpão, posto de kits, curva ABC | **a apresentação de pitch do Sinal** |
 
 O `docs/pitch/README.md` está em sintonia com o **deck** (descreve os pares antes/depois das
 lâminas 3 e 4), não com o roteiro. [observado]
@@ -147,6 +157,10 @@ Três consequências que daí saem, e que valem por si:
 | `anatomia/*.html` + `shots/` | 6 figuras, 24 imagens | A anatomia 3D de seis peças/serviços | transversal (critério III) | nenhum |
 | `video-story/output/` | 6 vídeos + 5 locuções + legendas | O insert de 24 s e as cenas DV | A | o insert é um website, não um slide |
 | `composicao-servicos-3d.html`, `landing-3d.html` | 2 | A composição dos seis serviços e a página de entrada | transversal (critério III) | nenhum |
+| `docs/solucao/sinal-pitch.pdf` | 1 (18 páginas) | A apresentação do Sinal: capa, dor, mercado, três áreas, galpão, cultura, protótipo, piloto e retorno | **Sinal** | nenhum |
+| `apps/pcp/` | 1 app React | O módulo de PCP a correr, com o kit, a fila e a decisão de prazo | **Sinal** | nenhum |
+| `docs/pesquisa/simulacao-fabrica-gestao.md` | 1 dossiê (191 fontes) | Da maqueta 3D à simulação de gestão: motor DES próprio, desenho pareado e o que separa um gêmeo digital de uma maqueta | transversal (demonstração) | nenhum |
+| `scripts/fatiar-videos.mjs` | 1 | O fatiador corta os vídeos em amostras por grupos, poupando espaço | transversal (insert) | — |
 
 Leitura: **o palco tem zero peças de estrutura e zero ecrãs do produto.** Tudo o que sustenta
 uma afirmação de *como funciona* está desenhado e não é mostrado. [observado + inferência]
@@ -192,6 +206,27 @@ no guião).
   `composicao-servicos-3d.html`, `landing-3d.html`, `docs/solucao/mercado-e-crescimento.md`,
   `docs/solucao/viabilidade-economica.md`, `docs/solucao/leitura-financeira.html`.
 
+**Âncora D — «Uma falta muda o plano»** (o Sinal, o módulo de PCP; 02/12/2026).
+
+- **Afirma:** a dor é estimar e manter um prazo de entrega quando a informação sobre
+  insumos, roteiro e disponibilidade chega em momentos diferentes ao almoxarifado, à
+  montagem e ao planejamento. O produto liga a falta de material à decisão de prazo.
+- **Força:** tem um gancho curto e físico, um protótipo **a correr** (`apps/pcp/`), um
+  mercado com duas fontes primárias (CNI, 3.º trimestre de 2026: 26,2 % de falta ou alto
+  custo de matéria-prima e 23,7 % de falta ou alto custo de mão de obra qualificada; IBGE,
+  PIA-Empresa 2022: 2.227 unidades industriais em dois grupos adjacentes, uma referência
+  de escala setorial), uma intervenção física no
+  galpão (posto de kits e conferência na entrada) e um plano de implantação em quatro
+  passos (mapear, testar, medir, validar).
+- **Risco:** o caso financeiro é **muito mais fraco** que o do PAUTA: R$ 5.400 de
+  investimento e payback de 10 a 19,3 meses, com um cenário de ROI de −37,8 %. Uma
+  banca que pergunte «investiria?» lê isso como «não». E o Sinal é *um módulo*, não a
+  solução: o critério I pergunta pela aderência ao desafio real, e o desafio real é a
+  administração da ordem de serviço inteira.
+- **Activo que a sustenta:** `docs/solucao/resumo-sinal.md`, `docs/solucao/sinal-pitch.pdf`
+  (18 páginas), `apps/pcp/`, `docs/solucao/requisitos-pcp.md` (RN-01 a RN-06) e o dossiê
+  `docs/pesquisa/simulacao-fabrica-gestao.md`.
+### 2.5 A decisão, e o que ela custa
 ### 2.5 A decisão, e o que ela custa
 
 A tabela que o dono tem de responder. Cada linha é um custo **concreto**, não uma preferência.
@@ -220,6 +255,61 @@ Há uma terceira via, que este documento não decide mas deixa registada: **eixo
 nos slides de método, eixo B nos slides de administração e de negócio** — um pitch que conta a
 cadeia inteira, do chão de fábrica ao portão administrativo. Custa um slide a mais, ou obriga a
 escolher. [inferência]
+
+### 2.6 O que entrou depois desta análise foi escrita
+
+Este documento foi escrito contra o `main` em `dd2fa47`. Três commits posteriores mudam o
+diagnóstico — e nenhum deles mexeu no deck. [observado]
+
+| Commit | O que trouxe | O que muda aqui |
+|---|---|---|
+| #137 e #140 — *traz o Sinal* e *o Sinal passa ao repo público na íntegra, byte a byte* | `docs/solucao/resumo-sinal.md` e `docs/solucao/sinal-pitch.pdf` | **um segundo produto com o seu próprio pitch**: 18 páginas com gancho, mercado, protótipo e caso financeiro (§2.4, âncora D; §2.7) |
+| #142 — *o fatiador corta os vídeos em amostras, por grupos* | `scripts/fatiar-videos.mjs` e os seus testes | **o insert passa a ser barato de cortar**: as três opções do §9.3 saem de «recortar um vídeo» para «amostrar por grupos» |
+| #143 — *o dossiê leva o gêmeo 3D da demonstração ao nível de gestão de fábrica* | `docs/pesquisa/simulacao-fabrica-gestao.md` (191 fontes) | **um terceiro caminho para provar o antes/depois**: o contraste pareado 2×2 com números aleatórios comuns (P3, §6.4) |
+
+**A passagem foi verificada.** O portão da passagem — que hoje se chama
+`scripts/classificar-passagem.mjs` e vive no repo privado — foi corrido sobre esta árvore:
+**PASSAGEM: OK**. O `resumo-sinal.md` é **idêntico** nos dois repositórios e o PDF é uma
+variante declarada («render público: a planta de referência e a foto da visita não entram»).
+[observado]
+
+**O que este documento não cita:** o corpus `docs/simulacao/` do repo privado é de **uso
+restrito** (5.1.f) e não aparece aqui nem é referenciado. O que se usa é o dossiê
+**público**, que é o método; a aplicação ao nosso caso é do outro lado do portão. [observado]
+
+### 2.7 Dois produtos, dois números de investimento
+
+| | **PAUTA** (deck de 7 lâminas) | **Sinal** (apresentação de 18 páginas) |
+|---|---|---|
+| Promessa | escrever o método uma vez; o registo nasce com ele | a falta de material decide a data; o sinal liga as três áreas |
+| Gancho | «Cada quadro é montado uma vez» | «Uma falta muda o plano.» |
+| Protótipo | `prototypes/ciclo-os/`, `docs/artifacts/produto-pauta.html` | `apps/pcp/` (React, a correr) |
+| Investimento | R$ 2.700–4.600 (pacote) | **R$ 5.400** (posto R$ 2.900 + configuração R$ 2.080 + R$ 420) |
+| Custo-hora | R$ 45/h (banda SINAPI/CAIXA 2026-BA: R$ 30,40–53,93) | R$ 65/h |
+| Ganho | 11,3 h-homem por skid · R$ 508,50 por skid · R$ 3.591/mês | 8 a 12 h/mês monetizadas · saldo de R$ 280 a R$ 540/mês |
+| Payback | **0,8–1,3 mês** | **10 a 19,3 meses** |
+| ROI em 12 meses | não declarado | **+20 % a −37,8 %** |
+| Operação | R$ 0 (offline, sem licença) | R$ 240/mês |
+
+**A colisão.** Um payback de 0,8–1,3 mês e outro de 10 a 19,3 meses são a mesma proposta em
+dois universos: com o mesmo dinheiro investido, um diz que se recupera num mês e o outro
+que só se recupera em mais de um ano. A diferença vem do que se vende (tempo de montagem
+contra tempo de gestor), do custo-hora (R$ 45 contra R$ 65) e do que se conta (horas
+libertadas de produção contra horas monetizadas de gestão). São **três premissas
+diferentes com o mesmo nome de produto**. [observado + inferência]
+
+**O que obriga a decidir (§9.9, do dono):**
+
+1. **Mostrar um só produto no demoday — e qual.**
+2. **Se mostrarem os dois, tem de ser explícito qual é o piloto e qual é a plataforma.** Um
+   número de retorno não sobrevive a dois números de retorno sem uma frase que os separe.
+3. **Se a resposta for «os dois»**, a reconciliação escreve-se antes do palco: as premissas de
+   cada um lado da mesma tabela, com o que muda entre elas nomeado.
+
+**O que não pode acontecer:** apresentar o deck do PAUTA e o PDF do Sinal no mesmo dia sem
+reconciliação. Uma banca que anote «payback de um mês» e «payback de dez meses» no mesmo
+caderno volta a ouvir «os números não fecham» — que é exactamente o que o business case do
+PAUTA passa a vida a evitar. [inferência]
 
 ---
 ## 3. O fio do pitch: uma lâmina, uma crença
@@ -267,6 +357,13 @@ Duas conclusões:
    slides 2 e 3 passam 1:56 de palco no problema, e a primeira formulação de valor utilizável é
    o subtítulo do slide 4 («escrevemos o método, e o registo de segurança nasce com ele») e a
    fórmula do slide 6. **A banca segura o problema durante dois minutos.** [inferência]
+3. **O critério III tem duas respostas possíveis, e a mais forte não é uma lâmina nova.** O Sinal
+   é um **módulo** com uma aplicação React a correr, requisitos com as regras RN-01 a RN-06 e
+   um estudo de viabilidade: é a escalabilidade provada por construção, e a lâmina que a
+   mostraria é uma captura de ecrã e uma frase — não um slide novo. O PAUTA, pelo lado, tem
+   de provar a escalabilidade por argumento (os seis serviços, a composição 3D, o estudo de
+   mercado e o de viabilidade de sistema). Qual das duas serve ao demoday é o §9.9.
+   [observado + inferência]
 
 ### 3.4 A regra do gatilho: cada lâmina abre a pergunta da seguinte
 
@@ -1033,7 +1130,7 @@ Cada peça responde a quatro perguntas: **o que é**, **que crença muda** (a re
 **baixo** = uma tarde, sem desenho novo de ecrã; **médio** = um dia e uma peça nova;
 **alto** = refazer o guião e o deck à volta.
 
-São **onze peças**: 3 infográficos, 2 diagramas, 2 plot charts, 3 frames e 1 reescrita.
+São **catorze peças**: 3 infográficos, 3 diagramas, 3 plot charts, 4 frames e 1 reescrita.
 
 ### 6.2 Os três infográficos
 
@@ -1073,7 +1170,7 @@ São **onze peças**: 3 infográficos, 2 diagramas, 2 plot charts, 3 frames e 1 
   e a duração de cada um — **que é a lacuna número um do pitch**.
 - *Custo:* **médio**. Onde entra: lâmina 3 ou 4 (eixo B), ou como slide de reserva.
 
-### 6.3 Os dois diagramas
+### 6.3 Os três diagramas
 
 **D1 · «A espinha dos sete portões»**, simplificada para o palco.
 
@@ -1098,7 +1195,20 @@ São **onze peças**: 3 infográficos, 2 diagramas, 2 plot charts, 3 frames e 1 
   na vista 4 do `docs/knowledge-base/ciclo-os-logica.html`.
 - *Custo:* **médio**. Onde entra: lâmina 5.
 
-### 6.4 Os dois plot charts
+
+**D3 · «A rota do kit no galpão»** — onde a intervenção é física.
+
+- *O que é:* a planta esquemática em quatro estações (entrada · conferência · montagem · testes),
+  com o kit a ser recebido, conferido, separado e libertado; e a seta do **repasse** entre as
+  três áreas. O original já existe: é a página 5 da apresentação do Sinal.
+- *Que crença muda:* de «isto é um ecrã» para «isto muda o chão» — uma intervenção física
+  verificável num dia, e que se aponta numa visita.
+- *O que substitui:* a ilustração `il-a` da lâmina 2, que hoje ocupa meia tela sem dizer nada.
+- *O que precisa:* nada de novo — falta exportar a página como imagem limpa. O PDF do Sinal não
+  passa por gate nem é publicado (§9.10).
+- *Custo:* **baixo**. Onde entra: lâmina 2 ou 3.
+
+### 6.4 Os três plot charts
 
 **P1 · «O custo de conformidade ao longo dos pedidos»** — a tese da lâmina 6, transformada em
 gráfico.
@@ -1125,7 +1235,21 @@ gráfico.
 - *O que precisa:* nada para desenhar; os valores só depois das quatro rotinas cronometradas.
 - *Custo:* **baixo**. Onde entra: lâmina 6 (como segundo painel) ou lâmina 7.
 
-### 6.5 Os três frames
+
+**P3 · «O contraste pareado»** — o antes/depois com estatística em vez de retórica.
+
+- *O que é:* o desenho **2×2** do dossiê público de simulação — {layout antigo, layout novo} ×
+  {sem caos, com caos} — com **números aleatórios comuns**, semente fixa e a **diferença
+  pareada** D_j = X1j − X2j. Duas séries no mesmo eixo, cada uma com a banda de variância do
+  caos; o que se lê é o intervalo da diferença, não a diferença das médias.
+- *Que crença muda:* de «a média melhora» para «o layout novo é **mais robusto** sob
+  perturbação, e isso é demonstrável com n réplicas».
+- *O que substitui:* a caixa `.formula` da lâmina 6 — o mesmo sítio, outra prova.
+- *O que precisa:* **um motor de simulação que ainda não existe**. O dossiê define-o em cinco
+  fases (F0 a F5), mas é trabalho a sério. É a peça mais ambiciosa desta lista.
+- *Custo:* **alto**. Onde entra: lâmina 6 — se o tempo der.
+
+### 6.5 Os quatro frames
 
 **F1 · «A folha»** — o objecto que o produto substitui.
 
@@ -1150,6 +1274,18 @@ gráfico.
 - *O que é:* o quadro `frames/broll-10-skid-heroi.jpg`, que existe e não entra. Um pedido de três
   coisas não precisa de ilustração: precisa do objecto que vão pedir.
 - *Custo:* **baixo**. Onde entra: lâmina 7.
+
+
+**F4 · «As três áreas num ecrã»** — o diferente do Sinal, provado.
+
+- *O que é:* uma **captura real** da aplicação React (`apps/pcp/`) com as três áreas em colunas
+  — almoxarifado, montagem, planejamento — e a pendência que atravessa as três. O sinal de que
+  o repasse funciona é a pendência aparecer nos três ecrãs ao mesmo tempo.
+- *Que crença muda:* de «três equipas, três ecrãs» para «uma pendência, uma fila, três
+  decisões».
+- *O que substitui:* nada no deck actual — é a prova de que o Sinal existe e corre.
+- *O que precisa:* exportar a captura da aplicação (o repo tem `apps/pcp/` com build e testes).
+- *Custo:* **baixo**. Onde entra: lâmina 5 (se o produto for o Sinal) ou como slide de reserva.
 
 ### 6.6 A reescrita
 
@@ -1182,13 +1318,16 @@ está confirmado**, e dizê-lo na resposta a uma pergunta que o obrigue a dizer.
 | 2 | R1 · reescrita da lâmina 6 | baixo | decisão §9.1 | **crítico** — o critério V |
 | 3 | correções de CSS (tamanhos, cor) | baixo | — | alto |
 | 4 | D1 · espinha dos sete portões | médio | eixo | alto |
-| 5 | P1 · gráfico do custo | médio | nº de pedidos | alto |
-| 6 | I2 · custo por método | baixo | custo por método | médio |
-| 7 | P2 · tempo do gestor | baixo | — | médio |
-| 8 | I1 · torre dos métodos | médio | nº de pedidos e de modelos | médio |
-| 9 | D2 · registo que nasce no passo | médio | eixo | médio |
-| 10 | I3 · semana de uma OS | médio | durações | médio |
-| 11 | F1 e F3 · folha e skid | baixo | — | baixo |
+| 5 | D3 · rota do kit no galpão | baixo | export do PDF do Sinal | alto |
+| 6 | P1 · gráfico do custo | médio | nº de pedidos | alto |
+| 7 | I2 · custo por método | baixo | custo por método | médio |
+| 8 | P2 · tempo do gestor | baixo | — | médio |
+| 9 | F4 · as três áreas num ecrã | baixo | export da app | médio |
+| 10 | I1 · torre dos métodos | médio | nº de pedidos e de modelos | médio |
+| 11 | D2 · registo que nasce no passo | médio | eixo | médio |
+| 12 | I3 · semana de uma OS | médio | durações | médio |
+| 13 | F1 e F3 · folha e skid | baixo | — | baixo |
+| 14 | P3 · contraste pareado 2×2 | **alto** | motor de simulação | alto, mas a prazo |
 
 **As três primeiras são as que fecham o pitch e não dependem da decisão do eixo.** As restantes
 dependem dele — e por isso ficam em fila atrás da decisão, não atrás do esforço.
@@ -1247,7 +1386,7 @@ banca peça. [inferência]
 | 6 | 11,3 horas devolvidas por skid — e zero euros de software. | o número herói, em voz alta |
 | 7 | E uma condição de saída: se o montador não marcar sozinho, o piloto para. | a linha de morte |
 
-### 7.5 O vocabulário: quinze slogans
+### 7.5 O vocabulário: dezoito slogans
 
 Cada frase é uma peça com uma função: **acicionar a pergunta seguinte**. A coluna «risco»
 diz o que a frase pode custar se for mal usada.
@@ -1269,9 +1408,14 @@ diz o que a frase pode custar se for mal usada.
 | 13 | **Se o montador não marcar sozinho, o piloto para.** | «isto é uma aposta?» | lâmina 7 | pode soar a desistência |
 | 14 | **O ERP não se customiza. O ciclo fecha-se sem ele.** | «e a integração?» | lâmina 4 | nomear o ERP em palco |
 | 15 | **Cada OS é administrada uma vez. E registada.** | «e o registo?» | fecho da lâmina 5 | — |
+| 16 | **Uma falta muda o plano.** | «e o que muda o plano?» | lâmina 2 (Sinal) | obceca com o PAUTA |
+| 17 | **O diferencial está no repasse.** | «que repasse?» | lâmina 4 ou 5 (Sinal) | pressupõe o Sinal |
+| 18 | **Sinal cedo. Decisão a tempo.** | fecho da lâmina 7 (Sinal) | lâmina 7 | — |
 
 A #14 é a única que **não entra**: o guião diz explicitamente que o nome do ERP não se usa. Fica
 registada porque é útil na conversa de intervalo — e para saber que foi pensada. [observado]
+
+As #16 a #18 são do **Sinal** e só entram se o produto projectado for o Sinal (§9.9). [observado]
 
 ### 7.6 Frases que não entram, e porquê
 
@@ -1395,6 +1539,8 @@ Cada linha é uma decisão que **este documento não toma** e que muda o que se 
 | 9.6 | **O pedido final** | skids e 30 min (A) · as quatro rotinas e um dia com a administração (B) | o pedido é a última impressão e o que se leva da reunião | `docs/pitch/narrativa-ciclo-os.md` §8 |
 | 9.7 | **O critério III ganha lâmina?** | sim (uma lâmina nova) · não (o slide 7 absorve) | 20 % da nota sem lâmina; a biblioteca 3D está pronta | `docs/edital/avaliacao.md` §1 |
 | 9.8 | **A provedoria dos números** | pede-se a medição dos 3 skids antes da banca · vai-se com o modelo e a premissa escrita | muda o que se promete e o que se promete que não se cumpre | `docs/solucao/business-case.md` |
+| 9.9 | **Um produto ou dois?** | só o PAUTA · só o Sinal · os dois, reconciliados | decide o que se projecta e que número de investimento entra no palco (§2.7) | `docs/solucao/resumo-sinal.md` · `docs/solucao/sinal-pitch.pdf` |
+| 9.10 | **Que peça se projecta?** | o deck HTML de 7 lâminas · o PDF do Sinal · um deck novo | o PDF é um binário fora do manifesto: sem portão, sem revisão de sintonia, e não é publicado | §2.1 · `scripts/manifesto-meta.json` |
 
 ### 9.1 A decisão do eixo, isolada
 
@@ -1407,6 +1553,10 @@ de execução e o eixo B como destino do deck** — com um caminho explícito:
    medidas), para ter as duas versões em papel.
 3. **Na primeira sessão com o cliente:** cronometrar as quatro rotinas e os 3 skids. É essa
    medição que decide o eixo — não a preferência. [inferência]
+
+**E o relógio:** o `README.md` dá a pré-banca para as **8h** e o demoday para as **14h** de
+03/12/2026. Na prática, §9.1 a §9.3 e §9.9 são decisões **para antes das 8h** — e as que não
+dependem do eixo (as correções de CSS e a reescrita da lâmina 6) podem ser feitas já. [observado]
 
 ### 9.2 O que fica de fora, em qualquer cenário
 
@@ -1433,6 +1583,8 @@ de execução e o eixo B como destino do deck** — com um caminho explícito:
 | A pergunta «onde está a planta desta OS?» é lida como provocação | é a pergunta mais cara da operação | manter: é o gancho da lâmina 4 |
 | O texto do slide 6 não cabe no ecrã com 64 px de número | ao subir o número herói, o slide transborda | reescrita R1: o estudo e o aviso saem do slide |
 | As ressalvas continuam ilegíveis | a premissa a 14 px | CSS: 20 e 22 px, ou eliminar a linha (§5.9) |
+| Os dois números de retorno no mesmo dia | a banca anota «payback de um mês» e «payback de dez meses» | §9.9: um produto só, ou reconciliação escrita antes do palco (§2.7) |
+| O PDF do Sinal não é validado nem publicado | é um binário fora do manifesto: sem portão, sem sintonia, fora do site | exportá-lo para HTML, ou declará-lo no manifesto com exclusão e razão (§9.10) |
 
 ---
 
@@ -1480,6 +1632,18 @@ conversa, não uma tarefa. [inferência]
    de toda a lista. [LACUNA]
 9. **Não há ensaio cronometrado do deck actual.** O roteiro tem o orçamento por lâmina; o deck
    em palco nunca foi medido contra ele. [LACUNA]
+10. **Os dois business cases não foram reconciliados.** O do PAUTA (R$ 45/h, payback de 0,8–1,3
+    mês) e o do Sinal (R$ 65/h, payback de 10 a 19,3 meses) medem coisas diferentes e nunca foram
+    posto lado a lado. [LACUNA]
+11. **O Sinal publica um cenário de ROI de −37,8 %.** Está no resumo e na apresentação, e
+    nenhuma peça pública explica o que o desfaz. Se o Sinal for projectado, é a primeira
+    pergunta da banca. [LACUNA]
+12. **A apresentação do Sinal não passa por nenhum portão.** É um binário fora do
+    `scripts/manifesto-meta.json`: não é publicado, não é revisto, e a sua sintonia com o
+    `resumo-sinal.md` não é verificada por ninguém. [LACUNA]
+13. **O número de pedidos e de modelos por mês continua em falta** — é o que impede a torre de
+    métodos (I1) e a escada do gráfico P1, e o Sinal também depende dele para dimensionar o
+    mercado. [LACUNA]
 
 ---
 
@@ -1506,7 +1670,19 @@ conversa, não uma tarefa. [inferência]
 5. Siemens — *The True Cost of Downtime 2024*.
    https://assets.new.siemens.com/siemens/assets/api/uuid:1b43afb5-2d07-47f7-9eb7-893fe7d0bc59/tcod-2024_original.pdf
    (acesso 02/12/2026) — [observado] contexto de sector, não aplicável a uma ME de montagem.
-6. Repositório, para as peças internas citadas: `docs/pitch/deck.html` ·
+6. CNI — Panorama da Pequena Indústria, julho a setembro de 2026, p. 4.
+   https://static.portaldaindustria.com.br/media/filer_public/f6/75/f675854c-7297-489b-8321-146160d423ef/panorama_da_pequena_industria_jul-set2026.pdf#page=4
+   (acesso 02/12/2026) — [observado] 26,2 % de falta ou alto custo de matéria-prima e 23,7 % de
+   falta ou alto custo de mão de obra qualificada, entre pequenas indústrias de transformação
+   consultadas no 3.º trimestre de 2026; cada empresa podia indicar até três problemas, pelo
+   que os grupos se sobrepõem.
+7. IBGE — PIA-Empresa 2022, tabela 4.1.1.2, grupos CNAE 28.1 e 27.3.
+   https://anuario.ibge.gov.br/images/aeb/2024/s4/2_pdf/s4t1102.pdf#page=4 (acesso 02/12/2026) —
+   [observado] 2.227 unidades industriais em dois grupos adjacentes: 1.155 em motores, bombas,
+   compressores e equipamentos de transmissão, e 1.072 em equipamentos para distribuição e
+   controlo de energia eléctrica. É uma referência de escala setorial — não a contagem de
+   empresas de montagem sob encomenda.
+8. Repositório, para as peças internas citadas: `docs/pitch/deck.html` ·
    `docs/pitch/roteiro-4min.md` · `docs/pitch/narrativa-ciclo-os.md` ·
    `docs/pitch/README.md` · `docs/pitch/figura-s1.html` · `docs/pitch/figura-s2.html` ·
    `docs/pitch/figura-s6.html` · `docs/pitch/b-roll-pauta-5min.html` · `docs/pitch/frames-nano-banana.md` ·
@@ -1515,7 +1691,9 @@ conversa, não uma tarefa. [inferência]
    `docs/solucao/business-case.md` · `docs/solucao/slide6-roteiro.md` · `docs/solucao/mercado-e-crescimento.md` ·
    `docs/solucao/viabilidade-economica.md` · `docs/solucao/observabilidade.md` ·
    `docs/edital/avaliacao.md` · `docs/edital/backlog.md` · `docs/panorama/mood-board.html` ·
-   `AGENTS.md`.
+   `docs/solucao/resumo-sinal.md` · `docs/solucao/sinal-pitch.pdf` · `docs/solucao/requisitos-pcp.md` ·
+   `docs/pesquisa/simulacao-fabrica-gestao.md` · `apps/pcp/` · `scripts/fatiar-videos.mjs` ·
+   `README.md` · `AGENTS.md`.
 
 *Marcas de coleta: [observado] = verificado no repositório ou na fonte em 02/12/2026;
 [inferência] = juízo nosso, arguido e contestável; [LACUNA] = o que falta e de quem é a falta.*

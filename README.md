@@ -20,7 +20,8 @@ privado `tw-automacao-desafio` (cláusula 5.1.f do Regulamento).
 | **Solução** | **PAUTA** — Pauta de Produção e Prazos |
 | **Protótipo** | [`prototipo.html`](prototipo.html) — abre com duplo clique, sem rede |
 | **Produto de dados** | [`prototypes/plano/`](prototypes/plano/) — 6 vistas, offline, sem dependências |
-| **Pitch** | [`docs/pitch/`](docs/pitch/) — deck de 7 slides, b-roll, landing e composição 3D |
+| **Segunda via** | **Sinal** — módulo de PCP ([`docs/solucao/resumo-sinal.md`](docs/solucao/resumo-sinal.md), app em [`apps/pcp/`](apps/pcp/)); a apresentação de pitch está em `docs/solucao/sinal-pitch.pdf` |
+| **Pitch** | [`docs/pitch/`](docs/pitch/) — deck de 7 slides, b-roll, landing, composição 3D e o [backend do pitch](docs/pitch/backend-pitch.md) |
 | **Demoday** | 03/12/2026, 14h — pitch 5 min + 3 min de perguntas |
 
 ---
