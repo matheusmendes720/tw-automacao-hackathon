@@ -14,7 +14,7 @@
 > reformulação do deck) · Base: `main` em `09a2163` · Peça de trabalho, para a sessão de
 > reformulação do deck.
 
-## TL;DR — a leitura em dez linhas
+## TL;DR — a leitura em catorze linhas
 
 1. **O repo tem quatro peças de pitch em coexistência, de dois produtos diferentes.** Três são
    do **PAUTA** (`docs/pitch/deck.html`, `docs/pitch/roteiro-4min.md`,
@@ -56,6 +56,11 @@
     atribui à norma um requisito que a norma não enuncia. [observado]
 13. **O que falta para o palco é uma folha, não um slide**: a ficha de 19 afirmações com a premissa, a
     fonte e a resposta de 40 s (§14), mais a reserva escrita dos 3 minutos de perguntas. [inferência]
+14. **As medições da operação estreitam o modelo e mudam o eixo do valor.** A premissa de volume do
+    caso base é **deliberadamente conservadora**, o HH por skid tem um **teto de dimensionamento** em vez
+    de ser uma promessa, e o valor do produto passa de «fazer mais» a **«promessa cumprível»**. A
+    decisão **9.13** (levar esse eixo à lâmina 7) está **aberta**; os números medidos ficam no
+    repositório privado (5.1.f) — no repositório público fica a forma (§13.2). [observado]
 
 ---
 
@@ -1631,16 +1636,23 @@ falta não é um slide novo — é a folha que sustenta os minutos em que a banc
 
 ## 12. Lacunas de coleta
 
-Ordenadas pelo que falta para o palco. O estado é o de 03/12/2026, depois da reformulação do deck.
+Ordenadas pelo que falta para o palco. O estado é o de 03/12/2026, depois da reformulação do deck
+**e da medição da operação** — que entrou no pitch por fora e restringe o modelo (§13.2).
 
 1. **Não existe número de «minutos de administração por OS».** É o número que fecha o eixo B e o
    slide 6 pós-visita; só sai de uma sessão de medição na TW. [LACUNA] — **aberta**.
 2. **Não existe número de pedidos nem de modelos por mês.** É o que impede desenhar a torre de
-   métodos (I1) e a escada do gráfico P1. [LACUNA] — **aberta**, e é a premissa mais frágil do
-   slide 6 (§14, linha 13).
+   métodos (I1) e a escada do gráfico P1. [LACUNA] — **fechada em 03/12/2026**: o volume foi medido
+   sobre os registos próprios da operação, com data de corte em 03/12/2026. A premissa do caso base
+   (6 skids/mês) é **deliberadamente conservadora** — foi fixada abaixo do ritmo medido, e por isso
+   o caso base **subestima** o valor. O número medido não é publicado (5.1.f): no repositório
+   público fica a forma, e ela está escrita na §13.2.
 3. **O número «um método por modelo» não tem denominador.** O KPI `1 por pedido → 1 por modelo`
    está no slide 3 com a premissa «medimos em 3 skids na primeira semana», mas não diz quantos
-   pedidos e quantos modelos há hoje. [LACUNA] — **aberta**.
+   pedidos e quantos modelos há hoje. [LACUNA] — **parcial em 03/12/2026**: o denominador passou a
+   existir por medição (volume de pedidos e variedade de modelos), mas o **KPI continua a ser uma
+   medida de piloto** — o «1 por modelo» só se prova nos 3 skids da primeira semana. Falta a ligação
+   entre o denominador medido e o número de métodos que hoje estão registados.
 4. **O grau de risco 3 está em slide público com a ressalva «leitura a confirmar».** [LACUNA] —
    **fechada no palco**: a reformulação tirou o aviso do slide; fica para a reserva (§6.6).
 5. **A banda de custo da hora (R$ 30,40–53,93) não tinha a fonte impressa no slide.** [LACUNA] —
@@ -1660,8 +1672,8 @@ Ordenadas pelo que falta para o palco. O estado é o de 03/12/2026, depois da re
 11. **O Sinal publica um cenário de ROI de −37,8 %.** [LACUNA] — **fechada pela decisão** (§9.9).
 12. **A apresentação do Sinal não passa por nenhum portão.** [LACUNA] — **fechada pela decisão**
     (§9.10); o binário continua fora do manifesto.
-13. **O número de pedidos e de modelos por mês continua em falta.** [LACUNA] — **aberta** (duplica
-    a 2; o Sinal também dependia dela).
+13. **O número de pedidos e de modelos por mês continua em falta.** [LACUNA] — **fechada em
+    03/12/2026** (duplica a 2): o volume foi medido; o valor não é publicado.
 14. **A nota da lâmina 2 antecipava o argumento da lâmina 3.** A `.nota` da lâmina 2 dizia o
     diagnóstico que é a tese da lâmina 3. [LACUNA] — **fechada em 03/12/2026** (S-4): a nota ficou em «Origem do diagnóstico: leitura da operação.» e o diagnóstico passou inteiro para a fala da lâmina 3.
 15. **O deck atribuía à norma um requisito que a norma não enuncia.** «passaporte digital de SST,
@@ -1674,6 +1686,17 @@ Ordenadas pelo que falta para o palco. O estado é o de 03/12/2026, depois da re
 17. **Não há guião escrito para os três minutos de perguntas do demoday.** [LACUNA] — **nova**
     (§16 S-1).
 18. **A lâmina 7 dá o repositório e não o contacto.** [LACUNA] — **nova** (§9.12); sugestão S-7.
+19. **O HH por skid tem um teto de dimensionamento que o slide 6 não declara.** 34,5 h/skid com
+    2 montadores dá ~8 skids/mês `[premissa]`; com o volume medido, uma das duas premissas tem de
+    ceder — ou o HH por skid desce, ou a equipa é maior do que a do caso base. [LACUNA] — **nova em
+    03/12/2026**: os dados medidos impõem um **teto**, não uma promessa; o modelo tem de declarar a
+    faixa de equipa em vez de tratar 34,5 h como constante. O valor do teto fica no repositório
+    privado (5.1.f).
+20. **A lâmina 7 ainda pede em volume e custo, e o eixo do valor já não é esse.** O pedido final é
+    «3–5 skids, 30 min com a montagem e o acompanhamento»; a medição da operação sustenta outro
+    eixo — **promessa cumprível**: prazos cumpridos, receita recuperada, fila vazia e garantia
+    auditável. [LACUNA] — **nova em 03/12/2026**: o pitch e o pedido ainda não foram rebaseados.
+    Decisão **9.13**; sugestão **S-11**.
 
 ---
 
@@ -1681,8 +1704,8 @@ Ordenadas pelo que falta para o palco. O estado é o de 03/12/2026, depois da re
 
 O §9 listou dez decisões que este documento não tomava. **Três estão fixadas por escrito** — no
 TL;DR do guião pré-banca (`docs/pitch/roteiro-pre-banca.md`) — e as outras **sete são o que o deck
-reformulado já faz**, lidas no próprio deck em 03/12/2026. Duas decisões novas apareceram entretanto
-e **continuam abertas**.
+reformulado já faz**, lidas no próprio deck em 03/12/2026. **Três decisões novas** apareceram desde
+então e **continuam abertas**; a última (9.13) foi criada pela medição da operação (§13.2).
 
 | # | Decisão | Estado | Valor | Onde está aplicada | O que fecha |
 |---|---|---|---|---|---|
@@ -1698,6 +1721,7 @@ e **continuam abertas**.
 | 9.10 | Que peça se projecta? | **[observado] no deck** | o deck HTML de sete lâminas | `docs/pitch/deck.html` | — |
 | **9.11 (nova)** | O que acontece às figuras S1, S2 e S6? | **aberta** | três saídas: (a) ficam como o rascunho do deck do eixo B; (b) viram a reserva de imagens do Q&A; (c) apagam-se | — | o destino de 41 KB de HTML já desenhado e auditado |
 | **9.12 (nova)** | O contacto | **aberta** | a lâmina 7 dá o repositório, mas não há quem falar com | lâmina 7 | o fecho do pedido |
+| **9.13 (nova)** | O eixo do valor: «fazer mais» ou «promessa cumprível»? | **aberta** | três saídas: (a) a lâmina 7 continua a pedir volume e custo (3–5 skids, 30 min); (b) o pedido passa a ser a promessa cumprida — prazos cumpridos, receita recuperada, fila vazia, garantia auditável; (c) o pedido mantém o volume e acrescenta a promessa como segunda promessa | lâmina 7 · guião pré-banca §5 | a coerência entre o que a medição sustenta e o que o pitch promete |
 
 **As três fixadas por escrito valem mais do que as sete lidas no deck.** Uma decisão escrita no
 guião que se vai seguir amanhã é um compromisso; uma decisão lida no slide é um facto consumado — e
@@ -1710,6 +1734,31 @@ Com o eixo A fixado, **três peças que já existiam ficam fora do palco**: as f
 S2 é o único número externo que o pitch tinha (60,6 % · 30,5 % · 76 %), a S6 é a ponte do tempo e do
 dinheiro, e a S1 é a abertura «sete portões, uma pessoa». Nenhuma está errada — estão a servir o
 outro eixo. A pergunta que fica em aberto é só o que se faz com elas, e está escrita em §9.11.
+
+### 13.2 O que a medição da operação deixa na mesa
+
+Em 03/12/2026 a operação foi medida sobre os registos próprios (data de corte 03/12/2026). **O
+resultado não substitui o modelo — restringe-o**, e chega ao pitch por fora: até agora o modelo
+era a fonte de todas as promessas; a partir de agora há medição atrás de duas delas. No
+repositório **privado** ficam os números; no público fica **a forma** — e a forma é esta:
+
+| O que a medição restringe | A forma que pode ser dita em público | O que fica no repositório privado |
+|---|---|---|
+| o volume real | «a premissa de volume do caso base é deliberadamente conservadora» | o volume medido e a sua série |
+| o HH por skid | «o HH tem um teto de dimensionamento: o modelo tem de declarar a faixa de equipa» | o valor do teto e as leituras possíveis |
+| o valor do produto | «promessa cumprível: prazos cumpridos, receita recuperada, fila vazia, garantia auditável» | a base medida de cada uma |
+| a promessa de capacidade | «o valor não é fazer mais» — a promessa de capacidade não vai para o pitch | o patamar real da operação |
+
+Duas consequências que o palco sente já. **A promessa de capacidade sai do argumentário**: o
+estudo de viabilidade enuncia «8 → 12 skids por mês, mais 50 %», e o volume medido — acima da
+premissa do caso base — torna essa promessa frágil: descrever um patamar de produção como
+novidade é prometer o que a operação já faz. **A restrição que sobra não é o volume, é o HH por
+skid** (lacuna 19): é esse o número que os 3 skids da primeira semana têm de medir, por etapa. E
+é por isso que o valor do produto passa a ser a **promessa cumprível** — prazos cumpridos,
+receita recuperada, fila vazia e garantia auditável. [observado + inferência]
+
+**Nenhuma linha do deck muda por causa disto sem uma decisão escrita** — 9.13 e S-11 estão
+abertas, e o guião pré-banca continua a ser o que se diz amanhã.
 
 ---
 
@@ -1731,13 +1780,13 @@ está; *resposta* é a fala de até 40 s; *armadilha* é a pergunta que apanha.
 | 4 | «Quatro registos, quatro lugares, nenhum ligado» | quatro fontes de informação, agora enumeradas no slide | `docs/knowledge-base/ciclo-os-logica.md` §2 | «São quatro fontes, não quatro registos oficiais — e nenhuma tem dono nem data de revisão.» | contar três: o slide antigo contava três; o novo enumera os quatro |
 | 5 | «Nenhum destes males se resolve com mais software — resolvem-se com registo» | juízo do argumentário | — | «Exato: não digitalizamos o estoque nem a ergonomia. Escrevemos o método, e o registo nasce com ele.» | deixar parecer que a ferramenta resolve o problema |
 | 6 | «0 → 9 etapas com registo por skid» | o roteiro de montagem tem nove etapas | `docs/solucao/resumo-solucao.md` §2.1 | «Nove etapas do roteiro; hoje não há registo em nenhuma.» | «zero» = ausência de registo, não ausência de etapa |
-| 7 | «34,5 h → 23,2 h por skid · −33 %» | 1.035 min → 695 min; modelo da equipa | `docs/solucao/resumo-solucao.md` §2.1 · `docs/solucao/slide6-roteiro.md` | «É o nosso modelo do roteiro de montagem. A premissa está impressa no slide e medimos em 3 skids na primeira semana.» | apresentar como medido: é `[estimativa]` |
+| 7 | «34,5 h → 23,2 h por skid · −33 %» | 1.035 min → 695 min; modelo da equipa; **e o HH por skid tem teto**: com o volume medido, 34,5 h só fecha se a equipa for maior do que a do caso base (lacuna 19) | `docs/solucao/resumo-solucao.md` §2.1 · `docs/solucao/slide6-roteiro.md` | «É o nosso modelo do roteiro de montagem. A premissa está impressa no slide e medimos em 3 skids na primeira semana — por etapa, que é a leitura que fecha a conta com o volume real.» | apresentar como medido: é `[estimativa]`; e dizer que 34,5 h é o HH do futuro: é o modelo de hoje |
 | 8 | «−11,3 h-homem devolvidas por skid» | a diferença entre os dois números de cima | idem | «São as mesmas 11,3 h, por skid.» | confundir h-homem com horas de relógio |
 | 9 | «Cada método distinto custa uma avaliação de risco, um treinamento e uma ficha» | a relação «o custo cresce com o número de métodos» é **nossa** [inferência]; a fonte [10] sustenta a faixa de custo da má qualidade, não a relação | [10] | «O custo cresce com o número de métodos, não com o número de pedidos. Daí a conta do slide seguinte.» | citar «15–20 % das vendas»: é o benchmark, não o nosso número |
 | 10 | «Zero CAPEX, zero integração proprietária, corre sem rede» | auto-suficiência medida: zero referências externas | `docs/prototipo/validation.md` §1 | «O protótipo é HTML offline, com QR e folha; o custo marginal de um skid novo é de minutos.» | dizer «zero CAPEX» quando o pacote tem R$ 2.700–4.600 — esse CAPEX é ergonomia |
 | 11 | «Captura real do protótipo, a correr offline · dados sintéticos de demonstração» | a tela é real; os dados são de demonstração | `docs/pitch/capturas/produto-pauta-expedicao.png` (1160×870) | «A tela é o protótipo a correr, na etapa de expedição. Os dados são de demonstração — o que vamos medir são os 3 skids do pedido.» | **não** apresentar os dados da tela como registos da TW |
 | 12 | «uma tela, cinco saídas» | o mesmo registo alimenta ordem de produção, PGR, ergonomia, qualidade e horas | `docs/solucao/resumo-solucao.md` §3 | «Cinco saídas do mesmo registo, sem integração e sem rede.» | prometer cinco integrações |
-| 13 | «R$ 3.591 por mês · 79,8 h a R$ 45/h (6 skids + 2 quadros) · payback de 0,8 a 1,3 mês» | 6 skids × 11,3 h + 2 quadros × 6,0 h = 79,8 h × R$ 45/h; pacote R$ 2.700–4.600 | `docs/solucao/business-case.md` §2 e §4 | «Com 6 skids por mês, o caso central dá R$ 3.591 e o payback de 0,8 a 1,3 mês. No pior canto da banda — R$ 30,40 a 4 skids — o pacote paga-se em menos de dois meses.» | **o volume (6 skids/mês) é a premissa mais frágil**: é o dado que se pede ao sócio |
+| 13 | «R$ 3.591 por mês · 79,8 h a R$ 45/h (6 skids + 2 quadros) · payback de 0,8 a 1,3 mês» | 6 skids × 11,3 h + 2 quadros × 6,0 h = 79,8 h × R$ 45/h; pacote R$ 2.700–4.600; **os 6 skids/mês são uma premissa deliberadamente conservadora**, fixada abaixo do volume medido | `docs/solucao/business-case.md` §2 e §4 | «Com 6 skids por mês — uma premissa conservadora, de propósito — o caso central dá R$ 3.591 e o payback de 0,8 a 1,3 mês. No pior canto da banda — R$ 30,40 a 4 skids — o pacote paga-se em menos de dois meses.» | **a premissa mais frágil é o par volume × HH, não o volume sozinho**: 6 skids é conservador, mas 34,5 h por skid tem teto (lacuna 19) |
 | 14 | «R$ 508,50 por skid a R$ 45/h · banda de custo-hora R$ 30,40–53,93» + «SINAPI/Caixa 2026-BA» | R$ 45/h é premissa nossa, dentro da banda de custo-hora | [9] | «O R$ 45/h é a nossa premissa; a banda de mercado vai de R$ 30,40 a R$ 53,93, e a conclusão não muda em nenhuma célula da sensibilidade.» | apresentar R$ 45/h como se viesse da fonte: é premissa dentro da banda |
 | 15 | «R$ 0 de software · pacote de R$ 2.700 a R$ 4.600» | software R$ 0 `[medido]`; implantação R$ 700–1.100 e ergonomia R$ 2.000–3.500 `[estimativa]` | `docs/solucao/business-case.md` §4 | «Zero é o software. O resto é implantação e ergonomia — CAPEX, não licença.» | deixar «R$ 0» ser lido como «grátis» |
 | 16 | «o PGR recebe o registo por etapa» (NR-17 17.3.5, impresso) | a norma exige que os **resultados da avaliação ergonómica** integrem o inventário de riscos do PGR; o registo por etapa é onde esses resultados ficam (alcance, postura, carga) | [11] | «O que a NR-17 exige é que os resultados da avaliação ergonómica integrem o inventário de riscos do PGR. Alcance, postura e carga ficam registados por etapa — por isso a integração não é trabalho extra: é o registo que já está feito.» | trocar o objeto: o PGR não recebe «o registo por etapa», recebe os resultados da avaliação — e a obrigação vem da NR-17 17.3.5, não de uma frase de efeito |
@@ -1745,7 +1794,7 @@ está; *resposta* é a fala de até 40 s; *armadilha* é a pergunta que apanha.
 | 18 | «A medir antes e depois: …» (seis métricas) | são registos que o piloto produz; nenhum é número ainda | `docs/solucao/resumo-solucao.md` §5 | «São as seis coisas que o primeiro mês passa a medir.» | dizer que já estão medidas |
 | 19 | «Ficha técnica, guião e números: github.com/…» | o repositório é público, com direitos reservados | `docs/pitch/NOTICE.md` | «Tudo o que está no slide — o método, o guião e os números com as premissas — está no repositório.» | pedir que abram o repositório a meio da apresentação |
 
-**Três respostas que valem mais do que o slide em que estão** (o resto é leitura):
+**Quatro respostas que valem mais do que o slide em que estão** (o resto é leitura):
 
 - **Ao «de onde vem o 11,3 h?»** — «Do nosso roteiro de montagem: 34,5 h hoje, 23,2 h com o método escrito,
   medidos por etapa. Está no business case com a premissa escrita, e vamos medir em 3 skids na
@@ -1755,7 +1804,12 @@ está; *resposta* é a fala de até 40 s; *armadilha* é a pergunta que apanha.
   prometer −33 % de horas-homem, sem realidade aumentada e sem amostra treinada.» — *é o teto
   experimental, não o nosso número* [4].
 - **Ao «e se o volume for outro?»** — «A sensibilidade está calculada para 4 a 10 skids por mês e
-  para toda a banda de custo-hora: em nenhuma célula o payback passa de dois meses.» [9]
+  para toda a banda de custo-hora: em nenhuma célula o payback passa de dois meses. E se o ritmo
+  real for superior ao teto da sensibilidade, o caso só fica melhor — a restrição que sobra é o HH
+  por skid, e é isso que os 3 skids vão medir.» [9]
+- **Ao «porquê 6 skids e não o ritmo real?»** — «Porque é uma premissa conservadora, de propósito: o
+  caso base está abaixo do volume real, e por isso o número que mostramos é o piso, não o tecto. O
+  que medimos na primeira semana é o HH por etapa — que é a premissa com teto (lacuna 19).»
 
 ---
 
@@ -1802,7 +1856,7 @@ alta ou média-alta são de uma linha» — foi o que aconteceu. [observado]
 
 ## 16. As sugestões que faltavam
 
-Dez acções, ordenadas pelo que compram por hora. As cinco primeiras são de hoje — **duas já estão executadas** (S-3 e S-4, em 03/12/2026).
+Onze acções, ordenadas pelo que compram por hora. As cinco primeiras são de hoje — **duas já estão executadas** (S-3 e S-4, em 03/12/2026) — e a última (S-11) foi criada pela medição da operação.
 
 | # | Sugestão | Custo | O que compra | Onde | Estado |
 |---|---|---|---|---|
@@ -1816,6 +1870,7 @@ Dez acções, ordenadas pelo que compram por hora. As cinco primeiras são de ho
 | **S-8** | **Três ecrãs para a demonstração**: o ficheiro de método, o protótipo a correr, o esquema do registo | 1 h | a URL do slide 7 só serve se alguém souber o que abrir | guião da demo | aberta |
 | **S-9** | **Uma folha para a banca**: a figura S6 e o business case em A4 | meio dia | a banca lê melhor do que ouve, e a folha sobrevive ao fim do tempo | pasta do evento | aberta |
 | **S-10** | **Guardar o eixo B**: as figuras S1, S2 e S6 já são o rascunho do deck do eixo B | baixo | o pitch de 4 min de hoje não tem o número de administração; o eixo B fica pronto para quando esse número existir | §9.11 | aberta |
+| **S-11** | **Rebasear o eixo do valor na lâmina 7**: o pedido passa de volume e custo («3–5 skids, 30 min») para promessa cumprível (prazos cumpridos, receita recuperada, fila vazia, garantia auditável), e a premissa impressa da lâmina 6 passa a declarar o volume conservador e o teto de HH por skid | meio dia (fala da lâmina 7 + premissa impressa + guião) | fecha a lacuna 20 e a decisão 9.13: o pitch passa a prometer o que a medição sustenta, e a premissa conservadora deixa de ser um número solto | lâmina 7 · guião pré-banca §5 · §14 | **aberta** (decisão 9.13) |
 
 **A folha da banca não leva a figura S2.** O contexto de mercado foi excluído do palco (§9.4) e a
 fonte primária do SEBRAE continua inacessível (lacuna 7): um número que não entra no slide não deve
@@ -1825,9 +1880,18 @@ entrar na folha, onde a banca o leria sem a ressalva que o acompanha no palco.
 são para depois da pré-banca. E S-9 é a única que vale a pena fazer se não houver tempo para mais
 nada: é o que fica na mão da banca. [inferência]
 
+**S-11 é a única que muda o que se promete** — e por isso precisa de uma decisão do dono antes da
+pré-banca: enquanto a decisão 9.13 estiver aberta, o guião continua a fechar em volume e custo, e
+o argumentário continua a prometer «fazer mais» num patamar que a medição já não sustenta.
+
 ---
 
 ## Sources
+
+**As medições da operação não têm fonte pública.** O registo (data de corte 03/12/2026) vive no
+repositório privado do desafio (`tw-automacao-desafio`), com os números; neste documento entra
+**a forma** — premissa conservadora, teto de dimensionamento, eixo do valor — e nunca o valor
+medido. [observado]
 
 1. Ipea / NIC.br — Kubota, L. C. e Rosa, M. B., «Adoção de tecnologias da Indústria 4.0 por empresas
    brasileiras», cap. 3 de *Digitalização e tecnologias da informação e comunicação: oportunidades e
