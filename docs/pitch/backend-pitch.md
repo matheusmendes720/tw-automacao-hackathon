@@ -1749,7 +1749,7 @@ e a 9.14 pela entrada do motor V8 no pitch (lacuna 17 do dossiê do método).
 | **9.11 (nova)** | O que acontece às figuras S1, S2 e S6? | **aberta** | três saídas: (a) ficam como o rascunho do deck do eixo B; (b) viram a reserva de imagens do Q&A; (c) apagam-se | — | o destino de 41 KB de HTML já desenhado e auditado |
 | **9.12 (nova)** | O contacto | **aberta** | a lâmina 7 dá o repositório, mas não há quem falar com | lâmina 7 | o fecho do pedido |
 | **9.13 (nova)** | O eixo do valor: «fazer mais» ou «promessa cumprível»? | **decidida pelo dono em 03/12/2026** | **(b) — promessa cumprível**: prazos cumpridos, receita recuperada, fila vazia e garantia auditável; o pedido (3–5 skids, 30 min, acompanhamento) mantém-se, porque é o que dá a medição | lâmina 7 (subtítulo e nota de medição) · guião pré-banca §3 e §5 | a coerência entre o que a medição sustenta e o que o pitch promete |
-| **9.14 (nova)** | O motor V8 (Fig 5) entra no pitch como produto da TW? | **decidida pelo dono em 03/12/2026** | **sim — entra**: a Fig 5 passa a ser uma das peças que a TW apresenta no pitch. O que a TW entrega é a anatomia auditada; o big-block é o objecto de referência da figura, com a fonte no catálogo do fabricante | o catálogo dos seis modelos (`docs/pitch/cena/anatomia-modelos.js`), a legenda da landing e a composição 3D | a lacuna 17 do dossiê do método (`docs/pitch/anatomia-3d.md` §10) |
+| **9.14 (nova)** | O motor V8 (Fig 5) entra no pitch como produto da TW? | **decidida pelo dono em 03/12/2026** | **sim — entra**: a Fig 5 passa a ser uma das peças que a TW apresenta no pitch. O que a TW entrega é a anatomia auditada; o big-block é o objecto de referência da figura, com a fonte no catálogo do fabricante | o catálogo dos seis modelos (`docs/pitch/cena/anatomia-modelos.js`), a legenda da landing, a composição 3D e a **reserva do deck** (`docs/pitch/deck.html`), que lista as seis peças com o papel de cada uma | a lacuna 17 do dossiê do método (`docs/pitch/anatomia-3d.md` §10) |
 
 **As três fixadas por escrito valem mais do que as sete lidas no deck.** Uma decisão escrita no
 guião que se vai seguir amanhã é um compromisso; uma decisão lida no slide é um facto consumado — e
@@ -1892,7 +1892,7 @@ gravidade alta ou média-alta são de uma linha» — foi o que aconteceu. [obse
 
 ## 16. As sugestões que faltavam
 
-Onze acções, ordenadas pelo que compram por hora. As cinco primeiras são de hoje — **duas já estão executadas** (S-3 e S-4, em 03/12/2026) — e a última (S-11) foi criada pela medição da operação.
+Onze acções, ordenadas pelo que compram por hora. As cinco primeiras são de hoje — **quatro já estão executadas** (S-3, S-4, S-5 e S-6, em 03/12/2026) — e a última (S-11) foi criada pela medição da operação, e também já está executada.
 
 | # | Sugestão | Custo | O que compra | Onde | Estado |
 |---|---|---|---|---|
@@ -1901,7 +1901,7 @@ Onze acções, ordenadas pelo que compram por hora. As cinco primeiras são de h
 | **S-3** | **Imprimir a fonte de dois números**: a banda de custo [9] e a frase da norma [11] | 2 linhas, 20 px | fecha a lacuna 5 e o N2; tira a banca da posição de «de onde vem isto?» | lâmina 6 | **executada em 03/12** |
 | **S-4** | **Cortar a nota da lâmina 2** (ou reduzi-la a «Origem: leitura da operação») | 1 linha | fecha o N1 e devolve à lâmina 3 o seu argumento | lâmina 2 | **executada em 03/12** |
 | **S-5** | **Decidir o que o insert de 25 s faz**, agora que o par antes/depois está no ecrã: (a) muda de lâmina; (b) sai e a fala ganha 25 s; (c) fica e o par deixa de se repetir | 1 frase | fecha o N3 | guião pré-banca §4 | **executada em 03/12** — opção (c): o insert fica, o par deixou de se repetir |
-| **S-6** | **A reserva do critério III**: uma captura das figuras 3D e duas frases | 1 h | o critério III (20 % da nota) está sem lâmina e sem resposta preparada | §14 | aberta |
+| **S-6** | **A reserva do critério III**: uma captura das figuras 3D e duas frases | 1 h | o critério III (20 % da nota) está sem lâmina e sem resposta preparada | §14 | **executada em 03/12** — a reserva do kit Anatomy no fim do deck (`docs/pitch/deck.html`): as seis peças, peça a peça, com o papel de cada uma escrito |
 | **S-7** | **O contacto na lâmina 7** | 1 linha | fecha o problema «contacto sem contacto» | lâmina 7 | aberta |
 | **S-8** | **Três ecrãs para a demonstração**: o ficheiro de método, o protótipo a correr, o esquema do registo | 1 h | a URL do slide 7 só serve se alguém souber o que abrir | guião da demo | aberta |
 | **S-9** | **Uma folha para a banca**: a figura S6 e o business case em A4 | meio dia | a banca lê melhor do que ouve, e a folha sobrevive ao fim do tempo | pasta do evento | aberta |
@@ -1914,9 +1914,14 @@ Onze acções, ordenadas pelo que compram por hora. As cinco primeiras são de h
 fonte primária do SEBRAE continua inacessível (lacuna 7): um número que não entra no slide não deve
 entrar na folha, onde a banca o leria sem a ressalva que o acompanha no palco.
 
-**A ordem não é arbitrária: é o que tem prazo.** S-3, S-4 e S-5 estão feitas; S-1 e S-2 fecham-se antes das 08h de hoje; S-6 a S-10
+**A ordem não é arbitrária: é o que tem prazo.** S-3, S-4, S-5 e S-6 estão feitas; S-1 e S-2 fecham-se antes das 08h de hoje; S-7 a S-10
 são para depois da pré-banca. E S-9 é a única que vale a pena fazer se não houver tempo para mais
 nada: é o que fica na mão da banca. [inferência]
+
+**A S-6 está executada (03/12/2026)**: o critério III tem resposta escrita no fim do deck — a
+**reserva do kit Anatomy**, uma página fora do ecrã com as seis peças do kit, cada uma com o seu
+papel (cinco produto da equipa, uma de um terceiro). Não custa uma das sete lâminas nem uma
+palavra do orçamento de 4:00: a reserva lê-se, não se fala. [observado]
 
 **S-11 está executada (03/12/2026)**: a lâmina 7 promete prazos, receita, fila e garantia, e mede-os
 antes e depois; a lâmina 6 declara o volume conservador no rodapé. O guião fecha em promessa
