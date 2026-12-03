@@ -38,6 +38,11 @@ const orders = csv('ordens.csv').map((o) => ({
   status: o.status,
   etapa_atual: o.etapa_atual,
   valor_estimado_brl: num(o.valor_estimado_brl),
+  responsavel: o.responsavel || '',
+  encomenda_id: o.encomenda_id || o.order_id,
+  fracao: o.fracao || '',
+  nf_status: o.nf_status || '',
+  nota_servico: o.nota_servico || '',
 }))
 
 const capacity = csv('capacidade.csv').map((c) => ({

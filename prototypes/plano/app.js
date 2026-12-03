@@ -104,10 +104,15 @@
       prioridade: o.priority || 'standard',
       kitConfirmado: o.kit_confirmed !== undefined ? !!o.kit_confirmed : true,
       dataEntrada: d2iso(o.date_entered),
-      dataPrometida: d2iso(o.due_date),
+      dataPrometida: o.due_date ? d2iso(o.due_date) : '',
       etapaAtual: o.etapa_atual || '',
       valor: num(o.valor_estimado_brl),
-      status: o.status || 'aberta'
+      status: o.status || 'aberta',
+      responsavel: o.responsavel || '',
+      encomendaId: o.encomenda_id || o.order_id || '',
+      fracao: o.fracao || '',
+      nfStatus: o.nf_status || '',
+      notaServico: o.nota_servico || ''
     };
   }).sort(function (a, b) {
     return a.dataEntrada === b.dataEntrada ? a.id.localeCompare(b.id) : a.dataEntrada.localeCompare(b.dataEntrada);
@@ -492,7 +497,7 @@
     }
     prev.forEach(function (f, i) {
       var yy = MT + i * rowH;
-      var est = f.date || f.order.dataPrometida;
+      var est = f.date || f.order.dataPrometida || f.order.dataEntrada;
       var w = Math.max(3, x(est) - x(f.order.dataEntrada));
       var cor = f.status === 'waiting-for-kit' ? 'var(--warn)' : (f.status === 'outside-window' ? 'var(--risk)' : 'var(--ok)');
       s += '<text x="' + (ML - 10) + '" y="' + (yy + 12) + '" text-anchor="end" class="label-mono">' + esc(f.order.id) + '</text>';
@@ -568,13 +573,13 @@
         ? '<button class="btn btn--sm" data-kit="' + esc(f.order.id) + '">Confirmar kit</button>' : '';
       return '<tr>' +
         '<td class="mono">' + esc(f.order.id) + '</td>' +
-        '<td>' + esc(f.order.cliente) + '</td>' +
+        '<td>' + esc(f.order.cliente) + '<br><span class="src">' + esc(f.order.encomendaId + (f.order.fracao ? ' (' + f.order.fracao + ')' : '')) + ' · ' + esc(f.order.responsavel || 'sem responsável') + '</span></td>' +
         '<td>' + esc(f.order.equipment) + '<br><span class="src">' + esc(f.order.modelo) + ' · ' + esc(f.order.prioridade) + '</span></td>' +
         '<td class="num">' + dec(f.order.horas, 1) + '</td>' +
         '<td>' + kitBadge + '</td>' +
-        '<td class="mono">' + iso2br(f.order.dataPrometida) + '</td>' +
+        '<td class="mono">' + (f.order.dataPrometida ? iso2br(f.order.dataPrometida) : '<span class="badge badge--warn">sem promessa</span>') + '</td>' +
         '<td class="mono">' + (f.date ? iso2br(f.date) : '—') + '</td>' +
-        '<td><span class="badge badge--' + st.cls + '">' + esc(st.txt) + '</span></td>' +
+        '<td><span class="badge badge--' + st.cls + '">' + esc(st.txt) + '</span>' + (f.order.nfStatus === 'pendente' ? '<br><span class="badge badge--warn">fatura pendente</span>' : '') + (f.order.notaServico === 'pendente' ? '<br><span class="badge badge--warn">nota pendente</span>' : '') + '</td>' +
         '<td class="num">' + brl(f.order.horas * RATE) + '</td>' +
         '<td>' + (btn || '<span class="src">—</span>') + '</td>' +
         '</tr>';

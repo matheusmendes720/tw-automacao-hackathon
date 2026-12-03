@@ -18,10 +18,15 @@ window.PAUTA_DATA = {
       "priority": "alta",
       "kit_confirmed": false,
       "date_entered": "2026-12-01",
-      "due_date": "2027-01-15",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 1872
+      "valor_estimado_brl": 1872,
+      "responsavel": "DEMO-RESP-01",
+      "encomenda_id": "OS-DEMO-01",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-02",
@@ -35,7 +40,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-16",
       "status": "planejada",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 936
+      "valor_estimado_brl": 936,
+      "responsavel": "DEMO-RESP-02",
+      "encomenda_id": "OS-DEMO-02",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-03",
@@ -49,7 +59,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-17",
       "status": "planejada",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 2168.4
+      "valor_estimado_brl": 2168.4,
+      "responsavel": "DEMO-RESP-03",
+      "encomenda_id": "OS-DEMO-03",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-04",
@@ -60,10 +75,15 @@ window.PAUTA_DATA = {
       "priority": "urgente",
       "kit_confirmed": false,
       "date_entered": "2026-12-04",
-      "due_date": "2027-01-18",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 2262
+      "valor_estimado_brl": 2262,
+      "responsavel": "DEMO-RESP-04",
+      "encomenda_id": "OS-DEMO-04",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-05",
@@ -77,7 +97,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-21",
       "status": "concluida",
       "etapa_atual": "liberada",
-      "valor_estimado_brl": 1645.8
+      "valor_estimado_brl": 1645.8,
+      "responsavel": "",
+      "encomenda_id": "OS-DEMO-05",
+      "fracao": "",
+      "nf_status": "faturado",
+      "nota_servico": "emitida"
     },
     {
       "order_id": "OS-DEMO-06",
@@ -91,7 +116,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-22",
       "status": "concluida",
       "etapa_atual": "liberada",
-      "valor_estimado_brl": 850.2
+      "valor_estimado_brl": 850.2,
+      "responsavel": "DEMO-RESP-02",
+      "encomenda_id": "OS-DEMO-06",
+      "fracao": "",
+      "nf_status": "faturado",
+      "nota_servico": "emitida"
     },
     {
       "order_id": "OS-DEMO-07",
@@ -105,7 +135,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-12",
       "status": "concluida",
       "etapa_atual": "liberada",
-      "valor_estimado_brl": 2620.8
+      "valor_estimado_brl": 2620.8,
+      "responsavel": "DEMO-RESP-03",
+      "encomenda_id": "OS-DEMO-07",
+      "fracao": "",
+      "nf_status": "pendente",
+      "nota_servico": "pendente"
     },
     {
       "order_id": "OS-DEMO-08",
@@ -116,10 +151,15 @@ window.PAUTA_DATA = {
       "priority": "normal",
       "kit_confirmed": false,
       "date_entered": "2026-12-10",
-      "due_date": "2027-01-24",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 1864.2
+      "valor_estimado_brl": 1864.2,
+      "responsavel": "DEMO-RESP-04",
+      "encomenda_id": "OS-DEMO-08",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-09",
@@ -133,7 +173,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-14",
       "status": "concluida",
       "etapa_atual": "liberada",
-      "valor_estimado_brl": 1045.2
+      "valor_estimado_brl": 1045.2,
+      "responsavel": "DEMO-RESP-01",
+      "encomenda_id": "OS-DEMO-09",
+      "fracao": "",
+      "nf_status": "faturado",
+      "nota_servico": "emitida"
     },
     {
       "order_id": "OS-DEMO-10",
@@ -147,7 +192,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-28",
       "status": "concluida",
       "etapa_atual": "liberada",
-      "valor_estimado_brl": 2402.4
+      "valor_estimado_brl": 2402.4,
+      "responsavel": "DEMO-RESP-02",
+      "encomenda_id": "OS-DEMO-10",
+      "fracao": "",
+      "nf_status": "faturado",
+      "nota_servico": "emitida"
     },
     {
       "order_id": "OS-DEMO-11",
@@ -161,7 +211,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-19",
       "status": "planejada",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 2893.8
+      "valor_estimado_brl": 2893.8,
+      "responsavel": "DEMO-RESP-03",
+      "encomenda_id": "ENC-DEMO-07",
+      "fracao": "1/2",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-12",
@@ -175,7 +230,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-21",
       "status": "concluida",
       "etapa_atual": "liberada",
-      "valor_estimado_brl": 1669.2
+      "valor_estimado_brl": 1669.2,
+      "responsavel": "DEMO-RESP-04",
+      "encomenda_id": "OS-DEMO-12",
+      "fracao": "",
+      "nf_status": "faturado",
+      "nota_servico": "pendente"
     },
     {
       "order_id": "OS-DEMO-13",
@@ -186,10 +246,15 @@ window.PAUTA_DATA = {
       "priority": "normal",
       "kit_confirmed": false,
       "date_entered": "2026-12-17",
-      "due_date": "2027-01-31",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 2410.2
+      "valor_estimado_brl": 2410.2,
+      "responsavel": "DEMO-RESP-01",
+      "encomenda_id": "OS-DEMO-13",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-14",
@@ -203,7 +268,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-27",
       "status": "planejada",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 2215.2
+      "valor_estimado_brl": 2215.2,
+      "responsavel": "",
+      "encomenda_id": "OS-DEMO-14",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-15",
@@ -217,7 +287,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-02-04",
       "status": "em_andamento",
       "etapa_atual": "acabamento_testes",
-      "valor_estimado_brl": 2496
+      "valor_estimado_brl": 2496,
+      "responsavel": "DEMO-RESP-03",
+      "encomenda_id": "ENC-DEMO-08",
+      "fracao": "1/3",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-16",
@@ -231,7 +306,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-02-05",
       "status": "planejada",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 1021.8
+      "valor_estimado_brl": 1021.8,
+      "responsavel": "DEMO-RESP-04",
+      "encomenda_id": "OS-DEMO-16",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-17",
@@ -242,10 +322,15 @@ window.PAUTA_DATA = {
       "priority": "normal",
       "kit_confirmed": false,
       "date_entered": "2026-12-23",
-      "due_date": "2027-02-06",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 2254.2
+      "valor_estimado_brl": 2254.2,
+      "responsavel": "DEMO-RESP-01",
+      "encomenda_id": "OS-DEMO-17",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-18",
@@ -259,7 +344,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-02-07",
       "status": "planejada",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 858
+      "valor_estimado_brl": 858,
+      "responsavel": "DEMO-RESP-02",
+      "encomenda_id": "OS-DEMO-18",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-19",
@@ -273,7 +363,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-02-11",
       "status": "planejada",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 1630.2
+      "valor_estimado_brl": 1630.2,
+      "responsavel": "DEMO-RESP-03",
+      "encomenda_id": "OS-DEMO-19",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-20",
@@ -287,7 +382,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-01-31",
       "status": "em_andamento",
       "etapa_atual": "acabamento_testes",
-      "valor_estimado_brl": 2215.2
+      "valor_estimado_brl": 2215.2,
+      "responsavel": "DEMO-RESP-04",
+      "encomenda_id": "OS-DEMO-20",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-21",
@@ -301,7 +401,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-02-18",
       "status": "planejada",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 1770.6
+      "valor_estimado_brl": 1770.6,
+      "responsavel": "",
+      "encomenda_id": "OS-DEMO-21",
+      "fracao": "",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-22",
@@ -312,10 +417,15 @@ window.PAUTA_DATA = {
       "priority": "alta",
       "kit_confirmed": false,
       "date_entered": "2027-01-05",
-      "due_date": "2027-02-19",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 2667.6
+      "valor_estimado_brl": 2667.6,
+      "responsavel": "DEMO-RESP-02",
+      "encomenda_id": "ENC-DEMO-07",
+      "fracao": "2/2",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-23",
@@ -329,7 +439,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-02-21",
       "status": "planejada",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 1107.6
+      "valor_estimado_brl": 1107.6,
+      "responsavel": "DEMO-RESP-03",
+      "encomenda_id": "ENC-DEMO-08",
+      "fracao": "2/3",
+      "nf_status": "",
+      "nota_servico": ""
     },
     {
       "order_id": "OS-DEMO-24",
@@ -343,7 +458,12 @@ window.PAUTA_DATA = {
       "due_date": "2027-02-25",
       "status": "planejada",
       "etapa_atual": "nao_iniciada",
-      "valor_estimado_brl": 826.8
+      "valor_estimado_brl": 826.8,
+      "responsavel": "DEMO-RESP-04",
+      "encomenda_id": "ENC-DEMO-08",
+      "fracao": "3/3",
+      "nf_status": "",
+      "nota_servico": ""
     }
   ],
   "capacity": [
