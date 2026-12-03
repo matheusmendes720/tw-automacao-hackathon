@@ -228,6 +228,11 @@ servido por qualquer servidor estático a partir da raiz do repositório (as fig
 vivem em `docs/pitch/anatomia/shots/`, por isso a raiz do repositório é a raiz do
 servidor).
 
+**No telefone, instala-se como uma app.** O manifesto (`manifest.webmanifest`) declara o
+ecrã em `standalone`: no Android, «adicionar ao ecrã principal» cria o ícone **PA** e a app
+abre sem a barra do browser; no iOS, «partilhar → adicionar ao ecrã principal` faz o mesmo.
+A cor da barra do sistema é a do tema (`#0b0f14`) e os ícones são do próprio registo visual.
+
 **No site publicado, as figuras vêm de outro sítio — e a app sabe onde.** O manifesto
 publica a app em `/suprimentos/` e as figuras do caderno em `/anatomia/shots/`; o caminho
 resolve-se em runtime, com a segunda hipótese a entrar quando a primeira falha (é o próprio
