@@ -248,7 +248,14 @@ function dataDeIdx(idx) {
   return iData(d);
 }
 function dtDeIdx(idx) { return dataDeIdx(idx) + ' ' + String(Math.round((idx % 1) * H_UTIL)).padStart(2, '0') + 'h'; }
-function fmtData(iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+/* Data ISO -> DD/MM/AAAA. Uma ordem sem data prometida (campo vazio no CSV)
+   escreve "sem data" — nunca "undefined/undefined/". */
+function fmtData(iso) {
+  if (!iso) return 'sem data';
+  var p = String(iso).split('-');
+  if (p.length < 3) return 'sem data';
+  return p[2] + '/' + p[1] + '/' + p[0];
+}
 
 function horasPorEtapa(codigo, custom) {
   var e = ETAPA[codigo];
@@ -973,9 +980,13 @@ function renderCronograma(c) {
         html += '<span class="gantt__barra gantt__barra--espera" title="Espera: ' + esc(et.nome) + ' ate a passagem" style="left:' + px(s.fim) + 'px;width:' + lw + 'px"></span>';
       }
     });
-    var diaPrometida = idxDia(o.due_date);
-    if (diaPrometida >= ini && diaPrometida <= fim) {
-      html += '<span class="gantt__prometida" title="Data prometida ao cliente: ' + fmtData(o.due_date) + '" style="left:' + px(diaPrometida) + 'px"></span>';
+    /* A data prometida so existe quando o cliente a tem. Uma OS travada nao
+       tem promessa: sem marca, sem data inventada no primeiro dia do plano. */
+    if (o.due_date) {
+      var diaPrometida = idxDia(o.due_date);
+      if (diaPrometida >= ini && diaPrometida <= fim) {
+        html += '<span class="gantt__prometida" title="Data prometida ao cliente: ' + fmtData(o.due_date) + '" style="left:' + px(diaPrometida) + 'px"></span>';
+      }
     }
     html += '<span class="gantt__hoje" title="Dia de referencia" style="left:' + px(c.ref) + 'px"></span>';
     html += '</td></tr>';
