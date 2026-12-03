@@ -246,7 +246,7 @@
       "id": "artefato/video-story",
       "tipo": "artefato",
       "caminho": "docs/pitch/video-story/",
-      "o_que_e": "Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta"
+      "o_que_e": "Pacote do animatic do insert: MP4 de 24 s com locução PT-BR, legendas, as falas e o pipeline que o monta — e o mapa vídeo→zona que diz ao simulador a que zona e a que estado pertence cada clip"
     },
     {
       "id": "artefato/vistas-modelo",
@@ -2794,7 +2794,7 @@
       "de": "pitch/video-story",
       "para": "artefato/video-story",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 4
     },
     {
       "de": "pitch/video-story",
@@ -2818,7 +2818,7 @@
       "de": "pitch/video-story",
       "para": "pitch/dreamina-video",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "pitch/video-story",
@@ -2890,7 +2890,7 @@
       "de": "processo/progresso",
       "para": "artefato/video-story",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 4
     },
     {
       "de": "processo/progresso",
