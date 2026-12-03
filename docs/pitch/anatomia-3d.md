@@ -613,23 +613,37 @@ outra em espaço de tela*, porque o pintor não consegue ordenar o que se escond
 decisões honestas: o **rotor da bomba não é modelado** (está dentro da carcaca fechada) e a
 **vedação é desenhada em seccionada**, com as faces, o anel e a mola como peças irmãs.
 
-### 8.1 A mesma figura dentro da cena 3D
+### 8.1 As figuras dentro da cena 3D
 
 ```bash
 node docs/pitch/anatomia/build-fig1-motobomba.mjs --cena   # -> docs/pitch/cena/anatomia-motobomba.js
+node docs/pitch/anatomia/build-fig2-painel.mjs     --cena   # -> docs/pitch/cena/anatomia-painel.js
+node docs/pitch/anatomia/build-fig3-incendio.mjs   --cena   # -> docs/pitch/cena/anatomia-incendio.js
+node docs/pitch/anatomia/build-fig4-hydro-mpc.mjs  --cena   # -> docs/pitch/cena/anatomia-hydro-mpc.js
+node docs/pitch/anatomia/build-fig5-v8.mjs         --cena   # -> docs/pitch/cena/anatomia-v8.js
+node docs/pitch/anatomia/build-fig6-eta.mjs        --cena   # -> docs/pitch/cena/anatomia-eta.js
 ```
 
-A Fig 1 não vive só no desenho. Com `--cena` o mesmo builder exporta a geometria que o audit
-registou — cada peça com a forma verdadeira (corpo de revolução ou caixa), em milímetros, e os
-três vetores de movimento das camadas L1 a L3 — para `docs/pitch/cena/anatomia-motobomba.js`. A
-cena `docs/pitch/composicao-servicos-3d.html` lê esse ficheiro e transforma-o em malha:
-trinta e sete peças e um drill de quatro níveis, que o scroll abre dentro da banda da
-moto-bomba.
+As seis figuras não vivem só no desenho. Com `--cena` cada builder exporta a
+geometria que o audit registou — cada peça com a forma verdadeira (corpo de
+revolução, caixa, prisma ou bola), em milímetros, o material da paleta e os três
+vetores de movimento das camadas L1 a L3 — para um manifesto em
+`docs/pitch/cena/anatomia-<nome>.js`. A exportação vive no módulo comum
+(`tw-kit.mjs`, função `escreverCena`): a Fig 1 foi a primeira e as outras cinco
+usam o mesmo caminho, com o mesmo formato.
 
-**Uma fonte, duas saídas.** O desenho e a cena não podem discordar: o autoteste compara o
-manifesto com a figura já versionada (`docs/pitch/anatomia/motobomba.html`) e falha se uma peça,
-um grupo ou um vetor divergirem. Para mudar a geometria, muda-se a figura e corre-se o gerador
-de novo.
+**Um manifesto, dois consumidores.** A cena `docs/pitch/composicao-servicos-3d.html`
+e a planta 3D (`docs/privado/produto/planta-3d/`, fora do git) leem os manifestos
+pelo mesmo conversor, `docs/pitch/cena/cena-three.js`: cada peça vira uma malha
+(`revolução` → corpo de revolução, `caixa` → BoxGeometry, `prisma` → ExtrudeGeometry
+no referencial registado, `bola` → SphereGeometry) e o drill aplica os vetores de
+movimento por nível. A cena do pitch abre o drill com o scroll na banda da
+moto-bomba; na planta o ativo fica no chão da fábrica e o clique abre as camadas.
+
+**Uma fonte, duas saídas.** O desenho e a cena não podem discordar: o autoteste
+compara o manifesto com a figura já versionada (ex.: `docs/pitch/anatomia/motobomba.html`)
+e falha se uma peça, um grupo ou um vetor divergirem. Para mudar a geometria,
+muda-se a figura e corre-se o gerador de novo.
 
 **O que a cena não leva.** O 3D desenha a *forma* registada de cada peça — o volume que o
 audit mediu. Os detalhes que na figura são traço (as nervuras do motor, os raios da ventoinha,
@@ -653,7 +667,7 @@ está dentro da carcaça fechada.
 | 10 | A vedação da Fig 1 sai pelo lado do alojamento ou é um cartucho montado no veio? | Fig 1 L3: muda o gesto desenhado e a peça que se factura |
 | 11 | As portas dos painéis da TW abrem a que ângulo? (60° é convenção de desenho) | Fig 2 e Fig 3: o setor do ângulo e o gesto da L3 |
 | 12 | O manómetro instalado é de 40, 50 ou 63 mm? O modelo WIKA exacto não é público | Fig 1 e Fig 3: o corpo do instrumento desenhado |
-| 13 | A dobra animada entra também na cena WebGL? | Fig 2, Fig 3 e Fig 4: a cena 3D ainda mostra a porta estática — e a Fig 4 ainda não foi exportada para a cena (`--cena`) |
+| 13 | A dobra animada entra também na cena WebGL? | Fig 2, Fig 3 e Fig 4: as três já exportam `--cena` (o prisma da folha vem na posição auditada), mas a cena mostra a porta estática — a dobra animada do SVG ainda não tem equivalente no WebGL |
 | 14 | O chassi do Hydro MPC é mesmo em inox AISI 304, ou pintado como os skids da TW? | Fig 4: o material e o acabamento do chassi |
 | 15 | A vedação da CR 45-4 é o cartucho HQQE montado no veio ou no alojamento? | Fig 4 L3: o gesto desenhado da peça de stock |
 | 16 | A porta do quadro de comando do Hydro MPC abre a 60° ou a 90°? (60° é convenção de desenho) | Fig 4: o setor do ângulo |

@@ -7,7 +7,7 @@
  * outra em espaco de tela (o audit nao consegue ordenar o que se esconde).
  */
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -701,4 +701,104 @@ export function page({ title, theme, svg, pieces, levels, cameras, caption, fig 
   const scripts = kitScript() + (dobras.length ? latheScript() + dobraScript() : "")
     + liveScript({ ...data, root, stageClass: "tw-stage", buttonClass: "tw-part" });
   return k.pageHtml({ title, theme, body: `<style>${CSS}</style>${body}`, script: scripts, width });
+}
+
+/* ------------------------------------------------- a saida WebGL (--cena) */
+
+export const MM_POR_UNIDADE = 10;   /* a figura e desenhada em unidades de 10 mm */
+
+/**
+ * A forma registada de uma peca, em milimetros. Corpo de revolucao (frame +
+ * perfil), caixa, prisma (frame + poligono extrudido no eixo) e bola; o que
+ * nao tem volume registado (tubos, linhas) fica fora do manifesto.
+ */
+export function formaEmMilimetros(shape) {
+  if (!shape) return null;
+  if (shape.kind === "body") {
+    return {
+      tipo: "revolucao",
+      origem: shape.F.o.map((v) => v * MM_POR_UNIDADE),
+      eixo: shape.F.a,
+      u: shape.F.u,
+      v: shape.F.v,
+      perfil: shape.poly.map(([s, r]) => [s * MM_POR_UNIDADE, r * MM_POR_UNIDADE]),
+    };
+  }
+  if (shape.kind === "box") {
+    return {
+      tipo: "caixa",
+      centro: shape.o.map((v) => v * MM_POR_UNIDADE),
+      eixos: shape.axes,
+      metade: shape.half.map((v) => v * MM_POR_UNIDADE),
+    };
+  }
+  if (shape.kind === "prism") {
+    return {
+      tipo: "prisma",
+      origem: shape.F.o.map((v) => v * MM_POR_UNIDADE),
+      eixo: shape.F.a,
+      u: shape.F.u,
+      v: shape.F.v,
+      poligono: shape.poly.map(([x, y]) => [x * MM_POR_UNIDADE, y * MM_POR_UNIDADE]),
+      s0: shape.s0 * MM_POR_UNIDADE,
+      s1: shape.s1 * MM_POR_UNIDADE,
+    };
+  }
+  if (shape.kind === "ball") {
+    return {
+      tipo: "bola",
+      centro: shape.o.map((v) => v * MM_POR_UNIDADE),
+      raio: shape.r * MM_POR_UNIDADE,
+    };
+  }
+  return null;
+}
+
+/**
+ * O manifesto que a cena WebGL carrega: as pecas com a forma verdadeira que o
+ * audit registou, o material (a cor da figura), os grupos e os niveis de
+ * separacao. Tudo em milimetros, no referencial do kit (z para cima).
+ */
+export function manifestoCena(sc, { fonte, pieces, levels }) {
+  const pecas = sc.items
+    .map((item) => ({
+      nome: item.name,
+      grupo: item.piece,
+      ...(item.material ? { material: item.material } : {}),
+      forma: formaEmMilimetros(item.shapes[0]),
+      m1: item.m1.map((v) => v * MM_POR_UNIDADE),
+      m2: item.m2.map((v) => v * MM_POR_UNIDADE),
+      m3: item.m3.map((v) => v * MM_POR_UNIDADE),
+    }))
+    .filter((peca) => peca.forma);
+  return {
+    versao: 2,
+    unidade: "mm",
+    fonte,
+    grupos: Object.fromEntries(Object.entries(pieces).map(([id, peca]) => [id, peca.name])),
+    niveis: levels.map((nivel, indice) => ({ id: `L${indice}`, say: nivel.say, pecas: nivel.pieces ?? [] })),
+    pecas,
+  };
+}
+
+/** Escreve o manifesto que a cena carrega. */
+export function escreverCena(sc, { nome, ficheiro, titulo, fonte, pieces, levels, gerador }) {
+  const manifesto = manifestoCena(sc, { fonte, pieces, levels });
+  const cabecalho = [
+    `/* Geometria auditada da ${titulo}, em milimetros.`,
+    " *",
+    ` * Gerado por: node docs/pitch/anatomia/${gerador} --cena`,
+    " * Consumido por: docs/pitch/composicao-servicos-3d.html e pela planta 3D",
+    " * (docs/privado/produto/planta-3d/), atraves do conversor cena/cena-three.js.",
+    " *",
+    " * Nao editar a mao: o ficheiro e reescrito pelo gerador. Para mudar a",
+    " * geometria, muda-se a figura e corre-se o gerador de novo.",
+    " */",
+    `globalThis.${nome} = ` + JSON.stringify(manifesto, null, 2) + ";",
+    "",
+  ].join("\n");
+  mkdirSync(dirname(ficheiro), { recursive: true });
+  writeFileSync(ficheiro, cabecalho, "utf8");
+  console.log("wrote", ficheiro, manifesto.pecas.length, "pecas");
+  return manifesto;
 }

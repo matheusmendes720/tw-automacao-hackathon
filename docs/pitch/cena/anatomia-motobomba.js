@@ -1,13 +1,14 @@
 /* Geometria auditada da Fig 1 (conjunto motobomba acoplado), em milimetros.
  *
  * Gerado por: node docs/pitch/anatomia/build-fig1-motobomba.mjs --cena
- * Consumido por: docs/pitch/composicao-servicos-3d.html
+ * Consumido por: docs/pitch/composicao-servicos-3d.html e pela planta 3D
+ * (docs/privado/produto/planta-3d/), atraves do conversor cena/cena-three.js.
  *
  * Nao editar a mao: o ficheiro e reescrito pelo gerador. Para mudar a
  * geometria, muda-se a figura e corre-se o gerador de novo.
  */
 globalThis.ANATOMIA_MOTOBOMBA = {
-  "versao": 1,
+  "versao": 2,
   "unidade": "mm",
   "fonte": "Fig 1 - conjunto motobomba acoplado, auditado pelo kit Anatomy",
   "grupos": {
@@ -51,6 +52,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.plate",
       "grupo": "base",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -100,6 +102,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.beam0",
       "grupo": "base",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -149,6 +152,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.beam1",
       "grupo": "base",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -198,6 +202,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.cross0",
       "grupo": "base",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -247,6 +252,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.cross1",
       "grupo": "base",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -296,6 +302,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.foot0",
       "grupo": "base",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -345,6 +352,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.foot1",
       "grupo": "base",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -394,6 +402,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.foot2",
       "grupo": "base",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -443,6 +452,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.foot3",
       "grupo": "base",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -492,6 +502,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.anchors",
       "grupo": "base",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -541,6 +552,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "base.tag",
       "grupo": "base",
+      "material": "cinza",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -590,6 +602,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.body",
       "grupo": "motor",
+      "material": "azul",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -658,6 +671,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.fan",
       "grupo": "motor",
+      "material": "azul",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -730,6 +744,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.shield",
       "grupo": "motor",
+      "material": "azul",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -794,6 +809,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.gland",
       "grupo": "motor",
+      "material": "metal",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -854,6 +870,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.shaft",
       "grupo": "motor",
+      "material": "metal",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -914,6 +931,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.box",
       "grupo": "motor",
+      "material": "azul",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -963,6 +981,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.eye",
       "grupo": "motor",
+      "material": "metal",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1023,6 +1042,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.pt100",
       "grupo": "motor",
+      "material": "dourado",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -1072,6 +1092,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.nameplate",
       "grupo": "motor",
+      "material": "cinza",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -1121,6 +1142,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.foot0",
       "grupo": "motor",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -1170,6 +1192,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "motor.foot1",
       "grupo": "motor",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -1219,6 +1242,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "coupling.hub-motor",
       "grupo": "coupling",
+      "material": "metal",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1279,6 +1303,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "coupling.tyre",
       "grupo": "coupling",
+      "material": "borracha",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1339,6 +1364,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "coupling.hub-pump",
       "grupo": "coupling",
+      "material": "metal",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1399,6 +1425,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.pedestal",
       "grupo": "pump",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -1448,6 +1475,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.riser",
       "grupo": "pump",
+      "material": "metal",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -1497,6 +1525,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.shaft",
       "grupo": "pump",
+      "material": "cinza",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1557,6 +1586,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.seal-face",
       "grupo": "pump",
+      "material": "cinza",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1625,6 +1655,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.seal-ring",
       "grupo": "pump",
+      "material": "dourado",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1693,6 +1724,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.seal-spring",
       "grupo": "pump",
+      "material": "metal",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1753,6 +1785,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.housing",
       "grupo": "pump",
+      "material": "vermelho",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1813,6 +1846,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.casing",
       "grupo": "pump",
+      "material": "vermelho",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1885,6 +1919,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.cover",
       "grupo": "pump",
+      "material": "vermelho",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -1945,6 +1980,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.nozzle",
       "grupo": "pump",
+      "material": "vermelho",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -2005,6 +2041,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.nozzle-flange",
       "grupo": "pump",
+      "material": "vermelho",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -2065,6 +2102,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.discharge-parafusos",
       "grupo": "pump",
+      "material": "inox",
       "forma": {
         "tipo": "caixa",
         "centro": [
@@ -2114,6 +2152,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.gauge-stem",
       "grupo": "pump",
+      "material": "dourado",
       "forma": {
         "tipo": "revolucao",
         "origem": [
@@ -2174,6 +2213,7 @@ globalThis.ANATOMIA_MOTOBOMBA = {
     {
       "nome": "pump.gauge",
       "grupo": "pump",
+      "material": "dourado",
       "forma": {
         "tipo": "revolucao",
         "origem": [
