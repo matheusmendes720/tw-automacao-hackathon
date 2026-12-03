@@ -29,7 +29,7 @@ export const TETO_PALAVRAS = 580
 export const INSERT_S = 25
 /* O insert do app: o ecrã do protótipo mobile, que abre logo depois de
    anunciar a solucao. Corre por baixo da fala, como o outro. */
-export const INSERT_APP_S = 21
+export const INSERT_APP_S = 28
 /* A fala tem de ocupar pelo menos 85% do tecto da lâmina: abaixo disso o slide
  * fica sem fala e o pitch encolhe. */
 export const MINIMO_LAMINA = 0.85
@@ -463,7 +463,7 @@ export function verificarGuiao(texto, { raiz = RAIZ } = {}) {
     `a fala ocupa pelo menos ${Math.round(MINIMO_LAMINA * 100)}% do orçamento (${total})`,
   )
 
-  /* os dois inserts: o b-roll de 25 s na lamina do hoje, e o do app de 21 s
+  /* os dois inserts: o b-roll de 25 s na lamina do hoje, e o do app de 28 s
      logo depois de anunciar a solucao. Nenhum dos dois come palavra. */
   const comInsert = laminas.filter((l) => l.insert > 0)
   add(comInsert.length === 2, `há dois inserts (há ${comInsert.length})`)
