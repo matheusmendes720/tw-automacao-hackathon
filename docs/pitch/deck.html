@@ -2,10 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>PAUTA — pitch de 7 slides, um por critério</title>
-<meta name="description" content="Sete slides, um por critério de avaliação: o método escrito, o protótipo a correr offline e os números de modelo com a premissa ao lado.">
+<title>PAUTA — 7 lâminas e a reserva do kit Anatomy</title>
+<meta name="description" content="Sete lâminas, um por critério de avaliação, e a reserva do kit Anatomy: o método escrito, o protótipo a correr offline e os números de modelo com a premissa ao lado.">
 <style>
-/* Deck do pitch — 7 slides, um por critério I–V. 1920×1080 por slide.
+/* Deck do pitch — 7 slides, um por critério I–V, e a reserva do kit Anatomy.
+   1920×1080 por slide.
    Mesma linguagem de arte do mood board publico do repositorio:
    grafite, laranja de marca, marfim. Tipografia real (nada de texto gerado
    por imagem) para os números normativos saírem perfeitos.
@@ -181,6 +182,13 @@ h1 em{font-style:normal;color:var(--tw)}
   font:600 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
   border:1px solid var(--line2);color:var(--ink);padding:13px 17px;background:rgba(11,13,16,.6);
 }
+/* --- a reserva do kit Anatomy: as seis pecas e a orientacao de cada uma --- */
+.rack{position:absolute;right:96px;top:150px;width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rack .peca{border:1px solid var(--line2);background:var(--bg2);padding:22px 24px;display:flex;flex-direction:column;gap:12px;height:280px}
+.rack .peca .fig{font:700 20px/1 var(--mono);letter-spacing:.16em;color:var(--steel)}
+.rack .peca .nome{font:650 26px/1.2 var(--sans);color:var(--ink)}
+.rack .peca .papel{margin-top:auto;font:600 20px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+.rack .peca .papel.da-terceira{color:var(--amber)}
 </style>
 </head>
 <body>
@@ -400,6 +408,35 @@ h1 em{font-style:normal;color:var(--tw)}
   <div class="rodape">
     <span class="esq">Escuderia CADEIA · 03/12/2026</span>
     <span class="dir">07 / 07</span>
+  </div>
+</section>
+
+<!-- RESERVA · O KIT ANATOMIA (critério III) -->
+<section class="slide reserva">
+  <div class="cabecalho">
+    <span class="kicker">a reserva</span>
+    <span class="selo">Critério III · escalabilidade</span>
+  </div>
+  <div class="corpo limpo" style="width:880px">
+    <h1>O mesmo método, <em>em qualquer máquina</em>.</h1>
+    <p class="sub">A anatomia de um equipamento — auditada, cotada de catálogo, aberta em quatro camadas: o registo por etapa do PAUTA aplicado ao desenho técnico.</p>
+    <div class="lista" style="gap:20px">
+      <div class="item"><span class="marc">01</span><span class="txt"><h3>Cinco peças da equipa</h3><p>Motobomba, painel, incêndio, booster e motor V8: o que entregamos é a anatomia auditada, e a camada de peça de stock é o que a Garantia e a Manutenção vendem.</p></span></div>
+      <div class="item"><span class="marc">02</span><span class="txt"><h3>Uma peça de um terceiro</h3><p>A ETA fica no kit a mostrar a escala do que o método cobre — não é produto nosso, e o ecrã diz isso.</p></span></div>
+    </div>
+    <p class="nota">Kit Anatomy: geometria auditada, com a cota de catálogo impressa em cada desenho.</p>
+  </div>
+  <div class="rack">
+    <div class="peca"><span class="fig">Fig 1</span><span class="nome">Conjunto motobomba acoplado</span><span class="papel">produto da equipa</span></div>
+    <div class="peca"><span class="fig">Fig 2</span><span class="nome">Secção do painel de comando</span><span class="papel">produto da equipa</span></div>
+    <div class="peca"><span class="fig">Fig 3</span><span class="nome">Conjunto de incêndio</span><span class="papel">produto da equipa</span></div>
+    <div class="peca"><span class="fig">Fig 4</span><span class="nome">Conjunto de pressurização Hydro MPC-F</span><span class="papel">produto da equipa</span></div>
+    <div class="peca"><span class="fig">Fig 5</span><span class="nome">Motor V8 de 7 litros</span><span class="papel">produto da equipa</span></div>
+    <div class="peca"><span class="fig">Fig 6</span><span class="nome">ETA compacta de 100 L/s</span><span class="papel da-terceira">de um terceiro</span></div>
+  </div>
+  <div class="rodape">
+    <span class="esq">Reserva · o kit Anatomy, peça a peça</span>
+    <span class="dir">Reserva</span>
   </div>
 </section>
 
