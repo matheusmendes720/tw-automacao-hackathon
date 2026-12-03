@@ -769,10 +769,10 @@ node docs/pitch/anatomia/build-fig6-eta.mjs           --3d   # -> docs/pitch/ana
 A bandeira `--3d` gera só a página 3D e salta o desenho SVG: o portão do kit (a ordem de
 profundidade em ~111 estados) demora minutos, e o SVG não muda com esta alteração.
 
-**O portão.** `scripts/testes/anatomia-3d.test.mjs` (oito verificações) corre no
+**O portão.** `scripts/testes/anatomia-3d.test.mjs` (onze verificações) corre no
 `validate-pitch-3d.yml`: as seis páginas existem, nenhuma carrega recurso externo, o three.js
 está em linha, o JS inline faz *parse*, cada peça tem forma, cada dobra tem dobradiça e ângulo,
-e a câmara de cada nível é a da figura.
+a câmara de cada nível é a da figura, e o corte fecha o interior com face sólida.
 
 **O que a cena 3D não leva.** Como na cena da §8.1: o detalhe que no desenho é traço (hachuras,
 texto, nervuras) é superfície, não volume.
@@ -786,6 +786,14 @@ São os quatro gestos que a pesquisa de 03/12/2026 verificou no sector
 (docs/pesquisa/plantas-virtuais-3d-web.md): o explode contínuo, o corte ao
 vivo, o X-ray e a proveniência do número. O explode mede a distância a cada
 peça no sítio onde ela está, e a cota só aparece com a sua fonte.
+
+**A face de corte é sólida.** O plano de recorte sozinho deixa o interior da peça
+aberto — vê-se o vazio, como se a peça fosse uma casca de papel. A cena fecha o
+corte com a técnica do *stencil*: as costas de cada peça incrementam o stencil, a
+frente decrementam, e um plano coplanar com o corte pinta-se só onde o stencil
+ficou marcado. É a face de corte que o Engine-X mostra e que o corte planar não
+mostrava. A cor vem do tema (vermelho no escuro, vermelho fechado no claro) e a
+tampa mede-se pela diagonal da cena — nunca à mão.
 
 **A fronteira de publicação.** As seis páginas 3D saem de figuras que já são públicas neste repo:
 entram no manifesto e no site por decisão do dono (03/12/2026), com o three.js em linha — abrem
@@ -827,6 +835,11 @@ cotas medidas — e **não tinha o gesto**: o cursor contínuo, o corte ao vivo,
 rótulo de proveniência do número chegaram à cena em 03/12/2026 (§9). O dossiê completo,
 com 46 fontes verificadas, está em
 `docs/pesquisa/plantas-virtuais-3d-web.md`.
+
+**O que a cena já leva do standard.** Os quatro gestos do §9 e a **face de corte
+sólida** — o corte fecha o interior da peça em vez de a deixar aberta. Das seis
+decisões do dossiê, a 5 (*deep-link* por hash, `#nivel=2`) continua por fazer; a 6 deixa a
+medição interactiva de fora.
 
 **A decisão que sai de lá.** O port web não muda de caminho: para ficheiro único sem rede,
 a geometria gerada por código continua a ser mais barata do que glTF embutido em base64
