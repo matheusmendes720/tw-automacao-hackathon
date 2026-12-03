@@ -18,7 +18,7 @@ window.SUPRIMENTOS_DATA = {
       "priority": "alta",
       "kit_confirmed": false,
       "date_entered": "2026-12-01",
-      "due_date": "2027-01-15",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
       "valor_estimado_brl": 1872
@@ -60,7 +60,7 @@ window.SUPRIMENTOS_DATA = {
       "priority": "urgente",
       "kit_confirmed": false,
       "date_entered": "2026-12-04",
-      "due_date": "2027-01-18",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
       "valor_estimado_brl": 2262
@@ -116,7 +116,7 @@ window.SUPRIMENTOS_DATA = {
       "priority": "normal",
       "kit_confirmed": false,
       "date_entered": "2026-12-10",
-      "due_date": "2027-01-24",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
       "valor_estimado_brl": 1864.2
@@ -186,7 +186,7 @@ window.SUPRIMENTOS_DATA = {
       "priority": "normal",
       "kit_confirmed": false,
       "date_entered": "2026-12-17",
-      "due_date": "2027-01-31",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
       "valor_estimado_brl": 2410.2
@@ -242,7 +242,7 @@ window.SUPRIMENTOS_DATA = {
       "priority": "normal",
       "kit_confirmed": false,
       "date_entered": "2026-12-23",
-      "due_date": "2027-02-06",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
       "valor_estimado_brl": 2254.2
@@ -312,7 +312,7 @@ window.SUPRIMENTOS_DATA = {
       "priority": "alta",
       "kit_confirmed": false,
       "date_entered": "2027-01-05",
-      "due_date": "2027-02-19",
+      "due_date": "",
       "status": "aguardando_material",
       "etapa_atual": "nao_iniciada",
       "valor_estimado_brl": 2667.6
