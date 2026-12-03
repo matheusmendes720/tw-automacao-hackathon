@@ -291,12 +291,14 @@ test('assetsDoArtefacto copia media versionada e nunca um .md', () => {
 test('as imagens reais do deck sao todas versionadas e reconhecidas', () => {
   const html = readFileSync(join(raiz, 'docs/pitch/deck.html'), 'utf8')
   const assets = assetsDoArtefacto('docs/pitch/deck.html', html, new Set(ficheirosVersionados()))
-  /* Cinco ilustracoes + os quatro quadros do insert que entram nas laminas 3 e 4,
-   * com o par antes/depois, a legenda e o KPI. */
-  assert.equal(assets.length, 9, 'cinco ilustracoes e quatro quadros do insert, veio ' + assets.length)
-  assert.ok(assets.every((a) => a.endsWith('.jpg')), 'todas .jpg')
-  assert.equal(assets.filter((a) => a.startsWith('docs/pitch/illustrations/')).length, 5, 'cinco ilustracoes')
+  /* Tres ilustracoes + os quatro quadros do insert que entram nas laminas 3 e 4,
+   * com o par antes/depois e a legenda, mais a captura real do prototipo da lamina 5. */
+  assert.equal(assets.length, 8, 'tres ilustracoes, quatro quadros do insert e a captura, veio ' + assets.length)
+  assert.equal(assets.filter((a) => a.endsWith('.jpg')).length, 7, 'as sete imagens geradas')
+  assert.equal(assets.filter((a) => a.endsWith('.png')).length, 1, 'a captura real do prototipo')
+  assert.equal(assets.filter((a) => a.startsWith('docs/pitch/illustrations/')).length, 3, 'tres ilustracoes')
   assert.equal(assets.filter((a) => a.startsWith('docs/pitch/frames/')).length, 4, 'quatro quadros do insert')
+  assert.ok(assets.includes('docs/pitch/capturas/produto-pauta-expedicao.png'), 'a captura real do prototipo entra no site')
 })
 
 /* O portao apanha nomes de pessoas pelo resumo criptografico — o nome nao
