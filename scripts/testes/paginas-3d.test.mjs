@@ -457,3 +457,13 @@ test('a landing declara a orientacao de cada peca', () => {
     'a legenda tem de dizer quando a peca e de um terceiro');
 });
 
+test('a composicao 3D ja nao chama ao V8 demonstrador', () => {
+  const comp = ler('docs/pitch/composicao-servicos-3d.html');
+  /* A Fig 5 entrou no pitch como produto da TW por decisao do dono em
+   * 03/12/2026: a cena nao pode chamar-lhe demonstrador. */
+  assert.doesNotMatch(comp, /demonstrador/i,
+    'a cena nao pode chamar de demonstrador a uma peca que e da TW');
+  assert.match(comp, /produto da TW/,
+    'a cena tem de declarar a orientacao da Fig 5');
+});
+

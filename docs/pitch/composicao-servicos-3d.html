@@ -1096,18 +1096,18 @@
       estacoes: estacoes.map((z, i) => ({ z, cor: CORES_ZONA[i] })),
     });
 
-    /* ---- os dois demonstradores do metodo ---- */
-    /* A Fig 5 (motor V8) e a Fig 6 (ETA de 100 L/s) nao sao produtos da
-     * TW: sao a escala do que o metodo cobre (lacuna 17 do doc do
-     * metodo — a decisao do dono sobre a entrada do V8 no pitch). Sao
-     * montados na cena para o catalogo se ver inteiro: o V8 na bancada
-     * de ensaios, a ETA ao fundo da nave. */
+    /* ---- as duas pecas sem estacao ---- */
+    /* As duas figuras do kit que nao tem estacao na nave. A Fig 5 (motor V8)
+     * entra no pitch como produto da TW por decisao do dono em 03/12/2026
+     * (lacuna 17 do doc do metodo, fechada): esta na bancada de ensaios da
+     * propria TW. A Fig 6 (ETA de 100 L/s) e de um terceiro — SAAE Amparo/SP
+     * — e fica ao fundo da nave, a mostrar a escala do que o metodo cobre. */
     function modeloPorId(id) {
       const modelos = (CATALOGO && CATALOGO.modelos) || [];
       return modelos.find((modelo) => modelo.id === id) || null;
     }
 
-    function anexarDemonstrador(id, x, y, z) {
+    function anexarPeca(id, x, y, z) {
       const modelo = modeloPorId(id);
       if (!modelo) return null;
       const manifesto = globalThis[modelo.figura];
@@ -1137,8 +1137,8 @@
       }
     }
     scene.add(gBancada);
-    anexarDemonstrador('v8', 23, 1.14, -44);
-    anexarDemonstrador('eta', 0, 0, -214);
+    anexarPeca('v8', 23, 1.14, -44);
+    anexarPeca('eta', 0, 0, -214);
     const totalScroll = -stationSpacing * 5;
     const cameraTimeline = anim.timeline({
       scrollTrigger: {
