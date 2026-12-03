@@ -9,6 +9,7 @@
   <script src="vendor/three.min.js"></script>
   <script src="vendor/anim.js"></script>
   <script src="cena/cena-three.js"></script>
+  <script src="cena/fabrica.js"></script>
   <script src="cena/anatomia-modelos.js"></script>
   <script src="cena/anatomia-motobomba.js"></script>
   <script src="cena/anatomia-painel.js"></script>
@@ -371,7 +372,7 @@
     <div class="bottom-bar">
       <div>
         <div class="hint" id="scroll-hint">Role para navegar</div>
-        <p class="legend"><b>Cena ilustrativa.</b> Geometria e valores de <b>referência</b> de catálogos públicos e de editais de compra pública (WEG, Grundfos, Schneider, Danfoss, PNCP) — não são medições de um skid da TW. Fontes: docs/pitch/requisitos-simulacao-3d.md e docs/pitch/anatomia-3d.md</p>
+        <p class="legend"><b>Cena ilustrativa.</b> Geometria e valores de <b>referência</b> de catálogos públicos e de editais de compra pública (WEG, Grundfos, Schneider, Danfoss, PNCP) — não são medições de um skid da TW. Fontes: docs/pitch/requisitos-simulacao-3d.md e docs/pitch/anatomia-3d.md. O <b>galpão é genérico</b>, inventado para a cena — a planta da TW é material sigiloso e não entra no site público.</p>
       </div>
       <div class="controls">
         <button id="btn-explode">Explodir peças</button>
@@ -427,9 +428,9 @@
         alt: 'Conjunto motobomba acoplado sobre base metálica, desenhado com a geometria auditada da Fig 1: à esquerda a chapa da base com as suas duas vigas e os quatro pés, sobre ela o corpo do motor cinzento com a caixa de terminais por cima e a ventoinha atrás; ao centro o acoplamento de três cubos, e à direita a bomba azul com o pedestal, a carcaça, a tampa aparafusada, o recalque vertical com o flange e o manómetro por cima. A vedação mecânica está dentro do mancal, a dourado. Role dentro desta cena para separar os quatro conjuntos, abrir a bomba e retirar a vedação do mancal.',
         tag: 'Ref. Fig 1 · PNCP SAAE Amparo' },
       { title: 'Plano geral da linha',
-        desc: 'Os seis skids alinhados em perspectiva, vistos de lado: a linha inteira da fábrica numa só imagem.',
+        desc: 'Os seis skids alinhados em perspectiva, vistos de lado: a linha inteira da fábrica numa só imagem, com a ETA de 100 L/s ao fundo da nave e o V8 na bancada de ensaios.',
         ref: 'Composição do modelo · seis skids a 35 m de espaçamento',
-        alt: 'Vista geral da linha de seis skids em perspectiva, vista de lado e ligeiramente de cima: à frente e à esquerda o skid de processo com a sua bomba azul, atrás dele o conjunto de incêndio de base vermelha, o skid de dosagem com o tanque branco, o booster com as três bombas cinzentas, o painel de comando e, ao fundo e à direita, a motobomba acoplada sobre a sua base. A fila recua da esquerda para a direita do quadro.',
+        alt: 'Vista geral da linha de seis skids em perspectiva, vista de lado e ligeiramente de cima: à frente e à esquerda o skid de processo com a sua bomba azul, atrás dele o conjunto de incêndio de base vermelha, o skid de dosagem com o tanque branco, o booster com as três bombas cinzentas, o painel de comando e, ao fundo e à direita, a motobomba acoplada sobre a sua base. A fila recua da esquerda para a direita do quadro. Ao fundo, encostada à parede, a ETA de 100 L/s com os seus quatro módulos; à direita, na bancada de ensaios, o motor V8 seccionado.',
         tag: 'Cena ilustrativa · composição do modelo' }
     ];
 
@@ -457,60 +458,30 @@
     renderer.domElement.setAttribute('aria-hidden', 'true');
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(palette.bg);
+    /* O fundo e a cor do ar da nave, nao a cor do ecra: com a cor do ecra,
+     * o fundo da nave era um vazio preto e a cena parecia cortada. */
+    const CEU = 0x1d242e;
+    scene.background = new THREE.Color(CEU);
     /* A nevoa tem duas densidades, e nao uma so. Nas cenas e fechada: a
      * estacao seguinte, ainda por montar, flutuava no fundo como destroco e
      * agora e um fantasma. No pull-back geral a fila inteira tem de se ver
      * de uma vez, a 200 m: esconder a estacao a 48 m e mostrar a fila a
      * 200 m sao exigencias opostas da mesma nevoa, por isso ela muda com a
      * camara em vez de ser um numero unico. */
-    const NEVOA_CENA = 0.024;
-    const NEVOA_PULLBACK = 0.0025;
-    scene.fog = new THREE.FogExp2(palette.bg, NEVOA_CENA);
+    /* A nevoa afinou com o galpao: a parede do fundo e a ETA ao longe temem
+     * de se ver, e a estacao seguinte ainda se desvanece. */
+    const NEVOA_CENA = 0.011;
+    const NEVOA_PULLBACK = 0.0035;
+    scene.fog = new THREE.FogExp2(CEU, NEVOA_CENA);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 300);
     camera.position.set(0, 8, 22);
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.3);
-    scene.add(ambient);
-
-    const sun = new THREE.DirectionalLight(0xffffff, 0.85);
-    sun.position.set(15, 25, 15);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
-    sun.shadow.camera.near = 0.5;
-    sun.shadow.camera.far = 100;
-    sun.shadow.camera.left = -40;
-    sun.shadow.camera.right = 40;
-    sun.shadow.camera.top = 40;
-    sun.shadow.camera.bottom = -40;
-    scene.add(sun);
-
-    const rim = new THREE.DirectionalLight(palette.azul, 0.6);
-    rim.position.set(-20, 10, -20);
-    scene.add(rim);
-
-    const fill = new THREE.DirectionalLight(palette.dourado, 0.2);
-    fill.position.set(20, 5, -10);
-    scene.add(fill);
-
-    const floorGeo = new THREE.PlaneGeometry(200, 600);
-    const floorMat = new THREE.MeshStandardMaterial({
-      color: palette.bg,
-      roughness: 0.85,
-      metalness: 0.1
-    });
-    const floor = new THREE.Mesh(floorGeo, floorMat);
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.z = -150;
-    floor.receiveShadow = true;
-    scene.add(floor);
-
-    const grid = new THREE.GridHelper(200, 100, 0x2a3340, 0x1a222c);
-    grid.position.y = 0.02;
-    grid.position.z = -150;
-    grid.scale.z = 6;
-    scene.add(grid);
+    /* A luz e o galpao sao o mesmo modulo (cena/fabrica.js): a laje de
+     * betao, as paredes de chapa, as colunas, as vigas, as luminarias
+     * high bay e o rig de luz. Antes, o chao tinha a cor do fundo e a
+     * cena era um vazio preto com um grid por cima; agora e um sitio. */
+    const luzChave = () => scene.getObjectByName('luz-chave');
 
     const stations = [];
     const stationSpacing = 35;
@@ -649,7 +620,7 @@
     function stationBase(z) {
       const g = new THREE.Group();
       g.position.set(0, 0, z);
-      const base = createBox(9, 0.4, 5.5, palette.escuro, 0, 0.2, 0, g, 'base-estrutural', new THREE.Vector3(0, -1.5, 0));
+      const base = createBox(13, 0.4, 6.5, palette.escuro, 0, 0.2, 0, g, 'base-estrutural', new THREE.Vector3(0, -1.5, 0));
       base.material.roughness = 0.7;
       base.material.metalness = 0.2;
       return g;
@@ -863,6 +834,15 @@
         -((min[1] + max[1]) / 2) * ESCALA_MM
       );
       const maqueta = g.children.slice();
+      if (troca) {
+        /* A maqueta cede o lugar a peca auditada: e o mesmo equipamento,
+         * com a geometria que o audit mediu. A base estrutural fica —
+         * e o chao da estacao. */
+        for (const filho of maqueta) {
+          if (filho.name === 'base-estrutural') continue;
+          filho.visible = false;
+        }
+      }
       g.add(res.grupo);
       modelosPorEstacao.set(estacao, {
         modelo, manifesto, pecas: res.pecas, grupo: res.grupo, maqueta, troca: !!troca
@@ -896,23 +876,27 @@
       return ((progresso - comeco) / (fim - comeco)) * 3;
     }
 
-    function aplicarModelos() {
+    function aplicarModelos(progresso) {
       let nivel = 0;
       let estacao = -1;
       for (const par of modelosPorEstacao) {
         const indice = par[0];
         const modelo = par[1];
-        const valor = nivelDoModelo(indice, scrollProgress);
+        const valor = nivelDoModelo(indice, progresso);
         const dentro = valor > 0.001;
-        /* Nas estacoes que sao a linha de servico, a maqueta cede lugar a
-         * peca auditada enquanto o drill abre. */
+        /* A peca auditada fica sempre em cena: a maqueta ja cedeu o
+         * lugar (ver anexarModelo). E o drill que a abre. */
         if (modelo.troca) {
-          for (const filho of modelo.maqueta) filho.visible = !dentro;
-          modelo.grupo.visible = dentro;
+          for (const filho of modelo.maqueta) {
+            if (filho.name === 'base-estrutural') continue;
+            filho.visible = false;
+          }
+          modelo.grupo.visible = true;
         }
         /* O botao "explodir pecas" e o primeiro nivel do drill: quem o
-         * carrega ve os conjuntos separados, como na figura. */
-        const f1 = Math.max(Math.min(valor, 1), dentro ? explodeState.value : 0);
+         * carrega ve os conjuntos separados, como na figura. Vale para a
+         * peca auditada, mesmo fora da banda do drill. */
+        const f1 = Math.max(Math.min(valor, 1), explodeState.value);
         const f2 = Math.min(Math.max(valor - 1, 0), 1);
         const f3 = Math.min(Math.max(valor - 2, 0), 1);
         for (const peca of modelo.pecas) {
@@ -1097,6 +1081,64 @@
     const BANDA = 0.15;          /* 15% de scroll por cena (secao 3.2 do contrato) */
     const VIA = 0.06;            /* a viagem ocupa 40% da banda; o resto e paragem */
     const estacoes = stations.map(s => s.position.z);
+
+    /* ---- o galpao ---- */
+    /* A nave onde a linha esta montada: laje, paredes, colunas,
+     * luminarias, bancadas, paletes e portico. O galpao e generico e
+     * inventado para a cena — a planta da TW e material sigiloso e
+     * nunca entra no site publico (5.1.f). */
+    const CORES_ZONA = [palette.azul, palette.vermelho, palette.verde, palette.azul, palette.dourado, palette.cinza];
+    globalThis.FABRICA.montar(scene, {
+      largura: 90,
+      zInicio: 40,
+      zFim: -240,
+      altura: 11,
+      estacoes: estacoes.map((z, i) => ({ z, cor: CORES_ZONA[i] })),
+    });
+
+    /* ---- os dois demonstradores do metodo ---- */
+    /* A Fig 5 (motor V8) e a Fig 6 (ETA de 100 L/s) nao sao produtos da
+     * TW: sao a escala do que o metodo cobre (lacuna 17 do doc do
+     * metodo — a decisao do dono sobre a entrada do V8 no pitch). Sao
+     * montados na cena para o catalogo se ver inteiro: o V8 na bancada
+     * de ensaios, a ETA ao fundo da nave. */
+    function modeloPorId(id) {
+      const modelos = (CATALOGO && CATALOGO.modelos) || [];
+      return modelos.find((modelo) => modelo.id === id) || null;
+    }
+
+    function anexarDemonstrador(id, x, y, z) {
+      const modelo = modeloPorId(id);
+      if (!modelo) return null;
+      const manifesto = globalThis[modelo.figura];
+      if (!manifesto || !globalThis.CENA_THREE) return null;
+      const res = CENA_THREE.montarFigura(manifesto, { escala: ESCALA_MM, voltas: VOLTAS });
+      if (!res.pecas.length) return null;
+      const min = res.extensao.min;
+      const max = res.extensao.max;
+      res.grupo.position.set(
+        -((min[0] + max[0]) / 2) * ESCALA_MM,
+        -min[2] * ESCALA_MM,
+        -((min[1] + max[1]) / 2) * ESCALA_MM
+      );
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.add(res.grupo);
+      scene.add(g);
+      return g;
+    }
+
+    const gBancada = new THREE.Group();
+    gBancada.position.set(23, 0, -44);
+    createBox(3.4, 0.18, 2.4, palette.metal, 0, 1.05, 0, gBancada, 'bancada-ensaios');
+    for (const dx of [-1.5, 1.5]) {
+      for (const dz of [-1, 1]) {
+        createBox(0.12, 1.05, 0.12, palette.escuro, dx, 0.52, dz, gBancada, 'perna-bancada');
+      }
+    }
+    scene.add(gBancada);
+    anexarDemonstrador('v8', 23, 1.14, -44);
+    anexarDemonstrador('eta', 0, 0, -214);
     const totalScroll = -stationSpacing * 5;
     const cameraTimeline = anim.timeline({
       scrollTrigger: {
@@ -1122,7 +1164,13 @@
       }
     });
 
-    /* Cada cena: a camara viaja ate a estacao e fica la. */
+    /* ---- a camara: uma pose por estacao, lida do scroll ---- */
+    /* A camara nao viaja por tweens encadeados. Com tweens, cada estacao
+     * escrevia camera.position por sua conta e, quando o scroll voltava
+     * para tras, os valores ja capturados voltavam a escrever por cima
+     * dos valores da cena activa: a camara ficava encravada num skid que
+     * nao era a cena a vista. A pose e agora uma funcao do scroll — o
+     * mesmo scroll da sempre a mesma pose, venha de onde vier. */
     const posicoes = [
       { x: 0, y: 7.0 },
       { x: 2.4, y: 6.2 },
@@ -1131,21 +1179,76 @@
       { x: -2.0, y: 6.8 },
       { x: 0.6, y: 5.0 }
     ];
-    posicoes.forEach((p, i) => {
-      cameraTimeline.to(camera.position, {
-        x: p.x, y: p.y, z: estacoes[i] + (i === 5 ? ENQUADRAMENTO_MOTOBOMBA : ENQUADRAMENTO), duration: VIA
-      }, i * BANDA);
-    });
-    /* Nas estacoes com peca auditada, a camara aproxima-se na banda do
-     * drill: a peca real ocupa o quadro e abre as suas camadas. A distancia
-     * sai da pegada que o catalogo mediu — nao de numeros a mao. */
+
+    /* A pose de paragem de cada estacao: a camara para a 13,5 m do skid
+     * (a moto-bomba a 10,5 m) e nao a meio do caminho. */
+    const ALVO = posicoes.map((p, i) => ({
+      x: p.x,
+      y: p.y,
+      z: estacoes[i] + (i === 5 ? ENQUADRAMENTO_MOTOBOMBA : ENQUADRAMENTO)
+    }));
+
+    /* A inclinacao de cada estacao. As rotacoes seguem a secao 3.2 do
+     * contrato: a do incendio e a rotacao de 20 graus (0,35 rad), o
+     * booster fica com a camara baixa. */
+    const rotacoes = [
+      { x: -0.15, y: 0 },
+      { x: -0.12, y: 0.35 },
+      { x: -0.18, y: -0.20 },
+      { x: -0.10, y: 0.22 },
+      { x: -0.14, y: -0.12 },
+      { x: -0.17, y: 0 }
+    ];
+
+    /* A pose de paragem: onde e com que inclinacao a camara fica. */
+    const PARAGEM = ALVO.map((alvo, i) => ({
+      x: alvo.x, y: alvo.y, z: alvo.z,
+      rx: rotacoes[i].x, ry: rotacoes[i].y
+    }));
+
+    /* O primeiro plano de cada peca auditada: a distancia sai da pegada
+     * que o catalogo mediu — nao de numeros a mao. E a camara mira a peca:
+     * a inclinacao da cena foi feita para a estacao a 13,5 m, e a peca
+     * esta a 10 m e a menos de 2 m do chao. Sem mirar, a peca auditada
+     * aparece na borda do quadro em vez de no centro. */
+    const PRIMEIRO_PLANO = new Map();
     for (const par of modelosPorEstacao) {
       const estacao = par[0];
       const modelo = par[1];
       if (!modelo.troca) continue;
-      cameraTimeline.to(camera.position, {
-        z: estacoes[estacao] + distanciaDaPeca(modelo.modelo), duration: 0.02
-      }, estacao * BANDA + BANDA_DRILL[0]);
+      const px = PARAGEM[estacao].x;
+      const py = PARAGEM[estacao].y;
+      const pz = estacoes[estacao] + distanciaDaPeca(modelo.modelo);
+      const alvoY = 0.4 + (modelo.modelo.pegada.altura * ESCALA_MM) / 2;
+      const dx = -px;
+      const dy = alvoY - py;
+      const dz = estacoes[estacao] - pz;
+      const dist = Math.hypot(dx, dy, dz) || 1;
+      PRIMEIRO_PLANO.set(estacao, {
+        x: px, y: py, z: pz,
+        rx: Math.asin(dy / dist),
+        ry: Math.atan2(-dx, -dz)
+      });
+    }
+
+    /* A entrada na nave: a camara comeca por tras da primeira estacao. */
+    const POSE_INICIAL = { x: 0, y: 8, z: 22, rx: -0.15, ry: 0 };
+
+    function misturar(a, b, t) {
+      return {
+        x: a.x + (b.x - a.x) * t,
+        y: a.y + (b.y - a.y) * t,
+        z: a.z + (b.z - a.z) * t,
+        rx: a.rx + (b.rx - a.rx) * t,
+        ry: a.ry + (b.ry - a.ry) * t
+      };
+    }
+
+    /* A viagem: um arranque e uma travagem, como quem conduz entre duas
+     * estacoes em vez de a teletransportar. */
+    function easeViagem(t) {
+      const c = Math.max(0, Math.min(1, t));
+      return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2;
     }
 
     /* ---- o pull-back geral: a fila inteira num so quadro ---- */
@@ -1163,47 +1266,54 @@
       rotacao: { x: -0.062, y: 0.347 },
       nevoa: NEVOA_PULLBACK
     };
-    /* A subida e curta (2% do scroll): a moto-bomba fica no quadro ate a
-     * camara passar dos 10 m de altura, e o recuo comeca logo. */
-    cameraTimeline.to(camera.position, {
-      x: PULLBACK.subida.x, y: PULLBACK.subida.y, z: PULLBACK.subida.z,
-      duration: 0.02, ease: 'power1.inOut'
-    }, PULLBACK.inicio);
-    cameraTimeline.to(camera.position, {
-      x: PULLBACK.final.x, y: PULLBACK.final.y, z: PULLBACK.final.z,
-      duration: 0.08, ease: 'power1.inOut'
-    }, PULLBACK.inicio + 0.02);
-    /* A nevoa abre depressa e fecha outra vez quando o scroll volta para
-     * tras: as cenas de estacao precisam da nevoa fechada para esconder a
-     * estacao seguinte, ainda por montar. */
+
+    /* A pose com que uma banda de cena termina: a estacao parada ou, quando
+     * a estacao tem peca auditada, a peca em primeiro plano. */
+    function poseFimBanda(i) {
+      return PRIMEIRO_PLANO.get(i) || PARAGEM[i];
+    }
+
+    /* A pose: funcao pura do progresso. Cada banda de cena tem tres
+     * momentos — a viagem, a paragem e o drill. */
+    function poseDaCamera(p) {
+      /* O pull-back e um estado proprio: sobe e recua, e a fila inteira
+       * aparece num so quadro. */
+      if (p >= PULLBACK.inicio) {
+        const topo = {
+          x: PULLBACK.subida.x, y: PULLBACK.subida.y, z: PULLBACK.subida.z,
+          rx: PULLBACK.rotacaoSubida.x, ry: PULLBACK.rotacaoSubida.y
+        };
+        if (p < PULLBACK.inicio + 0.02) {
+          return misturar(poseFimBanda(5), topo, easeViagem((p - PULLBACK.inicio) / 0.02));
+        }
+        const fundo = {
+          x: PULLBACK.final.x, y: PULLBACK.final.y, z: PULLBACK.final.z,
+          rx: PULLBACK.rotacao.x, ry: PULLBACK.rotacao.y
+        };
+        return misturar(topo, fundo, easeViagem((p - (PULLBACK.inicio + 0.02)) / 0.08));
+      }
+      const i = Math.min(PARAGEM.length - 1, Math.floor(p / BANDA));
+      const local = p - i * BANDA;
+      if (local < VIA) {
+        const de = i === 0 ? POSE_INICIAL : poseFimBanda(i - 1);
+        return misturar(de, PARAGEM[i], easeViagem(local / VIA));
+      }
+      /* A peca auditada abre as suas camadas no fim da banda: e a essa
+       * altura que a camara se aproxima dela. */
+      const pose = PARAGEM[i];
+      const primeiro = PRIMEIRO_PLANO.get(i);
+      if (!primeiro) return pose;
+      const dentro = local - BANDA_DRILL[0];
+      if (dentro <= 0) return pose;
+      return misturar(pose, primeiro, Math.min(1, dentro / 0.02));
+    }
+
+    /* A nevoa abre com o pull-back: e o que deixa a fila de 175 m aparecer
+     * toda. Nas cenas e fechada, para a estacao seguinte nao flutuar no
+     * fundo como destroco. */
     cameraTimeline.to(scene.fog, {
       density: PULLBACK.nevoa, duration: 0.1, ease: 'power1.out'
     }, PULLBACK.inicio);
-
-    /* As rotacoes seguem a secao 3.2 do contrato: a do incendio e a
-     * rotacao de 20 graus (0,35 rad), o booster fica com a camara baixa. */
-    const rotacoes = [
-      { x: -0.15, y: 0 },
-      { x: -0.12, y: 0.35 },
-      { x: -0.18, y: -0.20 },
-      { x: -0.10, y: 0.22 },
-      { x: -0.14, y: -0.12 },
-      { x: -0.17, y: 0 }
-    ];
-    rotacoes.forEach((r, i) => {
-      cameraTimeline.to(camera.rotation, { x: r.x, y: r.y, z: 0, duration: VIA }, i * BANDA);
-    });
-    /* A rotacao do pull-back tambem e duas etapas: na subida a camara olha
-     * para baixo, para a moto-bomba nao sair do quadro, e no recuo levanta-se
-     * e vira para a fila, que entra pela esquerda do quadro. */
-    cameraTimeline.to(camera.rotation, {
-      x: PULLBACK.rotacaoSubida.x, y: PULLBACK.rotacaoSubida.y, z: 0,
-      duration: 0.02, ease: 'power1.inOut'
-    }, PULLBACK.inicio);
-    cameraTimeline.to(camera.rotation, {
-      x: PULLBACK.rotacao.x, y: PULLBACK.rotacao.y, z: 0,
-      duration: 0.08, ease: 'power1.inOut'
-    }, PULLBACK.inicio + 0.02);
 
     /* ---- movimento: pausa, velocidade e preferencia do sistema ---- */
     /* A cena tem movimento proprio (particulas, pulsos, LED, rotacao) e um
@@ -1238,7 +1348,7 @@
     /* Quem pede menos movimento recebe menos movimento: sem suavizacao a
      * camara salta de cena em cena em vez de deslizar, e a cena comeca parada. */
     function applyReducedMotion() {
-      if (cameraTimeline.trigger) cameraTimeline.trigger.scrub = prefersReduced.matches ? 0 : 1;
+      if (cameraTimeline.trigger) cameraTimeline.trigger.scrub = prefersReduced.matches ? 0 : 0.5;
       setPaused(prefersReduced.matches);
     }
 
@@ -1297,27 +1407,55 @@
       const passo = motion.paused ? 0 : motion.speed;
       time += 0.005 * passo;
 
+      /* O progresso que a cena usa e o suavizado: a camara, a montagem e o
+       * drill leem do mesmo numero, para nao discordarem entre si. */
+      const progressoCena = cameraTimeline.trigger ? cameraTimeline.trigger.smooth : scrollProgress;
+
+      /* A pose da camara: lida do scroll, nunca de uma memoria de tweens. */
+      const pose = poseDaCamera(progressoCena);
+      camera.position.set(pose.x, pose.y, pose.z);
+      camera.rotation.set(pose.rx, pose.ry, 0);
+
       /* As bandas de montagem seguem as bandas de cena: a estacao i monta-se
        * durante a sua faixa de 15%. */
+      /* A estacao monta-se enquanto a camara viaja para ela: quando a
+       * camara chega, a estacao ja esta montada e o drill abre a peca
+       * sem competir com a montagem. */
       const mountBands = [
-        [0.00, 0.15],
-        [0.15, 0.30],
-        [0.30, 0.45],
-        [0.45, 0.60],
-        [0.60, 0.75],
-        [0.75, 0.90]
+        [0.00, 0.06],
+        [0.15, 0.21],
+        [0.30, 0.36],
+        [0.45, 0.51],
+        [0.60, 0.66],
+        [0.75, 0.81]
       ];
       stations.forEach((station, i) => {
         const [start, end] = mountBands[i];
         let progress = 0;
-        if (scrollProgress <= start) progress = 0;
-        else if (scrollProgress >= end) progress = 1;
-        else progress = (scrollProgress - start) / (end - start);
+        if (progressoCena <= start) progress = 0;
+        else if (progressoCena >= end) progress = 1;
+        else progress = (progressoCena - start) / (end - start);
         station.userData.assemblyProgress = Math.max(0, Math.min(1, progress));
       });
 
+      /* A luz principal segue a estacao ativa: a sombra cai onde se ve. */
+      const chave = scene.getObjectByName('luz-chave');
+      if (chave) {
+        if (progressoCena >= PULLBACK.inicio) {
+          /* No plano geral, a luz abra a linha toda. */
+          chave.position.set(38, 34, 0);
+          chave.target.position.set(0, 0, -70);
+        } else {
+          const iVista = Math.min(estacoes.length - 1, Math.max(0, Math.floor(progressoCena / BANDA)));
+          const zAtiva = estacoes[iVista] || 0;
+          chave.position.set(22, 30, zAtiva + 16);
+          chave.target.position.set(0, 0, zAtiva);
+        }
+        chave.target.updateMatrixWorld();
+      }
+
       applyExplode();
-      const drill = aplicarModelos();
+      const drill = aplicarModelos(progressoCena);
       sceneDrill.textContent = textoNivel(drill.estacao, drill.nivel);
       sceneDrill.hidden = drill.estacao < 0;
 
@@ -1358,7 +1496,7 @@
         /* O teste de incendio corre na primeira parte da banda: na segunda a
          * maqueta cede lugar a peca auditada e a sequencia NFPA 20 nao tinha
          * por onde acontecer. */
-        if (i === 1 && active && station.userData.fireTest && scrollProgress < BANDA + BANDA_DRILL[0]) {
+        if (i === 1 && active && station.userData.fireTest && progressoCena < BANDA + BANDA_DRILL[0]) {
           const ft = station.userData.fireTest;
           ft.timer += 0.016 * passo;
           if (ft.timer > 1.8) {
