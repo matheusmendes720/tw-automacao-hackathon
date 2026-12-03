@@ -387,6 +387,12 @@
       "o_que_e": "Modelagem 3D em camadas com o kit Anatomy: o método, as seis figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga"
     },
     {
+      "id": "pitch/anatomia-modelos",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/cena/anatomia-modelos.js",
+      "o_que_e": "O catálogo único dos seis modelos do caderno: a figura, a página 3D, o manifesto, as peças, os grupos, os níveis e a pegada medida de cada um"
+    },
+    {
       "id": "pitch/aviso",
       "tipo": "pitch",
       "caminho": "docs/pitch/NOTICE.md",
@@ -1097,6 +1103,12 @@
       "porque": "as figuras executam os requisitos: medidas reais de catálogo e de edital, camadas e a linha de serviço que cada camada serve"
     },
     {
+      "de": "pitch/anatomia-modelos",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-3d",
+      "porque": "o catálogo é o índice que o método produz: uma linha por figura, com a pegada medida pelo conversor partilhado"
+    },
+    {
       "de": "pitch/aviso",
       "tipo": "documenta",
       "para": "pitch/guia",
@@ -1143,6 +1155,12 @@
       "tipo": "deriva-de",
       "para": "pitch/b-roll-5min",
       "porque": "os cenários saem do roteiro do insert, das suas âncoras e dos seus guardrails"
+    },
+    {
+      "de": "pitch/composicao-servicos-3d",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-modelos",
+      "porque": "a composição lê o catálogo e troca a maqueta pela geometria auditada nas estações do incêndio, do booster e do painel; a moto-bomba fica sempre em cena"
     },
     {
       "de": "pitch/composicao-servicos-3d",
@@ -1209,6 +1227,12 @@
       "tipo": "deriva-de",
       "para": "solucao/resumo",
       "porque": "o copy e o argumento comercial da landing vêm do resumo da solução"
+    },
+    {
+      "de": "pitch/landing-3d",
+      "tipo": "implementa",
+      "para": "pitch/anatomia-modelos",
+      "porque": "a landing carrega o mesmo catálogo e passa a mostrar o conjunto motobomba auditado em vez da maqueta"
     },
     {
       "de": "pitch/narrativa-ciclo",
@@ -2032,7 +2056,13 @@
       "de": "pitch/anatomia-3d",
       "para": "pitch/composicao-servicos-3d",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "para": "pitch/landing-3d",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/anatomia-3d",
@@ -3256,9 +3286,9 @@
     }
   ],
   "resumo": {
-    "nos": 108,
-    "arestas_declaradas": 157,
-    "citacoes": 266,
+    "nos": 109,
+    "arestas_declaradas": 160,
+    "citacoes": 267,
     "isolados": [],
     "regras_definidas": [
       "RN-01",

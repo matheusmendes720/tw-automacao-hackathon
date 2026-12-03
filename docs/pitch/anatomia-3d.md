@@ -651,6 +651,44 @@ os parafusos da tampa, o texto da placa) são desenho 2D e não passam para a ma
 superfície, não volume. O rotor da bomba continua por modelar, pela mesma razão de sempre:
 está dentro da carcaça fechada.
 
+### 8.2 O catálogo: um índice, vários sítios
+
+**O problema que ele resolve.** Cada figura tem três saídas — o desenho SVG, a
+página 3D e o manifesto que a cena consome — e cada sítio 3D do repositório (a
+composição do pitch, a landing, a planta da fábrica) precisa de saber que modelos
+existem, que peças têm e que espaço ocupam. Sem índice, cada sítio escrevia a sua
+lista à mão: seis modelos, três sítios, e as medidas a manter em sintonia.
+
+**O catálogo.** `docs/pitch/cena/anatomia-modelos.js` é a lista única. Por modelo:
+o identificador, a figura que o define, a figura SVG, a página 3D, o manifesto, o
+número de peças, os grupos, os quatro níveis (com o texto que o drill mostra) e a
+**pegada medida** — largura, profundidade e altura, em milímetros.
+
+**A pegada é medida, não escrita.** O gerador (`docs/pitch/anatomia3d/build-catalogo.mjs`)
+carrega o manifesto e mede a extensão com a mesma função que a cena usa
+(`docs/pitch/cena/cena-three.js`, `extensao`): o catálogo não tem um único número
+escrito à mão. O referencial do kit tem o `z` para cima — o comprimento é `x`, a
+profundidade é `y` e a altura é `z`.
+
+```bash
+node docs/pitch/anatomia3d/build-catalogo.mjs            # escreve o catálogo
+node docs/pitch/anatomia3d/build-catalogo.mjs --verificar # o catálogo está em sintonia?
+node docs/pitch/anatomia3d/build-catalogo.mjs --regenerar # refaz também os seis manifestos
+```
+
+**Um índice, vários sítios.** O catálogo é o que cada cena carrega para saber o que
+pode montar:
+
+| Sítio | O que faz com o catálogo |
+|---|---|
+| `docs/pitch/composicao-servicos-3d.html` | troca a maqueta ilustrativa pela geometria auditada nas estações do incêndio, do booster e do painel; a moto-bomba fica sempre em cena, porque a maqueta é só base, válvulas e LEDs |
+| `docs/pitch/landing-3d.html` | o fundo deixa de ser uma aproximação: passa a ser o conjunto motobomba auditado da Fig 1 |
+| `docs/privado/produto/planta-3d/` | o ativo é montado no chão da fábrica, na zona que lhe compete, com o drill ao clique |
+
+**O portão.** `scripts/testes/anatomia-modelos.test.mjs` (cinco verificações) fecha
+três coisas: o catálogo está versionado e tem os seis modelos; cada linha bate com o
+manifesto que aponta (peças, níveis e pegada); e o gerador, em `--verificar`, devolve
+o mesmo ficheiro — o que está na árvore é o que o gerador produz.
 ## 9. A cena web: as seis figuras em three.js
 
 **O pedido.** Em 02/12/2026 o dono mandou redirigir os *sketches* para um modelo de visualização
