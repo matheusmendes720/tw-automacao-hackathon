@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 111 nós, 166 arestas declaradas, 281 citações; 8 pendências de
+**Números de hoje:** 112 nós, 168 arestas declaradas, 288 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -50,6 +50,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | abrir a figura em 3D e rodar a peça | `artefato/figura-eta-3d` | `pitch/anatomia-3d` · `artefato/figura-motobomba-3d` · `artefato/figura-painel-3d` · `artefato/figura-incendio-3d` · `artefato/figura-hydro-mpc-3d` · `artefato/figura-v8-3d` |
 | saber que modelos existem e onde cada um entra | `pitch/anatomia-modelos` | `pitch/anatomia-3d` · `pitch/composicao-servicos-3d` · `pitch/landing-3d` |
 | ver que plantas virtuais 3D existem para o port web | `pesquisa/plantas-virtuais-3d` | `pitch/anatomia-3d` · `pitch/composicao-servicos-3d` |
+| ver o sítio onde a cena 3D acontece | `pitch/cena-fabrica` | `pitch/composicao-servicos-3d` · `pitch/landing-3d` |
 | abrir a figura desenhada e descer as suas camadas | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` | `pitch/anatomia-3d` |
 | saber onde está a planta e a cota de uma peça | `pesquisa/fontes-planta-cad` | `pesquisa/casos-skids` |
 | levar o gêmeo 3D da fábrica ao nível de gestão de produção | `pesquisa/simulacao-gestao` | `pesquisa/arquitetura-interop` · `pitch/anatomia-3d` |
@@ -132,7 +133,8 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/aviso` | pitch | `docs/pitch/NOTICE.md` | Aviso de direitos reservados do pitch (sem licença open-source) |
 | `pitch/slide6` | pitch | `docs/solucao/slide6-roteiro.md` | Roteiro do slide 6, "os números", para o critério V |
 | `pitch/b-roll-5min` | pitch | `docs/pitch/b-roll-pauta-5min.md` | Roteiro do insert cinematográfico do pitch: 10 planos, 45 s, stings, guardrails e prompts |
-| `pitch/landing-3d` | pitch | `docs/pitch/landing-3d.html` | Landing page scroll-driven com cenário 3D do skid para introdução do pitch |
+| `pitch/landing-3d` | pitch | `docs/pitch/landing-3d.html` | Landing page scroll-driven: o galpão com os seis modelos auditados do kit Anatomy, um por secção, em fila na nave |
+| `pitch/cena-fabrica` | pitch | `docs/pitch/cena/fabrica.js` | O galpão partilhado pelas duas páginas 3D do pitch: laje, paredes de chapa, tecto, colunas, luminárias high bay, zonas pintadas e mobiliário — genérico e inventado, para a cena não ser um vazio |
 | `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das seis linhas de serviço: skid, incêndio, dosagem, booster, painel e moto-bomba |
 | `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos |
 | `pitch/anatomia-3d` | pitch | `docs/pitch/anatomia-3d.md` | Modelagem 3D em camadas com o kit Anatomy: o método, as seis figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga |
@@ -344,6 +346,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `dataset/catalogo` | alimenta | `artefato/suprimentos` | os CSV sintéticos alimentam o `data.js` do protótipo, gerado por `prototypes/suprimentos/gerar-data.mjs` |
 | `artefato/suprimentos` | deriva-de | `artefato/diagramas` | a cadeia de catorze etapas parte da cadeia de valor de onze nós e do mapa de processo por área |
 | `artefato/suprimentos` | deriva-de | `pitch/anatomia-3d` | as seis figuras 3D e as suas quatro camadas são o índice de produtos |
+| `pitch/cena-fabrica` | alimenta | `pitch/composicao-servicos-3d` | o galpão é a laje, as paredes, o tecto, as colunas, as luminárias e o mobiliário que dão corpo à cena |
+| `pitch/cena-fabrica` | alimenta | `pitch/landing-3d` | a mesma fonte, o mesmo galpão: uma fonte, dois sítios |
 
 ## 4. Arestas derivadas (`cita`)
 
