@@ -573,6 +573,12 @@
       "o_que_e": "O modelo de viabilidade: premissas com selo, motor de cálculo, resultados derivados e testes"
     },
     {
+      "id": "solucao/modelo-teses",
+      "tipo": "solucao",
+      "caminho": "docs/solucao/modelo-dados-teses.md",
+      "o_que_e": "Modelo de dados que liga as três teses — rastreabilidade, micro-gerenciamento e automação de escritório — ao registo, aos eventos e aos KPI por ecrã"
+    },
+    {
       "id": "solucao/observabilidade",
       "tipo": "solucao",
       "caminho": "docs/solucao/observabilidade.md",
@@ -945,6 +951,12 @@
       "tipo": "implementa",
       "para": "pitch/frames-nano",
       "porque": "os pedidos e os recibos são a submissão que produziu os frames"
+    },
+    {
+      "de": "artefato/plano-6vistas",
+      "tipo": "implementa",
+      "para": "solucao/modelo-teses",
+      "porque": "as seis vistas implementam o registo v1 do modelo e antecipam as cinco lacunas da v2"
     },
     {
       "de": "artefato/plano-6vistas",
@@ -1515,6 +1527,18 @@
       "tipo": "implementa",
       "para": "solucao/observabilidade",
       "porque": "o roadmap de cinco anos é a sequência dos portões de medição do plano de observabilidade"
+    },
+    {
+      "de": "solucao/modelo-teses",
+      "tipo": "deriva-de",
+      "para": "solucao/observabilidade",
+      "porque": "os KPI por ecrã do modelo são os K1 a K6 do plano de instrumentação"
+    },
+    {
+      "de": "solucao/modelo-teses",
+      "tipo": "implementa",
+      "para": "solucao/requisitos-pcp",
+      "porque": "as regras MD-01 a MD-03 completam as RN-01 a RN-06 do cânon do domínio"
     },
     {
       "de": "solucao/modelo",
@@ -2995,6 +3019,36 @@
       "mencoes": 1
     },
     {
+      "de": "solucao/modelo-teses",
+      "para": "artefato/relatorio-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/modelo-teses",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "solucao/modelo-teses",
+      "para": "solucao/observabilidade",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "solucao/modelo-teses",
+      "para": "solucao/requisitos-pcp",
+      "tipo": "cita",
+      "mencoes": 5
+    },
+    {
+      "de": "solucao/modelo-teses",
+      "para": "solucao/viabilidade",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
       "de": "solucao/observabilidade",
       "para": "artefato/diagramas",
       "tipo": "cita",
@@ -3322,11 +3376,23 @@
     }
   ],
   "resumo": {
-    "nos": 110,
-    "arestas_declaradas": 162,
-    "citacoes": 270,
+    "nos": 111,
+    "arestas_declaradas": 165,
+    "citacoes": 275,
     "isolados": [],
     "regras_definidas": [
+      "EV-01",
+      "EV-02",
+      "EV-03",
+      "EV-04",
+      "EV-05",
+      "EV-06",
+      "EV-07",
+      "EV-08",
+      "EV-09",
+      "MD-01",
+      "MD-02",
+      "MD-03",
       "RN-01",
       "RN-02",
       "RN-03",
