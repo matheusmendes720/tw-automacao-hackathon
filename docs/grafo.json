@@ -447,6 +447,12 @@
       "o_que_e": "Specs da via de vídeo Dreamina com few-shot prompting e as 3 cenas novas prontas a colar"
     },
     {
+      "id": "pitch/fecho",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/fecho-conclusao.md",
+      "o_que_e": "O encaixe do fecho: a lâmina 7 como conclusão de tudo — o ecrã, os 40 segundos e a reserva"
+    },
+    {
       "id": "pitch/frames-nano",
       "tipo": "pitch",
       "caminho": "docs/pitch/frames-nano-banana.md",
@@ -1257,6 +1263,24 @@
       "tipo": "deriva-de",
       "para": "pitch/video-story",
       "porque": "o corte medido e os 3 beats já films alimentam as 3 cenas novas"
+    },
+    {
+      "de": "pitch/fecho",
+      "tipo": "deriva-de",
+      "para": "pitch/deck",
+      "porque": "a estrutura verificada e o texto a alterar são as sete lâminas em palco"
+    },
+    {
+      "de": "pitch/fecho",
+      "tipo": "implementa",
+      "para": "pitch/backend",
+      "porque": "o encaixe e o texto pronto a colar são a camada 0 do pitch"
+    },
+    {
+      "de": "pitch/fecho",
+      "tipo": "implementa",
+      "para": "solucao/monetizacao",
+      "porque": "o fecho leva ao palco a política, os limiares e a curva"
     },
     {
       "de": "pitch/frames-nano",
@@ -2372,6 +2396,12 @@
     },
     {
       "de": "pitch/backend",
+      "para": "pitch/fecho",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/backend",
       "para": "pitch/frames-nano",
       "tipo": "cita",
       "mencoes": 1
@@ -2549,6 +2579,60 @@
       "para": "pitch/video-story",
       "tipo": "cita",
       "mencoes": 5
+    },
+    {
+      "de": "pitch/fecho",
+      "para": "pitch/backend",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/fecho",
+      "para": "pitch/deck",
+      "tipo": "cita",
+      "mencoes": 5
+    },
+    {
+      "de": "pitch/fecho",
+      "para": "pitch/roteiro-4min",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/fecho",
+      "para": "pitch/roteiro-pre-banca",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/fecho",
+      "para": "solucao/business-case",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "pitch/fecho",
+      "para": "solucao/lean-canvas",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "pitch/fecho",
+      "para": "solucao/monetizacao",
+      "tipo": "cita",
+      "mencoes": 4
+    },
+    {
+      "de": "pitch/fecho",
+      "para": "solucao/observabilidade",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/fecho",
+      "para": "solucao/viabilidade-sistema",
+      "tipo": "cita",
+      "mencoes": 2
     },
     {
       "de": "pitch/frames-nano",
@@ -3568,9 +3652,9 @@
     }
   ],
   "resumo": {
-    "nos": 113,
-    "arestas_declaradas": 173,
-    "citacoes": 297,
+    "nos": 114,
+    "arestas_declaradas": 176,
+    "citacoes": 307,
     "isolados": [],
     "regras_definidas": [
       "EV-01",

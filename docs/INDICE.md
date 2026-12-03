@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 112 nós, 168 arestas declaradas, 288 citações; 8 pendências de
+**Números de hoje:** 114 nós, 176 arestas declaradas, 307 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -30,6 +30,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | ver as onze peças com a fotografia de cada uma | `artefato/galeria-fotos` | `artefato/relatorio-ciclo-os` · `artefato/diagramas-ciclo-os` |
 | construir o módulo de PCP | `solucao/requisitos-pcp` | `dataset/catalogo` · `spec/product-ux` · `app/pcp` |
 | ver o que vendemos, a que preço e com que curva | `solucao/monetizacao` | `solucao/viabilidade` · `solucao/observabilidade` |
+| ver onde o fecho do pitch se encaixa | `pitch/fecho` | `solucao/monetizacao` · `pitch/backend` |
 | ver o registo que liga as três teses ao produto | `solucao/modelo-teses` | `solucao/requisitos-pcp` · `spec/product-ux` |
 | ver o registo vivo da OS no telemóvel | `artefato/suprimentos` | `spec/suprimentos` · `artefato/suprimentos-logica` |
 | ver quem usa a app e a jornada da OS à nota | `solucao/requisitos-suprimentos` | `artefato/suprimentos` · `artefato/suprimentos-logica` |
@@ -122,6 +123,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `solucao/requisitos-pcp` | solucao | `docs/solucao/requisitos-pcp.md` | Requisitos do módulo de PCP: as regras RN-01 a RN-06 que a UI espelha |
 | `solucao/modelo-teses` | solucao | `docs/solucao/modelo-dados-teses.md` | Modelo de dados que liga as três teses — rastreabilidade, micro-gerenciamento e automação de escritório — ao registo, aos eventos e aos KPI por ecrã |
 | `solucao/monetizacao` | solucao | `docs/solucao/politica-de-monetizacao.md` | Política de monetização: o que se vende, os preços de equilíbrio, a curva de implantação em cinco degraus, os critérios de sucesso do piloto e o fecho do pitch |
+| `pitch/fecho` | pitch | `docs/pitch/fecho-conclusao.md` | O encaixe do fecho: a lâmina 7 como conclusão de tudo — o ecrã, os 40 segundos e a reserva |
 | `solucao/lean-canvas` | solucao | `docs/solucao/lean-canvas-pauta.md` | Lean Canvas de negócio da PAUTA reconstruído, com os requisitos VC-xx de cada bloco |
 | `solucao/viabilidade` | solucao | `docs/solucao/viabilidade-economica.md` | Estudo de viabilidade económica a 60 meses: reconciliação, cenários, sensibilidade, Monte Carlo e portões de investimento |
 | `solucao/viabilidade-sistema` | solucao | `docs/solucao/viabilidade-sistema.md` | Viabilidade do sistema de apoio à decisão: cinco escopos de implantação, fase zero, risco × retorno por perfil, limiares de equilíbrio e simulação de infraestrutura dedicada |
@@ -194,6 +196,9 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `solucao/monetizacao` | deriva-de | `solucao/observabilidade` | os critérios de sucesso são as KPI K1 a K8 com o limiar a decidir |
 | `solucao/monetizacao` | implementa | `solucao/modelo-teses` | o que se vende é o registo que torna a promessa auditável |
 | `solucao/monetizacao` | implementa | `solucao/lean-canvas` | as bolsas de receita e o pedido do demoday são os do canvas |
+| `pitch/fecho` | implementa | `solucao/monetizacao` | o fecho leva ao palco a política, os limiares e a curva |
+| `pitch/fecho` | implementa | `pitch/backend` | o encaixe e o texto pronto a colar são a camada 0 do pitch |
+| `pitch/fecho` | deriva-de | `pitch/deck` | a estrutura verificada e o texto a alterar são as sete lâminas em palco |
 | `artefato/ciclo-os` | implementa | `spec/ciclo-os` | o wireframe é a materialização da spec: sete portões, três vistas e as quatro acções carregadas |
 | `spec/ciclo-os` | deriva-de | `solucao/requisitos-pcp` | o ciclo herda RN-04 (a data só muda com revisão explícita) e acrescenta o portão como unidade de registo |
 | `pitch/narrativa-ciclo` | implementa | `artefato/ciclo-os` | a narrativa ensaia o wireframe do ciclo: a demo de 2 minutos é o clique que abre o portão seguinte com data |
