@@ -2356,7 +2356,7 @@
       "de": "pitch/backend",
       "para": "pitch/roteiro-pre-banca",
       "tipo": "cita",
-      "mencoes": 3
+      "mencoes": 5
     },
     {
       "de": "pitch/backend",
@@ -2374,7 +2374,7 @@
       "de": "pitch/backend",
       "para": "solucao/business-case",
       "tipo": "cita",
-      "mencoes": 8
+      "mencoes": 9
     },
     {
       "de": "pitch/backend",
@@ -2398,7 +2398,7 @@
       "de": "pitch/backend",
       "para": "solucao/resumo",
       "tipo": "cita",
-      "mencoes": 4
+      "mencoes": 3
     },
     {
       "de": "pitch/backend",
@@ -2726,6 +2726,12 @@
     },
     {
       "de": "pitch/roteiro-pre-banca",
+      "para": "edital/regras",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
       "para": "pitch/b-roll-5min",
       "tipo": "cita",
       "mencoes": 1
@@ -2734,7 +2740,7 @@
       "de": "pitch/roteiro-pre-banca",
       "para": "pitch/backend",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "pitch/roteiro-pre-banca",
@@ -2758,7 +2764,7 @@
       "de": "pitch/roteiro-pre-banca",
       "para": "solucao/business-case",
       "tipo": "cita",
-      "mencoes": 5
+      "mencoes": 6
     },
     {
       "de": "pitch/slide6",
@@ -3480,7 +3486,7 @@
   "resumo": {
     "nos": 112,
     "arestas_declaradas": 168,
-    "citacoes": 288,
+    "citacoes": 289,
     "isolados": [],
     "regras_definidas": [
       "EV-01",
