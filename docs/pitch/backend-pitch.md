@@ -141,8 +141,8 @@ lâminas 3 e 4), não com o roteiro. [observado]
 |---|---|---|---|
 | 1 | **«Cada quadro é montado uma vez»** · capa gráfica em CSS · etiquetas `PAUTA · NR-17 · Método escrito · Zero CAPEX` | **«Sete portões, uma pessoa»** · figura S1 (pavilhão gerado, silhueta, espinha apagada) | não |
 | 2 | **«Uma causa, três custos»** — prazo / estoque / risco · ilustração `il-a-causa-raiz.jpg` | **«Não é um caso isolado»** — 60,6 % · 30,5 % · 76 % · plot chart S2 | não |
-| 3 | **«Quatro registos, quatro lugares, nenhum ligado»** · BN-03 vs BN-07 · KPI `0 → 9` e `1 por pedido → 1 por modelo` | **«O registo que só existe impresso»** — cinco males administrativos · S3 (quatro rastos) | não |
-| 4 | **«Escrever o método uma vez»** · BN-04 vs BN-06 · KPI `34,5 h → 23,2 h` e `−11,3 h-homem` | **«Cada portão escreve uma linha»** · S4 (os sete portões a acender) | não |
+| 3 | **«Quatro registos, quatro lugares, nenhum ligado»** · `nano-B1` vs `nano-E2` · KPI `0 → 9` e `1 por pedido → 1 por modelo` | **«O registo que só existe impresso»** — cinco males administrativos · S3 (quatro rastos) | não |
+| 4 | **«Escrever o método uma vez»** · `nano-B3` com a banda do KPI · `34,5 h → 23,2 h` e `−11,3 h-homem` | **«Cada portão escreve uma linha»** · S4 (os sete portões a acender) | não |
 | 5 | **«O alerta aparece no passo, não no relatório»** — NR-17, NIOSH, desvio da ficha · ilustração `il-d-prototipo.jpg` | **«Marcar a saída da pintura abre o portão seguinte»** · S5, captura do cockpit | não |
 | 6 | **«O custo é o número de métodos distintos»** · fórmula `∝` + 4 números | o mesmo título · S6 (ponte do tempo e ponte do dinheiro) | **sim, no título** |
 | 7 | **«Pedimos três coisas»** — skids, 30 min, acompanhamento · métrica única | **«Um skid real, duas semanas»** · condição de saída escrita | não |
@@ -165,9 +165,9 @@ Três consequências que daí saem, e que valem por si:
 
 | Família | Quantidade | O que é | Eixo | Em palco? |
 |---|---|---|---|---|
-| `illustrations/il-a..il-e.jpg` | 5 | Composições sintéticas, uma por lâmina (causa-raiz, hoje, solução, protótipo, negócio) | A | **sim** — lâminas 2, 3, 4, 5, 6 |
-| `frames/broll-01..10.jpg` | 10 | Os quadros do insert (chão, planilha, peça, lousa, fila, cronómetro, bins, garantia, cadeia, skid) | A | 4 deles (BN-03, 04, 06, 07) |
-| `frames/nano-A1..E4, S1` | 21 | A série nova de rotinas, mais o pavilhão do slide 1 | A | nenhum |
+| `illustrations/il-a..il-e.jpg` | 5 | Composições sintéticas, uma por lâmina (causa-raiz, hoje, solução, protótipo, negócio) | A | **sim** — lâminas 3, 4 e 6, como texturas de fundo; a lâmina 2 é um diagrama em CSS |
+| `frames/broll-01..10.jpg` | 10 | Os quadros do insert (chão, planilha, peça, lousa, fila, cronómetro, bins, garantia, cadeia, skid) | A | **nenhum** — o insert é o único sítio onde aparecem (N3, §15.2) |
+| `frames/nano-A1..E4, S1` | 21 | A série nova de rotinas, mais o pavilhão do slide 1 | A | **3** — `nano-B1` e `nano-E2` (lâmina 3), `nano-B3` (lâmina 4) |
 | `figura-s1/s2/s6.html` | 3 | Abertura, plot chart de mercado, ponte do tempo e do dinheiro | B (S2) / ambos | **nenhum** |
 | `knowledge-base/ciclo-os-logica.html` | 6 vistas | A espinha dos sete portões, os quatro rastos, a árvore de causas, o modelo de dados, a decisão, a autonomia | B | nenhum |
 | `prototypes/ciclo-os/index.html` | 1 | O wireframe navegável do ciclo, em PC e telemóvel | B | nenhum |
@@ -346,8 +346,8 @@ Esta regra é o critério de aceitação de **toda** a parte 6 deste documento.
 |---|---|---|---|---|---|
 | 1 | — (abertura) | *Eixo A:* o que nunca se repete não se gerencia. *Eixo B:* a administração de cada OS cabe a uma pessoa | — | hoje: capa gráfica; proposta: S1 | «isto é um sector» → «isto é uma pessoa» |
 | 2 | I · aderência | *A:* uma causa, três custos. *B:* não é um caso isolado | 60,6 % (B) | hoje: ilustração `il-a`; proposta: S2 | «é um problema da TW» → «é um problema geral» |
-| 3 | I · aderência | *A:* quatro registos, quatro lugares. *B:* o registo só existe impresso | `0 → 9` (A) | hoje: par BN-03/BN-07; proposta: S3 (quatro rastos) | «perdem-se coisas» → «a informação morre nas passagens» |
-| 4 | II · inovação | *A:* escrever o método uma vez. *B:* cada portão escreve uma linha | `34,5 → 23,2 h` (A) | hoje: par BN-04/BN-06; proposta: S4 (sete portões) | «um ERP faria isto» → «isto nasce no chão, sem integração» |
+| 3 | I · aderência | *A:* quatro registos, quatro lugares. *B:* o registo só existe impresso | `0 → 9` (A) | hoje: par `nano-B1`/`nano-E2`; proposta: S3 (quatro rastos) | «perdem-se coisas» → «a informação morre nas passagens» |
+| 4 | II · inovação | *A:* escrever o método uma vez. *B:* cada portão escreve uma linha | `34,5 → 23,2 h` (A) | hoje: `nano-B3` com a banda do KPI; proposta: S4 (sete portões) | «um ERP faria isto» → «isto nasce no chão, sem integração» |
 | 5 | II · inovação | *A:* o alerta aparece no passo. *B:* marcar a pintura abre o portão seguinte | — | hoje: ilustração `il-d`; proposta: S5, **captura real** | «um relatório depois» → «isto acontece durante o gesto» |
 | 6 | V · atratividade | o custo é o número de métodos distintos | `R$ 3.591`/mês | hoje: ilustração `il-e`; proposta: S6 + plot chart novo | «é caro» → «a conta fecha, e eu mostro a conta» |
 | 7 | V e III | *A:* pedimos três coisas. *B:* um skid real, duas semanas | — | hoje: capa gráfica; proposta: S7 (skid herói) | «estão a pedir tudo» → «estão a pedir pouco, e a medir» |
@@ -553,6 +553,10 @@ do deck actual.
 
 ### 4.3 Lâmina 3 — Como é hoje
 
+> **Atualizado em 03/12/2026.** Esta secção descreve o ecrã **na base `09a2163`**. O que está no
+> palco desde 03/12/2026: kicker «O HOJE», o par `nano-B1`/`nano-E2` com as legendas **fora**
+> das imagens, e sem o KPI `0 → 9` — que passou para a lâmina 4. Ver §15 e §17.
+
 **Tese.** *Eixo A:* quatro registos, quatro lugares, nenhum ligado. *Eixo B:* o registo só
 existe depois de impresso.
 
@@ -615,6 +619,10 @@ registos em quatro lugares desligados. [observado]
 a pergunta mais fácil de fazer e mais difícil de sobreviver.
 
 ### 4.4 Lâmina 4 — A solução
+
+> **Atualizado em 03/12/2026.** Esta secção descreve o ecrã **na base `09a2163`**. O que está no
+> palco desde 03/12/2026: kicker «A VIRADA», **uma** figura (`nano-B3`) em vez do par, e a banda
+> do KPI a toda a largura, com os três números lado a lado. Ver §15 e §17.
 
 **Tese.** *Eixo A:* escrever o método uma vez. *Eixo B:* cada portão escreve uma linha.
 
@@ -1852,16 +1860,16 @@ o que está fechado, o que ficou a meio e o que a reformulação criou.
 | 7 | ausência de condição de saída | **fechado** | «se o montador não marcar sozinho, o piloto para» |
 | 6 | números a 32 px | **fechado** | herói a 64 px (`.heroi b`), apoio a 28 px (`.num b`) |
 | 3 e 4 | premissas e notas a 12–14 px | **fechado** | o mínimo de conteúdo no palco é agora 20 px (`.nota`, `.rotulo`, `.kpi .prem`, `.num span`) |
-| 2–6 | mesma gramática cinco vezes | **parcial** | a lâmina 2 tem desenho próprio (diagrama em CSS) e a lâmina 5 tem ecrã real; 3 e 4 continuam gémeas (N3) |
+| 2–6 | mesma gramática cinco vezes | **fechado** | a lâmina 2 tem desenho próprio (diagrama em CSS) e a lâmina 5 tem ecrã real; em 03/12/2026 a lâmina 4 deixou de ser gémeas da 3: uma figura e a banda do KPI a toda a largura (§17) |
 | 1 | ecrã morto na capa | **fechado** | capa gráfica com brilho radial e círculo de marca |
 | 6 | pacote só com o tecto | **fechado** | «R$ 0 de software · pacote de R$ 2.700 a R$ 4.600», com a banda impressa |
 | 6 | «−33 %» sem ligação ao KPI do slide 4 | **fechado** | o KPI está no slide 4 (34,5 → 23,2 h) |
-| todos | laranja em 7 de 7 lâminas | **parcial** | o laranja passou a ser o dado; mas o kicker repete-se nas sete |
+| todos | laranja em 7 de 7 lâminas | **fechado** | o laranja ficou nos três papéis que lhe cabem — a marca no título, o dado nosso, a luz do registo medido — e saiu do título de três lâminas (a dor, o hoje, o valor). O kicker deixou de repetir o título da lâmina e passou a dizer o bloco do pitch (§17) |
 | 7 | «contacto» sem contacto | **aberto** | a lâmina 7 dá o repositório, não a pessoa (§9.12) |
 | 1–7 | nenhum slide para o critério III | **fechado (absorvido)** | a lâmina 7 é «Critérios V e III» |
 
-**Onze fechados, dois a meio, dois abertos.** O §5.14 previa que «sete das correções de gravidade
-alta ou média-alta são de uma linha» — foi o que aconteceu. [observado]
+**Treze fechados, nenhum a meio, dois abertos.** O §5.14 previa que «sete das correções de
+gravidade alta ou média-alta são de uma linha» — foi o que aconteceu. [observado]
 
 ### 15.2 O que a reformulação criou
 
@@ -1869,9 +1877,9 @@ alta ou média-alta são de uma linha» — foi o que aconteceu. [observado]
 |---|---|---|---|---|
 | **N1** | a nota da lâmina 2 diz o diagnóstico da lâmina 3 | média | baixo (1 linha) | «Origem do diagnóstico: leitura da operação — os prazos de hoje são só entrada e saída, e o papel é a fonte do registo» está a 20 px na lâmina 2 (`.nota`) e é exactamente o argumento da lâmina 3: o §5.8 reincidente, com outra forma. **Fechado em 03/12/2026** (S-4): a nota ficou em «Origem do diagnóstico: leitura da operação.» |
 | **N2** | «passaporte digital de SST, requisito da norma» | média | baixo (1 frase) | a norma não exige um passaporte digital [11]: o que exige é que a avaliação ergonómica **integre o inventário de riscos do PGR** (NR-17 17.3.5) e que o gerenciamento de riscos exista como PGR (NR-01 1.5.3.1). A frase atribui à norma um requisito que é conceito do produto — e é a única afirmação normativa do deck sem citação. **Fechado em 03/12/2026** (S-3): o ecrã passou a «o PGR recebe o registo por etapa», com o NR-17 17.3.5 impresso |
-| **N3** | o par antes/depois repete-se no insert | média | baixo (1 frase) | a lâmina 3 mostra BN-03/BN-07 e a lâmina 4 mostra BN-06/BN-04 — os mesmos quadros que o insert de 25 s vai rodar por baixo da fala da lâmina 3. O insert passa a ser redundante com o ecrã |
-| **N4** | a ressalva `[estimativa]` aparece duas vezes | baixa | baixo (1 linha) | lâminas 4 e 6 repetem «[estimativa] · medimos em 3 skids na primeira semana». Repetida, a ressalva deixa de parecer cuidado e passa a parecer que o pitch é tudo estimativa |
-| **N5** | a lâmina 7 fecha com uma URL longa | baixa | baixo (1 linha) | convida à leitura durante o palco, e ninguém escreve um endereço de 60 caracteres |
+| **N3** | o par antes/depois repete-se no insert | média | baixo (1 frase) | a lâmina 3 mostra BN-03/BN-07 e a lâmina 4 mostra BN-06/BN-04 — os mesmos quadros que o insert de 25 s vai rodar por baixo da fala da lâmina 3. O insert passa a ser redundante com o ecrã. **Fechado em 03/12/2026** (S-5, opção c): a lâmina 3 e a lâmina 4 deixaram de levar quadros do insert — levam `nano-B1`/`nano-E2` e `nano-B3`. Nenhum dos seis quadros do insert está no ecrã: o insert serve o arco, o ecrã serve o argumento. [observado] |
+| **N4** | a ressalva `[estimativa]` aparece duas vezes | baixa | baixo (1 linha) | lâminas 4 e 6 repetem «[estimativa] · medimos em 3 skids na primeira semana». Repetida, a ressalva deixa de parecer cuidado e passa a parecer que o pitch é tudo estimativa. **Fechado em 03/12/2026**: a ressalva da lâmina 6 passou a «[estimativa] · volume conservador: o piso, não o tecto» e a da lâmina 4 ficou com a premissa do tempo-padrão. As duas ressalvas dizem agora coisas diferentes. [observado] |
+| **N5** | a lâmina 7 fecha com uma URL longa | baixa | baixo (1 linha) | convida à leitura durante o palco, e ninguém escreve um endereço de 60 caracteres. **Fechado em 03/12/2026**: o endereço público saiu do corpo da lâmina 7 e passou para uma etiqueta no canto do ecrã, fora do fluxo de leitura; o fecho do guião diz onde está. [observado] |
 
 ---
 
@@ -1885,7 +1893,7 @@ Onze acções, ordenadas pelo que compram por hora. As cinco primeiras são de h
 | **S-2** | **O ensaio cronometrado, três vezes**: tabela de tempos por lâmina, registada aqui | 30 min | fecha a lacuna 9: ninguém mediu o deck contra o guião | este documento | aberta |
 | **S-3** | **Imprimir a fonte de dois números**: a banda de custo [9] e a frase da norma [11] | 2 linhas, 20 px | fecha a lacuna 5 e o N2; tira a banca da posição de «de onde vem isto?» | lâmina 6 | **executada em 03/12** |
 | **S-4** | **Cortar a nota da lâmina 2** (ou reduzi-la a «Origem: leitura da operação») | 1 linha | fecha o N1 e devolve à lâmina 3 o seu argumento | lâmina 2 | **executada em 03/12** |
-| **S-5** | **Decidir o que o insert de 25 s faz**, agora que o par antes/depois está no ecrã: (a) muda de lâmina; (b) sai e a fala ganha 25 s; (c) fica e o par deixa de se repetir | 1 frase | fecha o N3 | guião pré-banca §4 | aberta |
+| **S-5** | **Decidir o que o insert de 25 s faz**, agora que o par antes/depois está no ecrã: (a) muda de lâmina; (b) sai e a fala ganha 25 s; (c) fica e o par deixa de se repetir | 1 frase | fecha o N3 | guião pré-banca §4 | **executada em 03/12** — opção (c): o insert fica, o par deixou de se repetir |
 | **S-6** | **A reserva do critério III**: uma captura das figuras 3D e duas frases | 1 h | o critério III (20 % da nota) está sem lâmina e sem resposta preparada | §14 | aberta |
 | **S-7** | **O contacto na lâmina 7** | 1 linha | fecha o problema «contacto sem contacto» | lâmina 7 | aberta |
 | **S-8** | **Três ecrãs para a demonstração**: o ficheiro de método, o protótipo a correr, o esquema do registo | 1 h | a URL do slide 7 só serve se alguém souber o que abrir | guião da demo | aberta |
@@ -1893,12 +1901,13 @@ Onze acções, ordenadas pelo que compram por hora. As cinco primeiras são de h
 | **S-10** | **Guardar o eixo B**: as figuras S1, S2 e S6 já são o rascunho do deck do eixo B | baixo | o pitch de 4 min de hoje não tem o número de administração; o eixo B fica pronto para quando esse número existir | §9.11 | aberta |
 | **S-11** | **Rebasear o eixo do valor na lâmina 7**: o pedido passa de volume e custo («3–5 skids, 30 min») para promessa cumprível (prazos cumpridos, receita recuperada, fila vazia, garantia auditável), e a premissa impressa da lâmina 6 passa a declarar o volume conservador | meio dia (fala da lâmina 7 + premissa impressa + guião) | fecha a lacuna 20 e a decisão 9.13: o pitch passa a prometer o que a medição sustenta, e a premissa conservadora deixa de ser um número solto | lâmina 7 · guião pré-banca §5 · §14 | **executada em 03/12** (9.13 fechada: promessa cumprível) |
 | **S-12 (nova)** | **O fecho como conclusão**: a lâmina 7 ganha o que compra (preço do piloto e conversão escrita), o contacto, e os 40 segundos que respondem a «Aceitam o trabalho?» — com o texto pronto a colar, as duas alternativas mais curtas e a reserva (escada de preço, limiares, curva) | meio dia (ecrã + fala + reserva) | fecha o buraco do gatilho: a pergunta final do pitch não tinha resposta em nenhuma camada | lâmina 7 · guião pré-banca §5 · §14 | **nova em 03/12** (`docs/pitch/fecho-conclusao.md`) |
+| **S-13** | **A customização do mood board**: os tokens do deck passam a ser os do mood board, a grelha de fundo é laranja, o brilho da capa também, o kicker diz o bloco do pitch, o subtítulo não passa de 14 palavras, o laranja sai de três títulos (Regra C) e nenhuma legenda fica por cima de uma imagem | meio dia (CSS, texto e render conferido) | o deck passa a ser o mesmo registo visual que o mood board descreve, e a auditoria do §15 fecha os dois «parciais» e o N3, N4 e N5 | deck · guião pré-banca §4 | **executada em 03/12** |
 
 **A folha da banca não leva a figura S2.** O contexto de mercado foi excluído do palco (§9.4) e a
 fonte primária do SEBRAE continua inacessível (lacuna 7): um número que não entra no slide não deve
 entrar na folha, onde a banca o leria sem a ressalva que o acompanha no palco.
 
-**A ordem não é arbitrária: é o que tem prazo.** S-3 e S-4 estão feitas; S-1, S-2 e S-5 fecham-se antes das 08h de hoje; S-6 a S-10
+**A ordem não é arbitrária: é o que tem prazo.** S-3, S-4 e S-5 estão feitas; S-1 e S-2 fecham-se antes das 08h de hoje; S-6 a S-10
 são para depois da pré-banca. E S-9 é a única que vale a pena fazer se não houver tempo para mais
 nada: é o que fica na mão da banca. [inferência]
 
@@ -1906,6 +1915,26 @@ nada: é o que fica na mão da banca. [inferência]
 antes e depois; a lâmina 6 declara o volume conservador no rodapé. O guião fecha em promessa
 cumprida — e a condição de saída continua a ser a última frase. O que ficou de fora do ecrã, por ser
 número medido, é o teto do HH por skid: esse responde-se na reserva (§14, linha 7).
+
+**S-13 está executada (03/12/2026)**: os tokens do mood board, a grelha laranja, o kicker do bloco do pitch e as legendas fora da imagem já estão no deck; o portão pré-banca continua a passar. As três divergências que ficam — duas de título e uma de escala — estão no §17.
+
+---
+
+## 17. O que o deck ficou a dever ao mood board
+
+A customização de 03/12/2026 leva o deck a seguir o mood board em quase tudo (§02, §03, §06, §08 e §09).
+Ficam três divergências, todas do mesmo tipo: **o mood board descreve uma peça de 1180 px de
+largura e o deck é um slide de 1920×1080 projetado numa sala escura.** Onde as duas escalas se
+contradizem, o portão pré-banca e a leitura em palco mandam. [observado + inferência]
+
+| Regra do mood board | O que o deck faz | Porquê |
+|---|---|---|
+| §03 «título nunca em duas linhas» | os títulos das lâminas 3, 5 e 6 ocupam duas linhas | o portão fixa o herói a 64 px e o apoio a 28 px; a 62 px, um título de 45 caracteres não cabe numa coluna de 960 px sem reescrever o argumento. A frase em destaque é colada com `&nbsp;`, para nunca partir a meio |
+| §03 «T · 44/48 · 700, máximo 5 palavras» (abertura) | o título da capa tem 6 palavras | o título é o mesmo que a fala abre; trocá-lo dessincroniza o guião. **Fica como está, registado aqui** |
+| §03 «B · 17/26 · 500» (corpo) | o corpo do deck é a 21 px | o portão proíbe qualquer texto abaixo de 20 px: a ressalva que protege a equipa tem de se ler no projector |
+
+As três são de escrita, não de desenho: reescrever os títulos muda o que a banca ouve e o que fica
+registado na ficha do palco (§14). Ficam registadas aqui, e a decisão de as mudar é do dono (§9).
 
 ---
 

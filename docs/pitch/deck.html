@@ -6,9 +6,9 @@
 <meta name="description" content="Sete slides, um por critério de avaliação: o método escrito, o protótipo a correr offline e os números de modelo com a premissa ao lado.">
 <style>
 /* Deck do pitch — 7 slides, um por critério I–V. 1920×1080 por slide.
-   Mesma linguagem de arte do mood board: grafite, laranja de marca, marfim.
-   Tipografia real (nada de texto gerado por imagem) para os números
-   normativos saírem perfeitos.
+   Mesma linguagem de arte do mood board publico do repositorio:
+   grafite, laranja de marca, marfim. Tipografia real (nada de texto gerado
+   por imagem) para os números normativos saírem perfeitos.
 
    REGRAS QUE O PORTAO PRE-BANCA VERIFICA (backend-pitch §5.9, §5.10, §5.11):
    1. Nenhum texto abaixo de 20 px — as ressalvas são as primeiras a
@@ -16,11 +16,22 @@
    2. O laranja entra em tres papeis e so: a marca no titulo, o dado que e
       nosso, e a luz do registo medido. Qualquer outro acento e --steel.
    3. Um numero heroi a 64 px na lamina do negocio, e tres de apoio a 28 px.
+
+   REGRAS DO MOOD BOARD QUE ESTE DECK SEGUE (customizacao de 03/12/2026):
+   4. §02 paleta — os tokens sao os do mood board; a grelha de fundo e laranja.
+   5. §03 tipografia — sans para falar, mono para medir; o subtitulo nao passa
+      de 14 palavras; o titulo em duas linhas fica para decisao do dono.
+   6. §06 composicao — um unico ponto quente por quadro (Regra C): as laminas
+      da dor, do hoje e do valor ficam sem laranja no titulo.
+   7. §08 ritmo — o kicker diz o bloco do pitch, nao o titulo da lamina.
+   8. §09 fora de escopo — nenhuma legenda por cima de uma imagem.
 */
 :root{
-  --bg:#0b0d10; --bg2:#13161b; --line:#262b34; --line2:#3a414d;
-  --ink:#efece5; --dim:#aab1bc; --faint:#717a87;
-  --tw:#f57f26; --amber:#e0a458; --green:#57a773; --steel:#7c8a99;
+  --bg:#0b0d10; --bg2:#13161b; --bg3:#1a1e25;
+  --line:#262b34; --line2:#3a414d;
+  --ink:#efece5; --ink-dim:#99a1ad; --ink-faint:#5d6673;
+  --tw:#f57f26; --tw-deep:#c25f13; --tw-yellow:#fff200; --tw-red:#e42d1a; --tw-black:#202020;
+  --amber:#e0a458; --green:#57a773; --steel:#6f7d8c;
   --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -29,8 +40,8 @@ html,body{background:#000}
 body{
   font-family:var(--sans);color:var(--ink);
   background-image:
-    repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.022) 47px 48px),
-    repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.015) 47px 48px);
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.030) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.020) 47px 48px);
 }
 .slide{
   width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--bg);
@@ -45,13 +56,15 @@ body{
 /* --- rodape de direitos: em todos os slides, em todas as paginas --- */
 .slide::after{
   content:"PAUTA · todos os direitos reservados";position:absolute;left:96px;bottom:26px;
-  font:600 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);opacity:.7;
+  font:600 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);opacity:.7;
 }
 .paleta{position:absolute;inset:0;pointer-events:none}
 .paleta .l{position:absolute;background:linear-gradient(90deg,transparent,rgba(11,13,16,.92) 62%,var(--bg))}
-.cabecalho{position:absolute;left:96px;top:74px;right:96px;display:flex;justify-content:space-between;align-items:baseline}
+.cabecalho{position:absolute;left:96px;top:74px;right:96px;display:flex;justify-content:space-between;align-items:baseline;z-index:4}
 .kicker{font:600 20px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
-.selo{font:600 20px/1 var(--mono);letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.selo{font:600 20px/1 var(--mono);letter-spacing:.14em;color:var(--ink-dim);text-transform:uppercase}
+.cab-dir{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.ref{font:600 20px/1.2 var(--mono);letter-spacing:.02em;color:var(--ink-dim);border:1px solid var(--line2);padding:9px 14px;background:rgba(11,13,16,.92);white-space:nowrap}
 .corpo{position:absolute;left:96px;top:176px;width:960px;z-index:2}
 .corpo::before{
   content:"";position:absolute;left:-96px;right:-160px;top:-56px;bottom:-56px;z-index:-1;
@@ -60,76 +73,73 @@ body{
 .corpo.limpo::before{display:none}
 h1{font:700 62px/1.06 var(--sans);letter-spacing:-.022em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--tw)}
-.sub{font:500 26px/1.45 var(--sans);color:var(--dim);margin-top:26px;max-width:920px}
+.corpo.frio h1 em{color:var(--steel)}
+.sub{font:600 26px/1.45 var(--sans);color:var(--ink-dim);margin-top:26px;max-width:920px}
 .rodape{
   position:absolute;left:96px;right:96px;bottom:64px;display:flex;justify-content:space-between;
   align-items:flex-end;border-top:1px solid var(--line2);padding-top:20px;
 }
-.rodape .esq{font:600 20px/1.5 var(--mono);letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+.rodape .esq{font:600 20px/1.5 var(--mono);letter-spacing:.08em;color:var(--ink-dim);text-transform:uppercase}
 .rodape .dir{font:600 20px/1.5 var(--mono);letter-spacing:.1em;color:var(--steel)}
 .lista{margin-top:34px;display:grid;gap:22px}
 .lista .item{display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:start}
 .lista .marc{font:700 20px/1.7 var(--mono);color:var(--steel);letter-spacing:.06em}
-.lista .txt h3{font:650 28px/1.2 var(--sans);margin-bottom:7px}
-.lista .txt p{font:400 21px/1.45 var(--sans);color:var(--dim);max-width:860px}
-.figura{position:absolute;right:0;top:0;width:1180px;height:1080px;overflow:hidden}
+.lista .txt h3{font:650 28px/34px var(--sans);margin-bottom:7px}
+.lista .txt p{font:400 21px/1.5 var(--sans);color:var(--ink-dim);max-width:860px}
+.figura{position:absolute;right:0;top:120px;width:1180px;height:780px;overflow:hidden}
 .figura img{width:100%;height:100%;object-fit:cover}
 .figura .leg{
-  position:absolute;left:0;bottom:84px;right:0;padding:0 96px 0 0;
-  font:600 22px/1.4 var(--mono);letter-spacing:.06em;color:var(--dim);text-transform:uppercase;
+  position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line2);
+  padding:16px 24px 18px;font:600 22px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink-dim);text-transform:uppercase;
 }
 .caixa{
   margin-top:28px;font:650 26px/1.35 var(--sans);color:var(--ink);
-  border-left:3px solid var(--steel);padding:16px 0 16px 22px;background:rgba(255,255,255,.03);max-width:940px;
+  border-left:3px solid var(--steel);padding:16px 0 16px 22px;background:var(--bg3);max-width:940px;
 }
-.caixa small{display:block;font:500 21px/1.5 var(--sans);color:var(--dim);margin-top:8px}
+.caixa small{display:block;font:500 21px/1.5 var(--sans);color:var(--ink-dim);margin-top:8px}
 .caixa.cond{border-left-color:var(--amber);color:var(--amber)}
-.caixa.cond small{color:var(--dim)}
+.caixa.cond small{color:var(--ink-dim)}
 .aviso{
   margin-top:28px;font:500 21px/1.5 var(--sans);color:var(--amber);
   border-left:3px solid var(--amber);padding-left:20px;max-width:900px;
 }
 .aviso b{color:var(--ink);font-weight:650}
-.nota{font:500 20px/1.45 var(--sans);color:var(--faint);margin-top:26px;max-width:900px}
+.nota{font:500 20px/1.45 var(--sans);color:var(--ink-dim);margin-top:26px;max-width:900px}
 /* --- o negocio: um heroi a 64 px e tres de apoio a 28 px --- */
 .heroi{margin-top:30px}
 .heroi b{display:block;font:700 64px/1 var(--mono);letter-spacing:-.03em;color:var(--tw)}
-.heroi span{display:block;font:500 22px/1.4 var(--sans);color:var(--dim);margin-top:14px;max-width:900px}
+.heroi span{display:block;font:500 22px/1.4 var(--sans);color:var(--ink-dim);margin-top:14px;max-width:900px}
 .numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:34px}
 .num{border-top:1px solid var(--line2);padding-top:14px}
 .num b{display:block;font:700 28px/1.05 var(--mono);letter-spacing:-.02em;color:var(--tw)}
-.num span{display:block;font:500 20px/1.35 var(--sans);color:var(--dim);margin-top:10px}
-.rotulo{font:600 20px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:34px} .num span.fonte,.caixa small.fonte{display:inline;font:600 20px/1.3 var(--mono);letter-spacing:.02em;color:var(--faint)}
-/* --- o par antes/depois do insert --- */
+.num span{display:block;font:500 20px/1.35 var(--sans);color:var(--ink-dim);margin-top:10px}
+.rotulo{font:600 20px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-top:34px}
+.num span.fonte,.caixa small.fonte{display:inline;font:600 20px/1.3 var(--mono);letter-spacing:.02em;color:var(--ink-dim)}
+/* --- o par antes/depois: a legenda mora fora da imagem --- */
 .ad{position:absolute;right:0;top:0;width:1180px;height:1080px;overflow:hidden}
 .ad .trama{position:absolute;inset:0;opacity:.08;filter:grayscale(1)}
 .ad .trama img{width:100%;height:100%;object-fit:cover}
-.ad-f{position:absolute;right:64px;width:640px;height:300px;margin:0;overflow:hidden;border:1px solid var(--line2);background:var(--bg2)}
-.ad-f img{width:100%;height:100%;object-fit:cover;display:block}
-.ad-f .id{
-  position:absolute;left:0;top:0;padding:9px 12px;
-  font:600 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:rgba(11,13,16,.78);
-}
-.ad-f figcaption{
-  position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:16px 16px 14px;
-  background:linear-gradient(0deg,rgba(11,13,16,.97) 30%,rgba(11,13,16,.78) 72%,rgba(11,13,16,0));
-  font:500 20px/1.3 var(--sans);color:var(--ink);
-}
-.ad-f .tag{flex:0 0 auto;font:600 20px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border:1px solid var(--line2);color:var(--faint)}
-.ad-f .leg{flex:1 1 auto;color:var(--ink)}
-.kpi{position:absolute;right:64px;width:640px;padding:16px 20px;border-left:3px solid var(--tw);background:rgba(19,22,27,.92);display:flex;flex-direction:column;gap:10px}
-.kpi .l{display:flex;align-items:baseline;gap:10px;font:700 22px/1.25 var(--mono);letter-spacing:-.01em;color:var(--ink)}
-.kpi .l .antes{color:var(--faint)}
-.kpi .l .seta{color:var(--steel)}
-.kpi .l .rot{font:500 20px/1.3 var(--sans);color:var(--dim);letter-spacing:0}
-.kpi .prem{font:500 20px/1.35 var(--sans);color:var(--faint)}
+.ad-f{position:absolute;right:64px;width:640px;margin:0;overflow:hidden;border:1px solid var(--line2);background:var(--bg2)}
+.ad-f img{width:100%;height:280px;object-fit:cover;display:block}
+.ad-f figcaption{display:flex;align-items:flex-start;gap:14px;padding:14px 16px 16px;font:500 20px/1.3 var(--sans);color:var(--ink)}
+.ad-f .leg{flex:1 1 auto}
+.ad-f .tag{flex:0 0 auto;font:600 20px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border:1px solid var(--line2);color:var(--ink-dim)}
+.fig{position:absolute;right:64px;top:96px;width:640px;margin:0}
+.fig img{width:100%;height:520px;object-fit:cover;display:block;border:1px solid var(--line2)}
+.fig .leg{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2);font:600 22px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink-dim);text-transform:uppercase}
+.kpi{position:absolute;left:96px;right:96px;top:790px;z-index:3;padding:18px 26px;border-left:3px solid var(--tw);background:rgba(19,22,27,.94);display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px}
+.kpi .l{display:block;font:700 22px/1.25 var(--mono);letter-spacing:-.01em;color:var(--ink)}
+.kpi .l .antes{color:var(--steel)}
+.kpi .l .seta{color:var(--steel);margin:0 10px}
+.kpi .l .rot{display:block;font:500 20px/1.3 var(--sans);color:var(--ink-dim);letter-spacing:0;margin-top:8px}
+.kpi .prem{grid-column:1/-1;font:500 20px/1.35 var(--sans);color:var(--ink-dim);border-top:1px solid var(--line2);padding-top:14px;margin-top:2px}
 .ad-nota{
   position:absolute;right:64px;width:780px;text-align:right;
-  font:600 20px/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--faint);opacity:.85;
+  font:600 20px/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);
 }
 /* --- a lamina do problema: causa e tres consequencias, com rotulos --- */
 .diagrama{position:absolute;right:0;top:0;width:900px;height:1080px;padding:110px 64px 110px 60px;display:flex;flex-direction:column}
-.dg-causa{border:1px solid var(--line2);background:var(--bg2);padding:24px 26px}
+.dg-causa{border:1px solid var(--line2);background:var(--bg3);padding:24px 26px}
 .dg-causa .rot{display:block;font:600 20px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--steel);margin-bottom:12px}
 .dg-causa b{display:block;font:700 32px/1.2 var(--sans);color:var(--ink);letter-spacing:-.01em}
 .dg-linha{height:54px;position:relative}
@@ -142,30 +152,30 @@ h1 em{font-style:normal;color:var(--tw)}
 .dg-c{border:1px solid var(--line);background:rgba(19,22,27,.72);padding:20px 24px}
 .dg-c .m{display:block;font:700 20px/1 var(--mono);color:var(--steel);letter-spacing:.08em;margin-bottom:10px}
 .dg-c b{display:block;font:650 28px/1.2 var(--sans);color:var(--ink);margin-bottom:8px}
-.dg-c p{font:400 21px/1.45 var(--sans);color:var(--dim)}
+.dg-c p{font:400 21px/1.45 var(--sans);color:var(--ink-dim)}
 /* --- a lamina do prototipo: a captura real --- */
 .captura{position:absolute;right:96px;top:236px;width:860px}
 .captura img{width:100%;height:auto;display:block;border:1px solid var(--line2)}
-.captura .leg{margin-top:16px;font:600 22px/1.4 var(--mono);letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.captura .leg{margin-top:16px;font:600 22px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink-dim);text-transform:uppercase}
 /* --- a capa: composicao grafica, sem fotografia do cliente --- */
 .capa-grafica{
   position:absolute;inset:0;
   background:
-    radial-gradient(90% 70% at 94% 82%, rgba(124,138,153,.22), transparent 62%),
+    radial-gradient(90% 70% at 94% 82%, rgba(245,127,38,.16), transparent 62%),
     linear-gradient(118deg,#0b0d10 0%,#13161b 56%,#1a1e25 100%);
 }
 .capa-grafica::before{
   content:"";position:absolute;inset:0;
   background-image:
-    repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.035) 47px 48px),
-    repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.022) 47px 48px);
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(245,127,38,.05) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(245,127,38,.03) 47px 48px);
 }
 .capa-grafica::after{
   content:"";position:absolute;right:-140px;top:-140px;width:780px;height:780px;border-radius:50%;
-  border:1px solid rgba(124,138,153,.3);box-shadow:0 0 0 64px rgba(124,138,153,.035),0 0 0 136px rgba(124,138,153,.025);
+  border:1px solid rgba(245,127,38,.26);box-shadow:0 0 0 64px rgba(245,127,38,.030),0 0 0 136px rgba(245,127,38,.020);
 }
-.capa-h1{font:700 88px/1.04 var(--sans);letter-spacing:-.028em;max-width:1150px}
-.capa-sub{font:500 30px/1.45 var(--sans);color:#d3cfc7;margin-top:30px;max-width:900px}
+.capa-h1{font:700 88px/1.04 var(--sans);letter-spacing:-.028em;max-width:1460px}
+.capa-sub{font:600 30px/1.45 var(--sans);color:var(--ink-dim);margin-top:30px;max-width:1180px}
 .tags{display:flex;gap:12px;margin-top:44px;flex-wrap:wrap}
 .tags span{
   font:600 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
@@ -182,9 +192,9 @@ h1 em{font-style:normal;color:var(--tw)}
     <span class="kicker">Desafio de inovação industrial</span>
     <span class="selo">Equipa CADEIA</span>
   </div>
-  <div class="corpo" style="top:300px;width:1220px">
+  <div class="corpo" style="top:300px;width:1500px">
     <h1 class="capa-h1">Cada quadro é montado <em>uma vez</em>.</h1>
-    <p class="capa-sub">O que nunca se repete não se gerencia: sem método escrito, não há data para prometer.</p>
+    <p class="capa-sub">O que nunca se repete não se gerencia: sem método escrito, não há data.</p>
     <div class="tags">
       <span>PAUTA</span><span>Método escrito</span><span>Registo por etapa</span><span>Zero CAPEX</span>
     </div>
@@ -197,7 +207,11 @@ h1 em{font-style:normal;color:var(--tw)}
 
 <!-- 2 · O PROBLEMA -->
 <section class="slide">
-  <div class="corpo limpo" style="width:860px">
+  <div class="cabecalho">
+    <span class="kicker">a dor</span>
+    <span class="selo">Critério I · aderência</span>
+  </div>
+  <div class="corpo limpo frio" style="width:860px">
     <h1>Uma causa, <em>três custos</em></h1>
     <p class="sub">O método de montagem não está escrito. As três consequências nascem todas dele.</p>
     <p class="nota">Origem do diagnóstico: leitura da operação.</p>
@@ -237,24 +251,22 @@ h1 em{font-style:normal;color:var(--tw)}
   <div class="paleta"><div class="l" style="left:0;top:0;bottom:0;width:1180px"></div></div>
   <div class="ad">
     <div class="trama"><img src="illustrations/il-b-hoje.jpg" alt=""></div>
-    <figure class="ad-f hoje" style="top:150px">
-      <img src="frames/broll-03-espera-peca.jpg" alt="Mãos com luva de trabalho a procurar uma peça num caixote de peças de aço">
-      <span class="id">BN-03</span>
-      <figcaption><span class="tag">Hoje</span><span class="leg">A peça que falta: cada procura é atraso sem registo.</span></figcaption>
+    <figure class="ad-f hoje" style="top:96px">
+      <img src="frames/nano-B1-passagem-de-turno.jpg" alt="Ao fim da tarde, um responsável de turno lê o plano de uma prancheta à frente de três operários com capacete, na nave de montagem">
+      <figcaption><span class="tag">Hoje</span><span class="leg">O método passa de boca em boca — e não fica escrito.</span></figcaption>
     </figure>
-    <figure class="ad-f depois" style="top:520px">
-      <img src="frames/broll-07-poka-yoke-bins.jpg" alt="Armazém com bins de aço etiquetados e um operário a conferir o kit contra uma lista de verificação">
-      <span class="id">BN-07</span>
-      <figcaption><span class="tag">Depois</span><span class="leg">Cada material com local e com lista: o registo passa a existir.</span></figcaption>
+    <figure class="ad-f depois" style="top:500px">
+      <img src="frames/nano-E2-metodo-escrito-a-mao.jpg" alt="Uma mão escreve um método à mão numa prancheta, à luz de uma lâmpada de trabalho âmbar">
+      <figcaption><span class="tag">Depois</span><span class="leg">O método escrito à mão, com o cronómetro ao lado.</span></figcaption>
     </figure>
-    <p class="ad-nota" style="top:880px">Quadros do insert · imagem gerada, sem filmagem da fábrica</p>
+    <p class="ad-nota" style="top:880px">Quadros gerados para o pitch · sem filmagem da fábrica</p>
   </div>
   <div class="cabecalho">
-    <span class="kicker">Como é hoje</span>
+    <span class="kicker">o hoje</span>
     <span class="selo">Critério I · aderência</span>
   </div>
-  <div class="corpo">
-    <h1>Quatro registos, <em>quatro lugares</em>, nenhum ligado</h1>
+  <div class="corpo frio">
+    <h1>Quatro registos, <em>quatro&nbsp;lugares</em>, nenhum ligado</h1>
     <p class="sub">Quatro fontes de informação e um só fio entre elas: quem administra cada encomenda.</p>
     <div class="lista" style="gap:18px">
       <div class="item"><span class="marc">01</span><span class="txt"><h3>Papel</h3><p>O que foi feito e o que foi medido, escrito à mão, sem dono nem versão.</p></span></div>
@@ -275,36 +287,30 @@ h1 em{font-style:normal;color:var(--tw)}
   <div class="paleta"><div class="l" style="left:0;top:0;bottom:0;width:1180px"></div></div>
   <div class="ad">
     <div class="trama"><img src="illustrations/il-c-solucao.jpg" alt=""></div>
-    <figure class="ad-f depois" style="top:96px">
-      <img src="frames/broll-06-cronometro-dedo.jpg" alt="Dedo com luva a premir um botão num tablet preso à bancada, com um temporizador a correr">
-      <span class="id">BN-06</span>
-      <figcaption><span class="tag">Depois</span><span class="leg">O tempo-padrão medido: promete-se data, não se estima.</span></figcaption>
+    <figure class="fig">
+      <img src="frames/nano-B3-calibracao-cronometro.jpg" alt="Uma mão segura um cronómetro mecânico por cima de uma folha manuscrita, à luz de uma lâmpada de trabalho âmbar">
+      <figcaption class="leg">O tempo-padrão medido: folha e cronómetro</figcaption>
     </figure>
-    <div class="kpi" style="top:412px">
-      <div class="l"><span class="antes">0</span><span class="seta">→</span><span>9</span><span class="rot">etapas com registo por skid</span></div>
-      <div class="l"><span class="antes">34,5 h</span><span class="seta">→</span><span>23,2 h</span><span class="rot">tempo-padrão por skid · −33 %</span></div>
-      <div class="l"><span>−11,3 h-homem</span><span class="rot">devolvidas por skid montado</span></div>
-      <p class="prem">[estimativa] · número de modelo: medimos em 3 skids na primeira semana.</p>
-    </div>
-    <figure class="ad-f hoje" style="top:616px">
-      <img src="frames/broll-04-diagnostico-lousa.jpg" alt="Sala de reunião de fábrica com uma lousa de grelha desenhada à mão e a equipa em volta da mesa">
-      <span class="id">BN-04</span>
-      <figcaption><span class="tag">Hoje</span><span class="leg">O método nunca foi escrito: a lousa e o planeamento.</span></figcaption>
-    </figure>
-    <p class="ad-nota" style="top:936px">Quadros do insert · imagem gerada, sem filmagem da fábrica</p>
+    <p class="ad-nota" style="top:700px">Quadros gerados para o pitch · sem filmagem da fábrica</p>
   </div>
   <div class="cabecalho">
-    <span class="kicker">Solução</span>
+    <span class="kicker">a virada</span>
     <span class="selo">Critério II · inovação</span>
   </div>
   <div class="corpo">
     <h1>Escrever o método <em>uma vez</em></h1>
-    <p class="sub">PAUTA — Pauta de Produção e Prazos. Não digitalizamos o estoque nem a ergonomia: escrevemos o método.</p>
+    <p class="sub">PAUTA: Pauta de Produção e Prazos. Não digitalizamos estoque nem ergonomia: escrevemos o método.</p>
     <div class="lista" style="gap:20px">
       <div class="item"><span class="marc">01</span><span class="txt"><h3>O método escrito, por modelo</h3><p>Uma ficha por modelo, com revisão: lista de materiais, sequência de etapas, tempo-padrão e check-list. Nasce do chão de fábrica, com quem opera.</p></span></div>
       <div class="item"><span class="marc">02</span><span class="txt"><h3>Registo vivo por etapa</h3><p>O executante marca o passo e os parâmetros que importam: peso, alcance, postura, material consumido.</p></span></div>
       <div class="item"><span class="marc">03</span><span class="txt"><h3>Uma tela, cinco saídas</h3><p>Ordem de produção, PGR, ergonomia, qualidade e horas. Zero CAPEX, zero integração proprietária, corre sem rede.</p></span></div>
     </div>
+  </div>
+  <div class="kpi">
+    <div class="l"><span class="antes">0</span><span class="seta">→</span><span>9</span><span class="rot">etapas com registo por skid</span></div>
+    <div class="l"><span class="antes">34,5 h</span><span class="seta">→</span><span>23,2 h</span><span class="rot">tempo-padrão por skid · −33 %</span></div>
+    <div class="l"><span>−11,3 h-homem</span><span class="rot">devolvidas por skid montado</span></div>
+    <p class="prem">[estimativa] · número de modelo: medimos em 3 skids na primeira semana.</p>
   </div>
   <div class="rodape">
     <span class="esq">O registo de SST nasce como subproduto</span>
@@ -315,8 +321,8 @@ h1 em{font-style:normal;color:var(--tw)}
 <!-- 5 · O PROTÓTIPO -->
 <section class="slide">
   <div class="corpo limpo" style="width:820px">
-    <h1>O registo aparece <em>no passo</em>, não no relatório</h1>
-    <p class="sub">Uma tela, uma coluna de etapas: o executante marca o passo, e o registo fica escrito.</p>
+    <h1>O registo aparece <em>no&nbsp;passo</em>, não no relatório</h1>
+    <p class="sub">Uma coluna de etapas: o executante marca o passo, e o registo fica escrito.</p>
     <div class="lista" style="gap:20px">
       <div class="item"><span class="marc">01</span><span class="txt"><h3>Estado por etapa, no momento</h3><p>Cada passo fica concluído ou pendente — não há folha para preencher depois.</p></span></div>
       <div class="item"><span class="marc">02</span><span class="txt"><h3>A confirmação fica escrita</h3><p>Livro de garantia digital assinado no tablet: quem assinou, quando, e o que ficou por fazer.</p></span></div>
@@ -329,7 +335,7 @@ h1 em{font-style:normal;color:var(--tw)}
     <div class="leg">Captura real do protótipo, a correr offline · dados sintéticos de demonstração</div>
   </div>
   <div class="cabecalho">
-    <span class="kicker">Protótipo</span>
+    <span class="kicker">a prova</span>
     <span class="selo">Critério II · inovação</span>
   </div>
   <div class="rodape">
@@ -343,22 +349,22 @@ h1 em{font-style:normal;color:var(--tw)}
   <div class="paleta"><div class="l" style="left:0;top:0;bottom:0;width:1160px"></div></div>
   <div class="figura" style="width:800px"><img src="illustrations/il-e-negocio.jpg" alt="Peças irregulares a convergir em módulos idênticos, com barras de medição atrás"><div class="leg">Do item único ao módulo repetível</div></div>
   <div class="cabecalho">
-    <span class="kicker">Negócio</span>
+    <span class="kicker">o valor</span>
     <span class="selo">Critério V · atratividade</span>
   </div>
-  <div class="corpo" style="width:1010px">
+  <div class="corpo frio" style="width:1010px">
     <h1>O custo é o número de <em>métodos distintos</em></h1>
     <p class="sub">Cada método distinto custa uma avaliação de risco, um treinamento e uma ficha.</p>
     <div class="heroi">
       <b>R$ 3.591</b>
-      <span>por mês · 79,8 h a R$ 45/h (6 skids + 2 quadros) · payback de 0,8 a 1,3 mês</span>
+      <span>por mês · 79,8 h a R$ 45/h (6 skids + 2 quadros) · payback 0,8–1,3 mês</span>
     </div>
     <div class="numeros">
       <div class="num"><b>11,3 h</b><span>devolvidas por skid: 34,5 → 23,2 h-homem</span></div>
       <div class="num"><b>R$ 508,50</b><span>por skid a R$ 45/h · banda de custo-hora R$ 30,40–53,93 <span class="fonte">SINAPI/Caixa 2026-BA</span></span></div>
       <div class="num"><b>R$ 0</b><span>de software · pacote de R$ 2.700 a R$ 4.600</span></div>
     </div>
-    <p class="rotulo">[estimativa] · medimos em 3 skids na primeira semana</p>
+    <p class="rotulo">[estimativa] · volume conservador: o piso, não o tecto</p>
     <div class="caixa">O custo não é o pedido: é o método.<small>Se o número descer, o resto da conta fecha — e o PGR recebe o registo por etapa <span class="fonte">NR-17 17.3.5</span>.</small></div>
   </div>
   <div class="rodape">
@@ -371,8 +377,11 @@ h1 em{font-style:normal;color:var(--tw)}
 <section class="slide">
   <div class="capa-grafica" aria-hidden="true"></div>
   <div class="cabecalho">
-    <span class="kicker">Pedido</span>
-    <span class="selo">Critérios V e III</span>
+    <span class="kicker">o pedido</span>
+    <div class="cab-dir">
+      <span class="selo">Critérios V e III</span>
+      <span class="ref">https://github.com/matheusmendes720/tw-automacao-hackathon</span>
+    </div>
   </div>
   <div class="corpo" style="top:176px;width:1180px">
     <h1 class="capa-h1" style="font-size:76px">Pedimos <em>três</em> coisas.</h1>
@@ -386,7 +395,7 @@ h1 em{font-style:normal;color:var(--tw)}
       <div class="caixa" style="margin-top:0">A métrica do custo é uma e é contável: métodos distintos antes / depois.<small>Se esse número descer, o resto da conta fecha.</small></div>
       <div class="caixa cond" style="margin-top:0">Condição de saída: se o montador não marcar sozinho, o piloto para.<small>Sem marcação no chão não existe tempo-padrão — e prazo inventado vale zero.</small></div>
     </div>
-    <p class="nota" style="margin-top:20px">A medir antes e depois: data prometida contra data real · entregas com nota fiscal · ordens abertas sem atualização · nota de serviço por entrega · HH por etapa · etapas acima do limite ergonómico<br>Ficha técnica, guião e números: https://github.com/matheusmendes720/tw-automacao-hackathon</p>
+    <p class="nota" style="margin-top:20px">A medir antes e depois: data prometida contra data real · entregas com nota fiscal · ordens abertas sem atualização · nota de serviço por entrega · HH por etapa · etapas acima do limite ergonómico</p>
   </div>
   <div class="rodape">
     <span class="esq">Escuderia CADEIA · 03/12/2026</span>

@@ -11,7 +11,7 @@ palco e o que fica no site, sem material do cliente.
 | `roteiro-pre-banca.md` | O guião de oratória da versão pré-banca: 4:00 de palco, palavra a palavra, com o orçamento medido e o portão que o verifica. |
 | `illustrations/` | As três ilustrações do deck (a lâmina 2 é um diagrama, não uma imagem). São composições sintéticas — não são fotografias do cliente. |
 | `capturas/` | A captura real do protótipo que a lâmina 5 mostra: a etapa de expedição do cockpit, a correr offline. É um ecrã do protótipo, com dados sintéticos de demonstração. E os três quadros do insert do app (`suprimentos-app-*.png`), gravados no telemóvel. |
-| `frames/` | Os dez quadros do b-roll (BN-01 a BN-10). São imagens geradas: até à visita técnica não há filmagem da fábrica. |
+| `frames/` | Os dez quadros do b-roll (BN-01 a BN-10) e a série nova (`nano-A1` a `nano-E4`, mais `nano-S1`). São imagens geradas: até à visita técnica não há filmagem da fábrica. |
 | `backend-pitch.md` | O backend do pitch: a análise das sete lâminas, o texto de fundo, a crítica aos visuais actuais e as peças novas, para iterar antes de mexer no deck. |
 | `NOTICE.md` | O aviso de direitos reservados. Faz parte do artefacto. |
 
@@ -33,11 +33,11 @@ O deck não usa rede: nem `<script>`, nem `<link>`, nem `<img>` externo.
 2. **O problema** — uma causa, três custos: prazo, estoque e risco. A lâmina é um diagrama com
    rótulos (causa → três consequências), não uma ilustração.
 3. **Como é hoje** — quatro registos, quatro lugares, nenhum ligado: papel, caderno, planilha
-   isolada e e-mail. Leva o par de quadros do insert: BN-03 (a peça que falta) contra BN-07
-   (cada material com local e com lista).
+   isolada e e-mail. Leva o par de quadros da série nova: `nano-B1` (a passagem de turno — o
+   método passa de boca em boca) contra `nano-E2` (o método escrito à mão).
 4. **A solução** — escrever o método uma vez: ficha por modelo, registo por etapa, uma tela
-   com **cinco** saídas. Leva BN-06 (o tempo-padrão medido) sobre BN-04 (o método nunca foi
-   escrito), com o KPI do registo no meio.
+   com **cinco** saídas. Leva `nano-B3` (o tempo-padrão medido) e, ao pé, a banda do KPI com os
+   três números lado a lado.
 5. **O protótipo** — o registo aparece no passo, não no relatório, com a **captura real** do
    protótipo a correr. Logo depois de anunciar a solução entra o **insert de 21 s** do
    protótipo mobile: o ecrã real, por baixo da voz, até ao fim da lâmina.
@@ -56,15 +56,17 @@ O deck não usa rede: nem `<script>`, nem `<link>`, nem `<img>` externo.
 | 6 | **um** número herói a 64 px (`R$ 3.591`), três de apoio a 28 px e a frase verificável do mecanismo |
 | 7 | a métrica, a condição de saída e o contacto |
 
-## Os quadros antes/depois
+## Os quadros e o insert
 
-As lâminas 3 e 4 levam, no lado direito, o mesmo par: o quadro de **hoje** e o de **depois**, com
-a legenda de cada um e, na lâmina 4, o KPI que a mudança produz. Na lâmina 4 o par está invertido
-— **depois em cima, hoje em baixo** — porque a lâmina é sobre o futuro.
+A lâmina 3 leva um **par** de quadros da série nova: `nano-B1` (a passagem de turno — o método
+passa de boca em boca) contra `nano-E2` (o método escrito à mão, com o cronómetro ao lado).
 
-- Lâmina 3: sem KPI. Os quatro lugares estão enumerados no texto.
-- Lâmina 4: **0 → 9** etapas com registo por skid · **34,5 h → 23,2 h** de tempo-padrão (**−33 %**)
-  · **−11,3 h-homem** devolvidas por skid.
+A lâmina 4 já **não** repete o par: leva uma figura (`nano-B3`, o tempo-padrão medido) e, ao pé,
+a banda do KPI com os três números lado a lado — **0 → 9** etapas com registo por skid ·
+**34,5 h → 23,2 h** de tempo-padrão (**−33 %**) · **−11,3 h-homem** devolvidas por skid.
+
+Nenhum dos seis quadros do **insert** de 25 s aparece no ecrã: o insert serve o arco, o ecrã
+serve o argumento. As legendas de todos os quadros moram **fora** da imagem, em painel opaco.
 
 Os números são os do slide 6 e do business case, com a premissa escrita por baixo: *número de
 modelo — medimos em 3 skids na primeira semana*. O tempo-padrão (34,5 → 23,2 h) é `[estimativa]`.
