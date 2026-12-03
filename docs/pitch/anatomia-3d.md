@@ -743,6 +743,16 @@ e a câmara de cada nível é a da figura.
 **O que a cena 3D não leva.** Como na cena da §8.1: o detalhe que no desenho é traço (hachuras,
 texto, nervuras) é superfície, não volume.
 
+**Os quatro gestos.** A cena web tem o que o sector chama de anatomia
+interativa: um **explode contínuo** (cada peça afasta-se do centro da cena, a
+distância medida na própria geometria), um **corte ao vivo** (plano de recorte
+em X, Y ou Z, com a posição), um **modo X-ray** (o conjunto fica transparente) e o
+**rótulo de proveniência do número** (de onde veio cada cota, ao lado do valor).
+São os quatro gestos que a pesquisa de 03/12/2026 verificou no sector
+(docs/pesquisa/plantas-virtuais-3d-web.md): o explode contínuo, o corte ao
+vivo, o X-ray e a proveniência do número. O explode mede a distância a cada
+peça no sítio onde ela está, e a cota só aparece com a sua fonte.
+
 **A fronteira de publicação.** As seis páginas 3D saem de figuras que já são públicas neste repo:
 entram no manifesto e no site por decisão do dono (03/12/2026), com o three.js em linha — abrem
 sem rede, no browser. As seis figuras SVG entram também, por decisão do dono (03/12/2026):
@@ -778,9 +788,10 @@ serviu de modelo, é material do cliente e nunca sai do repositório privado.
 **A referência.** O atlas 3D mais próximo do que temos é o **Engine-X** (16 máquinas, 1110
 peças nomeadas, three.js auto-hospedado, geometria gerada por código): explode contínuo,
 corte ao vivo com plano X/Y/Z, modo X-ray e cinemática real, actualizado a 18/11/2026. A
-nossa cena já tem a matéria-prima — geometria procedural auditada, dobras em geometria,
-cotas medidas — e **não tem o gesto**: falta o cursor contínuo, o corte ao vivo, o X-ray e
-o rótulo de proveniência do número. O dossiê completo, com 46 fontes verificadas, está em
+nossa cena tinha a matéria-prima — geometria procedural auditada, dobras em geometria,
+cotas medidas — e **não tinha o gesto**: o cursor contínuo, o corte ao vivo, o X-ray e o
+rótulo de proveniência do número chegaram à cena em 03/12/2026 (§9). O dossiê completo,
+com 46 fontes verificadas, está em
 `docs/pesquisa/plantas-virtuais-3d-web.md`.
 
 **A decisão que sai de lá.** O port web não muda de caminho: para ficheiro único sem rede,

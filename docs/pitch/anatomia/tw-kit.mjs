@@ -634,7 +634,7 @@ export function limparCotas() {
  * audit nao a ve. O valor e o numero de catalogo (cotas.mjs), nunca um
  * palpite do desenho.
  */
-export function cotaTopo(a, b, z, P, texto, { size = 5.4, tone = "hi", tick = 2.2, away = 0, anchor = "middle", along = "x" } = {}) {
+export function cotaTopo(a, b, z, P, texto, { size = 5.4, tone = "hi", tick = 2.2, away = 0, anchor = "middle", along = "x", fonte = null } = {}) {
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const len = Math.hypot(dx, dy) || 1;
@@ -655,7 +655,7 @@ export function cotaTopo(a, b, z, P, texto, { size = 5.4, tone = "hi", tick = 2.
     [a[0], a[1], z],
   ].map((ponto) => k.iso(ponto, P)), true);
   const meio = [(a[0] + b[0]) / 2 + px * away, (a[1] + b[1]) / 2 + py * away];
-  COTAS_MUNDO.push({ tipo: "topo", a, b, z, texto, size, tick, away, anchor, along });
+  COTAS_MUNDO.push({ tipo: "topo", a, b, z, texto, size, tick, away, anchor, along, fonte });
   return Ln(linha, { tone }) + k.faceTextSvg(k.topMatrix(meio, z, P, along), texto, { size, tone, anchor });
 }
 
@@ -663,7 +663,7 @@ export function cotaTopo(a, b, z, P, texto, { size = 5.4, tone = "hi", tick = 2.
  * Uma cota de altura: a linha vertical, as duas marcas e o valor ao lado.
  * A face do texto e a do lado pedido (a cota vive na face visivel).
  */
-export function cotaAltura(at, z0, z1, P, texto, { size = 5.4, tone = "hi", tick = 2.2, away = 0 } = {}) {
+export function cotaAltura(at, z0, z1, P, texto, { size = 5.4, tone = "hi", tick = 2.2, away = 0, fonte = null } = {}) {
   const seta = (z, sinal) => [at[0] + tick * sinal, at[1], z + (z === z0 ? tick : -tick)];
   const linha = k.pathOf([
     [at[0], at[1], z0],
@@ -677,7 +677,7 @@ export function cotaAltura(at, z0, z1, P, texto, { size = 5.4, tone = "hi", tick
     [at[0], at[1], z0],
   ].map((ponto) => k.iso(ponto, P)), true);
   const textoSvg = k.faceTextSvg(k.topMatrix([at[0] + away, at[1]], z1, P, "x"), texto, { size, tone, anchor: "start" });
-  COTAS_MUNDO.push({ tipo: "altura", at, z0, z1, texto, size, tick, away });
+  COTAS_MUNDO.push({ tipo: "altura", at, z0, z1, texto, size, tick, away, fonte });
   return Ln(linha, { tone }) + textoSvg;
 }
 
