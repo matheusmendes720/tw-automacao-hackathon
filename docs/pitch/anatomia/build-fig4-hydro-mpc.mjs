@@ -347,11 +347,11 @@ let CFG_PORTA = null;
 /* As cotas sao anotacao, nao pecas: nao entram no registo do audit nem na
  * ordem de pintura. Cada numero vem de cotas.mjs. */
 const COTAS = [
-  cotaTopo([0, LARG + 13], [L1, LARG + 13], CHASSI, P, String(MPC.L1), { size: 7, anchor: "middle" }),
-  cotaTopo([-13, 0], [-13, LARG], CHASSI, P, String(MPC.W), { size: 7, along: "y" }),
-  cotaAltura([0, LARG + 6], 0, H1, P, "H " + MPC.H1, { size: 7 }),
-  cotaAltura([-14, LARG + 6], 0, H2, P, "H " + MPC.H2, { size: 5.4 }),
-  cotaTopo([L1 - 12, Y_DESC - R_COLECTOR], [L1 - 12, Y_DESC + R_COLECTOR], Z_COLECTOR + R_COLECTOR + 3, P, "DN 200", { size: 4.6, along: "y" }),
+  cotaTopo([0, LARG + 13], [L1, LARG + 13], CHASSI, P, String(MPC.L1), { size: 7, anchor: "middle", fonte: MPC.fonte }),
+  cotaTopo([-13, 0], [-13, LARG], CHASSI, P, String(MPC.W), { size: 7, along: "y", fonte: MPC.fonte }),
+  cotaAltura([0, LARG + 6], 0, H1, P, "H " + MPC.H1, { size: 7, fonte: MPC.fonte }),
+  cotaAltura([-14, LARG + 6], 0, H2, P, "H " + MPC.H2, { size: 5.4, fonte: MPC.fonte }),
+  cotaTopo([L1 - 12, Y_DESC - R_COLECTOR], [L1 - 12, Y_DESC + R_COLECTOR], Z_COLECTOR + R_COLECTOR + 3, P, "DN 200", { size: 4.6, along: "y", fonte: CR_45_4.fonte }),
   k.faceTextSvg(k.topMatrix([6, LARG + 24], CHASSI, P, "x"), `${MPC.bombas} × ${MPC.motor} kW · ${MPC.corrente} A · ${MPC.peso} kg`, { size: 4.4, tone: "hi", anchor: "start" }),
 ].join("");
 

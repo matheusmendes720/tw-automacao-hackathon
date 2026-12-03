@@ -237,6 +237,13 @@ export const CSS3D = `
 .tw-stage canvas{display:block;width:100%;height:100%}
 .tw-cota{position:absolute;left:0;top:0;pointer-events:none;color:var(--anatomy-hi);
   font-family:var(--anatomy-mono);white-space:nowrap;text-shadow:0 1px 3px #000,0 0 6px #000}
+.tw-cota-valor{display:block}
+.tw-cota-fonte{display:block;font-size:.56em;opacity:.62;letter-spacing:.01em}
+.tw-stage[data-fontes="off"] .tw-cota-fonte{display:none}
+.tw-gestos{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;padding:.5rem .2rem .1rem;font-size:.75rem;color:var(--anatomy-muted)}
+.tw-gesto{display:inline-flex;align-items:center;gap:.45rem}
+.tw-gesto input[type=range]{width:9rem;accent-color:var(--anatomy-hi)}
+.tw-gesto-btn{font-size:.7rem;padding:.2rem .55rem}
 .tw-tema{margin-left:auto}
 `;
 
@@ -254,7 +261,7 @@ export function pagina3d(cena, { three, runtime } = {}) {
       return `<button type="button" class="tw-part" data-part="${id}"><span class="tw-num">${String(indice + 1).padStart(2, "0")}</span>${nome}</button>`;
     })
     .join("");
-  const dica = "Arrasta para rodar \u00b7 roda para aproximar \u00b7 clica para abrir a camada \u00b7 T: tema";
+  const dica = "Arrasta para rodar \u00b7 roda para aproximar \u00b7 clica para abrir a camada \u00b7 E: explode \u00b7 X: X-ray \u00b7 C: corte \u00b7 T: tema";
   const rotulo = cena.titulo + ". Arrasta para rodar; usa as setas para abrir as camadas.";
   const corpo = `<figure class="iso-figure tw">
   <div class="iso-plate">
@@ -265,7 +272,14 @@ export function pagina3d(cena, { three, runtime } = {}) {
       <span class="iso-plate-corner" data-corner="readout" data-readout>${cena.niveis[0].say}</span>
     </div>
     <div class="tw-stage" id="estagio" tabindex="0" role="slider" aria-label="${rotulo}" aria-valuemin="0" aria-valuemax="${cena.niveis.length - 1}" aria-valuenow="0" aria-valuetext="${cena.niveis[0].say}"></div>
-    <div class="tw-controls"><span class="tw-hint">Rato: roda \u00b7 clica: abre a camada \u00b7 Esc: fecha \u00b7 T: tema</span><span class="tw-live" aria-live="polite" data-live>${cena.niveis[0].say}</span></div>
+    <div class="tw-controls"><span class="tw-hint">Rato: roda \u00b7 clica: abre a camada \u00b7 Esc: fecha \u00b7 E: explode \u00b7 X: X-ray \u00b7 C: corte \u00b7 T: tema</span><span class="tw-live" aria-live="polite" data-live>${cena.niveis[0].say}</span></div>
+    <div class="tw-gestos">
+      <label class="tw-gesto">Explode<input type="range" id="explode" min="0" max="100" step="1" value="0" aria-label="Explode: abrir o conjunto"></label>
+      <span class="tw-gesto">Corte<button type="button" class="tw-part tw-gesto-btn" data-gesto="1" data-corte="x">X</button><button type="button" class="tw-part tw-gesto-btn" data-gesto="1" data-corte="y">Y</button><button type="button" class="tw-part tw-gesto-btn" data-gesto="1" data-corte="z">Z</button><button type="button" class="tw-part tw-gesto-btn" data-gesto="1" data-corte="">off</button></span>
+      <label class="tw-gesto">Posi&ccedil;&atilde;o<input type="range" id="corte-pos" min="0" max="100" step="1" value="50" aria-label="Posicao do corte na extensao da cena"></label>
+      <button type="button" class="tw-part tw-gesto-btn" data-gesto="1" id="xray">X-ray</button>
+      <button type="button" class="tw-part tw-gesto-btn" data-gesto="1" id="fontes">Fontes</button>
+    </div>
   </div>
   <figcaption class="iso-legend"><span class="tw-parts">${botoes}<button type="button" class="tw-part tw-tema" id="tema">Tema</button></span><span class="iso-caption">${cena.caption}</span></figcaption>
 </figure>`;

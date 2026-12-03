@@ -1123,6 +1123,12 @@
     {
       "de": "pitch/anatomia-3d",
       "tipo": "implementa",
+      "para": "pesquisa/plantas-virtuais-3d",
+      "porque": "os quatro gestos da cena web (explode contínuo, corte ao vivo, X-ray e a proveniência do número) são os que a pesquisa verificou no sector"
+    },
+    {
+      "de": "pitch/anatomia-3d",
+      "tipo": "implementa",
       "para": "pitch/requisitos-simulacao-3d",
       "porque": "as figuras executam os requisitos: medidas reais de catálogo e de edital, camadas e a linha de serviço que cada camada serve"
     },
@@ -1687,6 +1693,36 @@
       "mencoes": 4
     },
     {
+      "de": "artefato/figura-eta-3d",
+      "para": "pesquisa/plantas-virtuais-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-hydro-mpc-3d",
+      "para": "pesquisa/plantas-virtuais-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-incendio-3d",
+      "para": "pesquisa/plantas-virtuais-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-motobomba-3d",
+      "para": "pesquisa/plantas-virtuais-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-painel-3d",
+      "para": "pesquisa/plantas-virtuais-3d",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
       "de": "artefato/figura-s1",
       "para": "artefato/nano-prompts",
       "tipo": "cita",
@@ -1737,6 +1773,12 @@
     {
       "de": "artefato/figura-s6",
       "para": "solucao/resumo",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "artefato/figura-v8-3d",
+      "para": "pesquisa/plantas-virtuais-3d",
       "tipo": "cita",
       "mencoes": 1
     },
@@ -2110,7 +2152,7 @@
       "de": "pitch/anatomia-3d",
       "para": "pesquisa/plantas-virtuais-3d",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "pitch/anatomia-3d",
@@ -3377,8 +3419,8 @@
   ],
   "resumo": {
     "nos": 111,
-    "arestas_declaradas": 165,
-    "citacoes": 275,
+    "arestas_declaradas": 166,
+    "citacoes": 281,
     "isolados": [],
     "regras_definidas": [
       "EV-01",

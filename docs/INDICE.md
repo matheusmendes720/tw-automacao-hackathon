@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 111 nós, 165 arestas declaradas, 275 citações; 8 pendências de
+**Números de hoje:** 111 nós, 166 arestas declaradas, 281 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -247,6 +247,7 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/requisitos-simulacao-3d` | deriva-de | `pitch/landing-3d` | a direção de arte, a paleta e o padrão scroll-driven são herdados da landing |
 | `pitch/anatomia-3d` | implementa | `pitch/requisitos-simulacao-3d` | as figuras executam os requisitos: medidas reais de catálogo e de edital, camadas e a linha de serviço que cada camada serve |
 | `pitch/anatomia-3d` | deriva-de | `pesquisa/fontes-planta-cad` | cada cota das figuras sai de uma fonte de catálogo verificada, listada por peça no dossiê |
+| `pitch/anatomia-3d` | implementa | `pesquisa/plantas-virtuais-3d` | os quatro gestos da cena web (explode contínuo, corte ao vivo, X-ray e a proveniência do número) são os que a pesquisa verificou no sector |
 | `pitch/anatomia-3d` | deriva-de | `pesquisa/plantas-virtuais-3d` | o gesto da cena web — explode contínuo, corte ao vivo, X-ray e a proveniência do número — sai das referências verificadas nesta pesquisa |
 | `pitch/composicao-servicos-3d` | deriva-de | `pesquisa/plantas-virtuais-3d` | as plantas virtuais verificadas são o padrão de referência para a cena que embute os seis modelos do caderno |
 | `pesquisa/simulacao-gestao` | deriva-de | `pesquisa/arquitetura-interop` | o vocabulário de OPC UA, ISA-95 e histórico vem do dossiê de interoperabilidade; esta peça aplica-o à camada de gestão |

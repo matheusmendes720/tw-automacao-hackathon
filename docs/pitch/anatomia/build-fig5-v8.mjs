@@ -331,9 +331,9 @@ const numero = (valor, casas = 1) => valor.toFixed(casas).replace(".", ",");
 const eixoSeccao = [F_SECCAO.o[0], F_SECCAO.o[1] + F_SECCAO.a[1] * S_COROA, F_SECCAO.o[2] + F_SECCAO.a[2] * S_COROA];
 
 const COTAS = [
-  cotaAltura([30, 15.56], 0, DECK, P, "H " + numero(V8.alturaTampo), { size: 4.6, away: 0 }),
-  cotaTopo([CILINDROS[0], 0], [CILINDROS[1], 0], -28, P, numero(V8.passo), { size: 4.6, along: "x" }),
-  cotaTopo([eixoSeccao[0] - FURO_SECCAO, eixoSeccao[1]], [eixoSeccao[0] + FURO_SECCAO, eixoSeccao[1]], eixoSeccao[2], P, "Ø " + numero(V8.furacao, 2), { size: 4.6, along: "x", away: 9 }),
+  cotaAltura([30, 15.56], 0, DECK, P, "H " + numero(V8.alturaTampo), { size: 4.6, away: 0, fonte: V8.fonte }),
+  cotaTopo([CILINDROS[0], 0], [CILINDROS[1], 0], -28, P, numero(V8.passo), { size: 4.6, along: "x", fonte: V8.fonte }),
+  cotaTopo([eixoSeccao[0] - FURO_SECCAO, eixoSeccao[1]], [eixoSeccao[0] + FURO_SECCAO, eixoSeccao[1]], eixoSeccao[2], P, "Ø " + numero(V8.furacao, 2), { size: 4.6, along: "x", away: 9, fonte: V8.fonte }),
 ].join("");
 
 /* -------------------------------------------------------------- a cena toda */

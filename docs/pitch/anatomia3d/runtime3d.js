@@ -25,6 +25,8 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+/* O corte ao vivo e um plano de recorte: precisa do recorte local. */
+renderer.localClippingEnabled = true;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -39,14 +41,19 @@ scene.add(ambiente, sol, contraluz, sol.target);
 
 /* O material de cada peca: a paleta do caderno, com o mesmo metal ou nao. */
 const METALICOS = { metal: 1, inox: 1, bronze: 1, dourado: 1 };
+/* Os materiais da cena: o X-ray e o corte mexem neles. */
+const MATERIAIS_PECA = [];
+const MATERIAIS_LINHA = [];
 function materialDe(nome) {
   const base = MAT[nome] ? MAT[nome].base : "#a8b2c1";
   const metalico = METALICOS[nome] ? 1 : 0;
-  return new THREE.MeshStandardMaterial({
+  const mat = new THREE.MeshStandardMaterial({
     color: new THREE.Color(base),
     roughness: metalico ? 0.36 : 0.66,
     metalness: metalico ? 0.55 : 0.08,
   });
+  MATERIAIS_PECA.push(mat);
+  return mat;
 }
 
 /* A area com sinal de um contorno no plano: decide o sentido da extrusao. */
@@ -165,10 +172,23 @@ for (const cota of D.cotas) {
   }
   const geometria = new THREE.BufferGeometry().setFromPoints(pontos);
   const linha = new THREE.Line(geometria, new THREE.LineBasicMaterial({ color: 0xd4d4d4, transparent: true, opacity: 0.7 }));
+  MATERIAIS_LINHA.push(linha.material);
   scene.add(linha);
   const marca = document.createElement("span");
   marca.className = "tw-cota";
-  marca.textContent = cota.texto;
+  const valor = document.createElement("span");
+  valor.className = "tw-cota-valor";
+  valor.textContent = cota.texto;
+  marca.appendChild(valor);
+  /* A proveniencia do numero: de onde veio o valor, como manda a regra do
+   * repo - nenhum numero de desenho sem fonte. */
+  if (cota.fonte) {
+    const fonte = document.createElement("span");
+    fonte.className = "tw-cota-fonte";
+    fonte.textContent = etiquetaDaFonte(cota.fonte);
+    fonte.title = cota.fonte;
+    marca.appendChild(fonte);
+  }
   stage.appendChild(marca);
   cotas.push({ cota: cota, linha: linha, onde: onde, marca: marca });
 }
@@ -210,7 +230,8 @@ function pontosDaPeca(peca, nivel) {
   for (const ponto of pontosDaForma(dobrada ? peca.dobra.forma : peca.forma)) {
     let p = [ponto[0] + move[0], ponto[1] + move[1], ponto[2] + move[2]];
     if (dobrada) p = rodar(p, peca.dobra.eixo, theta);
-    out.push(p);
+    const desl = desloca(peca);
+    out.push([p[0] + desl[0], p[1] + desl[1], p[2] + desl[2]]);
   }
   return out;
 }
@@ -302,7 +323,6 @@ function actualizarLuz() {
 
 function recalcular() {
   vistaAtual = eixoDaVista(D.vista.az + dAz, D.vista.el + dEl);
-  caixas = D.niveis.map((_, indice) => caixaDoNivel(indice, vistaAtual));
   actualizarLuz();
   /* A camara de sombra abraaca o que a luz apanha: um near/far folgado
    * (de 1 a 78000) dava acne em toda a cena e as pecas ficavam pretas. */
@@ -378,6 +398,10 @@ function colocarPecas() {
       peca.m1[2] * niveis[0] + peca.m2[2] * niveis[1] + peca.m3[2] * niveis[2],
     ];
     matriz.premultiply(new THREE.Matrix4().makeTranslation(move[0], move[1], move[2]));
+    const desl = desloca(peca);
+    if (desl[0] || desl[1] || desl[2]) {
+      matriz.premultiply(new THREE.Matrix4().makeTranslation(desl[0], desl[1], desl[2]));
+    }
     malha.matrix.copy(matriz);
   }
 }
@@ -431,6 +455,8 @@ function aplicarCamera(caixa) {
 
 function desenhar() {
   colocarPecas();
+  /* As caixas seguem o explode: a peca que abre tem de caber na moldura. */
+  caixas = D.niveis.map((_, indice) => caixaDoNivel(indice, vistaAtual));
   const baixo = Math.floor(cam);
   const a = caixas[Math.min(caixas.length - 1, baixo)];
   const b = caixas[Math.min(caixas.length - 1, baixo + 1)];
@@ -460,6 +486,10 @@ function desenhar() {
     cota.marca.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
     const tamanho = Math.max(9, Math.min(34, (cota.cota.size || 5.4) * porUnidade));
     cota.marca.style.fontSize = tamanho.toFixed(1) + "px";
+    /* Com o conjunto aberto, a cota ja nao mede nada: some. */
+    const opacidade = Math.max(0, 1 - explode * 1.8);
+    cota.linha.material.opacity = 0.7 * opacidade;
+    cota.marca.style.opacity = String(opacidade);
   }
 }
 
@@ -485,6 +515,10 @@ function tick(agora) {
   dobrado = parDobra[0];
   dobradoTaxa = parDobra[1];
   if (dobrado !== alvoDobra) mexendo = true;
+  const parExplode = passo(explode, explodeTaxa, explodeAlvo, dt);
+  explode = parExplode[0];
+  explodeTaxa = parExplode[1];
+  if (explode !== explodeAlvo) mexendo = true;
   desenhar();
   renderer.render(scene, camera);
   quadro = visivel && mexendo ? requestAnimationFrame(tick) : 0;
@@ -495,6 +529,182 @@ const correr = () => {
     quadro = requestAnimationFrame(tick);
   }
 };
+
+/* ------------------------------------------------------------------ gestos */
+
+/* Os quatro gestos que a pesquisa de 03/12/2026 trouxe do sector (dossie
+ * docs/pesquisa/plantas-virtuais-3d-web.md): explode continuo, corte ao
+ * vivo, modo X-ray e o rotulo de proveniencia do numero. */
+
+/* O explode: cada peca afasta-se do centro da cena. A distancia sai da
+ * propria geometria - a distancia ao centro mais o raio da peca - e nao ha
+ * medida escrita a mao: o valor e onde a peca esta. */
+const EXPLODE = new Map();
+let explode = 0;
+let explodeAlvo = 0;
+let explodeTaxa = 0;
+
+function medidaDaPeca(peca) {
+  const pontos = pontosDaForma(peca.forma);
+  const soma = [0, 0, 0];
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (const ponto of pontos) {
+    for (let i = 0; i < 3; i += 1) {
+      soma[i] += ponto[i];
+      if (ponto[i] < min[i]) min[i] = ponto[i];
+      if (ponto[i] > max[i]) max[i] = ponto[i];
+    }
+  }
+  const n = pontos.length || 1;
+  return {
+    centro: [soma[0] / n, soma[1] / n, soma[2] / n],
+    raio: Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2,
+  };
+}
+
+function medirExplode() {
+  const centro = D.alvo;
+  for (const peca of D.pecas) {
+    const medida = medidaDaPeca(peca);
+    const d = [
+      medida.centro[0] - centro[0],
+      medida.centro[1] - centro[1],
+      medida.centro[2] - centro[2],
+    ];
+    const comp = Math.hypot(d[0], d[1], d[2]);
+    const dir = comp > 1e-9 ? [d[0] / comp, d[1] / comp, d[2] / comp] : [0, 0, 1];
+    EXPLODE.set(peca.nome, { dir: dir, dist: comp + medida.raio });
+  }
+}
+medirExplode();
+
+/* O deslocamento de uma peca com o explode corrente. */
+function desloca(peca) {
+  const medida = EXPLODE.get(peca.nome);
+  if (!medida || !explode) return [0, 0, 0];
+  return [
+    medida.dir[0] * medida.dist * explode,
+    medida.dir[1] * medida.dist * explode,
+    medida.dir[2] * medida.dist * explode,
+  ];
+}
+
+/* O corte ao vivo: um plano de recorte que corta a cena, num dos tres
+ * eixos. A posicao e uma percentagem da extensao da cena nesse eixo. */
+const EIXOS = { x: 0, y: 1, z: 2 };
+const planoCorte = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
+let corteEixo = null;
+let cortePercent = 50;
+
+function valorDoCorte() {
+  if (!corteEixo) return 0;
+  const i = EIXOS[corteEixo];
+  return D.extensao.min[i] + ((D.extensao.max[i] - D.extensao.min[i]) * cortePercent) / 100;
+}
+
+function aplicarCorte() {
+  const ativo = !!corteEixo;
+  const todos = MATERIAIS_PECA.concat(MATERIAIS_LINHA);
+  for (const mat of todos) {
+    mat.clippingPlanes = ativo ? [planoCorte] : null;
+    mat.clipShadows = ativo;
+    mat.needsUpdate = true;
+  }
+  if (ativo) {
+    const normal = [0, 0, 0];
+    normal[EIXOS[corteEixo]] = 1;
+    planoCorte.normal.set(normal[0], normal[1], normal[2]);
+    planoCorte.constant = -valorDoCorte();
+  }
+}
+
+/* O X-ray: o conjunto fica transparente, para se ver o que esta dentro. */
+let xray = false;
+function aplicarXray() {
+  for (const mat of MATERIAIS_PECA) {
+    mat.transparent = xray;
+    mat.opacity = xray ? 0.26 : 1;
+    mat.depthWrite = !xray;
+    mat.needsUpdate = true;
+  }
+}
+
+/* A proveniencia do numero: o rotulo curto da fonte, com a fonte completa
+ * na dica que aparece quando o rato assenta sobre ele. */
+function etiquetaDaFonte(fonte) {
+  const curto = String(fonte).split(",")[0].trim();
+  return curto.length > 26 ? curto.slice(0, 25) + "..." : curto;
+}
+
+/* O explode: o cursor abre o conjunto; E alterna entre fechado e aberto. */
+const cursorExplode = el("explode");
+function alternarExplode() {
+  explodeAlvo = explodeAlvo > 0 ? 0 : 1;
+  if (cursorExplode) cursorExplode.value = String(Math.round(explodeAlvo * 100));
+  correr();
+}
+if (cursorExplode) {
+  cursorExplode.addEventListener("input", () => {
+    explodeAlvo = Number(cursorExplode.value) / 100;
+    correr();
+  });
+}
+
+/* O corte: X, Y e Z escolhem o eixo; C roda entre os eixos. */
+const cursorCorte = el("corte-pos");
+const botoesCorte = Array.from(document.querySelectorAll("[data-corte]"));
+function marcarCorte() {
+  botoesCorte.forEach((botao) => {
+    botao.toggleAttribute("data-on", botao.dataset.corte === (corteEixo || ""));
+  });
+}
+function ciclarCorte() {
+  const ordem = [null, "x", "y", "z"];
+  corteEixo = ordem[(ordem.indexOf(corteEixo) + 1) % ordem.length];
+  cortePercent = 50;
+  if (cursorCorte) cursorCorte.value = "50";
+  aplicarCorte();
+  marcarCorte();
+  correr();
+}
+botoesCorte.forEach((botao) => {
+  botao.addEventListener("click", () => {
+    corteEixo = botao.dataset.corte ? botao.dataset.corte : null;
+    cortePercent = 50;
+    if (cursorCorte) cursorCorte.value = "50";
+    aplicarCorte();
+    marcarCorte();
+    correr();
+  });
+});
+if (cursorCorte) {
+  cursorCorte.addEventListener("input", () => {
+    cortePercent = Number(cursorCorte.value);
+    aplicarCorte();
+    correr();
+  });
+}
+
+/* O X-ray e as fontes: dois botoes que ficam acesos quando estao activos. */
+const botaoXray = el("xray");
+function alternarXray() {
+  xray = !xray;
+  aplicarXray();
+  if (botaoXray) botaoXray.toggleAttribute("data-on", xray);
+  correr();
+}
+if (botaoXray) botaoXray.addEventListener("click", alternarXray);
+
+const botaoFontes = el("fontes");
+function alternarFontes() {
+  const on = stage.dataset.fontes !== "on";
+  stage.dataset.fontes = on ? "on" : "off";
+  if (botaoFontes) botaoFontes.toggleAttribute("data-on", on);
+}
+if (botaoFontes) botaoFontes.addEventListener("click", alternarFontes);
+stage.dataset.fontes = "on";
+if (botaoFontes) botaoFontes.toggleAttribute("data-on", true);
 
 /* O rato: arrastar roda, a roda aproxima, o clique abre a camada. */
 let aArrastar = null;
@@ -530,11 +740,14 @@ stage.addEventListener("keydown", (evento) => {
   else if (evento.key === "ArrowLeft" || evento.key === "ArrowDown") nivelPara(nivel - 1);
   else if (evento.key === "Escape") nivelPara(0);
   else if (evento.key === "t" || evento.key === "T") alternarTema();
+  else if (evento.key === "e" || evento.key === "E") alternarExplode();
+  else if (evento.key === "x" || evento.key === "X") alternarXray();
+  else if (evento.key === "c" || evento.key === "C") ciclarCorte();
   else return;
   evento.preventDefault();
 });
 botoes.forEach((botao) => {
-  if (botao.id === "tema") return;
+  if (botao.id === "tema" || botao.dataset.gesto !== undefined) return;
   botao.addEventListener("click", () => nivelPara(nivel + 1));
 });
 

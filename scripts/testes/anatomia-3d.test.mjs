@@ -150,6 +150,28 @@ test('a camera de cada nivel e a da figura', () => {
   }
 })
 
+test('a cena tem os quatro gestos que o sector usa', () => {
+  for (const p of PAGINAS) {
+    const html = ler(p)
+    assert.match(html, /id=.explode./, p + ': falta o cursor do explode')
+    assert.match(html, /data-corte=.x./, p + ': falta o corte ao vivo')
+    assert.match(html, /id=.xray./, p + ': falta o modo X-ray')
+    assert.match(html, /id=.fontes./, p + ': falta o rotulo das fontes')
+    assert.match(html, /localClippingEnabled/, p + ': o corte ao vivo nao esta ligado no renderer')
+    assert.match(html, /tw-cota-fonte/, p + ': a cota nao mostra a proveniencia do numero')
+  }
+})
+
+test('cada cota declara a fonte do numero', () => {
+  for (const p of PAGINAS) {
+    const cena = cenaDaPagina(ler(p))
+    const cotas = cena.cotas || []
+    for (const cota of cotas) {
+      assert.ok(cota.fonte, p + ': a cota ' + cota.texto + ' nao diz de onde veio o numero')
+    }
+  }
+})
+
 test('a pagina expoe as camadas, o tema e o texto do nivel', () => {
   for (const p of PAGINAS) {
     const html = ler(p)

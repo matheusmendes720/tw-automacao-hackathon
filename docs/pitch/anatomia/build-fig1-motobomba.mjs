@@ -269,17 +269,17 @@ const L3 = { shell: [-6, 0, 0] };
  * verificado), nunca do proprio desenho. */
 const COTAS = [
   /* A chapa da base: 2,4 m (a BOM do skid). */
-  cotaTopo([PLATE.x, PLATE.y + PLATE.d + 11], [PLATE.x + PLATE.w, PLATE.y + PLATE.d + 11], PLATE_Z1, P, String(BASE_SKID.largura), { size: 6, away: 0, anchor: "start" }),
+  cotaTopo([PLATE.x, PLATE.y + PLATE.d + 11], [PLATE.x + PLATE.w, PLATE.y + PLATE.d + 11], PLATE_Z1, P, String(BASE_SKID.largura), { size: 6, away: 0, anchor: "start", fonte: BASE_SKID.fonte }),
   /* A altura do eixo: H = 280 na folha do frame 280 S/M. */
-  cotaAltura([PLATE.x - 6, PLATE.y + PLATE.d - 4], PLATE_Z1, AXIS_Z, P, "H " + MOTOR_W22_280_SM.H, { size: 6, away: 0 }),
+  cotaAltura([PLATE.x - 6, PLATE.y + PLATE.d - 4], PLATE_Z1, AXIS_Z, P, "H " + MOTOR_W22_280_SM.H, { size: 6, away: 0, fonte: MOTOR_W22_280_SM.fonte }),
   /* O veio do motor: D = 75 m6. O valor escreve-se sobre o proprio veio. */
-  cotaTopo([-39, -u(MOTOR_W22_280_SM.D) / 2], [-39, u(MOTOR_W22_280_SM.D) / 2], AXIS_Z + u(MOTOR_W22_280_SM.D) / 2, P, "Ø" + MOTOR_W22_280_SM.D, { size: 3.4, along: "y" }),
+  cotaTopo([-39, -u(MOTOR_W22_280_SM.D) / 2], [-39, u(MOTOR_W22_280_SM.D) / 2], AXIS_Z + u(MOTOR_W22_280_SM.D) / 2, P, "Ø" + MOTOR_W22_280_SM.D, { size: 3.4, along: "y", fonte: MOTOR_W22_280_SM.fonte }),
   /* A descarga: DN200 PN40 (EN 1092-2). O valor escreve-se sobre o disco. */
-  cotaTopo([28, -u(FLANGE_DESCARGA.O) / 2], [28, u(FLANGE_DESCARGA.O) / 2], TOPO_FLANGE, P, "Ø" + FLANGE_DESCARGA.O, { size: 4.6, away: -8, along: "y" }),
+  cotaTopo([28, -u(FLANGE_DESCARGA.O) / 2], [28, u(FLANGE_DESCARGA.O) / 2], TOPO_FLANGE, P, "Ø" + FLANGE_DESCARGA.O, { size: 4.6, away: -8, along: "y", fonte: FLANGE_DESCARGA.fonte }),
   /* Os furos do flange: 12 de 30 mm no circulo de 320. */
   k.faceTextSvg(k.topMatrix([52, -6], TOPO_FLANGE, P, "x"), FLANGE_DESCARGA.furos + " × Ø" + FLANGE_DESCARGA.d, { size: 4.2, tone: "hi", anchor: "start" }),
   /* O manometro: 63 mm. */
-  cotaTopo([28, -CORPO], [28, CORPO], TOPO_FLANGE + 12, P, "Ø" + MANOMETRO_WIKA_101_12.corpo, { size: 3, along: "y" }),
+  cotaTopo([28, -CORPO], [28, CORPO], TOPO_FLANGE + 12, P, "Ø" + MANOMETRO_WIKA_101_12.corpo, { size: 3, along: "y", fonte: MANOMETRO_WIKA_101_12.fonte }),
 ].join("");
 
 /* -------------------------------------------------------------- a cena toda */

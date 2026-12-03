@@ -68,7 +68,10 @@ export const FLANGE_DIN_EN1092 = {
 };
 
 /** O flange da descarga da Fig 1: DN200 PN40, como a BOM do conjunto. */
-export const FLANGE_DESCARGA = FLANGE_DIN_EN1092[40][200];
+export const FLANGE_DESCARGA = {
+  ...FLANGE_DIN_EN1092[40][200],
+  fonte: "Habonim, Flange dimensions (DIN EN 1092, PN 40)",
+};
 
 /* ------------------------------------------------------- instrumentacao */
 
@@ -95,7 +98,12 @@ export const PAINEL = { largura: 1900, altura: 1620, profundidade: 600, cor: "RA
 /* --------------------------------------------------------------- o skid */
 
 /** A chapa da base do skid da Fig 1: 2,4 x 1,1 m com 100 mm de espessura. */
-export const BASE_SKID = { largura: 2400, fundo: 1100, espessura: 100 };
+export const BASE_SKID = {
+  largura: 2400, fundo: 1100, espessura: 100,
+  /* A chapa da base nao e medida de catalogo: e a dimensao da BOM do skid, o
+   * unico lugar onde esta escrita no repo. */
+  fonte: "BOM do skid da figura (valor do desenho, nao de catalogo)",
+};
 
 /* ------------------------------------------------- o conjunto Hydro MPC */
 

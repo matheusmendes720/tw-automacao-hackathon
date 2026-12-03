@@ -380,9 +380,9 @@ TANQUE_X.forEach((cx, indice) => {
 const COTAS = [
   /* O comprimento da base dos filtros: 15 210 mm, a cota corrida acima da fila,
    * com o numero no fundo (a figura e clara e o texto claro nao se le). */
-  cotaTopo([0, FILTRO_Y], [BASE_FILTROS.w, FILTRO_Y], 470, P, "15 210", { size: 25, anchor: "start", away: -100 }),
+  cotaTopo([0, FILTRO_Y], [BASE_FILTROS.w, FILTRO_Y], 470, P, "15 210", { size: 25, anchor: "start", away: -100, fonte: ETA.fonte }),
   /* A altura util do filtro: 3 900 mm, do topo da base (100 mm) ao topo do filtro. */
-  cotaAltura([-40, FILTRO_Y + 140], u(ETA.bases.filtros.altura), u(ETA.bases.filtros.altura) + FILTRO_H, P, "H 3 900", { size: 22, away: -120 }),
+  cotaAltura([-40, FILTRO_Y + 140], u(ETA.bases.filtros.altura), u(ETA.bases.filtros.altura) + FILTRO_H, P, "H 3 900", { size: 22, away: -120, fonte: ETA.fonte }),
   k.faceTextSvg(k.topMatrix([0, 1470], 0, P, "x"), "100 L/s · 4 módulos de 25 L/s · PRFV", { size: 26, tone: "hi", anchor: "start" }),
 ].join("");
 
