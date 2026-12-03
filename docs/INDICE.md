@@ -142,7 +142,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das seis linhas de serviço: skid, incêndio, dosagem, booster, painel e moto-bomba |
 | `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos |
 | `pitch/anatomia-3d` | pitch | `docs/pitch/anatomia-3d.md` | Modelagem 3D em camadas com o kit Anatomy: o método, as seis figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga |
-| `pitch/anatomia-modelos` | pitch | `docs/pitch/cena/anatomia-modelos.js` | O catálogo único dos seis modelos do caderno: a figura, a página 3D, o manifesto, as peças, os grupos, os níveis e a pegada medida de cada um |
+| `pitch/anatomia-modelos` | pitch | `docs/pitch/cena/anatomia-modelos.js` | O catálogo único dos seis modelos do caderno: a figura, a página 3D, o manifesto, as peças, os grupos, os níveis, a pegada medida de cada um e a orientação de cada peça no pitch (produto da TW ou de um terceiro) |
 | `artefato/figura-motobomba` | artefato | `docs/pitch/anatomia/motobomba.html` | Figura isométrica interativa do conjunto motobomba acoplado, em quatro camadas (tema escuro) — no site público |
 | `artefato/figura-motobomba-claro` | artefato | `docs/pitch/anatomia/motobomba-light.html` | A mesma figura do conjunto motobomba acoplado, no tema claro |
 | `artefato/figura-painel` | artefato | `docs/pitch/anatomia/painel.html` | Figura isométrica interativa da secção do painel de comando, em quatro camadas (tema escuro) — no site público |

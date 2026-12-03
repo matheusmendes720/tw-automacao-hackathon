@@ -1,7 +1,8 @@
 # Modelagem 3D em camadas — o passo atrás, e o que sai dali
 
 > **Data:** 2026-12-02. **Estado:** seis figuras construídas, auditadas, **cotadas de
-> catálogo** e com **dobra real**.
+> catálogo** e com **dobra real**. **Decisão do dono em 03/12/2026:** a Fig 5 (motor V8)
+> entra no pitch **como produto da TW** — a lacuna 17 fica fechada (§10).
 > **Ferramenta:** [Anatomy](https://github.com/wheresryan22/anatomy) (MIT), skill de figuras
 > isométricas interativas. **Números:** todos ancorados em fontes públicas citadas em
 > `## Sources` ou em dossiês do próprio repo — e as cotas de desenho vivem num módulo só,
@@ -19,7 +20,9 @@
    pública e riqueza de camadas:** Fig 1 o conjunto motobomba acoplado, Fig 2 a secção do painel de
    comando, Fig 3 o conjunto de incêndio (NFPA 20 / NBR 16704), Fig 4 o conjunto de pressurização
    Grundfos Hydro MPC-F com 6 bombas CR 45-4, Fig 5 o motor V8 de 7 litros e Fig 6 a ETA compacta de
-   100 L/s em 4 módulos. As duas últimas não são produto da TW: são o demonstrador do método.
+   100 L/s em 4 módulos. **Cinco são produto da TW**: a Fig 5 (motor V8) entrou no pitch por
+   decisão do dono em 03/12/2026 (lacuna 17, fechada). Só a Fig 6 — a ETA do SAAE Amparo/SP —
+   é de um terceiro.
 4. **Regra que a geometria impôs:** nada pode estar *dentro* de outra peça em espaço de tela. O
    rotor da bomba, por isso, **não é modelado**; a vedação é desenhada em seccionada, como num
    desenho técnico. Isto não é limitação do desenho: é o que torna a figura honesta.
@@ -53,13 +56,18 @@
     fabricante — **3026** mm de comprimento, **1390** mm de largura, **H 1490** até ao topo do
     motor, **DN 200** nos colectores, **15 kW** por bomba, **168 A**, **1647 kg**. A §5.1 diz de
     onde vem cada um.
-11. **A Fig 5 é o motor V8 de 7 litros, e é o demonstrador do método.** O
+11. **A Fig 5 é o motor V8 de 7 litros, e entra no pitch como produto da TW.** O
     big-block V8 de 427 cu in da Chevrolet é a mecânica mais profunda que existe — e é o
-    motor dos hot rods. **Não é produto da TW**: é a figura que mostra até onde a
-    isométrica chega, com o **eixo da secção de perfil** e o **fole a meio canal** para o
-    pistão se ver dentro do cilindro. A primeira versão fechava o portão de geometria
-    com **764 problemas** de ordem de profundidade; com estas duas decisões fecha com
-    **0**. A §5.3 diz o que é e o que a figura mede.
+    motor dos hot rods. **Decisão do dono em 03/12/2026: entra** (lacuna 17, fechada) —
+    deixa de ser o demonstrador do método e passa a ser uma das seis peças que a TW
+    apresenta no pitch. **O que a TW entrega é a anatomia auditada**: a geometria cotada
+    de catálogo, aberta em quatro camadas, com a peça de L3 a ser o que a Garantia e a
+    Manutenção vendem. O big-block é o **objecto de referência** da figura, com a fonte no
+    catálogo do fabricante [16][17] — o repositório não afirma que a TW construa motores.
+    A figura mostra até onde a isométrica chega, com o **eixo da secção de perfil** e o
+    **fole a meio canal** para o pistão se ver dentro do cilindro. A primeira versão
+    fechava o portão de geometria com **764 problemas** de ordem de profundidade; com
+    estas duas decisões fecha com **0**. A §5.3 diz o que é e o que a figura mede.
 12. **A Fig 6 é a ETA compacta de 100 L/s, e é o único caso com planta pública de catálogo.** É a
     estação de tratamento de água do SAAE Amparo/SP: seis filtros descendentes, dois decantadores
     lamelares, dois floculadores de 21 câmaras tubulares cada, a calha Parshall e, ao lado, a sala
@@ -111,8 +119,8 @@ pública), que ancora o mapeamento camada → linha de serviço.
 | 5 | **Conjunto de pressurização** (base comum, 6 bombas CR 45-4, 2 colectores DN 200, quadro no chão) | Sistemas de pressurização · Garantia | 4 | Grundfos Hydro MPC-F 6 CR 45-4, desenho C: 3026 × 1390 mm, H 1490, DN 200 PN 16, 6 × 15 kW, 168 A, 1647 kg; bomba CR 45-4: 1380 mm (B1 909), base 314 × 350 × 140 mm [5][6][15] | **Sim** (Fig 4) |
 | 6 | Base soldada / jig de montagem (matriz, apoios, pinos) | Industrialização | 3 | Referência setorial: solda automática, hidrojateamento, pintura em costado | Não (2.ª vaga) |
 | 7 | **Bancada de testes da TW** (reservatório, grupo de ensaio, instrumentos) | Consultoria e Análise · Visitas Técnicas | 4 | Site da TW: bancada para bombas centrífugas e de deslocamento positivo, 150 m³/h e 30 bar, com tratamento automático de água | Não (2.ª vaga) |
-| 8 | **Motor V8 de 7 litros** (bloco em V, cabeças, admissão, escapes e secção do cilindro) | *Demonstrador do método* — não é linha de serviço | 4 | Chevrolet Performance, ZZ427/480: 427 cu in, furação × curso, altura do tampo, biela, comando [16]; página de catálogo do 427 [17] | **Sim** (Fig 5) |
-| 9 | **ETA compacta de 100 L/s** (4 módulos de 25 L/s em PRFV: filtros, decantadores, floculadores, calha Parshall e sala de química ao lado) | *Demonstrador do método* — é de um terceiro (SAAE Amparo/SP) | 4 | SAAE Amparo/SP: 6 filtros descendentes ø 2,00 m, 2 decantadores lamelares 6,00 × 3,00 m, 2 floculadores de 21 câmaras ø 0,80 m, calha Parshall 6"; tanques de preparação de 2500 L, agitadores e bombas dosadoras [2][3]; Grundfos DME 375 [7]; planta do projeto [19] | **Sim** (Fig 6) |
+| 8 | **Motor V8 de 7 litros** (bloco em V, cabeças, admissão, escapes e secção do cilindro) | *Peça da TW* (decisão de 03/12/2026) — a anatomia auditada é o serviço; o big-block é o objecto de referência | 4 | Chevrolet Performance, ZZ427/480: 427 cu in, furação × curso, altura do tampo, biela, comando [16]; página de catálogo do 427 [17] | **Sim** (Fig 5) |
+| 9 | **ETA compacta de 100 L/s** (4 módulos de 25 L/s em PRFV: filtros, decantadores, floculadores, calha Parshall e sala de química ao lado) | *Peça de um terceiro* (SAAE Amparo/SP) — mostra a escala do que o método cobre | 4 | SAAE Amparo/SP: 6 filtros descendentes ø 2,00 m, 2 decantadores lamelares 6,00 × 3,00 m, 2 floculadores de 21 câmaras ø 0,80 m, calha Parshall 6"; tanques de preparação de 2500 L, agitadores e bombas dosadoras [2][3]; Grundfos DME 375 [7]; planta do projeto [19] | **Sim** (Fig 6) |
 
 **[inferência]** Os critérios de escolha foram, por esta ordem: (1) **volume da linha de serviço** —
 Manutenção de Bombas e Quadros de Comando são as duas linhas que o site lista com prova de entrega;
@@ -126,6 +134,8 @@ especificações públicas (150 m³/h, 30 bar) mas **nenhuma planta com medidas*
 pode ser figura** — fica como lacuna, à espera do desenho real. O Hydro MPC-F tem o oposto:
 catálogo com esboço dimensional, tabela de dimensões e a folha dimensional da bomba. Um activo
 que se documenta vale mais aqui do que um activo que se vende: é o que a banca consegue auditar.
+**[observado] A excepção entrou no pitch por decisão do dono em 03/12/2026**: a Fig 5 passa a
+ser uma das peças que a TW apresenta (§10, lacuna 17).
 
 ## 4. As camadas: o drill-down é o catálogo de serviços
 
@@ -681,14 +691,16 @@ pode montar:
 
 | Sítio | O que faz com o catálogo |
 |---|---|
-| `docs/pitch/composicao-servicos-3d.html` | troca a maqueta ilustrativa pela geometria auditada nas estações do incêndio, do booster e do painel; a moto-bomba fica sempre em cena, porque a maqueta é só base, válvulas e LEDs |
-| `docs/pitch/landing-3d.html` | o fundo deixa de ser uma aproximação: passa a ser o galpão com os seis modelos auditados, um por secção, em fila na nave |
+| `docs/pitch/composicao-servicos-3d.html` | troca a maqueta ilustrativa pela geometria auditada nas estações do incêndio, do booster e do painel; a moto-bomba fica sempre em cena, porque a maqueta é só base, válvulas e LEDs; a Fig 5 (motor V8) e a ETA são as duas peças sem estação, cada uma com a orientação do catálogo |
+| `docs/pitch/landing-3d.html` | o fundo deixa de ser uma aproximação: passa a ser o galpão com os seis modelos auditados, um por secção, em fila na nave; a legenda declara a orientação de cada peça, lida do catálogo |
 | `docs/privado/produto/planta-3d/` | o ativo é montado no chão da fábrica, na zona que lhe compete, com o drill ao clique |
 
-**O portão.** `scripts/testes/anatomia-modelos.test.mjs` (cinco verificações) fecha
-três coisas: o catálogo está versionado e tem os seis modelos; cada linha bate com o
-manifesto que aponta (peças, níveis e pegada); e o gerador, em `--verificar`, devolve
-o mesmo ficheiro — o que está na árvore é o que o gerador produz.
+**O portão.** `scripts/testes/anatomia-modelos.test.mjs` (seis verificações) fecha
+quatro coisas: o catálogo está versionado e tem os seis modelos; cada linha bate com o
+manifesto que aponta (peças, níveis e pegada); o gerador, em `--verificar`, devolve
+o mesmo ficheiro — o que está na árvore é o que o gerador produz; e a **orientação de
+cada peça no pitch é a decisão do dono**, não uma suposição: cinco peças da TW e uma
+de um terceiro (a ETA do SAAE Amparo/SP).
 
 ### 8.3 O galpão: uma fonte, dois sítios
 
@@ -721,7 +733,9 @@ camadas com a câmara já a mirar a peça.
 o mesmo galpão, que a landing monta os seis modelos do catálogo, que a câmara é lida
 do scroll e que a geometria de todas as peças dos seis manifestos tem coordenadas
 válidas — o kit dá um ponto de duas coordenadas quando o referencial é um plano (as
-dobradiças da porta do quadro são assim) e o conversor normaliza.
+dobradiças da porta do quadro são assim) e o conversor normaliza. A orientação entra no mesmo portão:
+a legenda da landing declara a peça como produto da TW ou de um terceiro, lida do
+catálogo, e a composição já não chama ao V8 de demonstrador.
 
 ## 9. A cena web: as seis figuras em three.js
 
@@ -823,7 +837,7 @@ serviu de modelo, é material do cliente e nunca sai do repositório privado.
 | 14 | O chassi do Hydro MPC é mesmo em inox AISI 304, ou pintado como os skids da TW? | Fig 4: o material e o acabamento do chassi |
 | 15 | A vedação da CR 45-4 é o cartucho HQQE montado no veio ou no alojamento? | Fig 4 L3: o gesto desenhado da peça de stock |
 | 16 | A porta do quadro de comando do Hydro MPC abre a 60° ou a 90°? (60° é convenção de desenho) | Fig 4: o setor do ângulo |
-| 17 | A Fig 5 (motor V8) entra no pitch? | **Demonstrador do método, não produto da TW**: a decisão é do dono |
+| 17 | A Fig 5 (motor V8) entra no pitch? | **Fechada em 03/12/2026**: **entra** — a Fig 5 passa a ser uma das peças da TW no pitch (§3, TL;DR 11). A ETA (SAAE Amparo/SP) fica como a única peça de um terceiro |
 
 ## 11. O que a pesquisa de 03/12/2026 acrescenta
 

@@ -709,3 +709,19 @@ etlify para publico (o
   dependem de avarias e de presenças, nem a variação entre etapas.
 - **Sigilo**: a forma, a fórmula e o protocolo são públicos; os números da operação da
   TW são material classificado (5.1.f) e vivem no repositório privado.
+
+## 2026-12-03 — O motor V8 entra no pitch como produto da TW
+
+- **A decisão**: a lacuna 17 do dossiê do método (@docs/pitch/anatomia-3d.md@ §10) está
+  **fechada** — a Fig 5 (motor V8 de 7 litros) entra no pitch **como produto da TW** e
+  deixa de ser o demonstrador do método.
+- **O que não muda**: o que a TW entrega é a **anatomia auditada** — a geometria cotada de
+  catálogo, aberta em quatro camadas. O big-block é o **objecto de referência** da figura,
+  com a fonte no catálogo do fabricante; o repositório não afirma que a TW construa motores.
+  A ETA (SAAE Amparo/SP) fica como a única peça de um terceiro.
+- **Onde a orientação vive**: o campo @produto@ do catálogo único
+  (@docs/pitch/cena/anatomia-modelos.js@) é a fonte — cinco peças da TW e uma de um terceiro
+  (o campo @terceiro@ nomeia o dono). A legenda da **landing** declara a orientação peça a
+  peça, e a **composição 3D** já não chama ao V8 de demonstrador.
+- **O registo**: @docs/pitch/backend-pitch.md@ §9.14 e §13 (decisão do dono).
+

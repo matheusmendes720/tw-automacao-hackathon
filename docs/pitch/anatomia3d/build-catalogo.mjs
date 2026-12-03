@@ -31,16 +31,20 @@ const CENA = join(RAIZ, "docs", "pitch", "cena");
 
 /* Os seis modelos do caderno, pela ordem das figuras. A linha e a de
  * servico que o modelo ilustra; a estacao e a cena da composicao 3D onde o
- * modelo entra (quando ha uma). A Fig 5 (motor V8) e demonstrador do
- * metodo, nao produto da TW: a sua entrada no pitch e decisao do dono
- * (docs/pitch/anatomia-3d.md, lacuna 17). */
+ * modelo entra (quando ha uma).
+ *
+ * O campo produto diz a orientacao de cada peca no pitch: true = entra como
+ * produto da TW; false = e de um terceiro, e o campo terceiro nomeia o dono.
+ * A Fig 5 (motor V8) passou a true por decisao do dono em 03/12/2026
+ * (docs/pitch/anatomia-3d.md, lacuna 17, fechada). A Fig 6 (ETA) e de um
+ * terceiro (SAAE Amparo/SP) e fica false. */
 const MODELOS = [
   { id: "motobomba", figura: "ANATOMIA_MOTOBOMBA", gerador: "build-fig1-motobomba.mjs", manifest: "anatomia-motobomba.js", figuraSvg: "motobomba.html", figura3d: "motobomba-3d.html", titulo: "Conjunto motobomba acoplado", linha: "moto-bomba", estacao: 5, produto: true },
   { id: "painel", figura: "ANATOMIA_PAINEL", gerador: "build-fig2-painel.mjs", manifest: "anatomia-painel.js", figuraSvg: "painel.html", figura3d: "painel-3d.html", titulo: "Seccao do painel de comando", linha: "painel", estacao: 4, produto: true },
   { id: "incendio", figura: "ANATOMIA_INCENDIO", gerador: "build-fig3-incendio.mjs", manifest: "anatomia-incendio.js", figuraSvg: "incendio.html", figura3d: "incendio-3d.html", titulo: "Conjunto de incendio", linha: "incendio", estacao: 1, produto: true },
   { id: "hydro-mpc", figura: "ANATOMIA_HYDRO_MPC", gerador: "build-fig4-hydro-mpc.mjs", manifest: "anatomia-hydro-mpc.js", figuraSvg: "hydro-mpc.html", figura3d: "hydro-mpc-3d.html", titulo: "Conjunto de pressurizacao Hydro MPC-F", linha: "booster", estacao: 3, produto: true },
-  { id: "v8", figura: "ANATOMIA_V8", gerador: "build-fig5-v8.mjs", manifest: "anatomia-v8.js", figuraSvg: "v8.html", figura3d: "v8-3d.html", titulo: "Motor V8 de 7 litros", linha: "motor", estacao: null, produto: false },
-  { id: "eta", figura: "ANATOMIA_ETA", gerador: "build-fig6-eta.mjs", manifest: "anatomia-eta.js", figuraSvg: "eta.html", figura3d: "eta-3d.html", titulo: "ETA compacta de 100 L/s", linha: "eta", estacao: null, produto: true }
+  { id: "v8", figura: "ANATOMIA_V8", gerador: "build-fig5-v8.mjs", manifest: "anatomia-v8.js", figuraSvg: "v8.html", figura3d: "v8-3d.html", titulo: "Motor V8 de 7 litros", linha: "motor", estacao: null, produto: true },
+  { id: "eta", figura: "ANATOMIA_ETA", gerador: "build-fig6-eta.mjs", manifest: "anatomia-eta.js", figuraSvg: "eta.html", figura3d: "eta-3d.html", titulo: "ETA compacta de 100 L/s", linha: "eta", estacao: null, produto: false, terceiro: "SAAE Amparo/SP" }
 ];
 
 /* O conversor partilhado da cena (cena/cena-three.js) e um script de browser;
@@ -85,6 +89,7 @@ for (const modelo of MODELOS) {
     linha: modelo.linha,
     estacao: modelo.estacao,
     produto: modelo.produto,
+    terceiro: modelo.terceiro || null,
     gerador: modelo.gerador,
     manifest: "cena/" + modelo.manifest,
     figuraSvg: "anatomia/" + modelo.figuraSvg,
