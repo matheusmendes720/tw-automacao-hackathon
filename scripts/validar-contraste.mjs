@@ -11,7 +11,9 @@
  *      protótipo (--sup-3);
  *   2. o texto escuro dos botões de acção lê acima de 4,5:1 sobre o gradiente
  *      claro do botão;
- *   3. nenhuma regra usa uma cor saturada (--laranja, --perigo, --ok, --aviso,
+ *   3. o texto escuro que assenta em papel claro (a caixa da figura quando a
+ *      imagem não carrega, o carrossel) lê acima de 4,5:1 sobre esse papel;
+ *   4. nenhuma regra usa uma cor saturada (--laranja, --perigo, --ok, --aviso,
  *      --info) como cor de texto: essas são cores de superfície e de marca; para
  *      texto existem as variantes -texto, mais claras.
  *
@@ -55,6 +57,11 @@ const BOTOES = [
   ['g-laranja', '#14171a', 'botão laranja'],
   ['g-ok', '#10140f', 'marca de conferido'],
   ['g-perigo', '#14171a', 'botão de perigo'],
+];
+
+/* O texto escuro sobre a superfície clara — o inverso da escala. */
+const CLAROS = [
+  ['tinta', 'papel', 'texto escuro sobre papel claro'],
 ];
 
 /* Cores saturadas: são de superfície e de marca, nunca de texto. */
@@ -193,7 +200,22 @@ for (const [nome, texto, papel] of BOTOES) {
   linhas.push([ok ? 'ok' : 'FALHA', papel + ' (' + texto + ' sobre --' + nome + ')', arredonda(r) + ':1']);
 }
 
-/* 3 — nenhuma cor saturada como cor de texto. */
+/* 3 — o texto escuro sobre a superfície clara. */
+for (const [nomeTexto, nomeFundo, papel] of CLAROS) {
+  const fundo = corDoToken(tokens, nomeFundo);
+  const frente = corDoToken(tokens, nomeTexto);
+  if (!fundo || !frente) {
+    problemas.push('falta o par de ' + papel + ' (' + nomeTexto + ' / ' + nomeFundo + ')');
+    linhas.push(['FALHA', papel, 'token ausente']);
+    continue;
+  }
+  const r = razao(frente, fundo);
+  const ok = r >= MINIMO;
+  if (!ok) problemas.push(papel + ': --' + nomeTexto + ' sobre --' + nomeFundo + ' lê ' + arredonda(r) + ':1 (mínimo ' + MINIMO + ':1)');
+  linhas.push([ok ? 'ok' : 'FALHA', papel, arredonda(r) + ':1']);
+}
+
+/* 4 — nenhuma cor saturada como cor de texto. */
 const usosSaturados = [];
 for (const m of css.matchAll(/(?:^|[^-a-zA-Z])color:\s*var\(--([\w-]+)/g)) {
   if (SATURADAS.includes(m[1])) usosSaturados.push(m[1]);
