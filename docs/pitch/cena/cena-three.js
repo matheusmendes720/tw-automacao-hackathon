@@ -10,6 +10,15 @@
  * Depende do three.js global (vendor/three.min.js). Sem build, sem rede.
  */
 globalThis.CENA_THREE = (() => {
+  /* Um ponto com tres coordenadas: o kit pode dar um ponto de duas
+   * coordenadas quando o referencial e um plano (as dobradicas da porta do
+   * quadro sao assim), e a que falta e zero — o perfil ja carrega a
+   * posicao ao longo do eixo. Sem esta normalizacao a posicao fica com
+   * NaN, a peca desaparece e a geometria com NaN suja o quadro inteiro. */
+  function ponto3(v) {
+    return [v[0] || 0, v[1] || 0, v[2] || 0];
+  }
+
   /* Um corpo de revolucao: o perfil (eixo, raio) rodada em torno do eixo do
    * referencial. Cada faixa do perfil tem as suas proprias vertices, para a
    * aresta ficar dura onde o perfil muda de direccao e lisa em volta. */
@@ -17,10 +26,10 @@ globalThis.CENA_THREE = (() => {
     const posicoes = [];
     const normais = [];
     const indices = [];
-    const o = forma.origem;
-    const a = forma.eixo;
-    const u = forma.u;
-    const v = forma.v;
+    const o = ponto3(forma.origem);
+    const a = ponto3(forma.eixo);
+    const u = ponto3(forma.u);
+    const v = ponto3(forma.v);
     for (let i = 0; i < forma.perfil.length - 1; i++) {
       const eixo0 = forma.perfil[i][0];
       const raio0 = forma.perfil[i][1];
@@ -71,7 +80,8 @@ globalThis.CENA_THREE = (() => {
       new THREE.Vector3(eixos[1][0], eixos[1][1], eixos[1][2]),
       new THREE.Vector3(eixos[2][0], eixos[2][1], eixos[2][2])
     ));
-    geo.translate(forma.centro[0], forma.centro[1], forma.centro[2]);
+    const centro = ponto3(forma.centro);
+    geo.translate(centro[0], centro[1], centro[2]);
     return geo;
   }
 
@@ -87,8 +97,8 @@ globalThis.CENA_THREE = (() => {
       new THREE.Vector3(forma.v[0], forma.v[1], forma.v[2]),
       new THREE.Vector3(forma.eixo[0], forma.eixo[1], forma.eixo[2])
     ));
-    const o = forma.origem;
-    const a = forma.eixo;
+    const o = ponto3(forma.origem);
+    const a = ponto3(forma.eixo);
     geo.translate(o[0] + a[0] * forma.s0, o[1] + a[1] * forma.s0, o[2] + a[2] * forma.s0);
     return geo;
   }
@@ -96,7 +106,8 @@ globalThis.CENA_THREE = (() => {
   /* Uma bola: os sinos de alarme e as cabecas esfericas. */
   function geometriaBola(forma) {
     const geo = new THREE.SphereGeometry(forma.raio, 24, 16);
-    geo.translate(forma.centro[0], forma.centro[1], forma.centro[2]);
+    const centro = ponto3(forma.centro);
+    geo.translate(centro[0], centro[1], centro[2]);
     return geo;
   }
 

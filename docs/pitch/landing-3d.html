@@ -34,6 +34,19 @@
       z-index: 0;
     }
     #bg canvas { display: block; width: 100%; height: 100%; }
+    /* O veu: o texto da esquerda precisa de fundo, senao compete com a
+     * cena e nenhum dos dois se le. */
+    #bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg,
+        rgba(9, 12, 17, 0.93) 0%,
+        rgba(9, 12, 17, 0.78) 30%,
+        rgba(9, 12, 17, 0.24) 52%,
+        rgba(9, 12, 17, 0) 68%);
+    }
     #scroll { position: relative; z-index: 1; }
     .screen {
       min-height: 100vh;
@@ -93,6 +106,39 @@
     }
     .stat-label { color: var(--ink-dim); font-size: 0.95rem; margin-top: 0.4rem; }
     .muted { color: var(--ink-dim); }
+    /* A legenda da peca em quadro: o que o visitante esta a ver. */
+    .legenda {
+      position: fixed;
+      right: 3rem;
+      bottom: 2.6rem;
+      z-index: 3;
+      max-width: 21rem;
+      padding: 0.85rem 1.1rem;
+      border-left: 2px solid var(--accent);
+      background: rgba(14, 17, 22, 0.74);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+    .legenda.visivel { opacity: 1; transform: translateY(0); }
+    .legenda b {
+      display: block;
+      font-family: var(--display);
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+    .legenda span {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: var(--ink-dim);
+    }
+    @media (max-width: 760px) {
+      .legenda { right: 1.2rem; left: 1.2rem; bottom: 1.2rem; max-width: none; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .headline, .body, .kicker, .stat, .cta { opacity: 1 !important; transform: none !important; }
     }
@@ -100,6 +146,10 @@
 </head>
 <body>
   <div id="bg" aria-hidden="true"></div>
+  <div id="peca-legenda" class="legenda" aria-live="polite">
+    <b id="peca-titulo"></b>
+    <span id="peca-nota"></span>
+  </div>
 
   <main id="scroll">
     <section class="screen" data-step="0">
@@ -143,8 +193,14 @@
   <script src="vendor/three.min.js"></script>
   <script src="vendor/anim.js"></script>
   <script src="cena/cena-three.js"></script>
+  <script src="cena/fabrica.js"></script>
   <script src="cena/anatomia-modelos.js"></script>
   <script src="cena/anatomia-motobomba.js"></script>
+  <script src="cena/anatomia-painel.js"></script>
+  <script src="cena/anatomia-incendio.js"></script>
+  <script src="cena/anatomia-hydro-mpc.js"></script>
+  <script src="cena/anatomia-v8.js"></script>
+  <script src="cena/anatomia-eta.js"></script>
   <script>
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const container = document.getElementById('bg');
@@ -152,64 +208,124 @@
     const h = container.clientHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0e1116);
-    scene.fog = new THREE.FogExp2(0x0e1116, 0.045);
+    /* O fundo e a cor do ar da nave, nao a cor do ecra: com a cor do ecra,
+     * o fundo era um vazio preto e a landing parecia uma maqueta a flutuar
+     * num vazio. */
+    const CEU = 0x1d242e;
+    scene.background = new THREE.Color(CEU);
+    scene.fog = new THREE.FogExp2(CEU, 0.009);
 
-    const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-    camera.position.set(5.5, 3.2, 5.5);
-    camera.lookAt(0, 0.8, 0);
+    const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 400);
+    camera.position.set(0, 3.2, 8);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
     container.appendChild(renderer.domElement);
 
-    // Lights
-    const ambient = new THREE.AmbientLight(0x6fb3d2, 0.22);
-    scene.add(ambient);
-    const moon = new THREE.DirectionalLight(0x6fb3d2, 0.9);
-    moon.position.set(-6, 8, -4);
-    scene.add(moon);
-    const lamp = new THREE.PointLight(0xe0a458, 1.6, 12);
-    lamp.position.set(2.5, 3.2, 2);
-    scene.add(lamp);
-    const rim = new THREE.SpotLight(0xc65f5f, 1.2);
-    rim.position.set(-4, 1.5, 4);
-    rim.lookAt(0, 0.5, 0);
-    scene.add(rim);
-
-    // Floor
-    const grid = new THREE.GridHelper(24, 24, 0x2a3446, 0x141923);
-    grid.position.y = -0.005;
-    scene.add(grid);
-
-    // Skid group: a peca auditada, nao a maqueta.
-    /* O fundo da landing deixa de ser uma aproximacao: e a Fig 1 do kit
-     * Anatomy (o conjunto motobomba acoplado), com a geometria que o audit
-     * mediu. O catalogo (cena/anatomia-modelos.js) diz qual e o modelo e o
-     * manifesto traz a forma de cada peca; o conversor partilhado
-     * (cena/cena-three.js) transforma-a em malha — o mesmo caminho que a
-     * composicao 3D do pitch e a planta da fabrica usam. */
-    const skid = new THREE.Group();
+    /* ---- os seis modelos do kit Anatomy ---- */
+    /* O catalogo (cena/anatomia-modelos.js) diz qual e o modelo, a figura e
+     * a pegada; o conversor partilhado (cena/cena-three.js) transforma a
+     * forma auditada em malha — o mesmo caminho que a composicao 3D e a
+     * planta da fabrica usam. Nao ha segunda implementacao da peca. */
     const CATALOGO = globalThis.ANATOMIA_MODELOS;
-    const ESCALA_MM = 1 / 700;   /* 1 unidade da cena = 700 mm */
+    const ESCALA_MM = 1 / 400;   /* 1 unidade da cena = 400 mm */
     const VOLTAS = 32;
-    const modelo = ((CATALOGO && CATALOGO.modelos) || []).find((m) => m.id === 'motobomba');
-    if (modelo && globalThis.CENA_THREE && globalThis[modelo.figura]) {
-      const res = globalThis.CENA_THREE.montarFigura(globalThis[modelo.figura], { escala: ESCALA_MM, voltas: VOLTAS });
-      if (res.pecas.length) {
-        /* O conjunto fica centrado no pivot da cena e assenta no chao: a
-         * extensao vem do manifesto, nao de numeros escritos a mao. */
-        const ext = res.extensao;
-        res.grupo.position.set(
-          -((ext.min[0] + ext.max[0]) / 2) * ESCALA_MM,
-          -ext.min[2] * ESCALA_MM,
-          -((ext.min[1] + ext.max[1]) / 2) * ESCALA_MM
-        );
-        skid.add(res.grupo);
-      }
+    const ORDEM = ['motobomba', 'painel', 'incendio', 'hydro-mpc', 'v8', 'eta'];
+    const PALCO = 0.9;           /* a altura do pedestal */
+
+    /* A ordem e a do caderno: primeiro as quatro pecas que sao produto da
+     * TW, depois as duas que mostram a escala do que o metodo cobre. */
+    const brutos = ((CATALOGO && CATALOGO.modelos) || [])
+      .filter((m) => ORDEM.includes(m.id))
+      .map((modelo) => {
+        const altura = (modelo.pegada.altura || 1000) * ESCALA_MM;
+        const largura = (modelo.pegada.largura || 1000) * ESCALA_MM;
+        return {
+          modelo,
+          altura,
+          largura,
+          profundidade: (modelo.pegada.profundidade || 1000) * ESCALA_MM,
+          /* A distancia de que a camara precisa para a peca caber no
+           * quadro: sai da pegada que o catalogo mediu. */
+          distancia: Math.max(altura, largura / 1.78) * 1.9 + 4
+        };
+      });
+
+    /* A posicao de cada peca e o espaco de que a camara precisa: a peca
+     * seguinte so entra no quadro depois de a camara se ter afastado da
+     * anterior. */
+    let z = 0;
+    brutos.forEach((peca, i) => {
+      peca.z = z;
+      const seguinte = brutos[i + 1];
+      z -= (seguinte ? seguinte.distancia : peca.distancia) + 12;
+    });
+
+    /* ---- o galpao ---- */
+    /* O mesmo galpao da composicao 3D (cena/fabrica.js): uma fonte, dois
+     * sitios. O galpao e generico e inventado — a planta da TW e material
+     * sigiloso e nunca entra no site publico (5.1.f). */
+    globalThis.FABRICA.montar(scene, {
+      largura: 60,
+      zInicio: 26,
+      zFim: -210,
+      altura: 11,
+      estacoes: brutos.map((peca) => ({ z: peca.z, cor: 0x6fb3d2, largura: 15, profundidade: 13 }))
+    });
+
+    /* ---- as seis pecas, cada uma no seu pedestal ---- */
+    for (const peca of brutos) {
+      const manifesto = globalThis[peca.modelo.figura];
+      if (!manifesto || !globalThis.CENA_THREE) continue;
+      const res = globalThis.CENA_THREE.montarFigura(manifesto, { escala: ESCALA_MM, voltas: VOLTAS });
+      if (!res.pecas.length) continue;
+      const min = res.extensao.min;
+      const max = res.extensao.max;
+      /* O conjunto e centrado na peca e assenta no pedestal: a extensao vem
+       * do manifesto, nao de numeros escritos a mao. */
+      const cx = ((min[0] + max[0]) / 2) * ESCALA_MM;
+      const cy = ((min[2] + max[2]) / 2) * ESCALA_MM;
+      const cz = -((min[1] + max[1]) / 2) * ESCALA_MM;
+      const girador = new THREE.Group();
+      girador.position.set(0, PALCO + cy, peca.z);
+      res.grupo.position.set(-cx, -cy, -cz);
+      girador.add(res.grupo);
+      scene.add(girador);
+      peca.girador = girador;
+
+      const pedestal = new THREE.Mesh(
+        new THREE.BoxGeometry(
+          Math.max(3.2, peca.largura + 1.4),
+          PALCO,
+          Math.max(3.2, peca.profundidade + 1.4)
+        ),
+        new THREE.MeshStandardMaterial({ color: 0x3d4652, roughness: 0.82, metalness: 0.25 })
+      );
+      pedestal.position.set(0, PALCO / 2, peca.z);
+      pedestal.castShadow = true;
+      pedestal.receiveShadow = true;
+      scene.add(pedestal);
+
+      /* A pose da camara para esta peca: afasta-se na distancia que a
+       * peca pede e mira-a. */
+      /* A camara fica dentro da nave: o tecto do galpao esta a 11 m, e
+       * uma camara acima dele ve o telhado em vez da peca. */
+      const camY = Math.min(Math.max(3.0, peca.altura * 0.8), 8.2);
+      const camZ = peca.z + peca.distancia;
+      const dx = 0;
+      const dy = (PALCO + peca.altura / 2) - camY;
+      const dz = peca.z - camZ;
+      const dist = Math.hypot(dx, dy, dz) || 1;
+      peca.pose = {
+        x: 0, y: camY, z: camZ,
+        rx: Math.asin(dy / dist),
+        ry: Math.atan2(-dx, -dz)
+      };
     }
-    scene.add(skid);
 
     // Floating particles
     const particleGeo = new THREE.BufferGeometry();
@@ -221,29 +337,17 @@
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
 
-    // Scroll-driven animation
+    /* ---- a camara percorre a nave, uma peca por seccao ---- */
+    let tl = null;
     if (!prefersReducedMotion) {
-      const tl = anim.timeline({
+      tl = anim.timeline({
         scrollTrigger: {
           trigger: '#scroll',
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 1,
+          scrub: 1
         }
       });
-
-      tl.to(camera.position, { x: 3.5, y: 2.4, z: 4.5, ease: 'none' }, 0)
-        .to(skid.rotation, { y: Math.PI * 0.35, ease: 'none' }, 0)
-        .to(camera.position, { x: 2.2, y: 1.6, z: 3.0, ease: 'none' }, 0.18)
-        .to(skid.rotation, { y: Math.PI * 0.75, ease: 'none' }, 0.18)
-        .to(skid.position, { x: -0.6, ease: 'none' }, 0.18)
-        .to(camera.position, { x: -2.5, y: 2.0, z: 3.2, ease: 'none' }, 0.45)
-        .to(skid.rotation, { y: Math.PI * 1.1, ease: 'none' }, 0.45)
-        .to(skid.position, { x: 0.4, ease: 'none' }, 0.45)
-        .to(camera.position, { x: 0, y: 1.2, z: 4.8, ease: 'none' }, 0.72)
-        .to(skid.rotation, { y: Math.PI * 1.6, ease: 'none' }, 0.72)
-        .to(camera.position, { x: 4.0, y: 2.8, z: 4.0, ease: 'none' }, 0.9)
-        .to(skid.rotation, { y: Math.PI * 2.0, ease: 'none' }, 0.9);
 
       // Text reveals
       anim.toArray('.screen').forEach((screen) => {
@@ -259,22 +363,74 @@
             trigger: screen,
             start: 'top 72%',
             end: 'top 35%',
-            scrub: 0.8,
+            scrub: 0.8
           }
         });
       });
     }
+
+    /* A pose e lida do scroll: a camara viaja no fim da seccao e fica
+     * parada no resto, para a peca entrar no quadro, esperar e a seguinte
+     * chegar. */
+    function poseDaLanding(p) {
+      const n = brutos.length;
+      if (!n) return { x: 0, y: 3.2, z: 8, rx: -0.1, ry: 0 };
+      const fr = Math.max(0, Math.min(0.999999, p)) * n;
+      const i = Math.min(n - 1, Math.floor(fr));
+      const local = fr - i;
+      const a = brutos[i].pose;
+      const b = brutos[Math.min(n - 1, i + 1)].pose;
+      const t = Math.max(0, Math.min(1, (local - 0.55) / 0.45));
+      const e = t * t * (3 - 2 * t);
+      /* O titulo ocupa a esquerda do ecra: a camara vira um pouco para a
+       * esquerda, e a peca fica a direita do quadro em vez de por baixo
+       * do texto. */
+      const desvio = camera.aspect > 1.3 ? 0.2 : 0;
+      return {
+        x: a.x + (b.x - a.x) * e,
+        y: a.y + (b.y - a.y) * e,
+        z: a.z + (b.z - a.z) * e,
+        rx: a.rx + (b.rx - a.rx) * e,
+        ry: a.ry + (b.ry - a.ry) * e + desvio
+      };
+    }
+
+    const legenda = document.getElementById('peca-legenda');
+    const legendaTitulo = document.getElementById('peca-titulo');
+    const legendaNota = document.getElementById('peca-nota');
+    let indiceLegenda = -1;
 
     // Render loop
     let t = 0;
     function animate() {
       requestAnimationFrame(animate);
       t += 0.004;
-      particles.rotation.y = t * 0.05;
-      if (!prefersReducedMotion) {
-        skid.position.y = Math.sin(t) * 0.02;
+      const p = tl && tl.trigger ? tl.trigger.smooth : 0;
+      const pose = poseDaLanding(p);
+      camera.position.set(pose.x, pose.y, pose.z);
+      camera.rotation.set(pose.rx, pose.ry, 0);
+
+      /* A peca em quadro roda devagar: e a forma mais simples de mostrar a
+       * geometria auditada sem um botao. */
+      let indice = 0;
+      let perto = Infinity;
+      for (let i = 0; i < brutos.length; i++) {
+        const d = Math.abs(brutos[i].pose.z - pose.z);
+        if (d < perto) { perto = d; indice = i; }
       }
-      camera.lookAt(0, 0.7, 0);
+      for (let i = 0; i < brutos.length; i++) {
+        if (brutos[i].girador) brutos[i].girador.rotation.y = i === indice ? t * 0.22 : 0;
+      }
+      if (indice !== indiceLegenda && brutos[indice]) {
+        indiceLegenda = indice;
+        const modelo = brutos[indice].modelo;
+        legendaTitulo.textContent = modelo.titulo;
+        legendaNota.textContent = 'Fig ' + (indice + 1) + ' do kit Anatomy · ' + modelo.linha +
+          ' · geometria auditada, ' + (modelo.pecas || 0) + ' pecas';
+        legenda.classList.add('visivel');
+      }
+
+      particles.rotation.y = t * 0.05;
       renderer.render(scene, camera);
     }
     animate();

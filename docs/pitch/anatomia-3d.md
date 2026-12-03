@@ -682,13 +682,47 @@ pode montar:
 | Sítio | O que faz com o catálogo |
 |---|---|
 | `docs/pitch/composicao-servicos-3d.html` | troca a maqueta ilustrativa pela geometria auditada nas estações do incêndio, do booster e do painel; a moto-bomba fica sempre em cena, porque a maqueta é só base, válvulas e LEDs |
-| `docs/pitch/landing-3d.html` | o fundo deixa de ser uma aproximação: passa a ser o conjunto motobomba auditado da Fig 1 |
+| `docs/pitch/landing-3d.html` | o fundo deixa de ser uma aproximação: passa a ser o galpão com os seis modelos auditados, um por secção, em fila na nave |
 | `docs/privado/produto/planta-3d/` | o ativo é montado no chão da fábrica, na zona que lhe compete, com o drill ao clique |
 
 **O portão.** `scripts/testes/anatomia-modelos.test.mjs` (cinco verificações) fecha
 três coisas: o catálogo está versionado e tem os seis modelos; cada linha bate com o
 manifesto que aponta (peças, níveis e pegada); e o gerador, em `--verificar`, devolve
 o mesmo ficheiro — o que está na árvore é o que o gerador produz.
+
+### 8.3 O galpão: uma fonte, dois sítios
+
+**O problema.** As peças flutuavam num vazio preto. O chão tinha a cor do fundo (por
+isso o horizonte desaparecia), a névoa era fechada e não havia parede, coluna,
+bancada nem palete. Uma peça auditada sozinha, sobre um plano infinito, não é uma
+fábrica: é uma ficha de catálogo.
+
+**A resposta.** `docs/pitch/cena/fabrica.js` é o galpão: laje de betão com juntas de
+dilatação, paredes de chapa, tecto com terças, colunas e vigas, luminárias high bay,
+zonas pintadas no chão, estantes, paletes, tambores, portico e cerca. As texturas são
+pintadas num canvas e o layout é determinístico — o mesmo galpão em todas as
+máquinas, sem rede e sem build. A composição 3D do pitch e a landing carregam este
+ficheiro: uma fonte, dois sítios.
+
+**O galpão é genérico.** A planta da TW é material sigiloso (5.1.f) e nunca entra no
+site público. O galpão da cena é inventado para o efeito, e as duas páginas declaram
+isso no rodapé.
+
+**A câmara passou a ser função do scroll.** Antes, a câmara viajava por tweens
+encadeados: cada estação escrevia `camera.position` por sua conta e, quando o scroll
+voltava para trás, os valores já capturados voltavam a escrever por cima dos valores
+da cena activa — a câmara ficava encravada num skid que não era a cena à vista. Agora
+a pose é uma função pura do progresso (`poseDaCamera`): o mesmo scroll dá sempre a
+mesma pose, venha de onde vier. E o drill deixou de competir com a montagem: a
+estação monta-se enquanto a câmara viaja para ela, e a peça auditada abre as suas
+camadas com a câmara já a mirar a peça.
+
+**O portão.** `scripts/testes/paginas-3d.test.mjs` fecha que as duas páginas carregam
+o mesmo galpão, que a landing monta os seis modelos do catálogo, que a câmara é lida
+do scroll e que a geometria de todas as peças dos seis manifestos tem coordenadas
+válidas — o kit dá um ponto de duas coordenadas quando o referencial é um plano (as
+dobradiças da porta do quadro são assim) e o conversor normaliza.
+
 ## 9. A cena web: as seis figuras em three.js
 
 **O pedido.** Em 02/12/2026 o dono mandou redirigir os *sketches* para um modelo de visualização

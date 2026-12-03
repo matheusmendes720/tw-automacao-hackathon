@@ -417,6 +417,12 @@
       "o_que_e": "O backend do pitch: a análise das sete lâminas, o texto de fundo, a crítica aos visuais, as peças novas propostas, o registo das decisões fixadas e a ficha de afirmações do palco"
     },
     {
+      "id": "pitch/cena-fabrica",
+      "tipo": "pitch",
+      "caminho": "docs/pitch/cena/fabrica.js",
+      "o_que_e": "O galpão partilhado pelas duas páginas 3D do pitch: laje, paredes de chapa, tecto, colunas, luminárias high bay, zonas pintadas e mobiliário — genérico e inventado, para a cena não ser um vazio"
+    },
+    {
       "id": "pitch/cenarios",
       "tipo": "pitch",
       "caminho": "docs/pitch/scenarios.md",
@@ -456,7 +462,7 @@
       "id": "pitch/landing-3d",
       "tipo": "pitch",
       "caminho": "docs/pitch/landing-3d.html",
-      "o_que_e": "Landing page scroll-driven com cenário 3D do skid para introdução do pitch"
+      "o_que_e": "Landing page scroll-driven: o galpão com os seis modelos auditados do kit Anatomy, um por secção, em fila na nave"
     },
     {
       "id": "pitch/narrativa-ciclo",
@@ -1179,6 +1185,18 @@
       "tipo": "implementa",
       "para": "edital/avaliacao",
       "porque": "o mapa lâmina → critério é a leitura que a banca dá nota"
+    },
+    {
+      "de": "pitch/cena-fabrica",
+      "tipo": "alimenta",
+      "para": "pitch/composicao-servicos-3d",
+      "porque": "o galpão é a laje, as paredes, o tecto, as colunas, as luminárias e o mobiliário que dão corpo à cena"
+    },
+    {
+      "de": "pitch/cena-fabrica",
+      "tipo": "alimenta",
+      "para": "pitch/landing-3d",
+      "porque": "a mesma fonte, o mesmo galpão: uma fonte, dois sítios"
     },
     {
       "de": "pitch/cenarios",
@@ -3460,8 +3478,8 @@
     }
   ],
   "resumo": {
-    "nos": 111,
-    "arestas_declaradas": 166,
+    "nos": 112,
+    "arestas_declaradas": 168,
     "citacoes": 288,
     "isolados": [],
     "regras_definidas": [
