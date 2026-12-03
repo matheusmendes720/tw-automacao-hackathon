@@ -14,6 +14,7 @@
 | Insert do app | **21 s**, logo depois de anunciar a solução (lâmina 5), com fala por cima | §4.2 |
 | Eixo do valor (9.13) | **promessa cumprível** — prazos, receita, fila e garantia | a lâmina 7: o pedido mantém-se, a promessa muda |
 | Contacto | **na nota da lâmina 7**, no rodapé | o nome, o e-mail e o telefone; o endereço público fica no canto do ecrã, ao lado do selo |
+| Reserva do critério III | **executada** — a reserva do kit Anatomy, no fim do deck | `docs/pitch/deck.html`: uma página fora do ecrã, com as seis peças do kit, peça a peça |
 
 O palco fecha em **240 s** e a fala em **≈ 3:40**, a 145 palavras/min: a diferença são as
 pausas, o tempo de respirar e o corte entre lâminas. O insert de 25 s corre **por baixo** da
@@ -245,6 +246,7 @@ O que sai do palco e fica pronto na reserva:
 | «E depois do piloto?» | preço **por encomenda**, nunca mensal sem compromisso de volume: a carteira é fragmentada e uma mensalidade cobra por uma fila que pode não existir. O piso de equilíbrio é R$ 91,19 por skid (método e registo) | `docs/solucao/politica-de-monetizacao.md` §2 |
 | «Como sei que resultou?» | seis pontos medidos antes e depois (S1 a S6), e o portão só abre com **três meses consecutivos** de KPI acima do limiar | `docs/solucao/politica-de-monetizacao.md` §4 |
 | «Quanto tempo demora?» | cinco meses, com o gatilho e o dono de cada um — e, dentro da casa, a ordem é escritório, almoxarifado, bancada, planejamento | `docs/solucao/politica-de-monetizacao.md` §3 |
+| «E o critério III — o que é que eles têm a mais?» | a anatomia auditada: seis peças desenhadas com a cota de catálogo, cinco produto da equipa (motobomba, painel, incêndio, booster e o motor V8 de 7 litros) e uma de um terceiro. O que entregamos é a anatomia, não a peça | `docs/pitch/deck.html` (a reserva) · `docs/pitch/anatomia-3d.md` §3 e §10 |
 
 ## 6. O ensaio
 
@@ -262,8 +264,11 @@ O que sai do palco e fica pronto na reserva:
 
 Estas não foram decididas por este guião e continuam com o dono (§9 da síntese): o contexto de
 mercado entra no slide 2 (§9.4); que número é o herói se o produto projectado for o Sinal
-(§9.5, §9.9); o pedido final se for o eixo pós-visita (§9.6); e se o critério III ganha lâmina
-própria (§9.7). [observado]
+(§9.5, §9.9); e o pedido final se for o eixo pós-visita (§9.6). [observado]
+
+O **critério III deixa de ser uma decisão em aberto**: a §9.7 («ganha lâmina própria?») está
+resolvida pela **reserva** — a resposta escrita do critério III está no fim do deck, sem gastar uma
+lâmina das sete e sem mexer no orçamento de 4:00. A S-6 do backend está executada.
 
 E, do fecho: o **contacto** — nome, e-mail e telefone — que a lâmina 7 passa a exibir no rodapé.
 Sem ele o fecho é um pedido sem destinatário, e é a única linha que bloqueia o palco.
