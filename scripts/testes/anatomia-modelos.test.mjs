@@ -3,10 +3,11 @@
  * O catalogo (docs/pitch/cena/anatomia-modelos.js) e o indice que qualquer
  * pagina 3D carrega para saber que modelos existem, que pecas tem cada um e
  * que espaco ocupa. E gerado (docs/pitch/anatomia3d/build-catalogo.mjs), nao
- * escrito a mao — por isso o portao fecha tres coisas:
+ * escrito a mao — por isso o portao fecha quatro coisas:
  *   - o catalogo esta versionado e tem os seis modelos, pela ordem das figuras;
  *   - cada linha bate com o manifesto que aponta: pecas, niveis e pegada;
- *   - o gerador, em --verificar, devolve o mesmo ficheiro que esta na arvore.
+ *   - o gerador, em --verificar, devolve o mesmo ficheiro que esta na arvore;
+ *   - a orientacao de cada peca no pitch e a decisao do dono, e nao uma suposicao.
  *
  * Corre com: node --test scripts/testes/anatomia-modelos.test.mjs
  */
@@ -104,4 +105,20 @@ test('os sitios que importam os modelos carregam o catalogo', () => {
     const html = ler(pagina)
     assert.match(html, /src="cena\/anatomia-modelos\.js"/, pagina + ' tem de carregar o catalogo dos modelos')
   }
+})
+
+test('a orientacao de cada peca no pitch esta no catalogo', () => {
+  const cat = catalogo()
+  const orientacao = {}
+  for (const modelo of cat.modelos) orientacao[modelo.id] = modelo.produto
+  assert.deepEqual(orientacao, {
+    motobomba: true,
+    painel: true,
+    incendio: true,
+    'hydro-mpc': true,
+    v8: true,
+    eta: false
+  }, 'a orientacao tem de ser a decisao do dono: cinco pecas da TW e uma de um terceiro')
+  const eta = cat.modelos.find((m) => m.id === 'eta')
+  assert.match(eta.terceiro || '', /SAAE/, 'a peca que nao e da TW tem de dizer de quem e')
 })
