@@ -513,6 +513,9 @@ function checklistDe(o, c) {
 var ESTADO = {
   vista: 'inicio',
   etapa: 'OS',
+  lente: 'carga',
+  folha: null,
+  filtroEtapa: null,
   os: null,
   produto: null,
   camada: 0,
@@ -550,94 +553,274 @@ function cabecalhoBloco(titulo, nota) {
   return '<div class="bloco-titulo"><h2>' + esc(titulo) + '</h2>' + (nota ? '<span>' + esc(nota) + '</span>' : '') + '</div>';
 }
 
-/* ------------------------------------------------- 7.1 a cadeia (widget) */
-function renderCadeia(c) {
-  var html = '<section class="cadeia" aria-label="Cadeia de valor: ordens por etapa">';
-  var ativas = osAtivas(c);
-  html += '<div class="cadeia__cabecalho"><span class="cadeia__titulo">Cadeia de valor · <b>' + ativas.length + ' OS</b> em aberto</span>';
-  html += '<span class="cadeia__ref">' + fmtData(REF) + '</span></div>';
-  BLOCOS.forEach(function (b) {
-    html += '<div class="cadeia__bloco" style="--cor-bloco:' + b.cor + '">';
-    html += '<div class="cadeia__bloco-nome">' + esc(b.nome) + '</div><div class="cadeia__etapas">';
-    CADEIA.filter(function (e) { return e.bloco === b.id; }).forEach(function (e) {
-      var n = D.orders.filter(function (o) { return emAberto(c, o) && etapaDe(o, c).etapa === e.code; }).length;
-      var cls = 'etapa-seg' + (ESTADO.etapa === e.code ? ' etapa-seg--ativa' : '') + (n === 0 ? ' etapa-seg--vazia' : '');
-      html += '<button class="' + cls + '" data-etapa="' + e.code + '" aria-label="' + esc(e.nome) + ': ' + n + ' ordens">';
-      html += '<span class="etapa-seg__n">' + n + '</span>';
-      html += '<span class="etapa-seg__cod">' + esc(e.code) + '</span>';
-      html += '<span class="etapa-seg__barra" style="background:' + (n ? b.cor : 'var(--aco)') + '"></span>';
-      html += '</button>';
+/* ------------------------------------------------- 7.1 o infografico */
+/* O infografico: a cadeia como um mapa vivo, lida por tres lentes. Nao e uma
+   tabela de numeros — e a mesma cadeia vista de tres maneiras: quantas ordens
+   estao em cada etapa agora, em que estado essas ordens estao, e quantas horas
+   de referencia a etapa consome. Tocar num no abre o painel da etapa. */
+var LENTES = [
+  { id: 'carga', nome: 'Carga', nota: 'quantas ordens estao em cada etapa agora' },
+  { id: 'fila', nome: 'Fila', nota: 'em que estado estao essas ordens' },
+  { id: 'horas', nome: 'Horas', nota: 'horas de referencia de cada etapa' }
+];
+
+var CORES_ESTADO = {
+  feito: 'var(--ok)', curso: 'var(--laranja)', espera: 'var(--aviso)',
+  bloqueado: 'var(--perigo)', neutro: 'var(--marfim-3)'
+};
+var NOMES_ESTADO = {
+  feito: 'concluidas', curso: 'em curso', espera: 'a espera',
+  bloqueado: 'travadas', neutro: 'a entrar'
+};
+
+/* As ordens abertas que estao em cada etapa, e o estado de cada uma. */
+function osNaEtapa(c, code) {
+  var estados = { feito: 0, curso: 0, espera: 0, bloqueado: 0, neutro: 0 };
+  var total = 0;
+  D.orders.forEach(function (o) {
+    if (!emAberto(c, o)) return;
+    var st = etapaDe(o, c);
+    if (st.etapa !== code) return;
+    total += 1;
+    estados[st.estado] = (estados[st.estado] || 0) + 1;
+  });
+  return { total: total, estados: estados };
+}
+
+/* A etiqueta do no na lente de fila: o estado que manda, escrito por
+   extenso. Uma etapa sem ordens esta livre — e isso tambem se diz. */
+function resumoFila(d) {
+  if (!d.total) return 'livre';
+  var ordem = ['bloqueado', 'curso', 'espera', 'neutro', 'feito'];
+  for (var i = 0; i < ordem.length; i++) {
+    if (d.estados[ordem[i]]) return d.estados[ordem[i]] + ' ' + NOMES_ESTADO[ordem[i]];
+  }
+  return d.total + ' OS';
+}
+
+/* A mini-barra de cada no — muda com a lente. */
+function miniGraf(c, code, maxCarga) {
+  var e = ETAPA[code];
+  var d = osNaEtapa(c, code);
+  if (ESTADO.lente === 'horas') {
+    var p = Math.min(100, Math.round((e.h / 4) * 100));
+    return '<span class="mini mini--h"><span class="mini__p" style="width:' + p + '%;background:var(--cor-bloco)"></span></span>' +
+      '<span class="no__unid">' + rot(e.h, 1) + ' h</span>';
+  }
+  if (ESTADO.lente === 'fila') {
+    var chaves = ['feito', 'curso', 'espera', 'bloqueado', 'neutro'];
+    var html = '<span class="mini mini--pilha">';
+    chaves.forEach(function (k) {
+      if (!d.estados[k]) return;
+      html += '<span class="mini__p" style="width:' + rot((d.estados[k] / (d.total || 1)) * 100, 1) + '%;background:' + CORES_ESTADO[k] + '"></span>';
     });
-    html += '</div></div>';
+    html += '</span><span class="no__unid">' + resumoFila(d) + '</span>';
+    return html;
+  }
+  var w = maxCarga ? Math.round((d.total / maxCarga) * 100) : 0;
+  return '<span class="mini"><span class="mini__p" style="width:' + w + '%;background:var(--cor-bloco)"></span></span>' +
+    '<span class="no__unid">' + d.total + ' OS</span>';
+}
+
+function renderInfografico(c) {
+  var ativas = osAtivas(c);
+  var cargas = CADEIA.map(function (e) { return osNaEtapa(c, e.code).total; });
+  var maxCarga = Math.max.apply(null, cargas.concat([1]));
+  var html = '<section class="infog" aria-label="Infografico da cadeia de valor">';
+  html += '<header class="infog__topo"><div><h2 class="infog__titulo">Cadeia de valor</h2>';
+  html += '<p class="infog__sub">' + ativas.length + ' OS em aberto · 14 etapas · ref. ' + fmtData(REF) + '</p></div>';
+  html += '<button class="infog__abrir" data-acao="ver-os">Ver todas</button></header>';
+  html += '<div class="subtabs" role="tablist" aria-label="Lente do infografico">';
+  LENTES.forEach(function (l) {
+    html += '<button class="subtab" role="tab" aria-selected="' + (ESTADO.lente === l.id) + '" data-lente="' + l.id + '">' + esc(l.nome) + '</button>';
   });
-  html += '<div class="cadeia__legenda">';
+  html += '</div>';
+  var lente = LENTES.filter(function (l) { return l.id === ESTADO.lente; })[0];
+  html += '<p class="infog__nota">' + esc(lente.nota) + ' · toca num no para abrir a etapa.</p>';
+
   BLOCOS.forEach(function (b) {
-    html += '<span class="legenda-item"><i style="--cor:' + b.cor + '"></i>' + esc(b.nome) + '</span>';
+    var etapas = CADEIA.filter(function (e) { return e.bloco === b.id; });
+    var noBloco = 0;
+    etapas.forEach(function (e) { noBloco += osNaEtapa(c, e.code).total; });
+    html += '<section class="bloco-infog" style="--cor-bloco:' + b.cor + '">';
+    html += '<header class="bloco-infog__topo"><span class="bloco-infog__nome">' + esc(b.nome) + '</span>';
+    html += '<span class="bloco-infog__conta">' + noBloco + '</span></header>';
+    html += '<ol class="fluxo">';
+    etapas.forEach(function (e) {
+      var d = osNaEtapa(c, e.code);
+      var cls = 'no' + (d.total === 0 ? ' no--vazia' : '') + (ESTADO.etapa === e.code ? ' no--ativa' : '');
+      html += '<li class="fluxo__no"><button class="' + cls + '" data-etapa="' + e.code + '" aria-label="' + esc(e.nome) + ' — ' + d.total + ' ordens em aberto">';
+      html += '<span class="no__code">' + esc(e.code) + '</span>';
+      html += '<span class="no__nome">' + esc(e.nome) + '</span>';
+      html += miniGraf(c, e.code, maxCarga);
+      if (e.paralela) html += '<span class="no__par" title="Corre em paralelo com a outra sala" aria-hidden="true">' +
+        '<svg viewBox="0 0 12 12"><rect x="1.6" y="1" width="2.6" height="10" rx="1.3"/><rect x="7.8" y="1" width="2.6" height="10" rx="1.3"/></svg></span>';
+      html += '</button></li>';
+    });
+    html += '</ol></section>';
   });
-  html += '<span class="legenda-item"><i class="hach" style="--cor:var(--aviso)"></i>espera no recurso de ensaio</span>';
+
+  html += '<div class="infog__legenda">';
+  if (ESTADO.lente === 'fila') {
+    ['feito', 'curso', 'espera', 'bloqueado'].forEach(function (k) {
+      html += '<span class="legenda-item"><i style="--cor:' + CORES_ESTADO[k] + '"></i>' + NOMES_ESTADO[k] + '</span>';
+    });
+  } else if (ESTADO.lente === 'horas') {
+    html += '<span class="legenda-item"><i style="--cor:var(--laranja)"></i>hidraulica e eletrica correm em paralelo — salas diferentes, convergem no acabamento</span>';
+  } else {
+    BLOCOS.forEach(function (b) {
+      html += '<span class="legenda-item"><i style="--cor:' + b.cor + '"></i>' + esc(b.nome) + '</span>';
+    });
+  }
   html += '</div></section>';
   return html;
 }
 
 /* ------------------------------------------------------ 7.2 painel KPI */
-function renderKPIs(c) {
+/* Os numeros nao sao uma parede de algarismos: cada um vira um desenho. O
+   que se ve primeiro e a forma — a carga, a fila, o compromisso — e o numero
+   exato fica escrito na legenda do desenho. */
+var GFX = window.GRAFICOS || {};
+function gfx(nome, o) {
+  if (GFX[nome]) {
+    try { return GFX[nome](o); } catch (e) { /* cai no desenho simples */ }
+  }
+  return graficoSimples(nome, o);
+}
+/* Desenho minimo para quando o ficheiro de graficos nao carrega: a app nunca
+   fica sem informacao por causa de um desenho. */
+function graficoSimples(nome, o) {
+  if (nome === 'pilha' && o.partes) {
+    var h = '<span class="pilha-simples">';
+    o.partes.forEach(function (p) {
+      if (!p.valor) return;
+      h += '<span class="pilha-simples__p" style="width:' + rot((p.valor / (o.total || 1)) * 100, 1) + '%;background:' + p.cor + '"></span>';
+    });
+    return h + '</span>';
+  }
+  if (nome === 'donut' || nome === 'anel') {
+    return '<span class="anel-simples" style="--pct:' + (o.valor || 0) + '%;--cor:' + (o.cor || 'var(--info)') + '"><span>' + esc(o.rotulo || '') + '</span></span>';
+  }
+  return '';
+}
+
+/* Onde esta o valor em jogo: por bloco da cadeia. */
+function valorPorBloco(c) {
+  var r = { comercial: 0, fabrica: 0, ensaio: 0 };
+  osAtivas(c).forEach(function (o) {
+    var st = etapaDe(o, c);
+    var e = ETAPA[st.etapa];
+    if (e && r[e.bloco] !== undefined) r[e.bloco] += o.valor_estimado_brl;
+  });
+  return r;
+}
+
+function renderPulso(c) {
   var k = kpis(c);
   var fila = filaEnsaio(c);
   var esperaFila = fila.filter(function (f) { return f.estado === 'espera'; }).length;
-  var html = '<div class="kpis">';
-  html += kpi('OS em aberto', k.ativas, '', 'laranja', k.concluidas + ' concluidas · ' + k.travadas + ' travadas por material');
-  html += kpi('Compromisso em dia', k.noPrazo, '%', k.noPrazo >= 80 ? 'ok' : (k.noPrazo >= 60 ? 'aviso' : 'perigo'), k.emAtraso + ' em atraso · menor margem ' + k.menorMargem + ' d (' + k.margemDe + ')');
-  html += kpi('Espera no ensaio', rot(k.esperaTotal, 1), 'h', k.esperaTotal > 0 ? 'aviso' : 'ok', esperaFila + ' a aguardar validacao');
-  html += kpi('Ocupacao do recurso', k.ocupacao, '%', k.ocupacao > 85 ? 'perigo' : 'info', 'bancada unica, fila unica');
-  html += kpi('Espera entre areas', k.esperaMedia, 'h/OS', 'aviso', 'por medir — E1 a E4');
-  html += kpi('Insumo critico em falta', k.insumoFalta, '', k.insumoFalta ? 'perigo' : 'ok', 'SKU criticos abaixo do consumo');
-  html += kpi('Valor em jogo', 'R$ ' + Math.round(k.valorEmJogo / 1000) + 'k', '', 'info', 'soma das OS abertas');
-  html += kpi('Checklist conferido', k.checklist, '%', k.checklist >= 70 ? 'ok' : 'aviso', 'itens verificados pelo operador');
-  html += kpi('Nao conformidades', k.naoConf, '', k.naoConf ? 'perigo' : 'ok', 'retrabalho registado · ' + k.travadas + ' OS travadas');
-  html += '</div>';
+  var comData = k.ativas - k.travadas;
+  var vb = valorPorBloco(c);
+  var totalValor = vb.comercial + vb.fabrica + vb.ensaio;
+
+  var html = '<section class="pulso" aria-label="Pulso da operacao">';
+
+  /* 1 — compromisso com o cliente: medidor circular */
+  html += '<article class="medidor">';
+  html += '<div class="medidor__gfx">' + gfx('donut', {
+    valor: k.noPrazo, cor: k.noPrazo >= 80 ? 'var(--ok)' : 'var(--aviso)',
+    tamanho: 84, espessura: 9, rotulo: k.noPrazo + '%',
+    descricao: 'Compromisso em dia: ' + k.noPrazo + ' por cento das ordens com nota fechada'
+  }) + '</div>';
+  html += '<div class="medidor__txt"><h3>Compromisso em dia</h3>';
+  html += '<p>' + (comData - k.emAtraso) + ' de ' + comData + ' ordens com nota fechada antes da data prometida</p>';
+  html += '<span class="medidor__nota">' + k.emAtraso + ' em atraso · menor margem ' + k.menorMargem + ' d (' + esc(k.margemDe) + ')</span></div>';
+  html += '<button class="medidor__acao" data-acao="ver-os">Ver ordens</button></article>';
+
+  /* 2 — a bancada: ocupacao e estado do recurso partilhado */
+  var emEnsaio = fila.some(function (f) { return f.estado === 'curso'; });
+  var estadoRecurso = ESTADO.recurso === 'reprovado' ? 'em reparo' : (emEnsaio ? 'a ensaiar' : 'disponivel');
+  html += '<article class="medidor">';
+  html += '<div class="medidor__gfx">' + gfx('donut', {
+    valor: k.ocupacao, cor: ESTADO.recurso === 'reprovado' ? 'var(--perigo)' : 'var(--info)',
+    tamanho: 84, espessura: 9, rotulo: k.ocupacao + '%',
+    descricao: 'Ocupacao do recurso de ensaio: ' + k.ocupacao + ' por cento'
+  }) + '</div>';
+  html += '<div class="medidor__txt"><h3>Bancada de ensaio</h3>';
+  html += '<p>Recurso unico, fila unica · <b>' + estadoRecurso + '</b></p>';
+  html += '<span class="medidor__nota">' + esperaFila + ' a aguardar validacao · ' + rot(k.esperaTotal, 1) + ' h de espera acumulada</span></div>';
+  html += '<button class="medidor__acao" data-etapa="ENSAIO">Abrir etapa</button></article>';
+
+  /* 3 — o valor em jogo e onde esta */
+  html += '<article class="medidor medidor--largo">';
+  html += '<div class="medidor__txt medidor__txt--topo"><h3>Valor em jogo</h3>';
+  html += '<p>' + brl(totalValor) + ' em ' + k.ativas + ' ordens abertas</p></div>';
+  html += '<div class="medidor__barra">' + gfx('pilha', {
+    partes: BLOCOS.map(function (b) { return { valor: vb[b.id], cor: b.cor }; }),
+    total: totalValor, altura: 12,
+    descricao: 'Valor em jogo por bloco da cadeia'
+  }) + '</div>';
+  html += '<ul class="medidor__legenda">';
+  BLOCOS.forEach(function (b) {
+    html += '<li><i style="--cor:' + b.cor + '"></i>' + esc(b.nome) + '<b>' + brl(vb[b.id]) + '</b></li>';
+  });
+  html += '</ul></article>';
+
+  /* as fichas: o que pede acao, em vez de mais um numero solto */
+  html += '<div class="fichas">';
+  html += '<button class="ficha ' + (k.insumoFalta ? 'ficha--perigo' : 'ficha--ok') + '" data-acao="ver-os">' +
+    '<b>' + k.insumoFalta + '</b><span>insumos criticos em falta</span></button>';
+  html += '<button class="ficha ' + (k.naoConf ? 'ficha--perigo' : 'ficha--ok') + '" data-acao="ver-os">' +
+    '<b>' + k.naoConf + '</b><span>nao conformidades</span></button>';
+  html += '<button class="ficha ' + (k.checklist >= 70 ? 'ficha--ok' : 'ficha--aviso') + '" data-acao="ver-os">' +
+    '<b>' + k.checklist + '%</b><span>checklist conferido</span></button>';
+  html += '<button class="ficha ficha--info" data-acao="espera">' +
+    '<b>' + k.esperaMedia + ' h</b><span>espera entre areas (E1 a E4)</span></button>';
+  html += '</div></section>';
   return html;
-}
-function kpi(label, valor, unidade, tom, delta) {
-  return '<article class="kpi kpi--' + tom + '">' +
-    '<div class="kpi__valor">' + esc(valor) + (unidade ? '<small>' + esc(unidade) + '</small>' : '') + '</div>' +
-    '<div><div class="kpi__label">' + esc(label) + '</div>' +
-    '<div class="kpi__delta">' + esc(delta) + '</div></div></article>';
 }
 
 /* -------------------------------------------------- 7.3 a fila do recurso */
-function renderFila(c) {
+/* A fila da bancada como uma tira: cada ordem e um bloco, o tracejado e a
+   espera. A acao de fuga fica a um toque — e e a que trava todas as outras. */
+function renderRecurso(c) {
   var fila = filaEnsaio(c);
-  var html = '<section class="fila-recurso" aria-label="Fila do recurso de ensaio">';
-  html += '<div class="fila-recurso__cabecalho"><span class="fila-recurso__titulo">Recurso de ensaio · fila unica</span>';
   var emEnsaio = fila.some(function (f) { return f.estado === 'curso'; });
-  var estado = ESTADO.recurso === 'reprovado' ? '<span class="estado estado--bloqueado">em reparo</span>'
+  var html = '<section class="recurso' + (ESTADO.recurso === 'reprovado' ? ' recurso--parado' : '') + '" aria-label="Recurso de ensaio: fila unica">';
+  html += '<header class="recurso__topo"><div><h2 class="recurso__titulo">Bancada de ensaio</h2>';
+  html += '<p class="recurso__sub">Um recurso, uma fila. Se a maquina para, todas as ordens que esperam validacao param com ela.</p></div>';
+  html += ESTADO.recurso === 'reprovado' ? '<span class="estado estado--bloqueado">em reparo</span>'
     : (emEnsaio ? '<span class="estado estado--curso">a ensaiar</span>' : '<span class="estado estado--feito">disponivel</span>');
-  html += estado + '</div>';
-  html += '<div class="fila-recurso__trilho">';
+  html += '</header>';
+
+  html += '<div class="fila">';
   if (!fila.length) {
-    html += '<div class="nota">Nenhuma OS a espera do recurso na data de referencia.</div>';
+    html += '<p class="nota">Nenhuma ordem a espera do recurso na data de referencia.</p>';
   }
-  fila.slice(0, 10).forEach(function (f) {
-    var cor = f.estado === 'curso' ? 'var(--laranja)' : (f.estado === 'espera' ? 'var(--aviso)' : 'var(--marfim-3)');
-    var motivo = f.motivo;
-    html += '<div class="fila-slot" style="--cor:' + cor + '">';
-    html += '<div class="fila-slot__id">' + esc(f.os.order_id) + '</div>';
-    html += '<div class="fila-slot__estado">' + (f.estado === 'curso' ? 'em ensaio' : (f.estado === 'espera' ? 'a espera' : (f.estado === 'bloqueado' ? 'bloqueada' : 'a entrar'))) + '</div>';
-    if (motivo) html += '<div class="fila-slot__motivo">' + esc(motivo) + '</div>';
+  fila.slice(0, 8).forEach(function (f) {
+    var cor = f.estado === 'curso' ? 'var(--laranja)' : (f.estado === 'espera' ? 'var(--aviso)'
+      : (f.estado === 'bloqueado' ? 'var(--perigo)' : 'var(--marfim-3)'));
+    var esperaH = f.espera * H_UTIL;
+    html += '<div class="slot" style="--cor:' + cor + '">';
+    html += '<div class="slot__id">' + esc(f.os.order_id) + '</div>';
+    html += '<div class="slot__barra"><span style="width:' + Math.min(100, Math.round((esperaH / 24) * 100)) + '%"></span></div>';
+    html += '<div class="slot__estado">' + (f.estado === 'curso' ? 'em ensaio' : (f.estado === 'espera' ? rot(esperaH, 1) + ' h a espera' : (f.estado === 'bloqueado' ? 'preso' : 'a entrar'))) + '</div>';
     html += '</div>';
   });
   html += '</div>';
+
   var aSeguir = D.orders.filter(function (o) {
     var ac = c.porOS[o.order_id].ACAB, en = c.porOS[o.order_id].ENSAIO;
     return en && en.fim !== null && ac.pronto !== null && ac.pronto > c.ref;
   }).length;
-  html += '<div class="nota">' + aSeguir + ' OS chegam a bancada nos proximos dias. A fila so cresce quando o recurso para: e o que a acao de fuga mostra.</div>';
+  html += '<p class="nota">' + aSeguir + ' ordens chegam a bancada nos proximos dias. A fila so cresce quando o recurso para — e o que a acao de fuga mostra.</p>';
+
   if (ESTADO.recurso === 'livre') {
-    html += '<div class="btn-linha"><button class="btn btn--pequeno btn--perigo" data-acao="reprovar">Marcar fuga no ensaio</button>';
-    html += '<span class="nota">A maquina em ensaio falha: todas as OS que esperam validacao ficam presas.</span></div>';
+    html += '<button class="btn btn--perigo btn--largo" data-acao="reprovar">Marcar fuga no ensaio</button>';
+    html += '<p class="nota nota--acao">A maquina em ensaio falha: todas as ordens que esperam validacao ficam presas.</p>';
   } else {
-    html += '<div class="btn-linha"><button class="btn btn--pequeno btn--primario" data-acao="liberar">Liberar o recurso</button>';
-    html += '<span class="nota">O recurso esta em reparo. A fila para de avancar — e o bloqueio fica escrito.</span></div>';
+    html += '<button class="btn btn--primario btn--largo" data-acao="liberar">Liberar o recurso</button>';
+    html += '<p class="nota nota--acao">O recurso esta em reparo. A fila para de avancar — e o bloqueio fica escrito.</p>';
   }
   html += '</section>';
   return html;
@@ -709,7 +892,16 @@ function renderVistaOS(c) {
     if (fb === null) return -1;
     return fa === fb ? 0 : (fa < fb ? -1 : 1);
   });
-  var html = cabecalhoBloco('Ordens de servico', ativas.length + ' em aberto');
+  if (ESTADO.filtroEtapa) {
+    ativas = ativas.filter(function (o) { return etapaDe(o, c).etapa === ESTADO.filtroEtapa; });
+  }
+  var html = '';
+  if (ESTADO.filtroEtapa) {
+    var nomeEtapa = (ETAPA[ESTADO.filtroEtapa] || {}).nome || '';
+    html += '<div class="filtro"><span>Etapa ' + esc(ESTADO.filtroEtapa) + ' · ' + esc(nomeEtapa) + '</span>' +
+      '<button class="filtro__x" data-acao="limpar-filtro" aria-label="Limpar o filtro de etapa">×</button></div>';
+  }
+  html += cabecalhoBloco('Ordens de servico', ativas.length + ' em aberto');
   html += '<div class="nota" style="margin-bottom:8px">Ordenadas pela data estimada de fecho. O que o cliente mede e a data de entrega: e a que esta a ser prometida.</div>';
   html += '<div class="os-lista">';
   ativas.forEach(function (o) { html += cartaoOS(o, etapaDe(o, c), c); });
@@ -815,6 +1007,7 @@ function renderRodape() {
 /* ------------------------------------------------------ 8.1 folha da OS */
 function abrirOS(id) {
   ESTADO.os = id;
+  ESTADO.folha = 'os';
   ESTADO.custom = false;
   renderizarFolha();
 }
@@ -969,6 +1162,7 @@ function renderChecklist(o, c) {
 /* ------------------------------------------- 8.4 folha do produto (o 3D) */
 function abrirProduto(id) {
   ESTADO.produto = id;
+  ESTADO.folha = 'produto';
   ESTADO.camada = 0;
   ESTADO.custom = false;
   renderizarFolha();
@@ -1095,6 +1289,146 @@ function renderOrcamentoProduto(p, c) {
   return html;
 }
 
+/* ================================================ 8.5 A FOLHA E OS ATALHOS */
+/* A folha e um painel por cima da tela: o cabecalho e a barra de vistas ficam
+   sempre visiveis, e dentro da folha ha atalhos para as outras vistas. E o
+   que evita ter de voltar a tela toda para mudar de vista. */
+function atalhosFolha(itens) {
+  var html = '<div class="atalhos" role="group" aria-label="Atalhos">';
+  itens.forEach(function (i) {
+    html += '<button class="atalho-chip" data-acao="' + i.acao + '" data-alvo="' + esc(i.alvo || '') + '">' + esc(i.rotulo) + '</button>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function proximaEtapa(code) {
+  var i = CADEIA.map(function (e) { return e.code; }).indexOf(code);
+  return CADEIA[(i + 1) % CADEIA.length].code;
+}
+
+function abrirEtapa(code) {
+  ESTADO.etapa = code;
+  ESTADO.folha = 'etapa';
+  renderizarFolha();
+  anunciar(ETAPA[code].nome + ': ' + osNaEtapa(CRONO, code).total + ' ordens em aberto');
+}
+
+function renderFolhaEtapa(c) {
+  var e = ETAPA[ESTADO.etapa];
+  var d = osNaEtapa(c, ESTADO.etapa);
+  var html = cabecalhoFolha(e.nome);
+  html += '<div class="folha__meta">';
+  html += '<span class="estado estado--' + (e.recurso ? 'curso' : 'neutro') + '">' + esc(e.quem) + '</span>';
+  html += '<span>' + esc(e.area) + '</span><span>' + rot(e.h, 1) + ' h de referencia</span>';
+  html += '</div>';
+  html += renderPainelEtapa(c, ESTADO.etapa);
+  return html;
+}
+
+/* ================================================= 8.6 A PALETA DE ATALHOS */
+/* Um campo de procura que leva a qualquer sitio — vistas, etapas, produtos e
+   as accoes que mudam o estado. E o atalho que corta a navegacao de "varre a
+   tela toda". */
+var VISTAS_PALETA = [
+  { id: 'inicio', nome: 'Inicio', nota: 'panorama da cadeia' },
+  { id: 'os', nome: 'Ordens de servico', nota: 'a lista viva' },
+  { id: 'produtos', nome: 'Produtos', nota: 'o indice 3D' },
+  { id: 'cronograma', nome: 'Cronograma', nota: 'as barras e a espera' }
+];
+
+function itensPaleta() {
+  var itens = [];
+  VISTAS_PALETA.forEach(function (v) {
+    itens.push({ grupo: 'Vistas', rotulo: v.nome, nota: v.nota, tipo: 'vista', valor: v.id });
+  });
+  CADEIA.forEach(function (e) {
+    itens.push({ grupo: 'Etapas', rotulo: e.code + ' · ' + e.nome, nota: e.area + ' · ' + rot(e.h, 1) + ' h', tipo: 'etapa', valor: e.code });
+  });
+  PRODUTOS.forEach(function (p) {
+    itens.push({ grupo: 'Produtos', rotulo: p.nome, nota: 'o 3D e as ordens do modelo', tipo: 'produto', valor: p.id });
+  });
+  if (ESTADO.recurso === 'livre') {
+    itens.push({ grupo: 'Accoes', rotulo: 'Marcar fuga no ensaio', nota: 'a maquina em ensaio falha', tipo: 'acao', valor: 'reprovar' });
+  } else {
+    itens.push({ grupo: 'Accoes', rotulo: 'Liberar o recurso', nota: 'a bancada volta a apitar', tipo: 'acao', valor: 'liberar' });
+  }
+  return itens;
+}
+
+function abrirPaleta() {
+  var p = document.getElementById('paleta');
+  var busca = document.getElementById('paleta-busca');
+  if (!p || !busca) return;
+  p.hidden = false;
+  var btn = document.getElementById('btn-atalhos');
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+  busca.value = '';
+  desenharPaleta('');
+  setTimeout(function () { try { busca.focus(); } catch (e) { /* sem foco */ } }, 30);
+}
+
+function fecharPaleta() {
+  var p = document.getElementById('paleta');
+  if (p) p.hidden = true;
+  var btn = document.getElementById('btn-atalhos');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function desenharPaleta(filtro) {
+  var lista = document.getElementById('paleta-lista');
+  if (!lista) return;
+  var f = (filtro || '').toLowerCase();
+  var itens = itensPaleta().filter(function (i) {
+    if (!f) return true;
+    return (i.rotulo + ' ' + i.nota + ' ' + i.grupo).toLowerCase().indexOf(f) > -1;
+  });
+  var html = '', grupo = '';
+  itens.forEach(function (i) {
+    if (i.grupo !== grupo) { grupo = i.grupo; html += '<div class="paleta__grupo">' + esc(grupo) + '</div>'; }
+    html += '<button class="paleta__item" data-paleta="' + i.tipo + '|' + esc(i.valor) + '">' +
+      '<span>' + esc(i.rotulo) + '</span><small>' + esc(i.nota) + '</small></button>';
+  });
+  if (!itens.length) html = '<p class="nota">Nada com esse nome.</p>';
+  lista.innerHTML = html;
+}
+
+function executarPaleta(tipo, valor) {
+  fecharPaleta();
+  if (tipo === 'vista') { irVista(valor); return; }
+  if (tipo === 'etapa') { ESTADO.vista = 'inicio'; renderizar(); abrirEtapa(valor); return; }
+  if (tipo === 'produto') { ESTADO.vista = 'produtos'; renderizar(); abrirProduto(valor); return; }
+  if (tipo === 'acao') { if (valor === 'reprovar') acaoReprovar(); else acaoLiberar(); return; }
+}
+
+/* Mudar de vista e um toque, de qualquer lado. */
+function irVista(v) {
+  ESTADO.vista = v;
+  ESTADO.filtroEtapa = null;
+  fecharFolha();
+  renderizar();
+  window.scrollTo(0, 0);
+}
+
+/* As accoes que mudam o estado do recurso de ensaio. */
+function acaoReprovar() {
+  ESTADO.recurso = 'reprovado';
+  CRONO = construirCronograma({ inicio: CRONO.ref, fim: CRONO.ref + 4 });
+  registar('Ensaio marcado como reprovado (fuga) — a fila do recurso de ensaio fica bloqueada');
+  anunciar('Recurso de ensaio em reparo: as OS que esperam validacao ficam presas');
+  renderizar();
+  renderizarFolha();
+}
+
+function acaoLiberar() {
+  ESTADO.recurso = 'livre';
+  CRONO = construirCronograma();
+  registar('Recurso de ensaio liberado — a fila volta a avancar');
+  anunciar('Recurso liberado');
+  renderizar();
+  renderizarFolha();
+}
+
 /* ============================================== 9. O CONTROLO E O RENDER */
 function cabecalhoFolha(titulo) {
   return '<div class="folha__topo"><button class="folha__voltar" data-acao="fechar">← voltar</button>' +
@@ -1103,11 +1437,9 @@ function cabecalhoFolha(titulo) {
 }
 
 function renderInício(c) {
-  var html = renderCadeia(c);
-  html += renderKPIs(c);
-  html += renderFila(c);
-  html += cabecalhoBloco('Etapas da cadeia', 'toque numa etapa');
-  html += renderEtapas(c);
+  var html = renderInfografico(c);
+  html += renderPulso(c);
+  html += renderRecurso(c);
   html += renderRodape();
   return html;
 }
@@ -1147,8 +1479,34 @@ function renderizar() {
 
 function renderizarFolha() {
   var c = CRONO || construirCronograma();
-  if (!ESTADO.os && !ESTADO.produto) { folha.hidden = true; folha.innerHTML = ''; return; }
-  var html = ESTADO.produto ? renderFolhaProduto(c) : renderFolhaOS(c);
+  if (!ESTADO.folha) { folha.hidden = true; folha.innerHTML = ''; return; }
+  var html = ESTADO.folha === 'etapa' ? renderFolhaEtapa(c)
+    : (ESTADO.folha === 'produto' ? renderFolhaProduto(c) : renderFolhaOS(c));
+  var atalhos = '';
+  if (ESTADO.folha === 'os') {
+    var o = D.orders.filter(function (x) { return x.order_id === ESTADO.os; })[0];
+    var st = o ? etapaDe(o, c) : null;
+    atalhos = atalhosFolha([
+      { rotulo: 'Ver a etapa', acao: 'abrir-etapa', alvo: st ? st.etapa : '' },
+      { rotulo: 'Ver as ordens', acao: 'ver-os' },
+      { rotulo: 'Cronograma', acao: 'ir-cronograma' },
+      { rotulo: 'Fechar', acao: 'fechar' }
+    ]);
+  } else if (ESTADO.folha === 'produto') {
+    atalhos = atalhosFolha([
+      { rotulo: 'Ver as ordens', acao: 'ver-os' },
+      { rotulo: 'Cronograma', acao: 'ir-cronograma' },
+      { rotulo: 'Fechar', acao: 'fechar' }
+    ]);
+  } else if (ESTADO.folha === 'etapa') {
+    atalhos = atalhosFolha([
+      { rotulo: 'Ver as ordens', acao: 'os-da-etapa', alvo: ESTADO.etapa },
+      { rotulo: 'Cronograma', acao: 'ir-cronograma' },
+      { rotulo: 'Proxima etapa', acao: 'etapa-proxima', alvo: proximaEtapa(ESTADO.etapa) },
+      { rotulo: 'Fechar', acao: 'fechar' }
+    ]);
+  }
+  if (atalhos) html = html.replace('</h1>', '</h1>' + atalhos);
   folha.innerHTML = html;
   folha.hidden = false;
   folha.scrollTop = 0;
@@ -1159,7 +1517,7 @@ function renderizarFolha() {
 
 /* ------------------------------------------------------------- eventos */
 document.addEventListener('click', function (ev) {
-  var el = ev.target.closest ? ev.target.closest('[data-vista],[data-etapa],[data-os],[data-produto],[data-acao],[data-camada],[data-reservar]') : null;
+  var el = ev.target.closest ? ev.target.closest('[data-vista],[data-etapa],[data-lente],[data-paleta],[data-os],[data-produto],[data-acao],[data-camada],[data-reservar]') : null;
   if (!el) return;
 
   if (el.hasAttribute('data-vista')) {
@@ -1169,13 +1527,21 @@ document.addEventListener('click', function (ev) {
     window.scrollTo(0, 0);
     return;
   }
+  if (el.hasAttribute('data-lente')) {
+    ESTADO.lente = el.getAttribute('data-lente');
+    renderizar();
+    return;
+  }
+  if (el.hasAttribute('data-paleta')) {
+    var partes = el.getAttribute('data-paleta').split('|');
+    executarPaleta(partes[0], partes.slice(1).join('|'));
+    return;
+  }
   if (el.hasAttribute('data-etapa')) {
     ESTADO.etapa = el.getAttribute('data-etapa');
-    if (ESTADO.vista !== 'inicio') ESTADO.vista = 'inicio';
+    ESTADO.vista = 'inicio';
     renderizar();
-    var alvo = document.querySelector('[role="tab"][data-etapa="' + ESTADO.etapa + '"]');
-    if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ inline: 'center', block: 'nearest' });
-    anunciar(ETAPA[ESTADO.etapa].nome + ': ' + D.orders.filter(function (o) { return etapaDe(o, CRONO).etapa === ESTADO.etapa; }).length + ' ordens');
+    abrirEtapa(ESTADO.etapa);
     return;
   }
   if (el.hasAttribute('data-os')) { abrirOS(el.getAttribute('data-os')); return; }
@@ -1194,23 +1560,25 @@ document.addEventListener('click', function (ev) {
     return;
   }
   var acao = el.getAttribute('data-acao');
+  var alvoAcao = el.getAttribute('data-alvo');
   if (acao === 'fechar') { fecharFolha(); return; }
-  if (acao === 'reprovar') {
-    ESTADO.recurso = 'reprovado';
-    CRONO = construirCronograma({ inicio: CRONO.ref, fim: CRONO.ref + 4 });
-    registar('Ensaio marcado como reprovado (fuga) — a fila do recurso de ensaio fica bloqueada');
-    anunciar('Recurso de ensaio em reparo: as OS que esperam validacao ficam presas');
+  if (acao === 'reprovar') { acaoReprovar(); return; }
+  if (acao === 'liberar') { acaoLiberar(); return; }
+  if (acao === 'ver-os') { irVista('os'); return; }
+  if (acao === 'ir-cronograma') { irVista('cronograma'); return; }
+  if (acao === 'abrir-etapa') { ESTADO.vista = 'inicio'; renderizar(); abrirEtapa(alvoAcao); return; }
+  if (acao === 'etapa-proxima') { renderizar(); abrirEtapa(alvoAcao); return; }
+  if (acao === 'os-da-etapa') {
+    ESTADO.filtroEtapa = alvoAcao;
+    ESTADO.vista = 'os';
+    fecharFolha();
     renderizar();
-    renderizarFolha();
+    window.scrollTo(0, 0);
     return;
   }
-  if (acao === 'liberar') {
-    ESTADO.recurso = 'livre';
-    CRONO = construirCronograma();
-    registar('Recurso de ensaio liberado — a fila volta a avancar');
-    anunciar('Recurso liberado');
-    renderizar();
-    renderizarFolha();
+  if (acao === 'limpar-filtro') { ESTADO.filtroEtapa = null; renderizar(); return; }
+  if (acao === 'espera') {
+    anunciar('A espera entre areas ainda nao foi medida (E1 a E4). O prototipo assume 3 dias uteis e escreve isso em cada vista.');
     return;
   }
   if (acao === 'custom-30') {
@@ -1232,6 +1600,7 @@ document.addEventListener('click', function (ev) {
 function fecharFolha() {
   folha.hidden = true;
   folha.innerHTML = '';
+  ESTADO.folha = null;
   ESTADO.os = null;
   ESTADO.produto = null;
   ESTADO.custom = false;
@@ -1262,6 +1631,43 @@ window.PAUTA_SUPRIMENTOS = {
   kpis: function () { return kpis(CRONO); },
   fila: function () { return filaEnsaio(CRONO); }
 };
+
+/* A paleta de atalhos: o botao do cabecalho, a procura e o teclado. */
+(function () {
+  var btn = document.getElementById('btn-atalhos');
+  var busca = document.getElementById('paleta-busca');
+  var p = document.getElementById('paleta');
+  if (!btn || !busca || !p) return;
+  btn.addEventListener('click', function () { if (p.hidden) abrirPaleta(); else fecharPaleta(); });
+  busca.addEventListener('input', function () { desenharPaleta(busca.value); });
+  p.addEventListener('click', function (ev) { if (ev.target === p) fecharPaleta(); });
+  document.addEventListener('keydown', function (ev) {
+    if (p.hidden) {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === 'k') { ev.preventDefault(); abrirPaleta(); }
+      return;
+    }
+    if (ev.key === 'Escape') { ev.preventDefault(); fecharPaleta(); return; }
+    var itens = p.querySelectorAll('.paleta__item');
+    if (!itens.length) return;
+    var i = -1;
+    for (var j = 0; j < itens.length; j++) if (itens[j].classList.contains('paleta__item--ativo')) i = j;
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); marcar(i + 1, itens); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); marcar(i - 1, itens); }
+    else if (ev.key === 'Enter') {
+      ev.preventDefault();
+      if (i >= 0) itens[i].click();
+      else if (itens[0]) itens[0].click();
+    }
+  });
+  function marcar(i, itens) {
+    for (var j = 0; j < itens.length; j++) itens[j].classList.remove('paleta__item--ativo');
+    if (i < 0) i = 0;
+    if (i >= itens.length) i = itens.length - 1;
+    var alvo = itens[i];
+    alvo.classList.add('paleta__item--ativo');
+    if (alvo.scrollIntoView) alvo.scrollIntoView({ block: 'nearest' });
+  }
+})();
 
 /* arranque */
 CRONO = construirCronograma();
