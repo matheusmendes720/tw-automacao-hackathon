@@ -2404,7 +2404,7 @@
       "de": "pitch/backend",
       "para": "pitch/fecho",
       "tipo": "cita",
-      "mencoes": 1
+      "mencoes": 2
     },
     {
       "de": "pitch/backend",
@@ -2452,13 +2452,19 @@
       "de": "pitch/backend",
       "para": "solucao/business-case",
       "tipo": "cita",
-      "mencoes": 9
+      "mencoes": 10
     },
     {
       "de": "pitch/backend",
       "para": "solucao/mercado",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "pitch/backend",
+      "para": "solucao/monetizacao",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/backend",
@@ -2896,7 +2902,13 @@
       "de": "pitch/roteiro-pre-banca",
       "para": "solucao/business-case",
       "tipo": "cita",
-      "mencoes": 6
+      "mencoes": 7
+    },
+    {
+      "de": "pitch/roteiro-pre-banca",
+      "para": "solucao/monetizacao",
+      "tipo": "cita",
+      "mencoes": 3
     },
     {
       "de": "pitch/slide6",
@@ -3672,7 +3684,7 @@
   "resumo": {
     "nos": 114,
     "arestas_declaradas": 176,
-    "citacoes": 310,
+    "citacoes": 312,
     "isolados": [],
     "regras_definidas": [
       "EV-01",
