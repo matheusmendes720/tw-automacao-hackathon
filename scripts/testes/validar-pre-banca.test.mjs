@@ -27,6 +27,10 @@ import {
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..', '..')
+/* A premissa da banda do KPI e a regra que o portao tem de vigiar. O CSS pode
+ * mudar de forma; a mutacao e um padrao, para nao depender da redacao do deck. */
+const REGRA_PREM_20PX = /\.kpi \.prem\{[^}]*?font:500 20px/
+
 const deck = readFileSync(join(raiz, 'docs', 'pitch', 'deck.html'), 'utf8')
 const guiao = readFileSync(join(raiz, 'docs', 'pitch', 'roteiro-pre-banca.md'), 'utf8')
 const guia = readFileSync(join(raiz, 'docs', 'pitch', 'README.md'), 'utf8')
@@ -44,12 +48,12 @@ test('a versão pré-banca passa o próprio portão', () => {
 })
 
 test('a mutação entrou: senão os testes abaixo não testam nada', () => {
-  const mau = deck.replace('.kpi .prem{font:500 20px', '.kpi .prem{font:500 12px')
+  const mau = deck.replace(REGRA_PREM_20PX, (m) => m.replace('20px', '12px'))
   assert.notEqual(mau, deck, 'o texto de 20 px não foi encontrado no CSS')
 })
 
 test('o portão apanha o texto abaixo de 20 px', () => {
-  const mau = deck.replace('.kpi .prem{font:500 20px', '.kpi .prem{font:500 12px')
+  const mau = deck.replace(REGRA_PREM_20PX, (m) => m.replace('20px', '12px'))
   const r = verificarDeck(mau, { raiz })
   assert.ok(r.problemas.some((p) => p.includes('20 px')), 'o portão tem de apanhar o texto pequeno')
 })

@@ -291,13 +291,23 @@ test('assetsDoArtefacto copia media versionada e nunca um .md', () => {
 test('as imagens reais do deck sao todas versionadas e reconhecidas', () => {
   const html = readFileSync(join(raiz, 'docs/pitch/deck.html'), 'utf8')
   const assets = assetsDoArtefacto('docs/pitch/deck.html', html, new Set(ficheirosVersionados()))
-  /* Tres ilustracoes + os quatro quadros do insert que entram nas laminas 3 e 4,
-   * com o par antes/depois e a legenda, mais a captura real do prototipo da lamina 5. */
-  assert.equal(assets.length, 8, 'tres ilustracoes, quatro quadros do insert e a captura, veio ' + assets.length)
-  assert.equal(assets.filter((a) => a.endsWith('.jpg')).length, 7, 'as sete imagens geradas')
+  /* Tres ilustracoes + os tres quadros da serie nova que entram nas laminas 3 e 4,
+   * mais a captura real do prototipo da lamina 5. Nenhum quadro do insert entra
+   * no ecra: o insert serve o arco, o ecra serve o argumento (N3, §15.2). */
+  assert.equal(assets.length, 7, 'tres ilustracoes, tres quadros da serie nova e a captura, veio ' + assets.length)
+  assert.equal(assets.filter((a) => a.endsWith('.jpg')).length, 6, 'as seis imagens geradas')
   assert.equal(assets.filter((a) => a.endsWith('.png')).length, 1, 'a captura real do prototipo')
   assert.equal(assets.filter((a) => a.startsWith('docs/pitch/illustrations/')).length, 3, 'tres ilustracoes')
-  assert.equal(assets.filter((a) => a.startsWith('docs/pitch/frames/')).length, 4, 'quatro quadros do insert')
+  assert.deepEqual(
+    assets.filter((a) => a.startsWith('docs/pitch/frames/')).sort(),
+    [
+      'docs/pitch/frames/nano-B1-passagem-de-turno.jpg',
+      'docs/pitch/frames/nano-B3-calibracao-cronometro.jpg',
+      'docs/pitch/frames/nano-E2-metodo-escrito-a-mao.jpg',
+    ],
+    'os tres quadros da serie nova',
+  )
+  assert.equal(assets.filter((a) => /BN-\d/.test(a)).length, 0, 'nenhum quadro do insert no ecra')
   assert.ok(assets.includes('docs/pitch/capturas/produto-pauta-expedicao.png'), 'a captura real do prototipo entra no site')
 })
 
