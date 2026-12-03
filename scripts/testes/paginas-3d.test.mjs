@@ -23,6 +23,7 @@ import { verificar } from '../verificar-rede.mjs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve, relative } from 'node:path'
 import vm from 'node:vm'
+import { createRequire } from 'node:module'
 
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..', '..')
@@ -370,3 +371,77 @@ test('o pull-back e um estado proprio, com a moto-bomba montada', () => {
    * ficava a flutuar ao fundo, que e o destroco que a nevoa esconde. */
   assert.match(comp, /if \(progresso <= comeco \|\| progresso >= fim\) return 0;/, 'a anatomia tem de fechar no fim da banda')
 })
+
+/* ---- o galpao partilhado ---- */
+
+test('as duas paginas 3D partilham o mesmo galpao', () => {
+  for (const p of PAGINAS) {
+    assert.match(ler(p), new RegExp('src="cena/fabrica[.]js"'), p + ' nao carrega o galpao partilhado');
+    assert.match(ler(p), new RegExp('FABRICA[.]montar[(]'), p + ' nao monta o galpao');
+  }
+  assert.match(ler('docs/pitch/cena/fabrica.js'), new RegExp('globalThis[.]FABRICA = '), 'o galpao nao se regista');
+  /* O galpao tem tecto: sem ele, o topo do quadro e o fundo preto. */
+  assert.match(ler('docs/pitch/cena/fabrica.js'), new RegExp('function teto[(]'), 'o galpao nao tem tecto');
+  /* E e generico: a planta da TW e sigilosa e nao entra no site publico
+   * (5.1.f). A cena declara-o. */
+  assert.match(ler('docs/pitch/composicao-servicos-3d.html'), /galpão é genérico/,
+    'a cena nao declara que o galpao e generico');
+});
+
+test('a landing monta os seis modelos do catalogo', () => {
+  const land = ler('docs/pitch/landing-3d.html');
+  const modelos = ['motobomba', 'painel', 'incendio', 'hydro-mpc', 'v8', 'eta'];
+  for (const id of modelos) {
+    assert.ok(land.includes("'" + id + "'"), 'a landing nao monta o modelo ' + id);
+    assert.match(land, new RegExp('src="cena/anatomia-' + id + '[.]js"'),
+      'a landing nao carrega o manifesto do modelo ' + id);
+  }
+  /* A legenda diz o que esta em quadro. */
+  assert.match(land, /id="peca-legenda"/, 'a landing nao tem legenda da peca');
+  assert.match(land, new RegExp('modelo[.]titulo'), 'a legenda nao diz o titulo do modelo');
+});
+
+test('a camara e lida do scroll, nao de uma memoria de tweens', () => {
+  const comp = ler('docs/pitch/composicao-servicos-3d.html');
+  /* Com tweens por estacao, os valores ja capturados voltavam a escrever
+   * por cima dos valores da cena activa e a camara ficava encravada num
+   * skid que nao era a cena a vista. */
+  assert.doesNotMatch(comp, new RegExp('cameraTimeline[.]to[(]camera[.]position'),
+    'a camara ainda e escrita por tweens');
+  assert.doesNotMatch(comp, new RegExp('cameraTimeline[.]to[(]camera[.]rotation'),
+    'a camara ainda e escrita por tweens');
+  assert.match(comp, new RegExp('function poseDaCamera[(]p[)]'),
+    'a pose da camara tem de ser uma funcao do progresso');
+  /* E a luz principal segue a estacao que esta no quadro. */
+  assert.match(comp, new RegExp('progressoCena >= PULLBACK[.]inicio'),
+    'a luz nao sabe quando e o plano geral');
+});
+
+/* ---- a geometria que a cena consome ---- */
+
+test('a geometria auditada nao tem coordenadas invalidas', () => {
+  /* O kit da um ponto de duas coordenadas quando o referencial e um plano
+   * (as dobradicas da porta do quadro sao assim). Sem a normalizacao do
+   * conversor, a posicao fica com NaN, a peca desaparece e a geometria com
+   * NaN suja o quadro inteiro. */
+  const require = createRequire(import.meta.url);
+  const THREE = require(join(raiz, 'docs', 'pitch', 'vendor', 'three.min.js'));
+  const contexto = vm.createContext({ console, THREE });
+  const cena = vm.runInContext(ler('docs/pitch/cena/cena-three.js'), contexto);
+  const catalogo = vm.runInContext(ler('docs/pitch/cena/anatomia-modelos.js'), contexto);
+  assert.equal(catalogo.modelos.length, 6, 'o catalogo nao tem os seis modelos');
+  for (const modelo of catalogo.modelos) {
+    const manifesto = vm.runInContext(
+      ler('docs/pitch/cena/' + modelo.manifest.replace('cena/', '')),
+      contexto
+    );
+    const res = cena.montarFigura(manifesto, { escala: 1, voltas: 16 });
+    assert.ok(res.pecas.length > 0, modelo.id + ': o manifesto nao tem pecas');
+    for (const peca of res.pecas) {
+      peca.malha.geometry.computeBoundingSphere();
+      const raio = peca.malha.geometry.boundingSphere.radius;
+      assert.ok(Number.isFinite(raio),
+        modelo.id + '/' + peca.nome + ': a geometria tem coordenadas invalidas');
+    }
+  }
+});
