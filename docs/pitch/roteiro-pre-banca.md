@@ -13,7 +13,7 @@
 | Insert de vídeo | **opção A** — 25 s, dentro da lâmina 3, com fala por cima | §4.1 |
 | Insert do app | **21 s**, logo depois de anunciar a solução (lâmina 5), com fala por cima | §4.2 |
 | Eixo do valor (9.13) | **promessa cumprível** — prazos, receita, fila e garantia | a lâmina 7: o pedido mantém-se, a promessa muda |
-| Contacto | **no canto do ecrã**, na lâmina 7 | a etiqueta com o endereço público, no topo direito |
+| Contacto | **na nota da lâmina 7**, no rodapé | o nome, o e-mail e o telefone; o endereço público fica no canto do ecrã, ao lado do selo |
 
 O palco fecha em **240 s** e a fala em **≈ 3:40**, a 145 palavras/min: a diferença são as
 pausas, o tempo de respirar e o corte entre lâminas. O insert de 25 s corre **por baixo** da
@@ -58,8 +58,12 @@ slide 5. **O que nunca se corta:** os números, as premissas e a promessa. [obse
 **O que fica fora da contagem.** O portão lê só o bloco de fala: os **ganchos** (uma pergunta por
 lâmina) e o **fecho** da última lâmina são ditos por cima da janela, e os **dois inserts** (46 s de
 ecrã) correm por baixo da fala — nada disto entra nos tectos. As sete falas ocupam **≈ 3:41**; com os
-ganchos e o fecho, o pitch fica em **≈ 4:12** — cabe no slot de 5 min do demoday
+ganchos e o **fecho de 43 s**, o pitch fica em **≈ 4:49** — cabe no slot de 5 min do demoday
 (`docs/edital/regras.md`), e o corte de emergência são os ganchos do slide 3 e do slide 5. [observado]
+
+O **fecho da lâmina 7** são **43 s por cima da janela**: não entra em nenhum tecto e não mexe no
+orçamento do portão. É a frase de efeito que fecha a apresentação — a pergunta «Aceitam o
+trabalho?» e o silêncio que a responde. [observado]
 
 Os tectos somam 580 palavras, que são exactamente 4:00 a 145 palavras/min. O texto escrito
 fica abaixo dos tectos — o que sobra é o que se respira e o que se corta.
@@ -138,11 +142,29 @@ lâmina, quando o deck volta ao ecrã.
 
 > Pedimos três coisas: os 3 a 5 skids mais repetidos, trinta minutos com a equipa de montagem, e
 > o acompanhamento da empresa. E prometemos o que não se audita: prazos, receita, fila e garantia.
-> A métrica do custo: métodos distintos antes e depois. E a condição de saída: se o montador não
-> marcar sozinho, o piloto para.
+> A métrica do custo: métodos distintos antes e depois. O preço: R$ 2.700 a R$ 4.600, ou R$ 700 a
+> R$ 1.100 só a implantação.
 
-*Fecho:* fica construída uma promessa que se cumpre — e um registo que a audita, por etapa, e que alimenta o PGR. O
-endereço público está no canto do ecrã: é lá que ficam a ficha técnica, o guião e os números.
+*Fecho (≈ 43 s, por cima da janela — não entra no tecto):* Vocês não precisam de mais uma
+ferramenta. Precisam de saber, num dia, que a data que prometeram é a data que o livro der.
+Tragam-nos uma semana e um skid. Em trinta dias, a fila passa a ter dono, prazo e prova: data
+prometida contra data real, entregas com nota fiscal, ordens abertas sem atualização. O preço é o
+de um piloto — com a conversão escrita antes de começar. E se o montador não marcar sozinho na
+primeira semana, o piloto para. Não estamos a vender software: estamos a escrever o registo que
+hoje só existe em papel. Aceitam o trabalho?
+
+*A anatomia, para não se perder no palco:* «não precisam de mais uma ferramenta» tira o medo do
+ERP · «a data que prometeram é a data que o livro der» diz o valor numa frase (eixo 9.13) · «uma
+semana e um skid» dá o tamanho do passo · «dono, prazo e prova» dá os três verbos · «a conversão
+escrita antes de começar» tira o risco do piloto · «se o montador não marcar sozinho, o piloto
+para» dá a condição de saída · «Aceitam o trabalho?» faz a pergunta — e é respondida pelo silêncio.
+
+*O que fica no ecrã, não na fala:* o endereço público no canto do ecrã — a ficha técnica, o guião e
+os números — e o contacto no rodapé da lâmina 7. Não se lêem em voz alta: o público lê.
+
+*Se o tempo apertar:* o fecho de uma linha é «Hoje a vossa promessa de prazo não é auditável. Com
+este registo, passa a ser uma linha numa folha — e uma linha que se pode defender. Tragam-nos um
+skid.» (≈ 14 s). [observado]
 
 ## 4. Os dois inserts
 
@@ -219,6 +241,10 @@ O que sai do palco e fica pronto na reserva:
 | «Porquê 6 skids por mês?» | «É uma premissa conservadora, de propósito: o caso base está abaixo do volume real da operação, e por isso o número que mostramos é o piso, não o tecto.» | `docs/solucao/business-case.md` §2 · guião §3 (lâmina 6) |
 | «O que é que prometem, afinal?» | «O valor não é fazer mais: é a promessa que passa a ser auditável — prazos cumpridos, receita recuperada, fila vazia e garantia auditável. O piloto mede os seis pontos antes e depois.» | `docs/pitch/backend-pitch.md` §13.2 · lâmina 7 |
 | «É um problema só da empresa?» | responde-se com o dado de contexto, se a banca o pedir: 60,6% sem tecnologia de fabrico digital (TIC Empresas 2021) | `docs/pitch/roteiro-4min.md` §4.2 |
+| «Quanto custa o piloto?» | R$ 2.700 a R$ 4.600 no pacote completo, ou R$ 700 a R$ 1.100 só a implantação — e a conversão por escrito antes de começar | `docs/solucao/business-case.md` §4 e §5 |
+| «E depois do piloto?» | preço **por encomenda**, nunca mensal sem compromisso de volume: a carteira é fragmentada e uma mensalidade cobra por uma fila que pode não existir. O piso de equilíbrio é R$ 91,19 por skid (método e registo) | `docs/solucao/politica-de-monetizacao.md` §2 |
+| «Como sei que resultou?» | seis pontos medidos antes e depois (S1 a S6), e o portão só abre com **três meses consecutivos** de KPI acima do limiar | `docs/solucao/politica-de-monetizacao.md` §4 |
+| «Quanto tempo demora?» | cinco meses, com o gatilho e o dono de cada um — e, dentro da casa, a ordem é escritório, almoxarifado, bancada, planejamento | `docs/solucao/politica-de-monetizacao.md` §3 |
 
 ## 6. O ensaio
 
@@ -226,10 +252,11 @@ O que sai do palco e fica pronto na reserva:
 2. O insert entra aos 1:10: quem o toca tem de estar com o vídeo pronto e o ecrã em modo slideshow.
 3. O insert do app entra aos 2:38, logo depois da lâmina 4 — o mesmo estado de slideshow, com o
    excerto de 21 s pronto. Quem o toca não tem de dizer nada: a voz continua por cima.
-4. A última frase é a condição de saída: se o montador não marcar sozinho, o piloto para. Diz-se
-   a condição ao fim, não no meio. [observado]
-5. Se o ensaio der mais de 4:00, cortam-se os fechos do slide 3 e do slide 5. **Os números
-   nunca.** [observado]
+4. A condição de saída diz-se no fecho, **antes** da pergunta, e a última frase é a pergunta:
+   «Aceitam o trabalho?». O pedido responde-se com o silêncio, não com mais uma frase. [observado]
+5. Se o ensaio der mais de 4:40, cortam-se os ganchos do slide 3 e do slide 5; se der mais de 4:55,
+   corta-se o parágrafo do meio do fecho (o preço e a conversão) — o preço continua escrito na
+   lâmina 7. **Os números nunca.** [observado]
 
 ## 7. Decisões que continuam abertas
 
@@ -237,6 +264,9 @@ Estas não foram decididas por este guião e continuam com o dono (§9 da sínte
 mercado entra no slide 2 (§9.4); que número é o herói se o produto projectado for o Sinal
 (§9.5, §9.9); o pedido final se for o eixo pós-visita (§9.6); e se o critério III ganha lâmina
 própria (§9.7). [observado]
+
+E, do fecho: o **contacto** — nome, e-mail e telefone — que a lâmina 7 passa a exibir no rodapé.
+Sem ele o fecho é um pedido sem destinatário, e é a única linha que bloqueia o palco.
 
 Fica também por decidir **se os dois inserts convivem**: o de 25 s (b-roll, lâmina 3) e o de 21 s
 (app, lâmina 5) são 46 s de ecrã num pitch de 4:00. Como nenhum dos dois come palavra, o
