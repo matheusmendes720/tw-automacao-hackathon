@@ -99,3 +99,6 @@ jobs:
 
       - name: Os workflows não são diffs colados (autoteste)
         run: node --test scripts/testes/workflows.test.mjs
+
+      - name: O fatiador de vídeos não é vazio (autoteste)
+        run: node --test scripts/testes/fatiar-videos.test.mjs
