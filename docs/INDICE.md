@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 95 nós, 119 arestas declaradas, 222 citações; 8 pendências de
+**Números de hoje:** 96 nós, 121 arestas declaradas, 223 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -44,6 +44,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` |
 | saber onde está a planta e a cota de uma peça | `pesquisa/fontes-planta-cad` | `pesquisa/casos-skids` |
+| levar o gêmeo 3D da fábrica ao nível de gestão de produção | `pesquisa/simulacao-gestao` | `pesquisa/arquitetura-interop` · `pitch/anatomia-3d` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
 | ver o insert de 58 s, plano a plano | `artefato/storyboard-broll` | `artefato/roteiro-cinematico` |
 | gerar as imagens e as cenas de vídeo | `pitch/cenarios` · `pitch/frames-nano` | `pitch/dreamina-video` |
@@ -68,6 +69,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pesquisa/ancoras-fiscais` | pesquisa | `docs/pesquisa/ancoras-fiscais-custo.md` | Âncoras oficiais: obrigações fiscais mensais de uma fábrica industrial, custo da mão de obra administrativa e custo-hora da customização de ERP |
 | `pesquisa/bibliotecas-estilo` | pesquisa | `docs/pesquisa/bibliotecas-estilo-produto.md` | As bibliotecas verificadas para o produto de dados e o registo visual de HMI industrial que evita o dashboard genérico |
 | `pesquisa/fontes-planta-cad` | pesquisa | `docs/pesquisa/fontes-planta-cad-catalogo.md` | Onde está, online, a planta e a cota de catálogo de cada peça do skid e do quadro, verificadas por download |
+| `pesquisa/simulacao-gestao` | pesquisa | `docs/pesquisa/simulacao-fabrica-gestao.md` | Do simulador de demonstração ao nível de gestão de fábrica: ferramentas DES, standards, caos com desenho pareado e gêmeos digitais, com 191 fontes verificadas |
 | `spec/design-system` | spec | `docs/knowledge-base/artifact-design-system.md` | Design system dos artefactos: princípios, tokens, componentes e estados |
 | `spec/product-ux` | spec | `docs/knowledge-base/product-ux.md` | UX e tokens do protótipo `produto-pauta.html`: abas, widgets, regras espelhadas (tokens da §1 desactualizados, ver §6) |
 | `spec/prototipo-brief` | spec | `docs/prototipo/brief.md` | Brief do artefacto PAUTA: o que a banca vê e o que fica de fora |
@@ -216,6 +218,8 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `pitch/requisitos-simulacao-3d` | deriva-de | `pitch/landing-3d` | a direção de arte, a paleta e o padrão scroll-driven são herdados da landing |
 | `pitch/anatomia-3d` | implementa | `pitch/requisitos-simulacao-3d` | as figuras executam os requisitos: medidas reais de catálogo e de edital, camadas e a linha de serviço que cada camada serve |
 | `pitch/anatomia-3d` | deriva-de | `pesquisa/fontes-planta-cad` | cada cota das figuras sai de uma fonte de catálogo verificada, listada por peça no dossiê |
+| `pesquisa/simulacao-gestao` | deriva-de | `pesquisa/arquitetura-interop` | o vocabulário de OPC UA, ISA-95 e histórico vem do dossiê de interoperabilidade; esta peça aplica-o à camada de gestão |
+| `pesquisa/simulacao-gestao` | documenta | `protegido/privado` | o dossiê diz como o gêmeo 3D privado sobe de demonstração a nível de gestão, sem levar material do cliente para o grafo |
 | `pesquisa/fontes-planta-cad` | deriva-de | `pesquisa/casos-skids` | as famílias de peça a cotar são as oito do BOM de skid que o dossiê de casos já mediu |
 | `pitch/anatomia-3d` | deriva-de | `pitch/composicao-servicos-3d` | a cena anterior dava breadth (seis skids lado a lado); a figura isométrica troca por profundidade sobre a mesma lista de linhas de serviço |
 | `artefato/figura-motobomba` | implementa | `pitch/anatomia-3d` | a Fig 1 materializa o método sobre a motobomba acoplada: quatro camadas, da entrega à peça de desgaste |
