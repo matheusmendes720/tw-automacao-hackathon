@@ -253,9 +253,10 @@ que **não pode dizer**.
 - **Subtítulo (B):** E uma condição de saída: se o montador não marcar sozinho, o piloto para.
 - **Tese:** o pedido é pequeno e é verificável.
 - **Âncora:** "Um skid real, duas semanas e o mentor na primeira semana."
+- **Fecho:** a última frase é a pergunta — «Aceitam o trabalho?» — e a resposta é o silêncio da banca. A condição de saída diz-se **antes** dela, e o que fica escrito no ecrã é o que o público pode levar.
 - **Prova no ecrã:** o skid herói e os três pedidos, com a condição de saída escrita no slide.
 - **Figura:** **S7** — composição, de `docs/pitch/frames/broll-10-skid-heroi.jpg`.
-- **Não prometer:** bancada de testes nem telemetria; a condição de saída fica escrita, não falada.
+- **Não prometer:** bancada de testes nem telemetria; nem «prometemos mais produção» — o valor é a promessa que passa a ser auditável.
 
 Os números dos slides 6 e 7 estão fechados em `docs/solucao/business-case.md` e no roteiro do slide 6
 (`docs/solucao/slide6-roteiro.md`); a tarefa da sessão da solução é reescrever o texto em volta deles, não
