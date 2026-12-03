@@ -10,7 +10,9 @@
 > repo: o que se mediu, o que se julga e o que ainda falta.
 >
 > Data: 02/12/2026 · **Enriquecido em 03/12/2026** (o Sinal, o dossiê da simulação e o fatiador) ·
-> Base: `main` em `57f771f` · Peça de trabalho, para a sessão de reformulação do deck.
+> **Reformulado em 03/12/2026** (as decisões fixadas, a ficha do palco e a revisão depois da
+> reformulação do deck) · Base: `main` em `09a2163` · Peça de trabalho, para a sessão de
+> reformulação do deck.
 
 ## TL;DR — a leitura em dez linhas
 
@@ -46,6 +48,14 @@
 10. **Este documento não muda slide nenhum.** Propõe 14 peças novas (3 infográficos, 3 diagramas,
     3 plot charts, 4 frames, 1 reescrita), 18 slogans com o gatilho que cada um aciona e duas
     variantes de título por lâmina — e deixa as decisões marcadas como decisões.
+11. **As dez decisões do §9 estão resolvidas**: três por escrito (eixo A, 4:00, insert de 25 s) e
+    sete lidas no deck reformulado; **duas decisões novas ficaram em aberto** — o destino das figuras
+    S1, S2 e S6, e o contacto. [observado]
+12. **A revisão depois da reformulação fecha onze dos quinze problemas** que o §5.14 listava
+    e cria cinco novos — dos quais dois importam: a nota da lâmina 2 antecipa a lâmina 3, e o slide 6
+    atribui à norma um requisito que a norma não enuncia. [observado]
+13. **O que falta para o palco é uma folha, não um slide**: a ficha de 19 afirmações com a premissa, a
+    fonte e a resposta de 40 s (§14), mais a reserva escrita dos 3 minutos de perguntas. [inferência]
 
 ---
 
@@ -1529,6 +1539,10 @@ têm uma captura de ecrã. [inferência]
 
 Cada linha é uma decisão que **este documento não toma** e que muda o que se faz a seguir.
 
+**Estado em 03/12/2026:** três destas decisões estão fixadas por escrito e sete são o que o deck
+reformulado já faz; duas decisões novas ficaram em aberto. O registo completo, com a data e o
+valor, está em **§13**.
+
 | # | Decisão | Opções | Consequência | Onde já está registada |
 |---|---|---|---|---|
 | 9.1 | **O eixo do pitch** | A (método) · B (sete portões) · A+B (cadeia inteira) | obriga a refazer o guião, o insert e a lâmina 6; decide qual das duas bibliotecas se aproveita (§2.5) | `docs/pitch/narrativa-ciclo-os.md` §2 · `docs/pitch/roteiro-4min.md` §2.2 |
@@ -1590,60 +1604,221 @@ dependem do eixo (as correções de CSS e a reescrita da lâmina 6) podem ser fe
 
 ## 11. Como iterar: o próximo loop
 
-Seis passos. Cada um tem um critério de aceitação **verificável**, e cada um é um commit
-atómico com worktree, branch e PR — como manda o `AGENTS.md`.
+Seis passos. Cada um tem um critério de aceitação **verificável**, e cada um é um commit atómico com
+worktree, branch e PR — como manda o `AGENTS.md`.
 
-| # | Passo | Critério de aceitação | Ficheiros que toca |
-|---|---|---|---|
-| 1 | **Fixar as decisões** (§9.1 a §9.4) | o eixo, a duração, o insert e o contexto de mercado estão escritos num único sítio, com a data | este documento (nova secção) |
-| 2 | **Cortar as ressalvas ilegíveis** | nenhum texto abaixo de 20 px no palco; as três linhas de 12–14 px mudaram de tamanho ou saíram | `docs/pitch/deck.html` (CSS) |
-| 3 | **Corrigir o slide 6** | um número a 64 px, três a 28 px, sem `∝`, e o slide com ≤ 120 palavras visíveis | `docs/pitch/deck.html` |
-| 4 | **Dar ecrã ao protótipo** | a lâmina 5 mostra uma captura real, com a legenda «protótipo a correr, offline» a ser verdade | `docs/pitch/deck.html` + imagem exportada |
-| 5 | **Dar um número herói e um dado ao slide 2** | a lâmina 2 tem um gráfico com a fonte impressa; a lâmina 3 enumera os quatro lugares | `docs/pitch/deck.html` + figura nova |
-| 6 | **Reescrever o guião por cima do deck novo** | o guião está medido (palavras por lâmina) e ensaiado três vezes com cronómetro | `docs/pitch/roteiro-4min.md` |
+| # | Passo | Critério de aceitação | Ficheiros que toca | Estado em 03/12/2026 |
+|---|---|---|---|---|
+| 1 | **Fixar as decisões** (§9.1 a §9.4) | o eixo, a duração, o insert e o contexto de mercado estão escritos num único sítio, com a data | este documento (nova secção) | **feito** — §13 |
+| 2 | **Cortar as ressalvas ilegíveis** | nenhum **texto de conteúdo** abaixo de 20 px no palco; o rodapé (17 px) e o aviso legal (14 px) ficam como excepções declaradas | `docs/pitch/deck.html` (CSS) | **feito** — o mínimo de conteúdo é 20 px |
+| 3 | **Corrigir o slide 6** | um número a 64 px, três a 28 px, sem `∝`, e o slide com 120 palavras visíveis ou menos | `docs/pitch/deck.html` | **feito** — `.heroi b` a 64 px, `.num b` a 28 px, sem `∝` |
+| 4 | **Dar ecrã ao protótipo** | a lâmina 5 mostra uma captura real, com a legenda «protótipo a correr, offline» a ser verdade | `docs/pitch/deck.html` + imagem exportada | **feito** — `docs/pitch/capturas/produto-pauta-expedicao.png` |
+| 5 | **Dar um número herói e um dado ao slide 2** | a lâmina 2 tem um gráfico com a fonte impressa; a lâmina 3 enumera os quatro lugares | `docs/pitch/deck.html` + figura nova | **meio** — a lâmina 3 enumera os quatro; a lâmina 2 tem o diagrama da causa, e o gráfico com a fonte ficou fora do palco (§9.4) |
+| 6 | **Reescrever o guião por cima do deck novo** | o guião está medido (palavras por lâmina) e ensaiado três vezes com cronómetro | `docs/pitch/roteiro-pre-banca.md` | **meio** — o guião medido existe; o ensaio cronometrado não (§16 S-2) |
 
-**Regra do loop:** os passos 2 a 4 **não dependem do eixo**. Fazem-se primeiro, porque são
-baratos e porque corrigem o deck que está em palco enquanto o eixo se decide. O passo 1 é uma
-conversa, não uma tarefa. [inferência]
+**Regra do loop:** os passos 2 a 4 **não dependem do eixo**. Fazem-se primeiro, porque são baratos e
+porque corrigem o deck que está em palco enquanto o eixo se decide. O passo 1 é uma conversa, não uma
+tarefa. [inferência]
+
+**Onde o loop está agora.** Quatro passos fechados, dois a meio, e um trabalho novo que o loop não
+previa: **a reserva de perguntas** (§14 e §16 S-1). Com o guião medido e o deck reformulado, o que
+falta não é um slide novo — é a folha que sustenta os minutos em que a banca fala. [inferência]
 
 ---
 
 ## 12. Lacunas de coleta
 
-1. **Não existe número de «minutos de administração por OS».** É o número que fecha o eixo B e
-   o slide 6 pós-visita; só sai de uma sessão de medição na TW. [LACUNA]
+Ordenadas pelo que falta para o palco. O estado é o de 03/12/2026, depois da reformulação do deck.
+
+1. **Não existe número de «minutos de administração por OS».** É o número que fecha o eixo B e o
+   slide 6 pós-visita; só sai de uma sessão de medição na TW. [LACUNA] — **aberta**.
 2. **Não existe número de pedidos nem de modelos por mês.** É o que impede desenhar a torre de
-   métodos (I1) e a escada do gráfico P1. [LACUNA]
+   métodos (I1) e a escada do gráfico P1. [LACUNA] — **aberta**, e é a premissa mais frágil do
+   slide 6 (§14, linha 13).
 3. **O número «um método por modelo» não tem denominador.** O KPI `1 por pedido → 1 por modelo`
    está no slide 3 com a premissa «medimos em 3 skids na primeira semana», mas não diz quantos
-   pedidos e quantos modelos há hoje. [LACUNA]
-4. **O grau de risco 3 está em slide público com a ressalva «leitura a confirmar».** Tem de
-   ser confirmado pelo acompanhamento antes de voltar a estar num slide (§6.6). [LACUNA]
-5. **A banda de custo da hora (R$ 30,40–53,93) não tem a fonte impressa no slide.** O slide
-   diz «SINAPI/CAIXA 2026-BA», o que é uma referência e não uma citação. A regra do repo é
-   imprimir a fonte. [LACUNA]
-6. **A origem do 11,3 h não está em nenhum slide.** Está no business case e no guião do slide 6;
-   no palco é uma premissa de 14 px. [LACUNA]
-7. **O dado do SEBRAE é de fonte primária inacessível** (já registado no `docs/pitch/roteiro-4min.md`
-   §8, lacuna 2): verificado em dois relatos de terceiros que citam Gartner e SEBRAE.
-   [LACUNA]
-8. **Não há captura exportada do protótipo para o palco.** O wireframe e o protótipo
-   interactivo existem e navegam; ninguém exportou a imagem. É a lacuna mais barata de fechar
-   de toda a lista. [LACUNA]
-9. **Não há ensaio cronometrado do deck actual.** O roteiro tem o orçamento por lâmina; o deck
-   em palco nunca foi medido contra ele. [LACUNA]
-10. **Os dois business cases não foram reconciliados.** O do PAUTA (R$ 45/h, payback de 0,8–1,3
-    mês) e o do Sinal (R$ 65/h, payback de 10 a 19,3 meses) medem coisas diferentes e nunca foram
-    posto lado a lado. [LACUNA]
-11. **O Sinal publica um cenário de ROI de −37,8 %.** Está no resumo e na apresentação, e
-    nenhuma peça pública explica o que o desfaz. Se o Sinal for projectado, é a primeira
-    pergunta da banca. [LACUNA]
-12. **A apresentação do Sinal não passa por nenhum portão.** É um binário fora do
-    `scripts/manifesto-meta.json`: não é publicado, não é revisto, e a sua sintonia com o
-    `resumo-sinal.md` não é verificada por ninguém. [LACUNA]
-13. **O número de pedidos e de modelos por mês continua em falta** — é o que impede a torre de
-    métodos (I1) e a escada do gráfico P1, e o Sinal também depende dele para dimensionar o
-    mercado. [LACUNA]
+   pedidos e quantos modelos há hoje. [LACUNA] — **aberta**.
+4. **O grau de risco 3 está em slide público com a ressalva «leitura a confirmar».** [LACUNA] —
+   **fechada no palco**: a reformulação tirou o aviso do slide; fica para a reserva (§6.6).
+5. **A banda de custo da hora (R$ 30,40–53,93) não tem a fonte impressa no slide.** [LACUNA] —
+   **parcial**: a banda está impressa, a fonte (SINAPI/Caixa 2026-BA) não; e a afirmação normativa do
+   slide 6 é que não tem fonte nenhuma (§15 N2). Sugestão S-3.
+6. **A origem do 11,3 h não está em nenhum slide.** [LACUNA] — **parcial**: a premissa está impressa
+   («[estimativa] · medimos em 3 skids na primeira semana»), a origem — o roteiro de nove etapas —
+   não.
+7. **O dado do SEBRAE é de fonte primária inacessível.** [LACUNA] — **fechada para o palco**: com o
+   eixo A fixado, nenhum número de mercado entra no deck (§9.4). Continua válida para o eixo B e
+   para a figura S2.
+8. **Não há captura exportada do protótipo para o palco.** [LACUNA] — **fechada**:
+   `docs/pitch/capturas/produto-pauta-expedicao.png`, 1160×870, já no slide 5.
+9. **Não há ensaio cronometrado do deck actual.** [LACUNA] — **aberta**; sugestão S-2 (§16).
+10. **Os dois business cases não foram reconciliados.** [LACUNA] — **fechada pela decisão**: o Sinal
+    não é projectado (§9.9). O PDF continua fora do manifesto, sem portão (§9.10).
+11. **O Sinal publica um cenário de ROI de −37,8 %.** [LACUNA] — **fechada pela decisão** (§9.9).
+12. **A apresentação do Sinal não passa por nenhum portão.** [LACUNA] — **fechada pela decisão**
+    (§9.10); o binário continua fora do manifesto.
+13. **O número de pedidos e de modelos por mês continua em falta.** [LACUNA] — **aberta** (duplica
+    a 2; o Sinal também dependia dela).
+14. **A nota da lâmina 2 antecipa o argumento da lâmina 3.** A `.nota` da lâmina 2 diz o diagnóstico
+    que é a tese da lâmina 3. [LACUNA] — **nova** (§15 N1); sugestão S-4.
+15. **O deck atribui à norma um requisito que a norma não enuncia.** «passaporte digital de SST,
+    requisito da norma» (lâmina 6): a norma exige que a avaliação ergonómica integre o inventário de
+    riscos do PGR [11], não um passaporte digital. [LACUNA] — **nova** (§15 N2); sugestão S-3.
+16. **O insert de 25 s repete o par antes/depois que já está no ecrã.** [LACUNA] — **nova** (§15 N3);
+    sugestão S-5.
+17. **Não há guião escrito para os três minutos de perguntas do demoday.** [LACUNA] — **nova**
+    (§16 S-1).
+18. **A lâmina 7 dá o repositório e não o contacto.** [LACUNA] — **nova** (§9.12); sugestão S-7.
+
+---
+
+## 13. As decisões, com o estado (revisão de 03/12/2026)
+
+O §9 listou dez decisões que este documento não tomava. **Três estão fixadas por escrito** — no
+TL;DR do guião pré-banca (`docs/pitch/roteiro-pre-banca.md`) — e as outras **sete são o que o deck
+reformulado já faz**, lidas no próprio deck em 03/12/2026. Duas decisões novas apareceram entretanto
+e **continuam abertas**.
+
+| # | Decisão | Estado | Valor | Onde está aplicada | O que fecha |
+|---|---|---|---|---|---|
+| 9.1 | O eixo do pitch | **fixada por escrito** | **A — o método escrito** | TL;DR do guião pré-banca; as sete lâminas são o método, não os portões | a bifurcação da biblioteca: as figuras S1, S2 e S6 e os seis diagramas do ciclo ficam **fora** do palco |
+| 9.2 | A duração | **fixada por escrito** | 4:00 de palco · 580 palavras a 145/min | guião pré-banca §2 | o orçamento de fala |
+| 9.3 | O insert de vídeo | **fixada por escrito** | opção A: 25 s por baixo da lâmina 3 | guião pré-banca §4 | a inserção do insert |
+| 9.4 | O contexto de mercado entra? | **[observado] no deck: não** | o slide 2 passou a ser causa e três custos, sem nenhum número de mercado | `docs/pitch/deck.html`, lâmina 2 | o risco de «propaganda de tecnologia» e 56 s de palco |
+| 9.5 | O slide 6: que número é o herói | **[observado] no deck** | `R$ 3.591` a 64 px (`.heroi b`) | lâmina 6 | a hierarquia de números |
+| 9.6 | O pedido final | **[observado] no deck** | três pedidos: 3–5 skids, 30 min com a montagem e o acompanhamento | lâmina 7 | o fecho |
+| 9.7 | O critério III ganha lâmina? | **[observado] no deck: não** | absorvido pela lâmina 7, cujo selo é «Critérios V e III» | lâmina 7 | o slot |
+| 9.8 | A provedoria dos números | **[observado] no deck** | o modelo com a premissa escrita: «[estimativa] · medimos em 3 skids na primeira semana», impresso nas lâminas 4 e 6 | lâminas 4 e 6 | o que se promete |
+| 9.9 | Um produto ou dois? | **[observado] no deck: só o PAUTA** | o Sinal não é projectado | — | o risco dos dois números de investimento |
+| 9.10 | Que peça se projecta? | **[observado] no deck** | o deck HTML de sete lâminas | `docs/pitch/deck.html` | — |
+| **9.11 (nova)** | O que acontece às figuras S1, S2 e S6? | **aberta** | três saídas: (a) ficam como o rascunho do deck do eixo B; (b) viram a reserva de imagens do Q&A; (c) apagam-se | — | o destino de 41 KB de HTML já desenhado e auditado |
+| **9.12 (nova)** | O contacto | **aberta** | a lâmina 7 dá o repositório, mas não há quem falar com | lâmina 7 | o fecho do pedido |
+
+**As três fixadas por escrito valem mais do que as sete lidas no deck.** Uma decisão escrita no
+guião que se vai seguir amanhã é um compromisso; uma decisão lida no slide é um facto consumado — e
+pode ter sido tomado por omissão. As sete de §9.4 a §9.10 devem ser confirmadas em voz alta na
+pré-banca, uma a uma, antes das 08h, para que fiquem escritas. [inferência]
+
+### 13.1 O que a decisão do eixo deixa na mesa
+
+Com o eixo A fixado, **três peças que já existiam ficam fora do palco**: as figuras S1, S2 e S6. A
+S2 é o único número externo que o pitch tinha (60,6 % · 30,5 % · 76 %), a S6 é a ponte do tempo e do
+dinheiro, e a S1 é a abertura «sete portões, uma pessoa». Nenhuma está errada — estão a servir o
+outro eixo. A pergunta que fica em aberto é só o que se faz com elas, e está escrita em §9.11.
+
+---
+
+## 14. A ficha do palco: cada afirmação, a premissa e a resposta
+
+O guião pré-banca diz o que se diz; este quadro diz **o que sustenta cada frase que está escrita no
+ecrã** e o que se responde se a banca apertar. É a peça que fecha as lacunas 5, 6 e 7 — e é também
+a reserva dos 3 minutos de perguntas do demoday (8 min = 5 min de palco + 3 min de perguntas,
+`docs/edital/regras.md`).
+
+**Como se lê:** *afirmação* é o que o slide diz; *premissa* é o que o sustenta; *fonte* é onde
+está; *resposta* é a fala de até 40 s; *armadilha* é a pergunta que apanha.
+
+| # | Afirmação no slide | Premissa | Fonte | Resposta, se perguntarem | Armadilha |
+|---|---|---|---|---|---|
+| 1 | «O método de montagem não está escrito» | leitura da operação, não medição | `docs/knowledge-base/relatorio-ciclo-os.html` · `docs/pitch/narrativa-ciclo-os.md` | «É o que a leitura da operação mostra: cada etapa passa por folha, por caderno ou por conversa, e nada fica escrito onde o outro encontra.» | dizer «acho» ou «parece»: a lâmina 2 já declara a origem, e é leitura, não medição |
+| 2 | «os prazos de hoje são só entrada e saída, e o papel é a fonte do registo» | mesma leitura | idem | «É o registo da leitura da operação.» | **está na lâmina 2 e é o argumento da lâmina 3** (§15 N1) |
+| 3 | «Uma causa, três custos» | as três consequências saem da mesma causa | `docs/knowledge-base/ciclo-os-logica.md` §1 | «Padronizar resolve os três, porque os três nascem do mesmo lugar: o método não escrito.» | dizer que as três «são iguais» — são filhas da mesma causa |
+| 4 | «Quatro registos, quatro lugares, nenhum ligado» | quatro fontes de informação, agora enumeradas no slide | `docs/knowledge-base/ciclo-os-logica.md` §2 | «São quatro fontes, não quatro registos oficiais — e nenhuma tem dono nem data de revisão.» | contar três: o slide antigo contava três; o novo enumera os quatro |
+| 5 | «Nenhum destes males se resolve com mais software — resolvem-se com registo» | juízo do argumentário | — | «Exato: não digitalizamos o estoque nem a ergonomia. Escrevemos o método, e o registo nasce com ele.» | deixar parecer que a ferramenta resolve o problema |
+| 6 | «0 → 9 etapas com registo por skid» | o roteiro de montagem tem nove etapas | `docs/solucao/resumo-solucao.md` §2.1 | «Nove etapas do roteiro; hoje não há registo em nenhuma.» | «zero» = ausência de registo, não ausência de etapa |
+| 7 | «34,5 h → 23,2 h por skid · −33 %» | 1.035 min → 695 min; modelo da equipa | `docs/solucao/resumo-solucao.md` §2.1 · `docs/solucao/slide6-roteiro.md` | «É o nosso modelo do roteiro de montagem. A premissa está impressa no slide e medimos em 3 skids na primeira semana.» | apresentar como medido: é `[estimativa]` |
+| 8 | «−11,3 h-homem devolvidas por skid» | a diferença entre os dois números de cima | idem | «São as mesmas 11,3 h, por skid.» | confundir h-homem com horas de relógio |
+| 9 | «Cada método distinto custa uma avaliação de risco, um treinamento e uma ficha» | a relação «o custo cresce com o número de métodos» é **nossa** [inferência]; a fonte [10] sustenta a faixa de custo da má qualidade, não a relação | [10] | «O custo cresce com o número de métodos, não com o número de pedidos. Daí a conta do slide seguinte.» | citar «15–20 % das vendas»: é o benchmark, não o nosso número |
+| 10 | «Zero CAPEX, zero integração proprietária, corre sem rede» | auto-suficiência medida: zero referências externas | `docs/prototipo/validation.md` §1 | «O protótipo é HTML offline, com QR e folha; o custo marginal de um skid novo é de minutos.» | dizer «zero CAPEX» quando o pacote tem R$ 2.700–4.600 — esse CAPEX é ergonomia |
+| 11 | «Captura real do protótipo, a correr offline · dados sintéticos de demonstração» | a tela é real; os dados são de demonstração | `docs/pitch/capturas/produto-pauta-expedicao.png` (1160×870) | «A tela é o protótipo a correr, na etapa de expedição. Os dados são de demonstração — o que vamos medir são os 3 skids do pedido.» | **não** apresentar os dados da tela como registos da TW |
+| 12 | «uma tela, cinco saídas» | o mesmo registo alimenta ordem de produção, PGR, ergonomia, qualidade e horas | `docs/solucao/resumo-solucao.md` §3 | «Cinco saídas do mesmo registo, sem integração e sem rede.» | prometer cinco integrações |
+| 13 | «R$ 3.591 por mês · 79,8 h a R$ 45/h (6 skids + 2 quadros) · payback de 0,8 a 1,3 mês» | 6 skids × 11,3 h + 2 quadros × 6,0 h = 79,8 h × R$ 45/h; pacote R$ 2.700–4.600 | `docs/solucao/business-case.md` §2 e §4 | «Com 6 skids por mês, o caso central dá R$ 3.591 e o payback de 0,8 a 1,3 mês. No pior canto da banda — R$ 30,40 a 4 skids — o pacote paga-se em menos de dois meses.» | **o volume (6 skids/mês) é a premissa mais frágil**: é o dado que se pede ao sócio |
+| 14 | «R$ 508,50 por skid a R$ 45/h · banda de mercado R$ 30,40–53,93» | R$ 45/h é premissa nossa, dentro da banda de custo-hora | [9] | «O R$ 45/h é a nossa premissa; a banda de mercado vai de R$ 30,40 a R$ 53,93, e a conclusão não muda em nenhuma célula da sensibilidade.» | apresentar R$ 45/h como se viesse da fonte: é premissa dentro da banda |
+| 15 | «R$ 0 de software · pacote de R$ 2.700 a R$ 4.600» | software R$ 0 `[medido]`; implantação R$ 700–1.100 e ergonomia R$ 2.000–3.500 `[estimativa]` | `docs/solucao/business-case.md` §4 | «Zero é o software. O resto é implantação e ergonomia — CAPEX, não licença.» | deixar «R$ 0» ser lido como «grátis» |
+| 16 | «passaporte digital de SST, requisito da norma» | **a norma não exige um passaporte digital** | [11] | «O que a norma exige é que a avaliação ergonómica integre o inventário de riscos do PGR. O registo por etapa é o que faz isso acontecer — o formato é nosso.» | a banca pedir a norma: a frase, tal como está, não é a exigência da norma (§15 N2) |
+| 17 | «A métrica é uma e é contável: métodos distintos antes / depois» | a mesma do slide 6 | `docs/solucao/business-case.md` §6 | «Contamos os métodos distintos antes e depois do piloto.» | prometer que o número desce: é o que se mede |
+| 18 | «A medir antes e depois: …» (seis métricas) | são registos que o piloto produz; nenhum é número ainda | `docs/solucao/resumo-solucao.md` §5 | «São as seis coisas que o primeiro mês passa a medir.» | dizer que já estão medidas |
+| 19 | «Ficha técnica, guião e números: github.com/…» | o repositório é público, com direitos reservados | `docs/pitch/NOTICE.md` | «Tudo o que está no slide — o método, o guião e os números com as premissas — está no repositório.» | pedir que abram o repositório a meio da apresentação |
+
+**Três respostas que valem mais do que o slide em que estão** (o resto é leitura):
+
+- **Ao «de onde vem o 11,3 h?»** — «Do nosso roteiro de montagem: 34,5 h hoje, 23,2 h com o método escrito,
+  medidos por etapa. Está no business case com a premissa escrita, e vamos medir em 3 skids na
+  primeira semana.»
+- **Ao «isto é conservador face à literatura?»** — «Mais: um estudo experimental de 2026 mediu
+  −44,75 % de tempo e −83,93 % de erros com instruções digitais passo-a-passo [4]. Nós estamos a
+  prometer −33 % de horas-homem, sem realidade aumentada e sem amostra treinada.» — *é o teto
+  experimental, não o nosso número* [4].
+- **Ao «e se o volume for outro?»** — «A sensibilidade está calculada para 4 a 10 skids por mês e
+  para toda a banda de custo-hora: em nenhuma célula o payback passa de dois meses.» [9]
+
+---
+
+## 15. O que a reformulação do deck mudou no diagnóstico
+
+O §5 audita as lâminas do deck **antes** da reformulação. Com o deck reformulado (03/12/2026) esse
+diagnóstico envelheceu: a maior parte dos problemas já não existe. Esta secção é o **rebaseline** —
+o que está fechado, o que ficou a meio e o que a reformulação criou.
+
+### 15.1 Os quinze problemas do §5.14, um a um
+
+| # (do §5.14) | Problema | Estado em 03/12/2026 | O que ficou |
+|---|---|---|---|
+| 5 | lâmina «O protótipo» sem ecrã | **fechado** | `capturas/produto-pauta-expedicao.png`, 1160×870, com legenda honesta «dados sintéticos de demonstração» |
+| 6 | pseudo-fórmula `∝` | **fechado** | «O custo não é o pedido: é o método.» |
+| 3 | o número «quatro» sem quatro | **fechado** | os quatro enumerados: Papel, Caderno, Planilha isolada, E-mail |
+| 6 | 226 palavras num slide de 73 | **fechado** | a lâmina 6 tem hoje um herói, três números de apoio e uma frase de mecanismo |
+| 1 | subtítulo rouba a lâmina 2 | **fechado** | o subtítulo ficou na causa; o que sobrou é a nota (N1) |
+| 7 | ausência de condição de saída | **fechado** | «se o montador não marcar sozinho, o piloto para» |
+| 6 | números a 32 px | **fechado** | herói a 64 px (`.heroi b`), apoio a 28 px (`.num b`) |
+| 3 e 4 | premissas e notas a 12–14 px | **fechado** | o mínimo de conteúdo no palco é agora 20 px (`.nota`, `.rotulo`, `.kpi .prem`, `.num span`) |
+| 2–6 | mesma gramática cinco vezes | **parcial** | a lâmina 2 tem desenho próprio (diagrama em CSS) e a lâmina 5 tem ecrã real; 3 e 4 continuam gémeas (N3) |
+| 1 | ecrã morto na capa | **fechado** | capa gráfica com brilho radial e círculo de marca |
+| 6 | pacote só com o tecto | **fechado** | «R$ 0 de software · pacote de R$ 2.700 a R$ 4.600», com a banda impressa |
+| 6 | «−33 %» sem ligação ao KPI do slide 4 | **fechado** | o KPI está no slide 4 (34,5 → 23,2 h) |
+| todos | laranja em 7 de 7 lâminas | **parcial** | o laranja passou a ser o dado; mas o kicker repete-se nas sete |
+| 7 | «contacto» sem contacto | **aberto** | a lâmina 7 dá o repositório, não a pessoa (§9.12) |
+| 1–7 | nenhum slide para o critério III | **fechado (absorvido)** | a lâmina 7 é «Critérios V e III» |
+
+**Onze fechados, dois a meio, dois abertos.** O §5.14 previa que «sete das correções de gravidade
+alta ou média-alta são de uma linha» — foi o que aconteceu. [observado]
+
+### 15.2 O que a reformulação criou
+
+| # | Problema novo | Gravidade | Custo | Porquê |
+|---|---|---|---|---|
+| **N1** | a nota da lâmina 2 diz o diagnóstico da lâmina 3 | média | baixo (1 linha) | «Origem do diagnóstico: leitura da operação — os prazos de hoje são só entrada e saída, e o papel é a fonte do registo» está a 20 px na lâmina 2 (`.nota`) e é exactamente o argumento da lâmina 3: o §5.8 reincidente, com outra forma |
+| **N2** | «passaporte digital de SST, requisito da norma» | média | baixo (1 frase) | a norma não exige um passaporte digital [11]: o que exige é que a avaliação ergonómica **integre o inventário de riscos do PGR** (NR-17 17.3.5) e que o gerenciamento de riscos exista como PGR (NR-01 1.5.3.1). A frase atribui à norma um requisito que é conceito do produto — e é a única afirmação normativa do deck sem citação |
+| **N3** | o par antes/depois repete-se no insert | média | baixo (1 frase) | a lâmina 3 mostra BN-03/BN-07 e a lâmina 4 mostra BN-06/BN-04 — os mesmos quadros que o insert de 25 s vai rodar por baixo da fala da lâmina 3. O insert passa a ser redundante com o ecrã |
+| **N4** | a ressalva `[estimativa]` aparece duas vezes | baixa | baixo (1 linha) | lâminas 4 e 6 repetem «[estimativa] · medimos em 3 skids na primeira semana». Repetida, a ressalva deixa de parecer cuidado e passa a parecer que o pitch é tudo estimativa |
+| **N5** | a lâmina 7 fecha com uma URL longa | baixa | baixo (1 linha) | convida à leitura durante o palco, e ninguém escreve um endereço de 60 caracteres |
+
+---
+
+## 16. As sugestões que faltavam
+
+Dez acções, ordenadas pelo que compram por hora. As cinco primeiras são de hoje.
+
+| # | Sugestão | Custo | O que compra | Onde |
+|---|---|---|---|---|
+| **S-1** | **A reserva dos 3 minutos**: as seis perguntas mais prováveis, uma por critério, com a resposta escrita de até 40 s | 2 h de escrita | o demoday é 8 min = 5 + 3 (`docs/edital/regras.md`); o guião ocupa 4:00 e os três minutos de pergunta estão hoje sem guião escrito | §14 |
+| **S-2** | **O ensaio cronometrado, três vezes**: tabela de tempos por lâmina, registada aqui | 30 min | fecha a lacuna 9: ninguém mediu o deck contra o guião | este documento |
+| **S-3** | **Imprimir a fonte de dois números**: a banda de custo [9] e a frase da norma [11] | 2 linhas, 20 px | fecha a lacuna 5 e o N2; tira a banca da posição de «de onde vem isto?» | lâmina 6 |
+| **S-4** | **Cortar a nota da lâmina 2** (ou reduzi-la a «Origem: leitura da operação») | 1 linha | fecha o N1 e devolve à lâmina 3 o seu argumento | lâmina 2 |
+| **S-5** | **Decidir o que o insert de 25 s faz**, agora que o par antes/depois está no ecrã: (a) muda de lâmina; (b) sai e a fala ganha 25 s; (c) fica e o par deixa de se repetir | 1 frase | fecha o N3 | guião pré-banca §4 |
+| **S-6** | **A reserva do critério III**: uma captura das figuras 3D e duas frases | 1 h | o critério III (20 % da nota) está sem lâmina e sem resposta preparada | §14 |
+| **S-7** | **O contacto na lâmina 7** | 1 linha | fecha o problema «contacto sem contacto» | lâmina 7 |
+| **S-8** | **Três ecrãs para a demonstração**: o ficheiro de método, o protótipo a correr, o esquema do registo | 1 h | a URL do slide 7 só serve se alguém souber o que abrir | guião da demo |
+| **S-9** | **Uma folha para a banca**: a figura S6 e o business case em A4 | meio dia | a banca lê melhor do que ouve, e a folha sobrevive ao fim do tempo | pasta do evento |
+| **S-10** | **Guardar o eixo B**: as figuras S1, S2 e S6 já são o rascunho do deck do eixo B | baixo | o pitch de 4 min de hoje não tem o número de administração; o eixo B fica pronto para quando esse número existir | §9.11 |
+
+**A folha da banca não leva a figura S2.** O contexto de mercado foi excluído do palco (§9.4) e a
+fonte primária do SEBRAE continua inacessível (lacuna 7): um número que não entra no slide não deve
+entrar na folha, onde a banca o leria sem a ressalva que o acompanha no palco.
+
+**A ordem não é arbitrária: é o que tem prazo.** S-1 a S-5 fecham-se antes das 08h de hoje; S-6 a S-10
+são para depois da pré-banca. E S-9 é a única que vale a pena fazer se não houver tempo para mais
+nada: é o que fica na mão da banca. [inferência]
 
 ---
 
@@ -1693,7 +1868,32 @@ conversa, não uma tarefa. [inferência]
    `docs/edital/avaliacao.md` · `docs/edital/backlog.md` · `docs/panorama/mood-board.html` ·
    `docs/solucao/resumo-sinal.md` · `docs/solucao/sinal-pitch.pdf` · `docs/solucao/requisitos-pcp.md` ·
    `docs/pesquisa/simulacao-fabrica-gestao.md` · `apps/pcp/` · `scripts/fatiar-videos.mjs` ·
+   `docs/pitch/roteiro-pre-banca.md` · `docs/pitch/capturas/produto-pauta-expedicao.png` ·
+   `docs/prototipo/validation.md` · `docs/pesquisa/normas-sst-ergonomia-qualidade.md` ·
    `README.md` · `AGENTS.md`.
 
-*Marcas de coleta: [observado] = verificado no repositório ou na fonte em 02/12/2026;
+9. SINAPI/Caixa — tabela de encargos 2026-BA e composições 100307 (montador de eletroeletrônicos) e
+   88279 (montador eletromecânico), via Calculadora de Construção —
+   https://calculadoradeconstrucao.com.br/mao-de-obra/montador-de-eletroeletronicos/ba ·
+   https://calculadoradeconstrucao.com.br/mao-de-obra/montador-de-eletromecanico/ba
+   (acesso 30/11/2026) — [observado] banda de custo-hora de montador na Bahia: R$ 30,40/h a
+   R$ 53,93/h. A premissa interna de R$ 45/h fica dentro da banda; ancorada em
+   `docs/solucao/business-case.md` §1 (E1).
+10. ASQ — Cost of Quality; regra dos 15–20 % das vendas via Smith, R., *The Real Cost of Poor
+    Quality*, ReliaMag, 09/2026 (cita a ASQ e o ASQE 2025 Insights on Excellence Cost of Quality
+    Report) — https://reliamag.com/articles/cost-of-poor-quality-scrap-rework-returns ·
+    https://asq.org/quality-resources/cost-of-quality (acesso 30/11/2026) — [observado] o custo de
+    conformidade. É a base da faixa de custo com que a **[inferência]** «o custo cresce com o
+    número de métodos distintos» é comparada — a fonte não sustenta a relação.
+11. NR-17 — Ergonomia, texto vigente (redação da Portaria MTP nº 423/2021, com alterações até à
+    Portaria MTP nº 4.219/2022) —
+    https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-17-atualizada-2023.pdf
+    · NR-01 — Disposições Gerais e Gerenciamento de Riscos Ocupacionais (Portaria MTE nº 1.419/2024
+    e nº 765/2025) —
+    https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf
+    (ambas acessadas em 30/11/2026, via `docs/pesquisa/normas-sst-ergonomia-qualidade.md`) —
+    [observado] NR-17 17.3.5: os resultados da avaliação preliminar **integram o inventário de
+    riscos do PGR**; NR-01 1.5.3.1: o gerenciamento de riscos «deve constituir um PGR». **Nenhuma
+    das duas exige um «passaporte digital»** — essa formulação é conceito do produto.
+*Marcas de coleta: [observado] = verificado no repositório ou na fonte em 02/12 e 03/12/2026;
 [inferência] = juízo nosso, arguido e contestável; [LACUNA] = o que falta e de quem é a falta.*
