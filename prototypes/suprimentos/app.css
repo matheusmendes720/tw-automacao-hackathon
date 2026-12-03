@@ -26,6 +26,12 @@
   --marfim-2: oklch(0.86 0.012 85);
   --marfim-3: oklch(0.765 0.014 85);
 
+  /* O papel claro e a tinta escura: o inverso da escala, para o texto que
+     assenta em superficie clara (a caixa da figura quando a imagem nao
+     carrega, o carrossel). Sobre o papel, a tinta le acima de 4,5:1. */
+  --papel: oklch(0.94 0.01 85);
+  --tinta: oklch(0.24 0.015 245);
+
   --laranja: oklch(0.70 0.165 48);
   /* O laranja de TEXTO e mais claro que o laranja de superficie: o mesmo
      matiz, claro o suficiente para ler (>= 4,5:1) em fundo escuro. */
@@ -708,14 +714,14 @@ button { font-family: inherit; }
 .produto:active { transform: scale(.97); }
 .produto img, .produto__sem {
   width: 100%; aspect-ratio: 4 / 3; object-fit: contain;
-  background: oklch(0.94 0.01 85); border-radius: var(--r-1);
+  background: var(--papel); border-radius: var(--r-1);
 }
-.produto__sem { display: grid; place-items: center; color: var(--marfim-3); font-size: 11px; text-align: center; padding: 8px; }
+.produto__sem { display: grid; place-items: center; color: var(--tinta); font-size: 11px; text-align: center; padding: 8px; }
 .produto__nome { font-family: var(--cond); font-size: 12.5px; line-height: 1.2; }
 .produto__meta { font-family: var(--mono); font-size: 10px; color: var(--marfim-3); }
 
 /* ------------------------------------------------------------ carrossel */
-.carrossel { position: relative; background: oklch(0.94 0.01 85); border-radius: var(--r-3); overflow: hidden; }
+.carrossel { position: relative; background: var(--papel); border-radius: var(--r-3); overflow: hidden; }
 .carrossel__faixa { display: flex; transition: transform .32s cubic-bezier(.4,.1,.2,1); }
 .carrossel__slide { flex: 0 0 100%; position: relative; }
 .carrossel__slide img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }

@@ -183,7 +183,17 @@ var PRODUTOS = [
     modelos: ['DEMO-SKID-REC'], customizavel: false }
 ];
 
-var SHOTS = '../../docs/pitch/anatomia/shots/fig';
+/* Onde vivem as figuras 3D. No repositorio estao em
+   docs/pitch/anatomia/shots/; no site publicado, em /anatomia/shots/ — a
+   pasta que o manifesto publica ao lado das figuras do caderno. A app e a
+   mesma nos dois sitios: o caminho resolve-se em runtime e a segunda
+   hipotese entra quando a primeira falha (o proprio browser faz o pedido,
+   sem fetch e sem rede). */
+var SHOT_REPO = '../../docs/pitch/anatomia/shots/fig';
+var SHOT_SITE = '../anatomia/shots/fig';
+var SHOTS = ((location.pathname || '').indexOf('/prototypes/suprimentos/') >= 0)
+  ? [SHOT_REPO, SHOT_SITE]
+  : [SHOT_SITE, SHOT_REPO];
 
 /* ==================================================================== *
  * 4. A CUSTOMIZACAO — o cenario do redireccionamento de orcamento      *
@@ -925,7 +935,7 @@ function renderProdutos(c) {
   PRODUTOS.forEach(function (p) {
     var n = p.modelos.length ? D.orders.filter(function (o) { return p.modelos.indexOf(o.modelo) > -1; }).length : 0;
     html += '<button class="produto" data-produto="' + esc(p.id) + '">';
-    html += '<img class="js-img" src="' + SHOTS + p.fig + '-l0.png" alt="' + esc(p.nome) + ' — camada L0" loading="lazy">';
+    html += '<img class="js-img" src="' + SHOTS[0] + p.fig + '-l0.png" data-shot="' + p.fig + '-l0.png" alt="' + esc(p.nome) + ' — camada L0" loading="lazy">';
     html += '<div class="produto__nome">' + esc(p.nome) + '</div>';
     html += '<div class="produto__meta">' + n + ' OS no modelo</div>';
     html += '</button>';
@@ -1189,7 +1199,7 @@ function renderFolhaProduto(c) {
   var afetadas = ESTADO.custom ? CUSTOMIZACAO.camadas : [];
   html += '<div class="carrossel"><div class="carrossel__faixa" id="faixa">';
   CAMADAS.forEach(function (cam, i) {
-    html += '<div class="carrossel__slide"><img class="js-img" src="' + SHOTS + p.fig + '-' + cam.id.toLowerCase() + '.png" alt="' + esc(p.nome) + ' — camada ' + cam.id + ': ' + esc(cam.nome) + '">';
+    html += '<div class="carrossel__slide"><img class="js-img" src="' + SHOTS[0] + p.fig + '-' + cam.id.toLowerCase() + '.png" data-shot="' + p.fig + '-' + cam.id.toLowerCase() + '.png" alt="' + esc(p.nome) + ' — camada ' + cam.id + ': ' + esc(cam.nome) + '">';
     html += '<span class="carrossel__marca' + (afetadas.indexOf(i) > -1 ? ' carrossel__marca--afetada' : '') + '">' + cam.id + ' — ' + esc(cam.nome) + (afetadas.indexOf(i) > -1 ? ' · alterada' : '') + '</span>';
     html += '</div>';
   });
@@ -1467,6 +1477,14 @@ function marcarImgQuebrada(raiz) {
     if (img.dataset.tratada) return;
     img.dataset.tratada = '1';
     img.addEventListener('error', function () {
+      /* A primeira hipotese do caminho falhou: tenta a outra antes de
+         desistir. O proprio browser faz o pedido — sem fetch, sem rede. */
+      var reserva = img.getAttribute('data-shot');
+      if (reserva && !img.getAttribute('data-reserva')) {
+        img.setAttribute('data-reserva', '1');
+        img.src = SHOTS[1] + reserva;
+        return;
+      }
       var alt = img.alt || 'figura';
       var d = document.createElement('div');
       d.className = 'produto__sem';

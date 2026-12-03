@@ -170,7 +170,8 @@ O texto tem uma escala de três níveis — primário, secundário e nota — e 
 existe em duas versões: a **saturada**, que marca a superfície e o ponto, e a **de texto**, mais
 clara do mesmo matiz. Todo o texto lê acima de **4,5:1** sobre a superfície escura mais clara do
 protótipo; o portão `scripts/validar-contraste.mjs` confere isso no CI, para a escala não voltar
-a descer sem dar conta.
+a descer sem dar conta. Do lado claro, a figura que não carrega assenta em papel claro e leva
+**tinta escura** (13,8:1) — o portão confere os dois lados da escala.
 
 ## 5. As regras de negócio que a interface espelha
 
@@ -226,6 +227,12 @@ referência é **05/01/2027**, derivado do conjunto.
 servido por qualquer servidor estático a partir da raiz do repositório (as figuras 3D
 vivem em `docs/pitch/anatomia/shots/`, por isso a raiz do repositório é a raiz do
 servidor).
+
+**No site publicado, as figuras vêm de outro sítio — e a app sabe onde.** O manifesto
+publica a app em `/suprimentos/` e as figuras do caderno em `/anatomia/shots/`; o caminho
+resolve-se em runtime, com a segunda hipótese a entrar quando a primeira falha (é o próprio
+browser a fazer o pedido: sem `fetch`, sem rede). Se nenhuma carregar, a figura dá lugar
+a uma caixa com o nome do produto, em tinta escura sobre papel claro.
 
 ```bash
 node prototypes/suprimentos/gerar-data.mjs      # regenera data.js a partir dos CSV
