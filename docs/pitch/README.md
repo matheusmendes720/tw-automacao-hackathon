@@ -10,7 +10,7 @@ palco e o que fica no site, sem material do cliente.
 | `deck.html` | O deck: 7 slides, um por critério de avaliação, em 1920×1080. Abre-se com duplo clique. |
 | `roteiro-pre-banca.md` | O guião de oratória da versão pré-banca: 4:00 de palco, palavra a palavra, com o orçamento medido e o portão que o verifica. |
 | `illustrations/` | As três ilustrações do deck (a lâmina 2 é um diagrama, não uma imagem). São composições sintéticas — não são fotografias do cliente. |
-| `capturas/` | A captura real do protótipo que a lâmina 5 mostra: a etapa de expedição do cockpit, a correr offline. É um ecrã do protótipo, com dados sintéticos de demonstração. |
+| `capturas/` | A captura real do protótipo que a lâmina 5 mostra: a etapa de expedição do cockpit, a correr offline. É um ecrã do protótipo, com dados sintéticos de demonstração. E os três quadros do insert do app (`suprimentos-app-*.png`), gravados no telemóvel. |
 | `frames/` | Os dez quadros do b-roll (BN-01 a BN-10). São imagens geradas: até à visita técnica não há filmagem da fábrica. |
 | `backend-pitch.md` | O backend do pitch: a análise das sete lâminas, o texto de fundo, a crítica aos visuais actuais e as peças novas, para iterar antes de mexer no deck. |
 | `NOTICE.md` | O aviso de direitos reservados. Faz parte do artefacto. |
@@ -39,7 +39,8 @@ O deck não usa rede: nem `<script>`, nem `<link>`, nem `<img>` externo.
    com **cinco** saídas. Leva BN-06 (o tempo-padrão medido) sobre BN-04 (o método nunca foi
    escrito), com o KPI do registo no meio.
 5. **O protótipo** — o registo aparece no passo, não no relatório, com a **captura real** do
-   protótipo a correr.
+   protótipo a correr. Logo depois de anunciar a solução entra o **insert de 21 s** do
+   protótipo mobile: o ecrã real, por baixo da voz, até ao fim da lâmina.
 6. **O negócio** — o custo é o número de métodos distintos: `R$ 3.591` a 64 px, mais três
    números de apoio, com a premissa escrita ao lado de cada um.
 7. **O pedido** — três coisas, uma métrica e uma condição de saída, com o contacto.
