@@ -321,6 +321,12 @@
       "o_que_e": "O que NR-17/01/04/10/11, IEC 61439 e NIOSH exigem de uma oficina de montagem"
     },
     {
+      "id": "pesquisa/simulacao-gestao",
+      "tipo": "pesquisa",
+      "caminho": "docs/pesquisa/simulacao-fabrica-gestao.md",
+      "o_que_e": "Do simulador de demonstração ao nível de gestão de fábrica: ferramentas DES, standards, caos com desenho pareado e gêmeos digitais, com 191 fontes verificadas"
+    },
+    {
       "id": "pitch/anatomia-3d",
       "tipo": "pitch",
       "caminho": "docs/pitch/anatomia-3d.md",
@@ -873,6 +879,18 @@
       "tipo": "deriva-de",
       "para": "pesquisa/casos-skids",
       "porque": "as famílias de peça a cotar são as oito do BOM de skid que o dossiê de casos já mediu"
+    },
+    {
+      "de": "pesquisa/simulacao-gestao",
+      "tipo": "deriva-de",
+      "para": "pesquisa/arquitetura-interop",
+      "porque": "o vocabulário de OPC UA, ISA-95 e histórico vem do dossiê de interoperabilidade; esta peça aplica-o à camada de gestão"
+    },
+    {
+      "de": "pesquisa/simulacao-gestao",
+      "tipo": "documenta",
+      "para": "protegido/privado",
+      "porque": "o dossiê diz como o gêmeo 3D privado sobe de demonstração a nível de gestão, sem levar material do cliente para o grafo"
     },
     {
       "de": "pitch/anatomia-3d",
@@ -1583,6 +1601,12 @@
       "para": "pesquisa/normas-sst",
       "tipo": "cita",
       "mencoes": 2
+    },
+    {
+      "de": "pesquisa/simulacao-gestao",
+      "para": "pesquisa/arquitetura-interop",
+      "tipo": "cita",
+      "mencoes": 1
     },
     {
       "de": "pitch/anatomia-3d",
@@ -2686,12 +2710,10 @@
     }
   ],
   "resumo": {
-    "nos": 95,
-    "arestas_declaradas": 119,
-    "citacoes": 222,
-    "isolados": [
-      "protegido/privado"
-    ],
+    "nos": 96,
+    "arestas_declaradas": 121,
+    "citacoes": 223,
+    "isolados": [],
     "regras_definidas": [
       "RN-01",
       "RN-02",
