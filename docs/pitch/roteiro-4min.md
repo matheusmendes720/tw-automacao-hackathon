@@ -406,6 +406,13 @@ O guião escrito em §4 está orçado para **4:00 de fala sem insert** (opção 
 recontar o slide 3 para quatro ramos em vez de cinco, o que é aceitável — mas é uma decisão de
 conteúdo, não de edição.
 
+**O segundo insert (decisão do dono):** o excerto de 21 s do protótipo mobile entra **logo depois
+de anunciar a solução** — abre-se quando a lâmina 4 (a solução) termina e corre por baixo da
+fala da lâmina 5 (a prova). Não é o insert do b-roll: é o ecrã do protótipo a correr, gravado
+no telemóvel. Como corre por baixo da voz, não come palavra nem estica os 4:00; o que pesa é a
+atenção, e por isso a coexistência dos dois inserts fica em aberto no guião pré-banca, que é
+onde os segundos de palco estão fixados. [observado]
+
 ---
 
 ## 8. Lacunas de coleta

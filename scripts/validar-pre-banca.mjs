@@ -27,6 +27,9 @@ export const PPM = 145
 export const TOTAL_PALCO = 240
 export const TETO_PALAVRAS = 580
 export const INSERT_S = 25
+/* O insert do app: o ecrã do protótipo mobile, que abre logo depois de
+   anunciar a solucao. Corre por baixo da fala, como o outro. */
+export const INSERT_APP_S = 21
 /* A fala tem de ocupar pelo menos 85% do tecto da lâmina: abaixo disso o slide
  * fica sem fala e o pitch encolhe. */
 export const MINIMO_LAMINA = 0.85
@@ -368,11 +371,21 @@ export function verificarGuiao(texto, { raiz = RAIZ } = {}) {
     `a fala ocupa pelo menos ${Math.round(MINIMO_LAMINA * 100)}% do orçamento (${total})`,
   )
 
-  /* o insert: só na lâmina 3, com 25 s */
+  /* os dois inserts: o b-roll de 25 s na lamina do hoje, e o do app de 21 s
+     logo depois de anunciar a solucao. Nenhum dos dois come palavra. */
   const comInsert = laminas.filter((l) => l.insert > 0)
-  add(comInsert.length === 1 && comInsert[0].n === 3, 'o insert é só na lâmina do hoje')
-  if (comInsert.length === 1) {
-    add(comInsert[0].insert === INSERT_S, `o insert é de ${INSERT_S} s`)
+  add(comInsert.length === 2, `há dois inserts (há ${comInsert.length})`)
+  const brollInsert = comInsert.find((l) => l.n === 3)
+  const app = comInsert.find((l) => l.n === 5)
+  add(Boolean(brollInsert) && brollInsert.insert === INSERT_S, `o insert do b-roll é de ${INSERT_S} s na lâmina 3`)
+  add(Boolean(app) && app.insert === INSERT_APP_S, `o insert do app é de ${INSERT_APP_S} s na lâmina 5`)
+  if (app) {
+    const solucao = laminas.find((l) => l.n === 4)
+    add(
+      Boolean(solucao) && app.deMin === solucao.aMin,
+      'o insert do app abre-se logo depois de anunciar a solução',
+    )
+    add(app.insert <= app.segundos, 'o insert do app cabe na lâmina que ele cobre')
   }
 
   /* os planos do insert somam os 25 s e cabem no plano de filmagem */
@@ -397,6 +410,7 @@ export function verificarGuiao(texto, { raiz = RAIZ } = {}) {
   add(/Eixo do pitch[\s\S]{0,160}\bA\b/i.test(texto), 'o guião declara o eixo A')
   add(/4:00/.test(texto), 'o guião declara os 4:00 de palco')
   add(new RegExp(INSERT_S + ' s').test(texto), `o guião declara o insert de ${INSERT_S} s`)
+  add(new RegExp(INSERT_APP_S + ' s').test(texto), `o guião declara o insert do app de ${INSERT_APP_S} s`)
 
   /* os números falados estão nas fontes */
   const conhecidos = numerosConhecidos(FONTES_GUIAO, raiz)
