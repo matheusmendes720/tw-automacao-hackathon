@@ -12,6 +12,7 @@
 | Duração | **4:00** de palco, a 145 palavras/min | este guião, lâmina a lâmina, com contagem de palavras |
 | Insert de vídeo | **opção A** — 25 s, dentro da lâmina 3, com fala por cima | §4.1 |
 | Insert do app | **21 s**, logo depois de anunciar a solução (lâmina 5), com fala por cima | §4.2 |
+| Eixo do valor (9.13) | **promessa cumprível** — prazos, receita, fila e garantia | a lâmina 7: o pedido mantém-se, a promessa muda |
 
 O palco fecha em **240 s** e a fala em **≈ 3:40**, a 145 palavras/min: a diferença são as
 pausas, o tempo de respirar e o corte entre lâminas. O insert de 25 s corre **por baixo** da
@@ -37,8 +38,8 @@ texto de oratória num bloco de citação. O cabeçalho é o que o portão lê: 
 | s de fala | segundos de palco, já com o insert dentro |
 | palavras | o tecto da lâmina, a 145 palavras/min |
 
-**A palavra que se corta primeiro, se o ensaio estourar:** o fecho do slide 3 e o fecho do
-slide 5. **O que nunca se corta:** os números e as premissas. [observado]
+**A palavra que se corta primeiro, se o ensaio estourar:** o gancho do slide 3 e o gancho do
+slide 5. **O que nunca se corta:** os números, as premissas e a promessa. [observado]
 
 ## 2. O orçamento, lâmina a lâmina
 
@@ -52,6 +53,12 @@ slide 5. **O que nunca se corta:** os números e as premissas. [observado]
 | 6 | O negócio | 3:02–3:35 | 33 s | 80 palavras | — |
 | 7 | O pedido | 3:35–4:00 | 25 s | 60 palavras | — |
 | | **Total** | | **240 s** | **580 palavras** | **46 s** — 25 s na lâmina 3 e 21 s na lâmina 5, os dois por baixo da fala |
+
+**O que fica fora da contagem.** O portão lê só o bloco de fala: os **ganchos** (uma pergunta por
+lâmina) e o **fecho** da última lâmina são ditos por cima da janela, e os **dois inserts** (46 s de
+ecrã) correm por baixo da fala — nada disto entra nos tectos. As sete falas ocupam **≈ 3:41**; com os
+ganchos e o fecho, o pitch fica em **≈ 4:12** — cabe no slot de 5 min do demoday
+(`docs/edital/regras.md`), e o corte de emergência são os ganchos do slide 3 e do slide 5. [observado]
 
 Os tectos somam 580 palavras, que são exactamente 4:00 a 145 palavras/min. O texto escrito
 fica abaixo dos tectos — o que sobra é o que se respira e o que se corta.
@@ -120,20 +127,20 @@ lâmina, quando o deck volta ao ecrã.
 
 > O custo é o número de métodos distintos — não o número de pedidos, nem o número de pessoas. No
 > nosso modelo: 11,3 horas devolvidas por skid, de 34,5 para 23,2 horas-homem. A R$ 45 por hora,
-> R$ 508,50 por skid; e o mês fecha em 79,8 horas, porque inclui dois quadros: R$ 3.591 por mês,
-> com payback de 0,8 a 1,3 mês. Zero de software. E prometemos 33%, menos do que o estudo
-> publicado, que mediu 44,75%.
+> R$ 508,50 por skid; o mês fecha em 79,8 horas, com dois quadros: R$ 3.591 por mês,
+> com payback de 0,8 a 1,3 mês. A premissa de volume é conservadora. Zero de software. E prometemos
+> 33% — o estudo publicado mediu 44,75%.
 
-*Gancho:* payback de 0,8 a 1,3 mês — e o que pedem para isto acontecer?
+*Gancho:* payback de 0,8 a 1,3 mês — e o que pedem, e o que prometem?
 
 ### 7 · O pedido — 3:35–4:00 · 25 s de fala · 60 palavras
 
-> Pedimos três coisas: os 3 a 5 skids que mais se repetem, trinta minutos com a equipa de
-> montagem, e o acompanhamento da empresa. A métrica é uma e é contável: métodos distintos antes
-> e depois. Se esse número descer, o resto da conta fecha. E há uma condição de saída: se o
-> montador não marcar sozinho, o piloto para.
+> Pedimos três coisas: os 3 a 5 skids mais repetidos, trinta minutos com a equipa de montagem, e
+> o acompanhamento da empresa. E prometemos o que não se audita: prazos, receita, fila e garantia.
+> A métrica do custo: métodos distintos antes e depois. E a condição de saída: se o montador não
+> marcar sozinho, o piloto para.
 
-*Fecho:* fica construído um passaporte digital de SST — o registo que alimenta o PGR, e base para crescer.
+*Fecho:* fica construída uma promessa que se cumpre — e um registo que a audita, por etapa, e que alimenta o PGR.
 
 ## 4. Os dois inserts
 
@@ -203,6 +210,8 @@ O que sai do palco e fica pronto na reserva:
 | «E o retrabalho?» | fica fora da promessa principal: R$ 78–155 por skid, como piso adicional não contado | `docs/solucao/business-case.md` §3 |
 | «O grau de risco da atividade é mesmo 3?» | **não está confirmado**: não se afirma em palco; responde-se com a leitura da norma quando houver confirmação | `docs/knowledge-base/relatorio-ciclo-os.html` |
 | «Isto é um ERP?» | o ERP não entra na conversa: o ciclo fecha-se sem ele e sem licença | §9.2 da síntese |
+| «Porquê 6 skids por mês?» | «É uma premissa conservadora, de propósito: o caso base está abaixo do volume real da operação, e por isso o número que mostramos é o piso, não o tecto.» | `docs/solucao/business-case.md` §2 · guião §3 (lâmina 6) |
+| «O que é que prometem, afinal?» | «O valor não é fazer mais: é a promessa que passa a ser auditável — prazos cumpridos, receita recuperada, fila vazia e garantia auditável. O piloto mede os seis pontos antes e depois.» | `docs/pitch/backend-pitch.md` §13.2 · lâmina 7 |
 | «É um problema só da empresa?» | responde-se com o dado de contexto, se a banca o pedir: 60,6% sem tecnologia de fabrico digital (TIC Empresas 2021) | `docs/pitch/roteiro-4min.md` §4.2 |
 
 ## 6. O ensaio
