@@ -448,10 +448,12 @@ export function reescreverLigacoes(html, caminho, ligacoes) {
 
 /* Extensoes que o browser descarrega para desenhar a pagina. Tudo o resto —
  * .md, .csv, .json, .html — fica de fora: um .md interno e documentacao privada,
- * e um .html ja entra pelo manifesto. */
+ * e um .html ja entra pelo manifesto. O .webmanifest entra: e o manifesto da
+ * app que se instala no telefone. */
 export const EXTENSOES_ASSET = new Set([
   '.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif', '.svg',
   '.css', '.js', '.woff', '.woff2', '.ttf', '.otf', '.mp4', '.webm', '.mp3',
+  '.webmanifest',
 ])
 
 /** Referencias locais de um HTML: src, href, poster e url(...) em CSS inline. */
