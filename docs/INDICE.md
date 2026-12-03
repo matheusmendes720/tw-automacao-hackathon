@@ -13,7 +13,7 @@ documentos já fazem); as arestas tipadas são **declaradas** aqui, com o porqu�
 consumível está em `docs/grafo.json`, gerado a partir deste ficheiro e verificado pelo portão — se os dois
 divergirem, o CI falha.
 
-**Números de hoje:** 97 nós, 124 arestas declaradas, 237 citações; 8 pendências de
+**Números de hoje:** 108 nós, 157 arestas declaradas, 266 citações; 8 pendências de
 referência e 2 divergências registadas no §6.
 
 **Como se usa:** §1 dá a porta de entrada por pergunta; §2 é o registo; §3 e §4 são as arestas; §5 é o
@@ -47,6 +47,7 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | saber o que medir e quando | `solucao/observabilidade` | `solucao/viabilidade-sistema` · `artefato/diagramas` |
 | abrir a figura 3D e descer as suas camadas | `pitch/anatomia-3d` | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` |
 | abrir a figura em 3D e rodar a peça | `artefato/figura-eta-3d` | `pitch/anatomia-3d` · `artefato/figura-motobomba-3d` · `artefato/figura-painel-3d` · `artefato/figura-incendio-3d` · `artefato/figura-hydro-mpc-3d` · `artefato/figura-v8-3d` |
+| abrir a figura desenhada e descer as suas camadas | `artefato/figura-motobomba` · `artefato/figura-painel` · `artefato/figura-incendio` · `artefato/figura-hydro-mpc` · `artefato/figura-v8` · `artefato/figura-eta` | `pitch/anatomia-3d` |
 | saber onde está a planta e a cota de uma peça | `pesquisa/fontes-planta-cad` | `pesquisa/casos-skids` |
 | levar o gêmeo 3D da fábrica ao nível de gestão de produção | `pesquisa/simulacao-gestao` | `pesquisa/arquitetura-interop` · `pitch/anatomia-3d` |
 | ver o insert do pitch em vídeo | `pitch/video-story` | `artefato/video-story` |
@@ -130,17 +131,17 @@ mapa; §6 é a dívida conhecida; §7 é a regra para acrescentar um nó e o don
 | `pitch/composicao-servicos-3d` | pitch | `docs/pitch/composicao-servicos-3d.html` | Composição 3D scroll-driven das seis linhas de serviço: skid, incêndio, dosagem, booster, painel e moto-bomba |
 | `pitch/requisitos-simulacao-3d` | pitch | `docs/pitch/requisitos-simulacao-3d.md` | Requisitos de simulação 3D ancorados em catálogos públicos de equipamentos |
 | `pitch/anatomia-3d` | pitch | `docs/pitch/anatomia-3d.md` | Modelagem 3D em camadas com o kit Anatomy: o método, as seis figuras auditadas, as specs que as ancoram e o plano da 2.ª vaga |
-| `artefato/figura-motobomba` | artefato | `docs/pitch/anatomia/motobomba.html` | Figura isométrica interativa do conjunto motobomba acoplado, em quatro camadas (tema escuro) |
+| `artefato/figura-motobomba` | artefato | `docs/pitch/anatomia/motobomba.html` | Figura isométrica interativa do conjunto motobomba acoplado, em quatro camadas (tema escuro) — no site público |
 | `artefato/figura-motobomba-claro` | artefato | `docs/pitch/anatomia/motobomba-light.html` | A mesma figura do conjunto motobomba acoplado, no tema claro |
-| `artefato/figura-painel` | artefato | `docs/pitch/anatomia/painel.html` | Figura isométrica interativa da secção do painel de comando, em quatro camadas (tema escuro) |
+| `artefato/figura-painel` | artefato | `docs/pitch/anatomia/painel.html` | Figura isométrica interativa da secção do painel de comando, em quatro camadas (tema escuro) — no site público |
 | `artefato/figura-painel-claro` | artefato | `docs/pitch/anatomia/painel-light.html` | A mesma secção do painel de comando, no tema claro |
-| `artefato/figura-incendio` | artefato | `docs/pitch/anatomia/incendio.html` | Figura isométrica interativa do conjunto de incêndio (NFPA 20 / NBR 16704), em quatro camadas (tema escuro) |
+| `artefato/figura-incendio` | artefato | `docs/pitch/anatomia/incendio.html` | Figura isométrica interativa do conjunto de incêndio (NFPA 20 / NBR 16704), em quatro camadas (tema escuro) — no site público |
 | `artefato/figura-incendio-claro` | artefato | `docs/pitch/anatomia/incendio-light.html` | O mesmo conjunto de incêndio, no tema claro |
-| `artefato/figura-hydro-mpc` | artefato | `docs/pitch/anatomia/hydro-mpc.html` | Figura isométrica interativa do conjunto de pressurização Grundfos Hydro MPC-F com 6 bombas CR 45-4, em quatro camadas (tema escuro) |
+| `artefato/figura-hydro-mpc` | artefato | `docs/pitch/anatomia/hydro-mpc.html` | Figura isométrica interativa do conjunto de pressurização Grundfos Hydro MPC-F com 6 bombas CR 45-4, em quatro camadas (tema escuro) — no site público |
 | `artefato/figura-hydro-mpc-claro` | artefato | `docs/pitch/anatomia/hydro-mpc-light.html` | O mesmo conjunto de pressurização, no tema claro |
-| `artefato/figura-v8` | artefato | `docs/pitch/anatomia/v8.html` | Figura isométrica interativa do motor V8 de 7 litros (big-block Chevrolet 427), em quatro camadas (tema escuro) |
+| `artefato/figura-v8` | artefato | `docs/pitch/anatomia/v8.html` | Figura isométrica interativa do motor V8 de 7 litros (big-block Chevrolet 427), em quatro camadas (tema escuro) — no site público |
 | `artefato/figura-v8-claro` | artefato | `docs/pitch/anatomia/v8-light.html` | A mesma figura do motor V8 de 7 litros, no tema claro |
-| `artefato/figura-eta` | artefato | `docs/pitch/anatomia/eta.html` | Figura isométrica interativa da ETA compacta de 100 L/s em 4 módulos de 25 L/s (SAAE Amparo/SP), em quatro camadas (tema escuro) |
+| `artefato/figura-eta` | artefato | `docs/pitch/anatomia/eta.html` | Figura isométrica interativa da ETA compacta de 100 L/s em 4 módulos de 25 L/s (SAAE Amparo/SP), em quatro camadas (tema escuro) — no site público |
 | `artefato/figura-eta-claro` | artefato | `docs/pitch/anatomia/eta-light.html` | A mesma ETA compacta de 100 L/s, no tema claro |
 | `artefato/figura-motobomba-3d` | artefato | `docs/pitch/anatomia/motobomba-3d.html` | A Fig 1 em three.js: a mesma geometria auditada, com a vista livre e as quatro camadas — no site público |
 | `artefato/figura-painel-3d` | artefato | `docs/pitch/anatomia/painel-3d.html` | A Fig 2 em three.js: o painel de comando com a porta a dobrar a 60°, em vista livre — no site público |
@@ -273,6 +274,12 @@ Só entram aqui relações que o texto dos dois lados sustenta. A citação (`ci
 | `processo/publicacao` | documenta | `artefato/figura-hydro-mpc-3d` | as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026) |
 | `processo/publicacao` | documenta | `artefato/figura-v8-3d` | as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026) |
 | `processo/publicacao` | documenta | `artefato/figura-eta-3d` | as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-motobomba` | as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-painel` | as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-incendio` | as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-hydro-mpc` | as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-v8` | as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026) |
+| `processo/publicacao` | documenta | `artefato/figura-eta` | as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026) |
 | `pitch/cenarios` | deriva-de | `pitch/b-roll-5min` | os cenários saem do roteiro do insert, das suas âncoras e dos seus guardrails |
 | `pitch/frames-nano` | deriva-de | `pitch/cenarios` | cada prompt é a imagem de um cenário do catálogo |
 | `pitch/frames-nano` | deriva-de | `pitch/b-roll-5min` | o guardrail do pitch e a direcção de arte do insert são herdados na íntegra |

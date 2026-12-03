@@ -42,7 +42,7 @@
       "id": "artefato/figura-eta",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/eta.html",
-      "o_que_e": "Figura isométrica interativa da ETA compacta de 100 L/s em 4 módulos de 25 L/s (SAAE Amparo/SP), em quatro camadas (tema escuro)"
+      "o_que_e": "Figura isométrica interativa da ETA compacta de 100 L/s em 4 módulos de 25 L/s (SAAE Amparo/SP), em quatro camadas (tema escuro) — no site público"
     },
     {
       "id": "artefato/figura-eta-3d",
@@ -60,7 +60,7 @@
       "id": "artefato/figura-hydro-mpc",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/hydro-mpc.html",
-      "o_que_e": "Figura isométrica interativa do conjunto de pressurização Grundfos Hydro MPC-F com 6 bombas CR 45-4, em quatro camadas (tema escuro)"
+      "o_que_e": "Figura isométrica interativa do conjunto de pressurização Grundfos Hydro MPC-F com 6 bombas CR 45-4, em quatro camadas (tema escuro) — no site público"
     },
     {
       "id": "artefato/figura-hydro-mpc-3d",
@@ -78,7 +78,7 @@
       "id": "artefato/figura-incendio",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/incendio.html",
-      "o_que_e": "Figura isométrica interativa do conjunto de incêndio (NFPA 20 / NBR 16704), em quatro camadas (tema escuro)"
+      "o_que_e": "Figura isométrica interativa do conjunto de incêndio (NFPA 20 / NBR 16704), em quatro camadas (tema escuro) — no site público"
     },
     {
       "id": "artefato/figura-incendio-3d",
@@ -96,7 +96,7 @@
       "id": "artefato/figura-motobomba",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/motobomba.html",
-      "o_que_e": "Figura isométrica interativa do conjunto motobomba acoplado, em quatro camadas (tema escuro)"
+      "o_que_e": "Figura isométrica interativa do conjunto motobomba acoplado, em quatro camadas (tema escuro) — no site público"
     },
     {
       "id": "artefato/figura-motobomba-3d",
@@ -114,7 +114,7 @@
       "id": "artefato/figura-painel",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/painel.html",
-      "o_que_e": "Figura isométrica interativa da secção do painel de comando, em quatro camadas (tema escuro)"
+      "o_que_e": "Figura isométrica interativa da secção do painel de comando, em quatro camadas (tema escuro) — no site público"
     },
     {
       "id": "artefato/figura-painel-3d",
@@ -150,7 +150,7 @@
       "id": "artefato/figura-v8",
       "tipo": "artefato",
       "caminho": "docs/pitch/anatomia/v8.html",
-      "o_que_e": "Figura isométrica interativa do motor V8 de 7 litros (big-block Chevrolet 427), em quatro camadas (tema escuro)"
+      "o_que_e": "Figura isométrica interativa do motor V8 de 7 litros (big-block Chevrolet 427), em quatro camadas (tema escuro) — no site público"
     },
     {
       "id": "artefato/figura-v8-3d",
@@ -1345,8 +1345,20 @@
     {
       "de": "processo/publicacao",
       "tipo": "documenta",
+      "para": "artefato/figura-eta",
+      "porque": "as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
       "para": "artefato/figura-eta-3d",
       "porque": "as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/figura-hydro-mpc",
+      "porque": "as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026)"
     },
     {
       "de": "processo/publicacao",
@@ -1357,8 +1369,20 @@
     {
       "de": "processo/publicacao",
       "tipo": "documenta",
+      "para": "artefato/figura-incendio",
+      "porque": "as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
       "para": "artefato/figura-incendio-3d",
       "porque": "as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/figura-motobomba",
+      "porque": "as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026)"
     },
     {
       "de": "processo/publicacao",
@@ -1369,8 +1393,20 @@
     {
       "de": "processo/publicacao",
       "tipo": "documenta",
+      "para": "artefato/figura-painel",
+      "porque": "as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
       "para": "artefato/figura-painel-3d",
       "porque": "as seis cenas 3D do caderno entram no site por decisão do dono (03/12/2026)"
+    },
+    {
+      "de": "processo/publicacao",
+      "tipo": "documenta",
+      "para": "artefato/figura-v8",
+      "porque": "as seis figuras SVG do caderno entram no site por decisão do dono (03/12/2026)"
     },
     {
       "de": "processo/publicacao",
@@ -3221,7 +3257,7 @@
   ],
   "resumo": {
     "nos": 108,
-    "arestas_declaradas": 151,
+    "arestas_declaradas": 157,
     "citacoes": 266,
     "isolados": [],
     "regras_definidas": [
