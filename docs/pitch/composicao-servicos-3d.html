@@ -8,6 +8,7 @@
        animacao vivem em docs/pitch/vendor/ - ver o NOTICE do pitch. -->
   <script src="vendor/three.min.js"></script>
   <script src="vendor/anim.js"></script>
+  <script src="cena/cena-three.js"></script>
   <script src="cena/anatomia-motobomba.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -826,70 +827,9 @@
     const VOLTAS = 32;           /* voltas do corpo de revolucao */
     const pecasAnatomia = [];
 
-    /* Um corpo de revolucao: o perfil (eixo, raio) rodada em torno do eixo do
-     * referencial. Cada faixa do perfil tem as suas proprias vertices, para a
-     * aresta ficar dura onde o perfil muda de direccao e lisa em volta. */
-    function geometriaRevolucao(forma) {
-      const posicoes = [];
-      const normais = [];
-      const indices = [];
-      const o = forma.origem;
-      const a = forma.eixo;
-      const u = forma.u;
-      const v = forma.v;
-      for (let i = 0; i < forma.perfil.length - 1; i++) {
-        const eixo0 = forma.perfil[i][0];
-        const raio0 = forma.perfil[i][1];
-        const eixo1 = forma.perfil[i + 1][0];
-        const raio1 = forma.perfil[i + 1][1];
-        const de = eixo1 - eixo0;
-        const dr = raio1 - raio0;
-        const base = posicoes.length / 3;
-        for (let j = 0; j <= VOLTAS; j++) {
-          const ang = (j / VOLTAS) * Math.PI * 2;
-          const ct = Math.cos(ang);
-          const st = Math.sin(ang);
-          /* A normal da faixa: para fora, e contra a inclinacao do perfil. */
-          const nx = (ct * u[0] + st * v[0]) * de - a[0] * dr;
-          const ny = (ct * u[1] + st * v[1]) * de - a[1] * dr;
-          const nz = (ct * u[2] + st * v[2]) * de - a[2] * dr;
-          const comp = Math.hypot(nx, ny, nz) || 1;
-          for (const [eixo, raio] of [[eixo0, raio0], [eixo1, raio1]]) {
-            posicoes.push(
-              o[0] + a[0] * eixo + raio * (ct * u[0] + st * v[0]),
-              o[1] + a[1] * eixo + raio * (ct * u[1] + st * v[1]),
-              o[2] + a[2] * eixo + raio * (ct * u[2] + st * v[2])
-            );
-            normais.push(nx / comp, ny / comp, nz / comp);
-          }
-        }
-        for (let j = 0; j < VOLTAS; j++) {
-          const a0 = base + j * 2;
-          const a1 = a0 + 2;
-          const b0 = a0 + 1;
-          const b1 = a0 + 3;
-          indices.push(a0, a1, b1, a0, b1, b0);
-        }
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(posicoes, 3));
-      geo.setAttribute('normal', new THREE.Float32BufferAttribute(normais, 3));
-      geo.setIndex(indices);
-      return geo;
-    }
-
-    /* Uma chapa: a caixa que o audit registou, com os seus eixos. */
-    function geometriaCaixa(forma) {
-      const geo = new THREE.BoxGeometry(forma.metade[0] * 2, forma.metade[1] * 2, forma.metade[2] * 2);
-      const eixos = forma.eixos;
-      geo.applyMatrix4(new THREE.Matrix4().makeBasis(
-        new THREE.Vector3(eixos[0][0], eixos[0][1], eixos[0][2]),
-        new THREE.Vector3(eixos[1][0], eixos[1][1], eixos[1][2]),
-        new THREE.Vector3(eixos[2][0], eixos[2][1], eixos[2][2])
-      ));
-      geo.translate(forma.centro[0], forma.centro[1], forma.centro[2]);
-      return geo;
-    }
+    /* Um corpo de revolucao, uma caixa, um prisma e uma bola: as formas que o
+     * audit regista viram malha no conversor partilhado (cena/cena-three.js) —
+     * o mesmo que a planta 3D usa. O que aqui ficava duplicado saiu de cena. */
 
     /* O material segue o que a peca e: chapa pintada, carcaca fundida,
      * acoplamento e vedacao em bronze, bomba em ferro fundido. */
@@ -912,67 +852,19 @@
       });
     }
 
-    /* A extensao do conjunto, em milimetros: e o que o centra na estacao sem
-     * numeros escritos a mao. */
-    function extensaoAnatomia(pecas) {
-      const min = [Infinity, Infinity, Infinity];
-      const max = [-Infinity, -Infinity, -Infinity];
-      const marca = (p) => {
-        for (let i = 0; i < 3; i += 1) {
-          if (p[i] < min[i]) min[i] = p[i];
-          if (p[i] > max[i]) max[i] = p[i];
-        }
-      };
-      for (const peca of pecas) {
-        const f = peca.forma;
-        if (f.tipo === 'caixa') {
-          for (const sx of [-1, 1]) {
-            for (const sy of [-1, 1]) {
-              for (const sz of [-1, 1]) {
-                marca([
-                  f.centro[0] + f.eixos[0][0] * sx * f.metade[0] + f.eixos[1][0] * sy * f.metade[1] + f.eixos[2][0] * sz * f.metade[2],
-                  f.centro[1] + f.eixos[0][1] * sx * f.metade[0] + f.eixos[1][1] * sy * f.metade[1] + f.eixos[2][1] * sz * f.metade[2],
-                  f.centro[2] + f.eixos[0][2] * sx * f.metade[0] + f.eixos[1][2] * sy * f.metade[1] + f.eixos[2][2] * sz * f.metade[2]
-                ]);
-              }
-            }
-          }
-        } else {
-          for (const [eixo, raio] of f.perfil) {
-            marca([f.origem[0] + f.eixo[0] * eixo - raio, f.origem[1] + f.eixo[1] * eixo - raio, f.origem[2] + f.eixo[2] * eixo - raio]);
-            marca([f.origem[0] + f.eixo[0] * eixo + raio, f.origem[1] + f.eixo[1] * eixo + raio, f.origem[2] + f.eixo[2] * eixo + raio]);
-          }
-        }
-      }
-      return { min, max };
-    }
-
     function construirAnatomia() {
-      const grupo = new THREE.Group();
-      if (!ANATOMIA || !ANATOMIA.pecas || !ANATOMIA.pecas.length) {
-        console.error('A cena precisa do manifesto da anatomia (cena/anatomia-motobomba.js).');
-        return { grupo, pecas: [] };
-      }
-      for (const peca of ANATOMIA.pecas) {
-        const geo = peca.forma.tipo === 'caixa' ? geometriaCaixa(peca.forma) : geometriaRevolucao(peca.forma);
-        const malha = new THREE.Mesh(geo, materialDaPeca(peca));
-        malha.castShadow = true;
-        malha.receiveShadow = true;
-        malha.name = 'anatomia-' + peca.nome;
-        grupo.add(malha);
-        pecasAnatomia.push({ malha, nome: peca.nome, m1: peca.m1, m2: peca.m2, m3: peca.m3 });
-      }
-      /* O kit desenha com o z para cima; o three.js usa o y. O conjunto e
-       * centrado na estacao e assenta na base estrutural (0,4 unidades). */
-      const { min, max } = extensaoAnatomia(ANATOMIA.pecas);
-      grupo.rotation.x = -Math.PI / 2;
-      grupo.scale.setScalar(ESCALA_MM);
-      grupo.position.set(
+      const res = CENA_THREE.montarFigura(ANATOMIA, { escala: ESCALA_MM, voltas: VOLTAS, materialDaPeca });
+      pecasAnatomia.push(...res.pecas);
+      if (!res.pecas.length) return { grupo: res.grupo, pecas: pecasAnatomia };
+      /* O conjunto e centrado na estacao e assenta na base estrutural (0,4
+       * unidades), a partir da extensao registada — nao de numeros a mao. */
+      const { min, max } = res.extensao;
+      res.grupo.position.set(
         -((min[0] + max[0]) / 2) * ESCALA_MM,
         -min[2] * ESCALA_MM + 0.4,
         -((min[1] + max[1]) / 2) * ESCALA_MM
       );
-      return { grupo, pecas: pecasAnatomia };
+      return { grupo: res.grupo, pecas: pecasAnatomia };
     }
 
     /* ---- o drill da anatomia ---- */
