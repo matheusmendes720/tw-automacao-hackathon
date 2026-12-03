@@ -195,6 +195,12 @@
       "o_que_e": "Storyboard do insert de 58 s: 15 planos com cue sheet (VO, tela, som), linha do tempo e o card de sincronia com o pitch"
     },
     {
+      "id": "artefato/suprimentos",
+      "tipo": "artefato",
+      "caminho": "prototypes/suprimentos/index.html",
+      "o_que_e": "Protótipo mobile do gerencial de suprimentos: panorama com a cadeia, OS, índice de produtos 3D e cronograma"
+    },
+    {
       "id": "artefato/video-story",
       "tipo": "artefato",
       "caminho": "docs/pitch/video-story/",
@@ -583,6 +589,12 @@
       "tipo": "spec",
       "caminho": "docs/prototipo/states.md",
       "o_que_e": "Os seis estados do artefacto, com gatilho e resultado visível"
+    },
+    {
+      "id": "spec/suprimentos",
+      "tipo": "spec",
+      "caminho": "prototypes/suprimentos/product.md",
+      "o_que_e": "Spec do protótipo mobile de suprimentos e chão: catorze etapas, o recurso de ensaio, o orçamento vivo e as premissas"
     }
   ],
   "arestas": [
@@ -839,6 +851,24 @@
       "porque": "o card de sincronia marca o minuto 5 do deck como o ponto de corte e de retomada do insert; o conteúdo do slide diverge (ver §6)"
     },
     {
+      "de": "artefato/suprimentos",
+      "tipo": "deriva-de",
+      "para": "artefato/ciclo-os",
+      "porque": "a mesma gramática de portão: uma pergunta, três estados e a causa escrita"
+    },
+    {
+      "de": "artefato/suprimentos",
+      "tipo": "deriva-de",
+      "para": "artefato/diagramas",
+      "porque": "a cadeia de catorze etapas parte da cadeia de valor de onze nós e do mapa de processo por área"
+    },
+    {
+      "de": "artefato/suprimentos",
+      "tipo": "deriva-de",
+      "para": "pitch/anatomia-3d",
+      "porque": "as seis figuras 3D e as suas quatro camadas são o índice de produtos"
+    },
+    {
       "de": "artefato/video-story",
       "tipo": "implementa",
       "para": "pitch/video-story",
@@ -867,6 +897,12 @@
       "tipo": "alimenta",
       "para": "app/pcp",
       "porque": "o catálogo diz que os CSV alimentam `forecastOrders` em `apps/pcp`"
+    },
+    {
+      "de": "dataset/catalogo",
+      "tipo": "alimenta",
+      "para": "artefato/suprimentos",
+      "porque": "os CSV sintéticos alimentam o `data.js` do protótipo, gerado por `prototypes/suprimentos/gerar-data.mjs`"
     },
     {
       "de": "edital/avaliacao",
@@ -1329,6 +1365,12 @@
       "tipo": "documenta",
       "para": "artefato/prototipo-baixa",
       "porque": "os seis estados descrevem esse artefacto"
+    },
+    {
+      "de": "spec/suprimentos",
+      "tipo": "implementa",
+      "para": "artefato/suprimentos",
+      "porque": "a spec descreve a peça; onde o texto e o código divergem, o código manda"
     }
   ],
   "citacoes": [
@@ -2753,6 +2795,36 @@
       "para": "artefato/produto-pauta",
       "tipo": "cita",
       "mencoes": 1
+    },
+    {
+      "de": "spec/suprimentos",
+      "para": "artefato/diagramas",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "spec/suprimentos",
+      "para": "dataset/catalogo",
+      "tipo": "cita",
+      "mencoes": 2
+    },
+    {
+      "de": "spec/suprimentos",
+      "para": "pitch/anatomia-3d",
+      "tipo": "cita",
+      "mencoes": 3
+    },
+    {
+      "de": "spec/suprimentos",
+      "para": "spec/design-system",
+      "tipo": "cita",
+      "mencoes": 1
+    },
+    {
+      "de": "spec/suprimentos",
+      "para": "spec/diagramas-ciclo-os",
+      "tipo": "cita",
+      "mencoes": 2
     }
   ],
   "dividas": [
@@ -2818,9 +2890,9 @@
     }
   ],
   "resumo": {
-    "nos": 97,
-    "arestas_declaradas": 124,
-    "citacoes": 237,
+    "nos": 99,
+    "arestas_declaradas": 129,
+    "citacoes": 242,
     "isolados": [],
     "regras_definidas": [
       "RN-01",
