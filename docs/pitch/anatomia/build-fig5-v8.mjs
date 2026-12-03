@@ -28,13 +28,16 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, k, page, scene } from "./tw-kit.mjs";
+import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, escreverCena, k, page, scene } from "./tw-kit.mjs";
 import { MOTOR_V8_427, u } from "./cotas.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
 const AUDIT = process.argv.includes("--audit");
 const RAPIDO = process.argv.includes("--rapido");
+/* --cena exporta a geometria auditada para a cena WebGL, em vez de escrever
+ * a figura: sao duas saidas do mesmo desenho, nunca duas fontes. */
+const CENAS = process.argv.includes("--cena");
 
 const W = 1120;
 const H = 820;
@@ -377,6 +380,18 @@ const html = page({
 });
 
 const NAME = THEME === "light" ? "v8-light.html" : "v8.html";
-writeFileSync(join(HERE, NAME), html);
-console.log("wrote", NAME, (html.length / 1024).toFixed(0) + " KB", sc.items.length + " items");
+if (CENAS) {
+  escreverCena(sc, {
+    nome: "ANATOMIA_V8",
+    ficheiro: join(HERE, "..", "cena", "anatomia-v8.js"),
+    titulo: "Fig 5 (motor V8 de 7 litros)",
+    fonte: "Fig 5 - motor V8 de 7 litros, auditado pelo kit Anatomy",
+    pieces: PIECES,
+    levels: LEVELS,
+    gerador: "build-fig5-v8.mjs",
+  });
+} else {
+  writeFileSync(join(HERE, NAME), html);
+  console.log("wrote", NAME, (html.length / 1024).toFixed(0) + " KB", sc.items.length + " items");
+}
 if (AUDIT) sc.audit(RAPIDO ? { states: [0, 1], frames: [] } : {});

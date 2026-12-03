@@ -20,13 +20,16 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, k, page, scene } from "./tw-kit.mjs";
+import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, escreverCena, k, page, scene } from "./tw-kit.mjs";
 import { folha, macaco, perfilFolha, referencial, referencialMacaco } from "./dobra.mjs";
 import { CR_45_4, FLANGE_DN200_PN16, HIDRO_MPC_6_CR45_4, u } from "./cotas.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
 const AUDIT = process.argv.includes("--audit");
+/* --cena exporta a geometria auditada para a cena WebGL, em vez de escrever
+ * a figura: sao duas saidas do mesmo desenho, nunca duas fontes. */
+const CENAS = process.argv.includes("--cena");
 
 const W = 1360;
 const H = 720;
@@ -407,6 +410,18 @@ const html = page({
 });
 
 const NAME = THEME === "light" ? "hydro-mpc-light.html" : "hydro-mpc.html";
-writeFileSync(join(HERE, NAME), html);
-console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
+if (CENAS) {
+  escreverCena(sc, {
+    nome: "ANATOMIA_HYDRO_MPC",
+    ficheiro: join(HERE, "..", "cena", "anatomia-hydro-mpc.js"),
+    titulo: "Fig 4 (conjunto de pressurizacao Grundfos Hydro MPC-F)",
+    fonte: "Fig 4 - conjunto de pressurizacao Grundfos Hydro MPC-F, auditado pelo kit Anatomy",
+    pieces: PIECES,
+    levels: LEVELS,
+    gerador: "build-fig4-hydro-mpc.mjs",
+  });
+} else {
+  writeFileSync(join(HERE, NAME), html);
+  console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
+}
 if (AUDIT) sc.audit();

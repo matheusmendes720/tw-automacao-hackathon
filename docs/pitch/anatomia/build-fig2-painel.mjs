@@ -20,13 +20,16 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { A, Dots, G, Ln, S, camerasFor, k, page, scene } from "./tw-kit.mjs";
+import { A, Dots, G, Ln, S, camerasFor, escreverCena, k, page, scene } from "./tw-kit.mjs";
 import { folha, macaco, perfilFolha, referencial, referencialMacaco } from "./dobra.mjs";
 import { TRILHO_TS35, u } from "./cotas.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
 const AUDIT = process.argv.includes("--audit");
+/* --cena exporta a geometria auditada para a cena WebGL, em vez de escrever
+ * a figura: sao duas saidas do mesmo desenho, nunca duas fontes. */
+const CENAS = process.argv.includes("--cena");
 
 const W = 1020;
 const H = 700;
@@ -311,6 +314,18 @@ const html = page({
 });
 
 const NAME = THEME === "light" ? "painel-light.html" : "painel.html";
-writeFileSync(join(HERE, NAME), html);
-console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
+if (CENAS) {
+  escreverCena(sc, {
+    nome: "ANATOMIA_PAINEL",
+    ficheiro: join(HERE, "..", "cena", "anatomia-painel.js"),
+    titulo: "Fig 2 (seccao do painel de comando)",
+    fonte: "Fig 2 - seccao do painel de comando, auditado pelo kit Anatomy",
+    pieces: PIECES,
+    levels: LEVELS,
+    gerador: "build-fig2-painel.mjs",
+  });
+} else {
+  writeFileSync(join(HERE, NAME), html);
+  console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
+}
 if (AUDIT) sc.audit();

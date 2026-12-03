@@ -26,7 +26,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, k, page, scene } from "./tw-kit.mjs";
+import { A, Dots, G, Ln, S, camerasFor, cotaAltura, cotaTopo, escreverCena, k, page, scene } from "./tw-kit.mjs";
 import { ETA_100L_S_4MOD, u } from "./cotas.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -34,6 +34,9 @@ const THEME = process.argv.includes("--light") ? "light" : "dark";
 const AUDIT = process.argv.includes("--audit");
 const RAPIDO = process.argv.includes("--rapido");
 const CHAVES = process.argv.includes("--chaves");
+/* --cena exporta a geometria auditada para a cena WebGL, em vez de escrever
+ * a figura: sao duas saidas do mesmo desenho, nunca duas fontes. */
+const CENAS = process.argv.includes("--cena");
 
 const W = 1900;
 const H = 1268;
@@ -454,7 +457,17 @@ const html = page({
 
 const NAME = THEME === "light" ? "eta-light.html" : "eta.html";
 
-if (!CHAVES) {
+if (CENAS) {
+  escreverCena(sc, {
+    nome: "ANATOMIA_ETA",
+    ficheiro: join(HERE, "..", "cena", "anatomia-eta.js"),
+    titulo: "Fig 6 (ETA compacta de 100 L/s)",
+    fonte: "Fig 6 - ETA compacta de 100 L/s, auditado pelo kit Anatomy",
+    pieces: PIECES,
+    levels: LEVELS,
+    gerador: "build-fig6-eta.mjs",
+  });
+} else if (!CHAVES) {
   writeFileSync(join(HERE, NAME), html);
   console.log("wrote", NAME, `${(html.length / 1024).toFixed(0)} KB`, `${sc.items.length} items`);
 }
