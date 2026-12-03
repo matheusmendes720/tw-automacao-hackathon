@@ -166,6 +166,12 @@ flutuantes com vidro desfocado, e a folha de detalhe como painel sobreposto.
 A cor nunca é o único canal: cada estado tem cor **e** texto **e** marca. Todos os alvos de
 toque têm **44 px** e o foco é visível (`:focus-visible`).
 
+O texto tem uma escala de três níveis — primário, secundário e nota — e cada cor de estado
+existe em duas versões: a **saturada**, que marca a superfície e o ponto, e a **de texto**, mais
+clara do mesmo matiz. Todo o texto lê acima de **4,5:1** sobre a superfície escura mais clara do
+protótipo; o portão `scripts/validar-contraste.mjs` confere isso no CI, para a escala não voltar
+a descer sem dar conta.
+
 ## 5. As regras de negócio que a interface espelha
 
 | RS | Regra | Onde aparece |
