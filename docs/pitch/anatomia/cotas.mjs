@@ -105,6 +105,92 @@ export const BASE_SKID = {
   fonte: "BOM do skid da figura (valor do desenho, nao de catalogo)",
 };
 
+
+/* ------------------------------------------------------- a ETA compacta */
+
+/**
+ * A ETA compacta de 100 L/s em 4 modulos de 25 L/s, em PRFV: o caderno de
+ * especificacoes tecnicas do SAAE Amparo/SP.
+ *
+ * Sao numeros de processo, nao cotas de desenho: o caderno remete as
+ * dimensoes do modulo para o projeto executivo da contratada, e por isso a
+ * geometria do invólucro sai do volume de floculacao (derivacao declarada
+ * no dossie), nao de uma cota de catalogo.
+ */
+export const ETA_COMPACTA = {
+  modulos: 4,
+  vazaoTotal: 100,        // L/s
+  vazaoModulo: 25,        // L/s
+  turbidez: 800,          // NTU
+  cor: 200,               // mg/L
+  detencaoFloculacao: 20, // min (minimo)
+  gradienteMax: 70,      // s-1
+  gradienteMin: 10,      // s-1
+  laminas: 37.5,         // mm (espacamento das placas do decantador)
+  placa: 1200,           // mm (comprimento da placa, montada a 60 graus)
+  visitaFiltro: 500,     // mm (boca de visita do filtro)
+  passarela: 600,        // mm (largura minima)
+  guardaCorpo: 42,       // mm (tubo principal do guarda-corpo)
+  fonte: "PNCP - SAAE Amparo/SP, especificacoes tecnicas (ETA compacta 100 L/s em PRFV)",
+};
+
+/** O volume de floculacao de um modulo: 25 L/s durante 20 min. */
+export const VOLUME_FLOCULACAO = 30000; // L
+
+/** A calha Parshall da mistura rapida: tabela ASTM D1941 (a estacao tem 100 L/s). */
+export const PARSHALL_ASTM = {
+  garganta: 12,          // polegadas (W = 1 ft)
+  largura: 304.8,        // mm (W, a garganta)
+  vazaoMin: 3.1,         // L/s
+  vazaoMax: 455.9,       // L/s
+  fonte: "ASTM D1941 (ISO 9826) - tabela de capacidade hidraulica da calha Parshall",
+};
+
+/**
+ * O preparo de produtos quimicos: tanques de 2500 L em polipropileno cinza
+ * com agitador de eixo e helice em aco inox (projeto basico do SAMAE Gaspar).
+ */
+export const TANQUE_PREPARO = {
+  volume: 2500,          // L
+  material: "polipropileno cinza com proteccao UV",
+  agitador: "eixo e helice em aco inox",
+  fonte: "PNCP - SAMAE Gaspar/SC, projeto basico (preparo de produtos quimicos)",
+};
+
+/**
+ * A UAP 2000 (Salher): unidade automatica de preparacao de polieletrólito.
+ * E a peca que a UTR usa para preparar e dosar o polimero.
+ */
+export const UAP_2000 = {
+  volume: 2000,          // L
+  diametro: 1400,        // mm
+  altura: 1300,          // mm
+  comprimento: 2070,     // mm (A, o comprimento do conjunto)
+  potencia: 1.4,         // kW
+  fonte: "Salher - catalogo (REF: UAP), unidade automatica de preparacao de polieletrólito",
+};
+
+/** A bomba dosadora DME 375 (Grundfos): as cotas da fig. 18 do data booklet. */
+export const DME_375 = {
+  A: 238, B: 218, C: 410, D: 364, E: 230, F: 543, G: 95, H: 95, I: 246,
+  vazao: 375,            // l/h
+  pressao: 10,           // bar
+  antiCav75: 282,        // l/h (com a funcao de anti-cavitacao a 75%)
+  antiCav50: 210,        // l/h (a 50%)
+  antiCav25: 101,        // l/h (a 25%)
+  fonte: "Grundfos DME - data booklet, fig. 18 (dimensoes da DME 375) e tabela de dados tecnicos",
+};
+
+/**
+ * A escala de cada figura: a ETA e uma planta de 100 L/s, muito maior que
+ * as outras tres. 1 unidade = 10 mm nas figuras pequenas, 1 unidade = 50 mm
+ * na ETA.
+ */
+export const ESCALA = { padrao: 10, eta: 50 };
+
+/** Converte milimetros de catalogo para unidades da figura, na escala dada. */
+export const uEm = (mm, escala) => mm / escala;
+
 /* ------------------------------------------------- o conjunto Hydro MPC */
 
 /**
