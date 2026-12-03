@@ -5,8 +5,9 @@
 > o material reservado, o recurso de ensaio e o orçamento.
 >
 > Descreve o que **existe** em `prototypes/suprimentos/` (`index.html`, `app.css`,
-> `app.js`, `data.js`, `gerar-data.mjs`). Onde o texto e o código divergem, o código
-> manda. Não se descreve aqui nenhuma funcionalidade que o artefacto não tenha.
+> `app.js`, `graficos.js`, `data.js`, `gerar-data.mjs`). Onde o texto e o código
+> divergem, o código manda. Não se descreve aqui nenhuma funcionalidade que o artefacto
+> não tenha.
 
 ## TL;DR
 
@@ -14,9 +15,15 @@
   de chão. Quatro vistas: **Início** (panorama), **OS**, **Produtos**, **Cronograma**.
 - **O que não é:** um ERP, um MES, nem uma emissão fiscal. A app **regista** o que foi
   emitido; não emite, não fala com o ERP e não recalcula tributo.
-- **O topo do Início é o widget da cadeia:** catorze etapas, em três blocos, com o número
-  de OS em cada uma. Tocar num segmento é tocar na etapa — o widget e as abas são o
-  mesmo registo.
+- **O topo do Início é o infográfico da cadeia:** catorze etapas, em três blocos, lidas por
+  **três lentes** — Carga (quantas OS estão em cada etapa agora), Fila (em que estado
+  estão essas ordens) e Horas (quanto consome cada etapa). Tocar num nó abre a etapa.
+- **A navegação é por atalhos, não por varredura:** o botão **Atalhos** abre uma paleta
+  (`Ctrl`/`Cmd`+K) que leva a qualquer vista, etapa, produto ou acção; e cada folha
+  traz atalhos para as outras vistas — o cabeçalho e a barra ficam sempre visíveis.
+- **Os números são desenhos:** o que se vê primeiro é a forma — anéis de compromisso e de
+  ocupação, pilha do valor em jogo, tira da fila da bancada; o valor exacto fica escrito
+  na legenda do desenho.
 - **Um recurso, uma fila:** o ensaio é o único recurso partilhado. Quando a máquina em
   ensaio falha, **todas as OS que esperam validação ficam presas** — e a causa fica escrita.
 - **A customização é o ouro do ensaio:** o produto abre o seu orçamento vivo; o motor com
@@ -62,41 +69,51 @@ Quatro vistas, uma barra inferior de quatro itens (`.nav`), sempre no mesmo sít
 
 | VISTA | O que responde | Componentes |
 | --- | --- | --- |
-| **Início** | "Onde estou, o que está a travar-me e o que está a acontecer agora?" | widget da cadeia, 9 KPI, fila do recurso de ensaio, 14 abas de etapa com o painel da etapa |
+| **Início** | "Onde estou, o que está a travar-me e o que está a acontecer agora?" | infográfico da cadeia com três lentes, o pulso da operação (3 medidores + 4 fichas), a fila do recurso de ensaio |
 | **OS** | "Que encomenda está em aberto e onde está cada uma?" | lista ordenada pela data estimada de fecho; a folha da OS abre a espinha, o orçamento, o checklist e o histórico |
 | **Produtos** | "O que está a ser construído e com que especificação?" | índice dos seis produtos 3D; a folha do produto abre as quatro camadas, a configuração viva, as OS vivas do modelo e o atalho para o checklist |
 | **Cronograma** | "Quando é que cada etapa acontece, e onde é que se espera?" | uma trilha por OS: o trabalho em barra, a espera em tracejado, a data prometida em linha clara |
 
 ## 4. Widget a widget
 
-### 4.1 O widget da cadeia (o topo do Início)
+### 4.1 O infográfico da cadeia (o topo do Início)
 
 Catorze etapas em três blocos — **Comercial e suprimentos** (OS, Orçamento, Ordem de
 compra, Baixa de entrada e saída, Set fiscal), **Fabricação e montagem** (Estrutura,
 Manifolds, Bombas e motores, Hidráulica, Elétrica, Acabamento) e **Ensaio, expedição e
 fiscal** (Ensaio, Expedição, Nota fiscal).
 
-Cada segmento mostra **quantas OS estão naquela etapa**. Tocar num segmento seleciona a
-etapa, faz as abas rolarem até ela e anuncia o número em voz alta (`aria-live`). O
-segmento ativo tem pulso; a cor nunca é o único canal — há sempre código e número.
+A cadeia é um **mapa**, não uma tabela: por bloco, os nós percorrem-se com o dedo, ligados
+por um tracejado. **Cada nó muda conforme a lente activa**: na lente *Carga* mostra as OS
+em aberto; na lente *Fila* mostra a pilha de estados (concluídas, em curso, à espera,
+travadas, a entrar) e escreve por extenso o estado que manda; na lente *Horas* mostra as
+horas de referência, com a hidráulica e a eléctrica marcadas como paralelas. Tocar num nó
+**abre a etapa como folha por cima da tela**. A cor nunca é o único canal — há sempre
+código, nome e rótulo.
 
-### 4.2 Os nove KPI
+### 4.2 O pulso da operação (três medidores e quatro fichas)
 
-| KPI | O que mede | Como é calculado |
+Nove algarismos viram **desenhos**: o que se vê primeiro é a forma, e o número exacto fica
+escrito na legenda do desenho.
+
+| Desenho | O que mede | Como é calculado |
 | --- | --- | --- |
-| OS em aberto | a fila viva | OS cuja nota fiscal ainda não fechou |
-| Compromisso em dia | promessa vs. estimativa | data estimada ≤ data prometida, e a menor margem |
-| Espera no ensaio | o custo do recurso | horas de espera acumulada de quem chegou à bancada |
-| Ocupação do recurso | o gargalo | horas de bancada sobre as horas disponíveis na janela |
-| Espera entre áreas | a lacuna conhecida | média por OS — **por medir**, E1–E4 |
-| Insumo crítico em falta | o travão do material | SKU críticos com estoque abaixo do consumo |
-| Valor em jogo | o dinheiro exposto | soma do valor das OS abertas |
-| Checklist conferido | o que o chão verificou | itens concluídos sobre itens totais |
-| Não conformidades | a qualidade | apontamentos de retrabalho |
+| **Anel de compromisso** | promessa vs. estimativa | data estimada ≤ data prometida; a legenda diz quantas ordens com nota fechada estão em dia, quantas em atraso e a menor margem |
+| **Anel de ocupação** | o gargalo | horas de bancada sobre as horas disponíveis na janela |
+| **Pilha do valor em jogo** | o dinheiro exposto | soma do valor das OS abertas, por bloco da cadeia |
+| **Ficha · insumos críticos** | o travão do material | SKU críticos com estoque abaixo do consumo |
+| **Ficha · não conformidades** | a qualidade | apontamentos de retrabalho |
+| **Ficha · checklist conferido** | o que o chão verificou | itens concluídos sobre itens totais |
+| **Ficha · espera entre áreas** | a lacuna conhecida | média por OS — **por medir**, E1–E4 |
+
+O anel e a pilha são SVG gerados em `graficos.js` (`window.GRAFICOS`), sem dependências e
+sem rede; o protótipo tem uma alternativa simples desenhada em CSS caso esse ficheiro não
+carregue — a informação nunca desaparece.
 
 ### 4.3 A fila do recurso de ensaio
 
-O ensaio é **um** recurso. A faixa mostra quem está a ser ensaiado e quem está preso.
+O ensaio é **um** recurso. A tira mostra quem está a ser ensaiado e quem está preso, com
+a barra de espera de cada ordem à vista.
 A acção **«Marcar fuga no ensaio»** põe a bancada em reparo durante quatro dias úteis:
 o cronograma é recalculado, as OS que chegam param à porta e a espera passa a ter causa.
 **«Liberar o recurso»** desfaz. É a demonstração do ponto do dono: uma máquina defeituosa
@@ -126,6 +143,28 @@ Uma trilha por OS. O **trabalho** é barra sólida, com a cor do bloco; a **espe
 faixa tracejada por baixo — entre áreas e pela bancada; a **data prometida** é uma linha
 clara com marca; o **dia de referência** é a linha azul. A hierarquia é o ponto: o que se
 executa por cima, o que se espera por baixo.
+
+### 4.7 A navegação por atalhos
+
+O botão **Atalhos** do cabeçalho abre a **paleta**: um campo de procura que leva a
+qualquer vista, etapa, produto ou acção que mude o estado. Abre-se com `Ctrl`/`Cmd`+K,
+navega-se com ↑ ↓, abre-se com `↵` e fecha-se com `esc`.
+
+A folha de detalhe (etapa, OS ou produto) é um **painel por cima da tela** — o cabeçalho e
+a barra de vistas ficam sempre visíveis — e traz no topo os atalhos para as outras vistas
+(«Ver as ordens», «Cronograma», «Próxima etapa», «Fechar»). É a resposta ao problema da
+navegação: mudar de vista nunca exige percorrer a tela toda.
+
+### 4.8 O registo visual
+
+Tema único escuro (grafite / aço / marfim) com um único acento laranja, **reservado ao
+estado que exige acção**. Cantos arredondados em toda a parte (10 / 16 / 22 / 28 px),
+superfícies com gradiente e um brilho interior, uma luz de fundo que respira
+(`.luz`, animada e desligada com `prefers-reduced-motion`), cabeçalho e barra de vistas
+flutuantes com vidro desfocado, e a folha de detalhe como painel sobreposto.
+
+A cor nunca é o único canal: cada estado tem cor **e** texto **e** marca. Todos os alvos de
+toque têm **44 px** e o foco é visível (`:focus-visible`).
 
 ## 5. As regras de negócio que a interface espelha
 
@@ -183,15 +222,18 @@ vivem em `docs/pitch/anatomia/shots/`, por isso a raiz do repositório é a raiz
 servidor).
 
 ```bash
-node prototypes/suprimentos/gerar-data.mjs   # regenera data.js a partir dos CSV
-node --check prototypes/suprimentos/app.js    # o motor faz parse
+node prototypes/suprimentos/gerar-data.mjs      # regenera data.js a partir dos CSV
+node --check prototypes/suprimentos/app.js       # o motor faz parse
+node --check prototypes/suprimentos/graficos.js  # os desenhos em SVG fazem parse
 ```
 
 ## 9. Portões de qualidade
 
 O CI corre `.github/workflows/validate-suprimentos.yml`, que falha se:
 
-- faltar algum dos ficheiros da peça;
+- faltar algum dos ficheiros da peça (incluindo `graficos.js`);
+- o protótipo não ter o botão de atalhos, a paleta ou as três lentes do infográfico;
+- o alvo de toque mínimo (44 px) ou o movimento reduzido deixarem de estar definidos;
 - o protótipo **referenciar qualquer recurso externo** (a autossuficiência é o primeiro
   requisito: o chão de fábrica não tem rede garantida);
 - o JavaScript não fizer parse;
