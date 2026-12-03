@@ -1365,7 +1365,12 @@ function abrirPaleta() {
   if (btn) btn.setAttribute('aria-expanded', 'true');
   busca.value = '';
   desenharPaleta('');
-  setTimeout(function () { try { busca.focus(); } catch (e) { /* sem foco */ } }, 30);
+  /* No telefone o teclado nao sobe ao abrir a paleta: cobrir metade do ecra
+     com o teclado esconde a lista que a paleta existe para mostrar. O foco
+     fica para quem tem teclado e ponteiro fino (Ctrl/Cmd+K escreve logo). */
+  if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    setTimeout(function () { try { busca.focus(); } catch (e) { /* sem foco */ } }, 30);
+  }
 }
 
 function fecharPaleta() {
